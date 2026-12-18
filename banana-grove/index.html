@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana grove</title>
+<meta name="description" content="Kumpulkan pisang sebanyak mungkin di padang rumput sambil menghindari kumbang, sebelum waktu 60 detik habis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Banana grove">
+<meta property="og:description" content="Kumpulkan pisang sebanyak mungkin di padang rumput sambil menghindari kumbang, sebelum waktu 60 detik habis.">
+<meta property="og:url" content="https://guhkun13.github.io/banana-grove/">
+<meta property="og:image" content="https://guhkun13.github.io/banana-grove/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Banana grove">
+<meta name="twitter:description" content="Kumpulkan pisang sebanyak mungkin di padang rumput sambil menghindari kumbang, sebelum waktu 60 detik habis.">
+<meta name="twitter:image" content="https://guhkun13.github.io/banana-grove/og.png">
+<meta name="claude:search" content="A top-down browser mini game where a little explorer collects bananas in a meadow while dodging wandering beetles before a 60-second timer runs out. Players can swap in their own sprite images, such as a hero sprite sheet, background, collectible, enemy and obstacle, generated with an AI image model like Nano Banana. Bright green meadow inside a framed game window with banana-yellow accents, plus ready-to-copy image prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1d4a30,#0f2a1b);--panel:light-dark(#255b3b,#173b27);--line:light-dark(#3a7552,#2a5239);--ink:#f4f1e4;--mute:light-dark(#cfe0cf,#a9c2ab);--y:#ffd23f;--dk:#1e2a12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 18px}
+h1{font:800 clamp(34px,5vw,50px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0;color:var(--y)}
+header p{margin:6px 0 0;color:var(--mute);max-width:68ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.hud span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800}
+.hud b{color:var(--y)}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:6px solid #12301f;outline:3px solid var(--y);box-shadow:0 18px 40px #0006}
+canvas{display:block;width:100%;aspect-ratio:3/2;background:#7cc46a;touch-action:none}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#0f2a1bb8;padding:20px}
+#msg[hidden]{display:none}
+#msg h2{font:800 clamp(28px,4vw,44px)/1.05 "Baloo 2",sans-serif;margin:0 0 6px;color:var(--y)}
+#msg p{margin:0 0 16px}
+button,.btn{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--y);color:var(--dk);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,.btn:focus-within,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.keys{color:var(--mute);font-size:14px;margin:10px 0 0}
+.pad{display:none;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin:14px 0 0}
+.pad button{padding:0;min-height:64px;font-size:22px}
+.pad .e{visibility:hidden}
+@media(pointer:coarse){.pad{display:grid}}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+aside h2,section h2{font:800 24px/1.1 "Baloo 2",sans-serif;margin:0 0 4px}
+aside>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.slot{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;padding:10px;border-radius:12px;border:2px dashed transparent;margin:0 -10px}
+.slot.over{border-color:var(--y)}
+.th{width:60px;height:60px;border-radius:10px;background:repeating-conic-gradient(#cfd8c8 0 25%,#fff 0 50%) 0 0/14px 14px;display:grid;place-items:center;overflow:hidden}
+.th img{max-width:100%;max-height:100%}
+.th i{font-style:normal;font-size:13px;color:#4a5a44;font-weight:800}
+.slot b{display:block}
+.slot small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-bottom:6px}
+.slot .row{display:flex;gap:6px;flex-wrap:wrap}
+.slot .btn,.slot button{min-height:36px;padding:0 14px;font-size:14px}
+.slot input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.grid{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 0;font-size:14px}
+.grid input[type=number]{width:64px;font:16px Nunito;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}
+label.ck input{width:20px;height:20px;accent-color:var(--y)}
+section{padding:36px 0 48px}
+section>p{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.prompts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card b{color:var(--y)}
+.card p{margin:0;font-size:15px;flex:1}
+.card button{align-self:flex-start;min-height:38px;font-size:14px}
+.tip{margin-top:16px;color:var(--mute);font-size:14px}
+</style>
+<script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head>
+<body>
+<header class="wrap">
+  <h1>Banana grove</h1>
+  <p>Grab bananas, dodge the beetles, beat the clock. Every sprite can be swapped for your own Nano Banana image.</p>
+</header>
+
+<main class="wrap">
+  <div>
+    <div class="hud">
+      <span>Bananas <b id="score">0</b></span>
+      <span>Time <b id="time">60</b></span>
+      <span>Lives <b id="lives">♥♥♥</b></span>
+      <span>Best <b id="best">0</b></span>
+    </div>
+    <div class="stage">
+      <canvas id="game" width="960" height="640" aria-label="Game field"></canvas>
+      <div id="msg">
+        <h2 id="mt">Ready?</h2>
+        <p id="mp">Collect as many bananas as you can in 60 seconds. Beetles cost a life.</p>
+        <div><button id="go">Start game</button></div>
+      </div>
+    </div>
+    <p class="keys">Move with arrow keys or WASD. Space starts a new round.</p>
+    <div class="pad" id="pad">
+      <span class="e"></span><button data-k="up" aria-label="Up">▲</button><span class="e"></span>
+      <button data-k="left" aria-label="Left">◀</button><button data-k="down" aria-label="Down">▼</button><button data-k="right" aria-label="Right">▶</button>
+    </div>
+  </div>
+
+  <aside>
+    <h2>Your sprites</h2>
+    <p>Pick or drop a PNG on any slot. Images stay in this browser tab, nothing is uploaded, and a reload clears them.</p>
+    <div id="slots"></div>
+    <div class="grid">Hero sheet:
+      <label>columns <input type="number" id="cols" min="1" max="16" value="4"></label>
+      <label>rows <input type="number" id="rows" min="1" max="8" value="4"></label>
+    </div>
+    <label class="ck"><input type="checkbox" id="pix"> Pixel art (sharp scaling)</label>
+  </aside>
+</main>
+
+<section class="wrap">
+  <h2>Prompts for Nano Banana</h2>
+  <p>Paste these into the Gemini app, save each result as a PNG, then drop it on the matching slot.</p>
+  <div class="prompts" id="prompts"></div>
+  <p class="tip">If the background comes out as a fake grey checkerboard instead of real transparency, ask Nano Banana to "remove the background and export as a transparent PNG", or run it through any background remover.</p>
+</section>
+
+<script>
+{
+const W=960,H=640,cv=document.getElementById('game'),cx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const S={hero:null,bg:null,item:null,foe:null,tree:null};
+const SLOTS=[
+  {k:'hero',n:'Hero',h:'Sprite sheet. Rows: down, left, right, up. One row also works.'},
+  {k:'bg',n:'Background',h:'Fills the whole field. 3:2 fits best.'},
+  {k:'item',n:'Collectible',h:'What the hero picks up.'},
+  {k:'foe',n:'Enemy',h:'Wanders, then chases when close.'},
+  {k:'tree',n:'Obstacle',h:'Trees, rocks, huts. Blocks movement.'}
+];
+const PROMPTS=[
+  ['Hero','Pixel-art sprite sheet of a small explorer for a top-down game, 4 rows by 4 columns on a transparent background. Row 1 walking toward the camera, row 2 walking left, row 3 walking right, row 4 walking away. Same character and size in every frame, on an evenly spaced grid.'],
+  ['Background','Top-down view of a sunny grassy meadow for a 2D game map, 3:2 aspect ratio, no objects or characters, even lighting, natural grass texture with small flowers.'],
+  ['Collectible','A single ripe banana as a game item icon, slight 3/4 view, bold clean shapes, transparent background, centered.'],
+  ['Enemy','A cute red beetle game enemy seen from above, bold simple shapes, transparent background, centered.'],
+  ['Obstacle','A single leafy tree for a top-down 2D game, 3/4 view with the trunk at the bottom, transparent background, centered.']
+];
+
+$('slots').innerHTML=SLOTS.map(s=>`<div class="slot" data-k="${s.k}">
+  <div class="th" id="th-${s.k}"><i>default</i></div>
+  <div><b>${s.n}</b><small>${s.h}</small>
+  <div class="row"><label class="btn">Choose<input type="file" accept="image/*" id="f-${s.k}"></label><button class="ghost" data-clear="${s.k}">Clear</button></div></div></div>`).join('');
+$('prompts').innerHTML=PROMPTS.map((p,i)=>`<div class="card"><b>${p[0]}</b><p>${p[1]}</p><button data-cp="${i}">Copy prompt</button></div>`).join('');
+
+function load(k,file){
+  if(!file||!file.type.startsWith('image/'))return;
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{S[k]=im;const th=$('th-'+k);th.innerHTML='';const t=new Image();t.src=u;t.alt='';th.appendChild(t)};
+  im.src=u;
+}
+for(const s of SLOTS){
+  $('f-'+s.k).addEventListener('change',e=>load(s.k,e.target.files[0]));
+}
+document.querySelectorAll('.slot').forEach(el=>{
+  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});
+  el.addEventListener('dragleave',()=>el.classList.remove('over'));
+  el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');load(el.dataset.k,e.dataTransfer.files[0])});
+});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-clear]');
+  if(c){const k=c.dataset.clear;S[k]=null;$('th-'+k).innerHTML='<i>default</i>';$('f-'+k).value=''}
+  const p=e.target.closest('[data-cp]');
+  if(p){const t=PROMPTS[+p.dataset.cp][1];
+    navigator.clipboard.writeText(t).then(()=>{p.textContent='Copied';setTimeout(()=>p.textContent='Copy prompt',1500)}).catch(()=>{p.textContent='Select the text to copy'})}
+});
+$('pix').addEventListener('change',e=>{cx.imageSmoothingEnabled=!e.target.checked});
+
+// default grass background
+const grass=document.createElement('canvas');grass.width=W;grass.height=H;
+{const g=grass.getContext('2d');g.fillStyle='#7cc46a';g.fillRect(0,0,W,H);
+ for(let i=0;i<900;i++){const x=Math.random()*W,y=Math.random()*H;g.strokeStyle=Math.random()<.5?'#68b057':'#8fd27b';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y-7);g.moveTo(x+3,y);g.lineTo(x+4,y-6);g.stroke()}
+ for(let i=0;i<60;i++){const x=Math.random()*W,y=Math.random()*H;g.fillStyle=['#fff','#ffe36e','#f7a9c4'][i%3];g.beginPath();g.arc(x,y,3,0,7);g.fill()}}
+
+const rnd=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const keys={};let st='ready',hero,trees,items,foes,score,lives,time,inv,walk=0,best=0,last=0,ac;
+try{best=+localStorage.getItem('banana-grove-best')||0}catch(e){}
+
+function spot(r,away){let p,n=0;do{p={x:rnd(40,W-40),y:rnd(50,H-30),r}}while(n++<300&&(dist(p,hero)<away||trees.some(t=>dist(t,p)<t.r+r+14)));return p}
+function reset(){
+  hero={x:W/2,y:H/2,r:18,dir:0,moving:false};trees=[];let n=0;
+  while(trees.length<9&&n++<600){const t={x:rnd(70,W-70),y:rnd(90,H-40),r:28};if(dist(t,hero)>130&&trees.every(o=>dist(o,t)>110))trees.push(t)}
+  items=[];foes=[];
+  for(let i=0;i<5;i++)items.push(spot(14,70));
+  for(let i=0;i<3;i++){const f=spot(16,260);f.a=rnd(0,6.28);foes.push(f)}
+  score=0;lives=3;time=60;inv=0;hud();
+}
+function push(o){
+  for(const t of trees){const d=dist(o,t),m=o.r+t.r*.7;if(d<m&&d>0){o.x=t.x+(o.x-t.x)/d*m;o.y=t.y+(o.y-t.y)/d*m}}
+  o.x=Math.max(o.r,Math.min(W-o.r,o.x));o.y=Math.max(o.r+10,Math.min(H-o.r,o.y));
+}
+function ad(a,b){let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d}
+function beep(f){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.15);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}}
+function hud(){$('score').textContent=score;$('time').textContent=Math.ceil(time);$('lives').textContent='♥'.repeat(Math.max(lives,0))||'–';$('best').textContent=best}
+
+function update(dt){
+  const dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
+  hero.moving=!!(dx||dy);
+  if(hero.moving){const l=Math.hypot(dx,dy);hero.x+=dx/l*200*dt;hero.y+=dy/l*200*dt;hero.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:0);walk+=dt}
+  push(hero);
+  const el=60-time;
+  for(const f of foes){
+    const near=dist(f,hero)<230,toH=Math.atan2(hero.y-f.y,hero.x-f.x);
+    f.a+=near?ad(toH,f.a)*dt*1.6:rnd(-2.5,2.5)*dt;
+    const sp=near?95+el*1.2:60+el*.6;
+    f.x+=Math.cos(f.a)*sp*dt;f.y+=Math.sin(f.a)*sp*dt;
+    if(f.x<f.r+2||f.x>W-f.r-2)f.a=Math.PI-f.a;
+    if(f.y<f.r+12||f.y>H-f.r-2)f.a=-f.a;
+    push(f);
+    if(inv<=0&&dist(f,hero)<f.r+hero.r-6){lives--;inv=1.5;beep(150);if(lives<=0)return end('Out of lives')}
+  }
+  items.forEach((it,i)=>{if(dist(it,hero)<it.r+hero.r){score++;beep(880);items[i]=spot(14,90)}});
+  inv-=dt;time-=dt;
+  if(time<=0){time=0;end("Time's up")}
+  hud();
+}
+function end(t){
+  st='over';const nb=score>best;if(nb){best=score;try{localStorage.setItem('banana-grove-best',best)}catch(e){}}
+  hud();$('mt').textContent=t+'!';$('mp').textContent=`You grabbed ${score} banana${score===1?'':'s'}.${nb&&score?' New best!':''}`;
+  $('go').textContent='Play again';$('msg').hidden=false;
+}
+function start(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  reset();st='play';$('msg').hidden=true;last=0;
+}
+
+function shadow(x,y,w){cx.fillStyle='#0000002e';cx.beginPath();cx.ellipse(x,y,w,w*.35,0,0,7);cx.fill()}
+function sprite(im,x,y,h){const w=h*im.width/im.height;cx.drawImage(im,x-w/2,y-h,w,h)}
+function drawTree(t){
+  const by=t.y+t.r*.6;shadow(t.x,by,t.r*1.2);
+  if(S.tree)return sprite(S.tree,t.x,by+4,110);
+  cx.fillStyle='#7a4a26';cx.fillRect(t.x-7,by-34,14,34);
+  for(const [ox,oy,r,c] of [[0,-62,34,'#2f7d3a'],[-20,-48,24,'#2f7d3a'],[20,-48,24,'#2f7d3a'],[-6,-70,20,'#45a04f'],[12,-58,14,'#45a04f']]){cx.fillStyle=c;cx.beginPath();cx.arc(t.x+ox,by+oy,r,0,7);cx.fill()}
+}
+function drawItem(it,tm){
+  const b=Math.sin(tm*4+it.x)*3,by=it.y+8;shadow(it.x,by,12);
+  if(S.item)return sprite(S.item,it.x,by-2+b,36);
+  cx.save();cx.translate(it.x,it.y-6+b);cx.rotate(-.4);
+  cx.lineCap='round';cx.strokeStyle='#e0a800';cx.lineWidth=11;cx.beginPath();cx.arc(0,-10,16,.35,Math.PI-.35);cx.stroke();
+  cx.strokeStyle='#ffd93b';cx.lineWidth=7;cx.beginPath();cx.arc(0,-11,16,.4,Math.PI-.4);cx.stroke();
+  cx.fillStyle='#5a3b17';cx.beginPath();cx.arc(-15,-4,3,0,7);cx.arc(15,-4,2.5,0,7);cx.fill();cx.restore();
+}
+function drawFoe(f){
+  shadow(f.x,f.y+12,16);
+  if(S.foe)return sprite(S.foe,f.x,f.y+16,42);
+  cx.save();cx.translate(f.x,f.y);cx.rotate(f.a+Math.PI/2);
+  cx.strokeStyle='#2b1a14';cx.lineWidth=3;
+  for(const s of [-1,1])for(const y of [-6,2,10]){cx.beginPath();cx.moveTo(0,y);cx.lineTo(s*20,y+Math.sin(performance.now()/80+y)*3);cx.stroke()}
+  cx.fillStyle='#2b1a14';cx.beginPath();cx.arc(0,-14,8,0,7);cx.fill();
+  cx.fillStyle='#d6453d';cx.beginPath();cx.ellipse(0,2,14,17,0,0,7);cx.fill();
+  cx.strokeStyle='#2b1a14';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,-14);cx.lineTo(0,19);cx.stroke();
+  cx.fillStyle='#2b1a14';for(const [x,y] of [[-7,-2],[7,-2],[-6,9],[6,9]]){cx.beginPath();cx.arc(x,y,3,0,7);cx.fill()}
+  cx.restore();
+}
+function drawHero(){
+  if(inv>0&&Math.floor(inv*12)%2)return;
+  const by=hero.y+hero.r*.8;shadow(hero.x,by,16);
+  if(S.hero){
+    const im=S.hero,c=Math.max(1,+$('cols').value||1),r=Math.max(1,+$('rows').value||1);
+    const fw=im.width/c,fh=im.height/r,h=64,w=h*fw/fh;
+    const row=r>=4?hero.dir:0,col=hero.moving?Math.floor(walk*9)%c:0,flip=r<4&&hero.dir===1;
+    cx.save();cx.translate(hero.x,by);if(flip)cx.scale(-1,1);
+    cx.drawImage(im,col*fw,row*fh,fw,fh,-w/2,-h,w,h);cx.restore();return;
+  }
+  const bob=hero.moving?Math.abs(Math.sin(walk*12))*4:0,x=hero.x,y=by-bob;
+  cx.fillStyle='#2d5fa8';cx.beginPath();cx.ellipse(x,y-14,13,14,0,0,7);cx.fill();
+  cx.fillStyle='#f1c089';cx.beginPath();cx.arc(x,y-36,13,0,7);cx.fill();
+  cx.fillStyle='#c9a24a';cx.beginPath();cx.ellipse(x,y-45,18,6,0,0,7);cx.fill();cx.beginPath();cx.arc(x,y-48,10,Math.PI,0);cx.fill();
+  if(hero.dir!==3){const ox=[0,-5,5][hero.dir]||0;cx.fillStyle='#1e1a16';cx.beginPath();cx.arc(x-4+ox,y-35,2,0,7);cx.arc(x+4+ox,y-35,2,0,7);cx.fill()}
+}
+function draw(tm){
+  if(S.bg)cx.drawImage(S.bg,0,0,W,H);else cx.drawImage(grass,0,0);
+  const e=[...trees.map(o=>[o.y+o.r*.6,()=>drawTree(o)]),...items.map(o=>[o.y+8,()=>drawItem(o,tm)]),...foes.map(o=>[o.y+12,()=>drawFoe(o)]),[hero.y+hero.r*.8,drawHero]];
+  e.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
+}
+function loop(now){
+  const tm=now/1000,dt=last?Math.min(.05,tm-last):0;last=tm;
+  if(st==='play')update(dt);
+  draw(tm);requestAnimationFrame(loop);
+}
+
+const KM={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
+addEventListener('keydown',e=>{
+  const t=e.target.closest?e.target:document.body;
+  if(t.closest('input,textarea'))return;
+  if(KM[e.code]){keys[KM[e.code]]=true;if(st==='play')e.preventDefault()}
+  if((e.code==='Space'||e.code==='Enter')&&st!=='play'&&!t.closest('button,label')){e.preventDefault();start()}
+});
+addEventListener('keyup',e=>{if(KM[e.code])keys[KM[e.code]]=false});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+document.querySelectorAll('#pad button').forEach(b=>{
+  const k=b.dataset.k,on=e=>{e.preventDefault();keys[k]=true},off=()=>keys[k]=false;
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);
+});
+$('go').addEventListener('click',start);
+
+reset();requestAnimationFrame(loop);
+}
+</script>
+<a id="back-menu" href="/games/index.html" aria-label="Kembali ke menu utama" style="position:fixed;left:8px;top:8px;z-index:2147483647;font:800 14px/1 system-ui,sans-serif;color:#2d2018;background:#fffc;border:2px solid #2d2018;border-radius:999px;padding:8px 14px;text-decoration:none;box-shadow:0 2px 8px #0003;-webkit-tap-highlight-color:transparent">&#8962; Menu</a>
+</body>
+</html>

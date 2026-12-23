@@ -817,14 +817,65 @@ function noise(dur,vol,freq,delay=0){
  s.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(freq,t);fl.frequency.exponentialRampToValueAtTime(freq*.35,t+dur);fl.Q.value=.8;
  g.gain.value=vol;s.connect(fl);fl.connect(g);g.connect(master);s.start(t);
 }
+const Rasa = (() => {                    // rasa main: suara benturan 3 lapis + panel atur (?atur). Asal: skill bikin-game/rasa.js
+  const N = {bas:80,tengah:190,tajam:4000,volBas:.12,volTengah:.13,volTajam:.03,kayuTengah:130,kayuTajam:.07,redam:3,redamLama:.15,kamera:7};
+  function benturan(ac, keluar, musik, kuat = .7, N = Rasa.N) { // N lain = bahan lain (kayu, tanah, es)
+    const t = ac.currentTime;
+    const amp = (v, lama) => { const g = ac.createGain(); g.gain.setValueAtTime(v * kuat, t); g.gain.exponentialRampToValueAtTime(.001, t + lama); g.connect(keluar); return g; };
+    const nada = (hz, tipe, v, lama) => { const o = ac.createOscillator(); o.type = tipe; o.frequency.setValueAtTime(hz * 1.8, t); o.frequency.exponentialRampToValueAtTime(hz, t + .04); o.connect(amp(v, lama)); o.start(t); o.stop(t + lama); };
+    nada(N.bas, "sine", N.volBas, .18); nada(N.tengah, "triangle", N.volTengah, .08);
+    const b = ac.createBuffer(1, ac.sampleRate * .04, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(); s.buffer = b; f.type = "highpass"; f.frequency.value = N.tajam;
+    s.connect(f); f.connect(amp(N.volTajam, .04)); s.start(t);
+    if (musik) { // catat volume asal sekali saja, supaya benturan beruntun tidak membuat musik makin pelan
+      if (musik._asal === undefined) musik._asal = musik.gain.value;
+      const g = musik.gain, asal = musik._asal;
+      g.cancelScheduledValues(t); g.setValueAtTime(asal * 10 ** (-N.redam / 20), t); g.setValueAtTime(asal, t + N.redamLama);
+    }
+  }
+  function panel(nilai = N, nama = "rasa") {
+    if (!new URLSearchParams(location.search).has("atur")) return null;
+    const kunci = nama + "-atur", awal = { ...nilai };
+    try { const s = JSON.parse(localStorage.getItem(kunci)) || {}; for (const k in awal) if (Number.isFinite(s[k])) nilai[k] = s[k]; } catch {}
+    const simpan = () => { try { localStorage.setItem(kunci, JSON.stringify(nilai)); } catch {} };
+    const b = document.createElement("button"), p = document.createElement("div");
+    b.textContent = "⚙"; b.setAttribute("aria-label", "Atur rasa main");
+    b.style.cssText = "position:fixed;right:8px;top:72px;z-index:9999;width:44px;height:44px;font-size:22px";
+    p.style.cssText = "position:fixed;right:8px;top:124px;z-index:9999;width:220px;max-height:55vh;overflow:auto;touch-action:pan-y;padding:12px;background:#111d;color:#fff;font:14px system-ui;border-radius:8px";
+    p.hidden = true;
+    for (const e of ["pointerdown", "pointermove", "pointerup", "keydown", "touchstart", "touchmove"]) for (const el of [p, b]) el.addEventListener(e, x => { if (x.key !== "F1") x.stopPropagation(); });
+    const isi = () => {
+      p.textContent = "";
+      for (const k in awal) {
+        const l = document.createElement("label"), r = document.createElement("input"), a = document.createElement("span");
+        l.style.cssText = "display:block;margin-bottom:8px"; r.type = "range"; r.style.cssText = "display:block;width:100%";
+        const m = Math.abs(awal[k]) || 1, bulat = Number.isInteger(awal[k]);
+        r.min = bulat ? Math.min(1, awal[k]) : m / 10; r.max = m * 3; r.step = bulat ? 1 : m / 50; r.value = nilai[k]; a.textContent = `${k}: ${nilai[k]}`;
+        r.oninput = () => { nilai[k] = +r.value; a.textContent = `${k}: ${nilai[k]}`; simpan(); };
+        l.append(a, r); p.append(l);
+      }
+      for (const [t, f] of [["Salin JSON", e => { const j = JSON.stringify(nilai); console.log(j); navigator.clipboard?.writeText(j).then(() => e.target.textContent = "Tersalin", () => {}); }], ["Kembali ke awal", () => { Object.assign(nilai, awal); simpan(); isi(); }]]) {
+        const x = document.createElement("button"); x.textContent = t; x.style.cssText = "min-height:44px;margin-right:8px"; x.onclick = f; p.append(x);
+      }
+    };
+    isi(); b.onclick = () => p.hidden = !p.hidden;
+    addEventListener("keydown", e => { if (e.key === "F1") { e.preventDefault(); p.hidden = !p.hidden; } });
+    document.body.append(p, b); return p;
+  }
+  return { N, benturan, panel };
+})();
+const hit=n=>{if(quiet())return;const a=ac();if(a)try{Rasa.benturan(a,master,null,1,n)}catch(e){}};
+const duck=()=>{if(AC&&S.mv&&!quiet()){const g=musG.gain,v=S.mv*.55,t=AC.currentTime,N=Rasa.N;g.cancelScheduledValues(t);g.setValueAtTime(v*10**(-N.redam/20),t);g.setValueAtTime(v,t+N.redamLama)}}; // musik mengecil sebentar saat jatuh
 const hopSnd=s=>s&&WEAR.s[s]?WEAR.s[s].fx():SFX.hop0();
 const SFX={
  hop:()=>hopSnd(S.eq.s),
  hop0:()=>{const v=charOf(heroId).v,k=v[0];tone((330+Math.random()*60)*k,760*k,.13,v[1],v[1]==='square'||v[1]==='sawtooth'?.045:.14)},
- land:()=>tone(220,140,.07,'triangle',.12),
- log:()=>{tone(150,85,.09,'triangle',.2);noise(.06,.08,500)},
- splash:()=>{noise(.45,.35,1400);tone(520,110,.32,'sine',.08)},
- carried:()=>{tone(700,200,.5,'sawtooth',.06);noise(.3,.12,900,.2)},
+ tap:()=>tone(220,140,.07,'triangle',.12),
+ land:()=>hit(Rasa.N),
+ log:()=>{const N=Rasa.N;hit({...N,tengah:N.kayuTengah,volTengah:N.volTengah*1.5,volTajam:N.kayuTajam});noise(.06,.08,500)},
+ splash:()=>{duck();noise(.45,.35,1400);tone(520,110,.32,'sine',.08)},
+ carried:()=>{duck();tone(700,200,.5,'sawtooth',.06);noise(.3,.12,900,.2)},
  star:()=>{tone(988,988,.09,'square',.05);tone(1319,1319,.16,'square',.05,.08)},
  bonk:()=>tone(160,120,.08,'square',.05),
  got:()=>{[784,1047,1319].forEach((f,i)=>tone(f,f,.12,'triangle',.12,i*.07))},
@@ -1375,7 +1426,7 @@ function camTarget(){
  camL.set(3.5+sway,0,z);camP.set(3.5+sway,Math.sin(TILT)*d,z+Math.cos(TILT)*d);
 }
 function updCam(dt){
- camTarget();const k=camSnap?1:1-Math.exp(-dt*(cur.f.state==='dead'?9:cur.f.state==='win'?3.2:7));cP.lerp(camP,k);cL.lerp(camL,k);camSnap=false;
+ camTarget();const k=camSnap?1:1-Math.exp(-dt*(cur.f.state==='dead'?9:cur.f.state==='win'?3.2:Rasa.N.kamera));cP.lerp(camP,k);cL.lerp(camL,k);camSnap=false;
  CAM.position.copy(cP);CAM.lookAt(cL);CAM.updateProjectionMatrix();
  const z=screen==='game'?cL.z-1:-4;SUN.target.position.set(3.5,0,z);SUN.position.set(-4.5,17,z+9);
 }
@@ -2004,7 +2055,7 @@ const dHero=jump=>{setHero(S.char,tryEq);if(jump){hero.jump=1;trailFx(tryEq.t,3.
 function renderDress(){
  $('dWal').textContent=S.wallet;
  $('dTabs').innerHTML=TABS.map(([k,i])=>`<button data-tab="${k}" class="${k===dTab?'on':''}" aria-label="${t('tab_'+k)}" aria-pressed="${k===dTab}">${ic(i)}</button>`).join('');
- $('dTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{dTab=b.dataset.tab;dPick='';tryEq={...S.eq};dHero();renderDress();$('dGrid').scrollTop=0;ac();SFX.land()});
+ $('dTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{dTab=b.dataset.tab;dPick='';tryEq={...S.eq};dHero();renderDress();$('dGrid').scrollTop=0;ac();SFX.tap()});
  $('dName').textContent=t('tab_'+dTab);const g=$('dGrid'),c=$('dCta');
  if(dTab==='p'){
   g.className='ph';g.innerHTML=`<p>${t('phInfo')}</p><label class="btn sm">${ic('cam')}${t(faceUrl?'phNew':'phPick')}<input type="file" accept="image/*" id="phIn"></label>${faceUrl?`<div class="row"><button class="btn w sm" id="phTg">${t(faceOn?'phOff':'phOn')}</button><button class="btn w sm" id="phDel">${ic('x')}${t('phDel')}</button></div>`:''}`;
@@ -2109,7 +2160,7 @@ function renderAlbum(){
  <h2>${t('stickers')}<small>${got} / ${STK.length}</small></h2><div class="stk">${STK.map((s,i)=>S.seen.includes(s[0])?`<button data-s="${i}" aria-label="${lx(s[1])}"><img alt="" src="${s[2]()}"></button>`:`<button data-s="${i}" class="no" aria-label="${t('unkStk')}">?</button>`).join('')}</div>
  <h2>${t('badges')}<small>${S.badges.length} / ${BADGE.length}</small></h2><div class="bdg">${BADGE.map(b=>{const v=Math.min(b[3],b[4]()),ok=S.badges.includes(b[0]);return`<div class="${ok?'ok':''}">${ic(b[1])}<span>${lx(b[2])}${ok?'':`<i><u style="width:${v/b[3]*100}%"></u></i>`}</span><em>${ok?ic('check'):v.toLocaleString(lang())+'/'+b[3].toLocaleString(lang())}</em></div>`}).join('')}</div>`;
  $('aDay').onclick=()=>{ac();playDaily()};
- $('albc').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=STK[b.dataset.s],ok=S.seen.includes(s[0]);ac();tip(ok?`<b>${lx(s[1])}</b>`:lx(s[3]),1700);ok?SFX.star():SFX.land();
+ $('albc').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=STK[b.dataset.s],ok=S.seen.includes(s[0]);ac();tip(ok?`<b>${lx(s[1])}</b>`:lx(s[3]),1700);ok?SFX.star():SFX.tap();
   if(!CALM())b.animate([{transform:'scale(1)'},{transform:ok?'scale(1.25) rotate(-8deg)':'scale(.92)'},{transform:'scale(1)'}],{duration:320})});
 }
 $('bAlb').onclick=()=>{ac();openAlbum()};$('bAlbBack').onclick=goMenu;
@@ -2397,7 +2448,7 @@ function route(){
  else if(h==='nap'){startLevel(9);napCard(toMap,HF.includes('timed'))}
  else{goMenu();if(h==='map'||h==='worlds')show(h);if(h==='set')openSet()}
 }
-applyLang();syncSet();route();
+applyLang();syncSet();Rasa.panel(Rasa.N,'hop');route(); // panel hanya muncul dengan ?atur
 if(Q.get('room')&&!MOCK){const c=cleanCode(Q.get('room'));history.replaceState(null,'',location.pathname+location.hash);openNet(c);if(c.length===4)netDo(()=>guestJoin(c))}
 requestAnimationFrame(frame);
 })();

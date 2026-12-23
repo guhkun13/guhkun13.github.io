@@ -436,9 +436,57 @@ function noise(dur, vol) {
     s.connect(f).connect(g).connect(AC.destination); s.start();
   } catch (e) {}
 }
+const Rasa = (() => {                    // rasa main: suara benturan 3 lapis + panel atur (?atur). Asal: skill bikin-game/rasa.js
+  const N = { bas: 90, tengah: 330, tajam: 4000, volBas: .14, volTengah: .2, volTajam: .05, tekan: 6 };
+  function benturan(ac, keluar, musik, kuat = .7, N = Rasa.N) { // N lain = bahan lain (kayu, tanah, es)
+    const t = ac.currentTime;
+    const amp = (v, lama) => { const g = ac.createGain(); g.gain.setValueAtTime(v * kuat, t); g.gain.exponentialRampToValueAtTime(.001, t + lama); g.connect(keluar); return g; };
+    const nada = (hz, tipe, v, lama) => { const o = ac.createOscillator(); o.type = tipe; o.frequency.setValueAtTime(hz * 1.8, t); o.frequency.exponentialRampToValueAtTime(hz, t + .04); o.connect(amp(v, lama)); o.start(t); o.stop(t + lama); };
+    nada(N.bas, "sine", N.volBas, .18); nada(N.tengah, "triangle", N.volTengah, .08);
+    const b = ac.createBuffer(1, ac.sampleRate * .04, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(); s.buffer = b; f.type = "highpass"; f.frequency.value = N.tajam;
+    s.connect(f); f.connect(amp(N.volTajam, .04)); s.start(t);
+    if (musik) { // catat volume asal sekali saja, supaya benturan beruntun tidak membuat musik makin pelan
+      if (musik._asal === undefined) musik._asal = musik.gain.value;
+      const g = musik.gain, asal = musik._asal;
+      g.cancelScheduledValues(t); g.setValueAtTime(asal * 10 ** (-N.redam / 20), t); g.setValueAtTime(asal, t + N.redamLama);
+    }
+  }
+  function panel(nilai = N, nama = "rasa") {
+    if (!new URLSearchParams(location.search).has("atur")) return null;
+    const kunci = nama + "-atur", awal = { ...nilai };
+    try { const s = JSON.parse(localStorage.getItem(kunci)) || {}; for (const k in awal) if (Number.isFinite(s[k])) nilai[k] = s[k]; } catch {}
+    const simpan = () => { try { localStorage.setItem(kunci, JSON.stringify(nilai)); } catch {} };
+    const b = document.createElement("button"), p = document.createElement("div");
+    b.textContent = "⚙"; b.setAttribute("aria-label", "Atur rasa main");
+    b.style.cssText = "position:fixed;right:8px;top:72px;z-index:9999;width:44px;height:44px;font-size:22px";
+    p.style.cssText = "position:fixed;right:8px;top:124px;z-index:9999;width:220px;max-height:55vh;overflow:auto;touch-action:pan-y;padding:12px;background:#111d;color:#fff;font:14px system-ui;border-radius:8px";
+    p.hidden = true;
+    for (const e of ["pointerdown", "pointermove", "pointerup", "keydown", "touchstart", "touchmove"]) for (const el of [p, b]) el.addEventListener(e, x => { if (x.key !== "F1") x.stopPropagation(); });
+    const isi = () => {
+      p.textContent = "";
+      for (const k in awal) {
+        const l = document.createElement("label"), r = document.createElement("input"), a = document.createElement("span");
+        l.style.cssText = "display:block;margin-bottom:8px"; r.type = "range"; r.style.cssText = "display:block;width:100%";
+        const m = Math.abs(awal[k]) || 1, bulat = Number.isInteger(awal[k]);
+        r.min = bulat ? Math.min(1, awal[k]) : m / 10; r.max = m * 3; r.step = bulat ? 1 : m / 50; r.value = nilai[k]; a.textContent = `${k}: ${nilai[k]}`;
+        r.oninput = () => { nilai[k] = +r.value; a.textContent = `${k}: ${nilai[k]}`; simpan(); };
+        l.append(a, r); p.append(l);
+      }
+      for (const [t, f] of [["Salin JSON", e => { const j = JSON.stringify(nilai); console.log(j); navigator.clipboard?.writeText(j).then(() => e.target.textContent = "Tersalin", () => {}); }], ["Kembali ke awal", () => { Object.assign(nilai, awal); simpan(); isi(); }]]) {
+        const x = document.createElement("button"); x.textContent = t; x.style.cssText = "min-height:44px;margin-right:8px"; x.onclick = f; p.append(x);
+      }
+    };
+    isi(); b.onclick = () => p.hidden = !p.hidden;
+    addEventListener("keydown", e => { if (e.key === "F1") { e.preventDefault(); p.hidden = !p.hidden; } });
+    document.body.append(p, b); return p;
+  }
+  return { N, benturan, panel };
+})();
 const sfx = {
   jump: () => tone(380, 860, 0.18, 'sine', 0.16),
-  land: () => tone(560, 320, 0.12, 'triangle', 0.2),
+  land: () => { if (!muted && AC) try { Rasa.benturan(AC, AC.destination, null, 1); } catch (e) {} },
   splash: () => noise(0.28, 0.28),
   bonk: () => tone(220, 70, 0.28, 'square', 0.1),
   boing: () => { tone(180, 520, 0.22, 'sine', 0.2); tone(260, 760, 0.18, 'triangle', 0.08, 0.05); },
@@ -806,7 +854,7 @@ function land() {
   F.fy = 0;
   if (!p) { splash(F.fx); startSwim(); return; }
   const adv = p.index > F.cur.index;
-  F.cur = p; F.state = 'idle'; p.dip = 6; F.sv = 0;
+  F.cur = p; F.state = 'idle'; p.dip = Rasa.N.tekan; F.sv = 0;
   if (p.slide) {                         // slippery ice: keep sliding forward a little
     const lim = p.r * 0.85;
     F.fx = clamp(F.fx, p.x - lim, p.x + lim); F.sv = 140;
@@ -3012,6 +3060,8 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => { if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); release(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden && F.state === 'charge') { F.state = 'idle'; F.power = 0; } });
 cv.addEventListener('contextmenu', e => e.preventDefault());
+
+Rasa.panel(Rasa.N, 'katak');             // only with ?atur in the address
 
 /* ---------- loop ---------- */
 let last = 0;

@@ -25,7 +25,9 @@ canvas{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%
 try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
 let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
 window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
-if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+if(asal){if(ev)q.set('r',asal);else q.set('q','?ref='+asal)}else if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+const asal={fb:'facebook',ig:'instagram',th:'threads',x:'x',wa:'whatsapp'}[new URLSearchParams(location.search).get('ref')],sudah={};
+window.gmulai=m=>{for(const k of['main',m])if(k&&!sudah[k]){sudah[k]=1;gcount(location.pathname.split('/')[1]+'/mulai-'+k,true)}};
 addEventListener('load',()=>gcount(location.pathname))})()</script>
 </head>
 <body>
@@ -622,6 +624,7 @@ function startStage(s){
   P.x=W/2;P.y=H+40;P.spawnIn=true;P.inv=150;P.dead=false;P.beam=0;
 }
 function newGame(){
+  window.gmulai&&gmulai();
   DF=DIFFS[G.diff];SV.plays++;persist();
   G.score=0;G.cont=0;G.nextLife=50000;G.carriers=0;G.slow=0;G.flash=0;G.shake=0;G.maxEb=0;G.hurt=0;G.hitStop=0;
   Object.assign(P,{power:1,wt:0,bombs:3,lives:2,shield:0,mag:0,wing:0,charge:0,chain:0,cd:0,wcd:0,sk:600,skA:0,star:0,dash:0});

@@ -261,7 +261,9 @@ body.ls #track .ln{margin:0 26vw}body.ls #track{top:24px}
 try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
 let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
 window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
-if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+if(asal){if(ev)q.set('r',asal);else q.set('q','?ref='+asal)}else if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+const asal={fb:'facebook',ig:'instagram',th:'threads',x:'x',wa:'whatsapp'}[new URLSearchParams(location.search).get('ref')],sudah={};
+window.gmulai=m=>{for(const k of['main',m])if(k&&!sudah[k]){sudah[k]=1;gcount(location.pathname.split('/')[1]+'/mulai-'+k,true)}};
 addEventListener('load',()=>gcount(location.pathname))})()</script>
 </head>
 <body>
@@ -1756,6 +1758,7 @@ function syncPick(){
 }
 function pick(d){pv=(pv+d+CHARS.length)%CHARS.length;if(owned(CHARS[pv])){S.char=CHARS[pv].id;save()}syncPick();hero.jump=1;ac();SFX.hop()}
 function startInf(o={}){ // mode tanpa henti
+ window.gmulai&&gmulai('tanpa-henti');
  const G=newRun(0,{...o,inf:true});G.prev=S.inf;setRun(G);$('ov').classList.remove('on');show('game');hud();me('happy');tip(t('inInf',{n:G.lives}),3600)}
 const infOpen=()=>S.un>=4||MOCK;
 function infFar(e){const G=cur;hud();if(e.row>S.inf){S.inf=e.row;save();if(G.prev&&!G.newRec){G.newRec=1;tip(t('infNew'),2200);SFX.win();sparkFx(G.f.x,1,-e.row)}}}
@@ -1764,7 +1767,7 @@ function infCard(){checkBadges();$('ovc').classList.remove('flat');const G=cur,r
  <p>${rec?'':t('infBest',{n:S.inf})+(G.stars?' &nbsp; ':'')}${G.stars?t('infStar',{n:G.stars})+' '+ic('star','st in'):''}</p>
  <div class="row"><button class="btn g" id="oRe">${ic('redo')}${t('again')}</button><button class="btn w" id="oHome2" aria-label="${t('home')}">${ic('home')}</button></div>`;
  $('ov').classList.add('on');if(rec)SFX.win();$('oRe').onclick=go(again);$('oHome2').onclick=go(goMenu)}
-function startLevel(li,o={}){if(!o.daily&&!o.demo)curW=wOf(li);
+function startLevel(li,o={}){if(!o.demo)window.gmulai&&gmulai(o.daily?'sungai-harian':'petualangan');if(!o.daily&&!o.demo)curW=wOf(li);
  if(o.daily)o={...o,seed:daySeed(o.daily)};
 setRun(newRun(li,o));
  $('ov').classList.remove('on');
@@ -2241,6 +2244,7 @@ addEventListener('pagehide',()=>{if(mp.role==='host')all({t:'bye'});else if(mp.r
 
 /* ---- balapan ---- */
 function beginRound(m){
+ window.gmulai&&gmulai('balapan');
  const tok=++mp.tok;Object.assign(mp,{phase:'count',round:m.k,rounds:m.rounds,lock:true,firstFin:0});for(const p of mp.players)p.rank=0;
  const q=mine(),G=newRun(m.li,{net:true,seed:m.seed,x0:[3.5,2.5,4.5,1.5][q.slot]});for(const r of G.rows)if(r.items)for(const it of r.items)it.star=null;
  $('ov').classList.remove('on');setRun(G);mp.t0=performance.now();mp.go=mp.t0+2700;

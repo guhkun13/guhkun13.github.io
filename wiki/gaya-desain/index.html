@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog gaya desain</title><link rel="icon" href="../../favicon.svg">
+<meta name="description" content="13 gaya desain dan art style dibandingkan: contoh visual, kelebihan, kekurangan, dan kecocokannya untuk game atau aplikasi.">
+<meta property="og:title" content="Katalog gaya desain"><meta property="og:type" content="website">
+<meta property="og:description" content="13 gaya desain dan art style dibandingkan, lengkap dengan contoh visual.">
+<meta property="og:url" content="https://guhkun13.github.io/wiki/gaya-desain/">
+<meta name="claude:search" content="Katalog 13 gaya desain UI dalam bahasa Indonesia: flat, minimalis Swiss, Material, skeuomorphism, neumorphism, glassmorphism, claymorphism, brutalism, neubrutalism, Memphis, doodle, pixel art dan sumi-e pastel (tinta Jepang, dengan prompt gambar siap salin). Kartu aplikasi yang sama digambar ulang dalam tiap gaya, lengkap dengan ciri, kelebihan, kekurangan, perbandingan dua gaya berdampingan dan tabel nilai. Halaman putih sederhana dengan tab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=Inter:wght@400;600;800&family=Roboto:wght@400;500;700&family=Patrick+Hand&family=Pixelify+Sans:wght@500;700&family=Righteous&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f4f4f2);--soft:light-dark(#5a5a57,#b5b5b0);--line:light-dark(#d9d9d5,#3a3a38);--panel:light-dark(#f3f3f0,#1f1f1e);--red:light-dark(#d02f1c,#ff7a66);--ok:light-dark(#0b6b50,#6fdcb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:0 auto;padding:0 max(16px,3vw)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-top:10px}
+h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.02em}
+nav{display:flex;gap:22px}
+nav a{color:var(--soft);text-decoration:none;font-weight:600;min-height:46px;display:flex;align-items:center;border-bottom:3px solid transparent}
+nav a[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+h2{font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 10px}
+h3.k{font-size:18px;margin:0 0 6px}
+section{padding:26px 0 56px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* jelajah */
+.list{display:flex;gap:6px;overflow-x:auto;padding-bottom:16px;scrollbar-width:thin}
+.list button{flex:none;font:600 16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.list button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:36px;align-items:start}
+.stage{border-radius:14px;overflow:hidden}
+.step{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.step button,.open{font:600 16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.sum{font-size:19px;line-height:1.45;margin:0 0 14px}
+.meta{color:var(--soft);margin:0 0 18px;font-size:16px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.pc ul,.ciri{margin:0;padding:0;list-style:none}
+.pc li,.ciri li{padding-left:22px;position:relative;margin-bottom:8px;line-height:1.4}
+.pc li::before,.ciri li::before{position:absolute;left:0;font-weight:800}
+.plus li::before{content:"+";color:var(--ok)}.min li::before{content:"−";color:var(--red)}.ciri li::before{content:"·"}
+.plus h3{color:var(--ok)}.min h3{color:var(--red)}
+.fit{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:16px}
+.prompt{margin-top:22px}.prompt p{margin:0 0 12px;overflow-wrap:anywhere;font-size:16px}.fit p{margin:0}.fit p+p{margin-top:8px}
+/* semua */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:28px 22px;margin-top:22px}
+.cell .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.cell b{font-size:19px}.cell>p{margin:0;color:var(--soft);font-size:16px;line-height:1.4}
+/* banding */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0 44px}
+select{font:600 17px "Schibsted Grotesk",sans-serif;min-height:46px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin-bottom:10px}
+.two .pc{grid-template-columns:1fr}
+.sort{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.sort button{font:600 16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.sort button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-size:16px}
+th{font-weight:600;color:var(--soft)}td:first-child{font-weight:600}
+.on{background:var(--panel)}
+.dots{white-space:nowrap;letter-spacing:2px;font-size:15px}.dots i{font-style:normal;color:var(--line)}
+.lab{display:none}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:16px}
+.pick div{border-top:1px solid var(--line);padding:14px 0}.pick p{margin:0}
+@media(max-width:860px){.main{grid-template-columns:1fr;gap:22px}}
+@media(max-width:600px){header .w{padding-top:8px}nav{gap:18px;width:100%}h2{font-size:32px}.two{gap:10px}.two .pane p,.two .sw{display:none}.two .demo{padding:16px 8px;min-height:436px}.two .pane{padding:14px 12px}
+thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}td:first-child{grid-column:1/-1;font-size:18px}.lab{display:block;color:var(--soft);font-size:14px}.on{background:none}}
+
+/* ================= DEMO: markup sama, CSS berbeda ================= */
+.demo{padding:36px 24px;min-height:440px;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate}
+.pane{width:100%;max-width:330px;padding:24px;position:relative}
+.demo *{margin:0}
+.demo .tag{display:inline-block;font-size:14px;line-height:1.4;padding:3px 10px}
+.demo h4{font-size:28px;line-height:1.1;margin:10px 0 6px;font-weight:700}
+.demo p{font-size:16px;line-height:1.45}
+.grid .demo{min-height:552px}
+@media(min-width:601px){.two .demo{min-height:552px}}
+@media(max-width:600px){.two .demo{padding:16px 8px;min-height:436px}.two .pane{padding:14px 12px}.two .demo button{padding:0 4px;font-size:15px}.two .pane p,.two .sw{display:none}}
+.demo svg{display:block;width:150px;max-width:100%;height:auto;margin:12px auto}
+.cu{stroke:var(--st,none);stroke-width:var(--sw,0);stroke-linejoin:round}
+.ca{fill:var(--a)}.cb{fill:var(--b)}.cc{fill:var(--c)}
+.prog{height:12px;margin:12px 0 18px!important;overflow:hidden}
+.prog i{display:block;height:100%;width:60%}
+.bt{display:flex;gap:10px}
+.demo button{font:inherit;font-weight:700;font-size:16px;min-height:46px;flex:1;border:0;padding:0 10px;cursor:pointer;color:inherit}
+.sw{display:flex;align-items:center;justify-content:space-between;margin-top:16px!important;font-size:16px;min-height:44px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:44px;height:30px}
+.sw span{width:52px;height:30px;padding:3px;display:block;flex:none}
+.sw span::after{content:"";display:block;width:24px;height:24px;transition:transform .15s}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid #000;outline-offset:2px}
+
+/* 1 flat */
+.s-flat{background:#ffd166;font-family:Nunito,sans-serif;color:#22313f;--a:#ef476f;--b:#118ab2;--c:#06a77d}
+.s-flat .pane{background:#fff;border-radius:8px}
+.s-flat .tag{background:#118ab2;color:#fff;border-radius:4px}
+.s-flat .prog{background:#e4e8ec;border-radius:6px}.s-flat .prog i{background:#06a77d}
+.s-flat button{border-radius:6px;background:#e4e8ec}.s-flat .b1{background:#c9284f;color:#fff}
+.s-flat .sw span{background:#aab4bd;border-radius:15px}.s-flat .sw span::after{background:#fff;border-radius:50%}.s-flat input:checked+span{background:#06a77d}
+/* 2 swiss */
+.s-swiss{background:#fff;font-family:Inter,Helvetica,Arial,sans-serif;color:#111;--a:#e30613;--b:#111;--c:#bbb;box-shadow:inset 0 0 0 1px #ddd}
+.s-swiss .pane{padding:8px 0}
+.s-swiss .tag{padding:0;color:#666}
+.s-swiss h4{font-size:40px;font-weight:800;letter-spacing:-.045em}
+.s-swiss svg{margin-left:0}
+.s-swiss .prog{height:3px;background:#ddd}.s-swiss .prog i{background:#e30613}
+.s-swiss button{background:none;text-align:left;border-top:2px solid #111;padding:0}.s-swiss .b2{font-weight:400;border-top:1px solid #bbb}
+.s-swiss .sw span{border:1px solid #111;padding:2px}.s-swiss .sw span::after{background:#bbb}.s-swiss input:checked+span::after{background:#e30613}
+/* 3 material */
+.s-material{background:#fef7ff;font-family:Roboto,sans-serif;color:#1d1b20;--a:#6750a4;--b:#b58392;--c:#cbb8f0}
+.s-material .pane{background:#f7f2fa;border-radius:16px;box-shadow:0 1px 2px #0004,0 3px 8px 2px #0002}
+.s-material .tag{background:#e8def8;border-radius:8px}
+.s-material h4{font-weight:400}
+.s-material .prog{height:6px;background:#e8def8;border-radius:3px}.s-material .prog i{background:#6750a4;border-radius:3px}
+.s-material button{border-radius:23px;font-weight:500;color:#6750a4;background:none;border:1px solid #79747e}.s-material .b1{background:#6750a4;color:#fff;border:0;box-shadow:0 1px 3px #0005}
+.s-material .sw span{border-radius:15px;background:#e6e0e9;border:2px solid #79747e;padding:1px}.s-material .sw span::after{border-radius:50%;background:#79747e;transform:scale(.75)}.s-material input:checked+span{background:#6750a4;border-color:#6750a4}.s-material input:checked+span::after{background:#fff;transform:translateX(22px)}
+/* 4 skeuo */
+.s-skeuo{background:repeating-linear-gradient(91deg,#8a5a33 0 3px,#7d4f2b 3px 7px,#91613a 7px 9px,#80522e 9px 16px);font-family:Georgia,serif;color:#3a2a17;--a:url(#g-red);--b:url(#g-blue);--c:url(#g-yel)}
+.s-skeuo .pane{background:repeating-linear-gradient(transparent 0 27px,#9db8d055 27px 28px),linear-gradient(100deg,#fffbe9,#f0e3bd);border-radius:3px;box-shadow:0 1px 0 #fff inset,0 2px 3px #0007,0 16px 28px #000a}
+.s-skeuo .pane::before{content:"";position:absolute;left:50%;top:-12px;width:96px;height:26px;margin-left:-48px;background:#e9dca0b8;box-shadow:0 1px 3px #0005;transform:rotate(-2deg)}
+.s-skeuo .tag{background:linear-gradient(#c8432f,#8d1f12);color:#fff;border-radius:3px;box-shadow:0 1px 2px #0008,inset 0 1px 0 #fff6}
+.s-skeuo h4{text-shadow:0 1px 0 #fff}
+.s-skeuo svg{filter:drop-shadow(3px 5px 3px #0006)}
+.s-skeuo .prog{height:16px;border-radius:9px;background:#b8a77c;box-shadow:inset 0 2px 4px #0009,0 1px 0 #fff}.s-skeuo .prog i{background:linear-gradient(#c8f08a,#5fa31b 50%,#4b8a10 51%,#85c43c);border-radius:9px}
+.s-skeuo button{border-radius:8px;background:linear-gradient(#fdfdfd,#c9c9c9);border:1px solid #777;box-shadow:inset 0 1px 0 #fff,0 2px 3px #0007}.s-skeuo .b1{background:linear-gradient(#5f9be6,#1f58ad 50%,#174a97 51%,#2c6cc4);color:#fff;text-shadow:0 -1px 0 #0008;border-color:#123a78}.s-skeuo button:active{box-shadow:inset 0 3px 6px #0009}
+.s-skeuo .sw span{border-radius:15px;background:linear-gradient(#777,#bbb);box-shadow:inset 0 2px 5px #0009}.s-skeuo input:checked+span{background:linear-gradient(#3f7d12,#7fc13a)}.s-skeuo .sw span::after{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bdbdbd 70%,#8a8a8a);box-shadow:0 1px 3px #000a}
+/* 5 neumorph */
+.s-neumorph{background:#e0e5ec;font-family:Nunito,sans-serif;color:#596579;--a:#aebbd0;--b:#c3cddd;--c:#95a6c1}
+.s-neumorph .pane{border-radius:28px;background:#e0e5ec;box-shadow:12px 12px 24px #b3bccb,-12px -12px 24px #fff}
+.s-neumorph .tag{border-radius:12px;box-shadow:inset 2px 2px 5px #b3bccb,inset -2px -2px 5px #fff}
+.s-neumorph svg{filter:drop-shadow(4px 4px 4px #a9b4c5) drop-shadow(-3px -3px 3px #fff)}
+.s-neumorph .prog{height:16px;border-radius:9px;box-shadow:inset 3px 3px 6px #b3bccb,inset -3px -3px 6px #fff}.s-neumorph .prog i{background:#8fa6cc;border-radius:9px}
+.s-neumorph button{border-radius:16px;background:#e0e5ec;box-shadow:6px 6px 12px #b3bccb,-6px -6px 12px #fff}.s-neumorph .b1{color:#3f62a6}.s-neumorph button:active{box-shadow:inset 4px 4px 8px #b3bccb,inset -4px -4px 8px #fff}
+.s-neumorph .sw span{border-radius:15px;box-shadow:inset 3px 3px 6px #b3bccb,inset -3px -3px 6px #fff}.s-neumorph .sw span::after{border-radius:50%;background:#e0e5ec;box-shadow:2px 2px 5px #9aa5b8,-1px -1px 3px #fff}.s-neumorph input:checked+span::after{background:#8fa6cc}
+/* 6 glass */
+.s-glass{background:linear-gradient(135deg,#1c2f8f,#7b2fb5 55%,#e0457b);font-family:Inter,sans-serif;color:#fff;--a:#ffffffd9;--b:#ffffff99;--c:#ffffffbf}
+.s-glass::before,.s-glass::after{content:"";position:absolute;border-radius:50%;z-index:-1}
+.s-glass::before{width:210px;height:210px;left:3%;top:4%;background:linear-gradient(#ffb347,#ff5f6d)}.s-glass::after{width:240px;height:240px;right:0;bottom:-6%;background:linear-gradient(#3fe0d0,#1f7ae0)}
+.s-glass .pane{border-radius:24px;background:#1a104059;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid #ffffff66;box-shadow:0 18px 40px #0005,inset 0 1px 0 #fff8}
+.s-glass .tag{background:#ffffff33;border-radius:12px;border:1px solid #fff5}
+.s-glass .prog{background:#ffffff33;border-radius:6px}.s-glass .prog i{background:#fff;border-radius:6px}
+.s-glass button{border-radius:14px;background:#ffffff2b;border:1px solid #ffffff66}.s-glass .b1{background:#ffffffe6;color:#3a1c71}
+.s-glass .sw span{border-radius:15px;background:#ffffff2b;box-shadow:inset 0 0 0 1px #fff6}.s-glass .sw span::after{border-radius:50%;background:#fff}.s-glass input:checked+span{background:#23b89f}
+/* 7 clay */
+.s-clay{background:#cfe3ff;font-family:Fredoka,Nunito,sans-serif;color:#40346b;--a:#ff8fb1;--b:#8fa8ff;--c:#ffd27a}
+.s-clay .pane{border-radius:38px;background:#fff;box-shadow:0 22px 36px #6d8fc75c,inset -7px -9px 16px #c9d5f3,inset 6px 8px 14px #fff}
+.s-clay .tag{background:#ffd9e6;border-radius:14px;box-shadow:inset -2px -3px 5px #f2a5c0,inset 2px 2px 4px #fff}
+.s-clay .cu{filter:drop-shadow(0 4px 3px #8a7bc055)}
+.s-clay{--st:#ffffff8c;--sw:2.5}
+.s-clay .prog{height:20px;border-radius:12px;background:#e8edff;box-shadow:inset 3px 4px 7px #b7c3ea}.s-clay .prog i{border-radius:12px;background:#8fe0b8;box-shadow:inset -3px -4px 6px #55b98a,inset 2px 3px 5px #fff9}
+.s-clay button{border-radius:22px;min-height:52px;background:#eef1ff;box-shadow:0 9px 14px #6d8fc74d,inset -4px -6px 9px #c3ccec,inset 3px 4px 7px #fff}.s-clay .b1{background:#ffa6c3;box-shadow:0 9px 14px #d9668f59,inset -4px -6px 9px #ea6f98,inset 3px 4px 7px #ffe3ec}.s-clay button:active{transform:scale(.96)}
+.s-clay .sw span{border-radius:15px;background:#dde4fb;box-shadow:inset 2px 3px 6px #a9b6e0}.s-clay input:checked+span{background:#8fe0b8;box-shadow:inset 2px 3px 6px #4fae82}.s-clay .sw span::after{border-radius:50%;background:#fff;box-shadow:inset -2px -3px 4px #c9d2ee,0 2px 4px #0003}
+/* 8 brutalism */
+.s-brutal{background:#fff;font-family:"Times New Roman",Times,serif;color:#000;--a:#fff;--b:#fff;--c:#fff;--st:#000;--sw:1;box-shadow:inset 0 0 0 1px #000;place-items:start}
+.s-brutal .pane{max-width:none;padding:0}
+.s-brutal .tag{padding:0;font-size:16px}.s-brutal .tag::before{content:"["}.s-brutal .tag::after{content:"]"}
+.s-brutal h4{font-size:44px;line-height:.95}
+.s-brutal svg{margin-left:0}
+.s-brutal .prog{border:1px solid #000;height:18px}.s-brutal .prog i{background:#000}
+.s-brutal .bt{justify-content:flex-start;gap:22px}.s-brutal button{flex:none;background:none;color:#00e;text-decoration:underline;font-weight:400;font-size:20px;padding:0}
+.s-brutal .sw{justify-content:flex-start;gap:12px}.s-brutal .sw span{border:1px solid #000;width:52px}.s-brutal .sw span::after{background:#fff;border:1px solid #000;height:22px;width:22px}.s-brutal input:checked+span::after{background:#000}
+/* 9 neubrutalism */
+.s-neubrut{background:#fff3d9;font-family:Fredoka,Nunito,sans-serif;color:#221f33;--a:#ff7a59;--b:#5b9bff;--c:#ffc93c;--st:#221f33;--sw:2.5}
+.s-neubrut .pane{background:#fff;border:3px solid #221f33;border-radius:18px;box-shadow:7px 7px 0 #221f33}
+.s-neubrut .tag{background:#bcd6ff;border:2px solid #221f33;border-radius:12px}
+.s-neubrut .prog{height:18px;border:2.5px solid #221f33;border-radius:10px}.s-neubrut .prog i{background:#7fdcb4;border-right:2.5px solid #221f33}
+.s-neubrut button{background:#fff;border:2.5px solid #221f33;border-radius:12px;box-shadow:4px 4px 0 #221f33}.s-neubrut .b1{background:#ffc93c}.s-neubrut button:active{transform:translate(4px,4px);box-shadow:none}
+.s-neubrut .sw span{border:2.5px solid #221f33;border-radius:15px;padding:1.5px}.s-neubrut .sw span::after{width:22px;height:22px;border:2.5px solid #221f33;border-radius:50%;background:#fff}.s-neubrut input:checked+span{background:#7fdcb4}
+/* 10 memphis */
+.s-memphis{background:#ffd9e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none'%3E%3Cpath d='M14 30l12-14 12 14 12-14 12 14 12-14' stroke='%23111' stroke-width='5'/%3E%3Ccircle cx='140' cy='38' r='17' fill='%23ffd400'/%3E%3Cpath d='M30 100l30 44H4z' fill='%2300b8b0'/%3E%3Cpath d='M112 118q12-18 24 0t24 0' stroke='%236a35d9' stroke-width='7'/%3E%3Cg fill='%23111'%3E%3Ccircle cx='92' cy='80' r='3'/%3E%3Ccircle cx='104' cy='80' r='3'/%3E%3Ccircle cx='116' cy='80' r='3'/%3E%3Ccircle cx='92' cy='92' r='3'/%3E%3Ccircle cx='104' cy='92' r='3'/%3E%3Ccircle cx='116' cy='92' r='3'/%3E%3C/g%3E%3Cpath d='M88 150h22v22H88z' fill='%23ff4f38'/%3E%3C/svg%3E");font-family:Nunito,sans-serif;color:#111;--a:#ff4f38;--b:#00b8b0;--c:#ffd400}
+.s-memphis .pane{background:#fff;box-shadow:-14px 14px 0 #6a35d9;padding-top:30px}
+.s-memphis .pane::before{content:"";position:absolute;right:-18px;top:-20px;width:74px;height:74px;border-radius:50%;background:repeating-linear-gradient(45deg,#111 0 5px,#ffd400 5px 13px)}
+.s-memphis .tag{background:#111;color:#fff}
+.s-memphis h4{font-family:Righteous,Nunito,sans-serif;font-weight:400;font-size:31px;color:#5a27c4}
+.s-memphis .prog{height:16px;background:#ffd9e8}.s-memphis .prog i{background:repeating-linear-gradient(115deg,#00b8b0 0 10px,#111 10px 15px)}
+.s-memphis button{background:#ffd400;border-radius:0 22px 0 22px}.s-memphis .b1{background:#c8301c;color:#fff;border-radius:22px 0 22px 0}
+.s-memphis .sw span{background:#ccc}.s-memphis input:checked+span{background:#00b8b0}.s-memphis .sw span::after{background:#111;border-radius:50%}
+/* 11 doodle */
+.s-doodle{background:#fdfcf7 linear-gradient(#dfe6ef 1px,transparent 1px) 0 0/22px 22px;background-image:linear-gradient(#dfe6ef 1px,transparent 1px),linear-gradient(90deg,#dfe6ef 1px,transparent 1px);background-size:22px 22px;font-family:"Patrick Hand","Comic Sans MS",cursive;color:#2b2f3a;--a:#ffb3a7;--b:#b8d4ff;--c:#ffe59a;--st:#2b2f3a;--sw:2}
+.s-doodle .pane{background:#fff;border:2.5px solid #2b2f3a;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;transform:rotate(-1deg)}
+.s-doodle .tag{border:2px solid #2b2f3a;border-radius:50% 40% 55% 45%/60% 50% 60% 45%;padding:3px 14px;font-size:16px;background:#d9f2df}
+.s-doodle h4{font-size:35px;text-decoration:underline wavy #ff7a59 2.5px;text-underline-offset:6px;margin-bottom:14px}
+.s-doodle p,.s-doodle .sw{font-size:19px}
+.s-doodle svg{transform:rotate(2deg)}
+.s-doodle .prog{height:18px;border:2px solid #2b2f3a;border-radius:12px 18px 10px 20px}.s-doodle .prog i{background:repeating-linear-gradient(120deg,#5b9bff 0 3px,#fff0 3px 7px)}
+.s-doodle button{font-size:20px;background:#fff;border:2.5px solid #2b2f3a;border-radius:225px 15px 255px 15px/15px 255px 15px 225px}.s-doodle .b1{background:#ffe59a}
+.s-doodle .sw span{border:2.5px solid #2b2f3a;border-radius:20px 14px 18px 15px;padding:1px}.s-doodle .sw span::after{width:22px;height:22px;border-radius:50% 45% 55% 48%;background:#2b2f3a}.s-doodle input:checked+span{background:#bfe8c9}
+/* 12 pixel */
+.s-pixel{background:#2b2350 repeating-linear-gradient(0deg,#ffffff0a 0 2px,transparent 2px 4px);font-family:"Pixelify Sans","Courier New",monospace;color:#fff;--a:#ff5d5d;--b:#4fc3ff;--c:#ffe14f}
+.s-pixel .pane{background:#16122e;margin:8px;box-shadow:0 -6px 0 #fff,0 6px 0 #fff,-6px 0 0 #fff,6px 0 0 #fff}
+.s-pixel .tag{background:#4fc3ff;color:#16122e;font-size:16px}
+.s-pixel h4{font-size:32px;color:#ffe14f}
+.s-pixel p,.s-pixel .sw{font-size:18px}
+.s-pixel svg{shape-rendering:crispEdges}
+.s-pixel .prog{height:22px;border:4px solid #fff;padding:2px}.s-pixel .prog i{background:repeating-linear-gradient(90deg,#5dff8f 0 10px,transparent 10px 14px)}
+.s-pixel button{font-size:20px;background:#5a4b9c;box-shadow:inset -4px -4px 0 #0006,inset 4px 4px 0 #fff4}.s-pixel .b1{background:#c22f43}.s-pixel button:active{box-shadow:inset 4px 4px 0 #0006}
+.s-pixel .sw span{border:4px solid #fff;padding:0;height:30px}.s-pixel .sw span::after{height:22px;width:22px;background:#777}.s-pixel input:checked+span::after{background:#5dff8f}
+/* 13 sumi-e pastel */
+.s-sumie{background:#f6e3d3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23bcd9dc'/%3E%3Cstop offset='.45' stop-color='%23f6e3d3'/%3E%3Cstop offset='1' stop-color='%23f3cfc8'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23c9c6da'/%3E%3Cstop offset='1' stop-color='%23c9c6da' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%236f9fa3'/%3E%3Cstop offset='1' stop-color='%23bcd9dc' stop-opacity='.2'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23d6dcc4'/%3E%3Cstop offset='1' stop-color='%23f6e3d3'/%3E%3C/linearGradient%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .16 0 0 0 0 .2 0 0 0 .22 -.04'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='600' height='560' fill='url(%23s)'/%3E%3Ccircle cx='505' cy='62' r='30' fill='%23d2472f'/%3E%3Cpath d='M0 250Q70 130 130 170T260 230Q380 90 450 150T600 210V430H0z' fill='url(%23a)'/%3E%3Cpath d='M0 380Q60 270 120 320T290 400Q420 270 500 320T600 350V560H0z' fill='url(%23b)'/%3E%3Cpath d='M0 382Q60 270 120 319T290 400Q420 268 500 319T600 350L600 353Q540 330 498 324Q420 277 290 404Q180 372 118 325Q62 280 0 386z' fill='%232b2a33'/%3E%3Cpath d='M0 490Q140 430 300 480T600 460V560H0z' fill='url(%23c)'/%3E%3Cpath d='M0 490Q140 428 300 479T600 460L600 462Q450 500 300 485Q140 436 0 493z' fill='%232b2a33'/%3E%3Crect width='600' height='560' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/cover;font-family:"Yuji Syuku","Shippori Mincho",Georgia,serif;color:#2b2a33;--a:url(#g-teal);--b:url(#g-pink);--c:url(#g-lav);--st:#2b2a33;--sw:3}
+.s-sumie .pane{background:#fdf6eeeb;border:solid #2b2a33;border-width:2px 4px 5px 2.5px;border-radius:18px 7px 22px 9px/9px 20px 8px 18px}
+.s-sumie .tag{background:#d6dcc4;border-radius:12px 5px 10px 6px;font-size:15px}
+.s-sumie h4{font-size:32px;font-weight:400}
+.s-sumie svg{filter:url(#f-ink)}
+.s-sumie .prog{height:14px;background:#c9c6da80;border-radius:8px 4px 9px 5px}.s-sumie .prog i{background:linear-gradient(90deg,#bcd9dc,#6f9fa3);border-right:4px solid #2b2a33}
+.s-sumie button{font-weight:400;font-size:18px;background:#f3cfc8;border:solid #2b2a33;border-width:1.5px 2px 4px;border-radius:14px 6px 16px 8px/8px 16px 7px 14px}.s-sumie .b1{background:#2b2a33;color:#fdf6ee}.s-sumie button:active{transform:translateY(2px)}
+.s-sumie .sw span{border:solid #2b2a33;border-width:1.5px 2.5px 3px 2px;border-radius:15px 13px 16px 12px;padding:1px;background:#fdf6ee}.s-sumie .sw span::after{height:23px;width:23px;border-radius:50% 46% 52% 48%;background:#2b2a33}.s-sumie input:checked+span{background:#bcd9dc}.s-sumie input:checked+span::after{background:#d2472f}
+.s-brutal .sw input:focus-visible+span,.s-glass .sw input:focus-visible+span,.s-pixel .sw input:focus-visible+span{outline-color:#ff9d2e}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g-red"><stop offset="0" stop-color="#9c1d10"/><stop offset=".3" stop-color="#ff8d78"/><stop offset=".6" stop-color="#cf3522"/><stop offset="1" stop-color="#6f1007"/></linearGradient>
+<linearGradient id="g-blue"><stop offset="0" stop-color="#143f85"/><stop offset=".3" stop-color="#8fbcff"/><stop offset=".6" stop-color="#2a67c4"/><stop offset="1" stop-color="#0c2a5e"/></linearGradient>
+<linearGradient id="g-yel"><stop offset="0" stop-color="#a87306"/><stop offset=".3" stop-color="#ffeb9c"/><stop offset=".6" stop-color="#e8aa1e"/><stop offset="1" stop-color="#7a5204"/></linearGradient>
+<linearGradient id="g-teal" x2="0" y2="1"><stop offset="0" stop-color="#6f9fa3"/><stop offset="1" stop-color="#bcd9dc"/></linearGradient>
+<linearGradient id="g-pink" x2="0" y2="1"><stop offset="0" stop-color="#eeb5ab"/><stop offset="1" stop-color="#f6e3d3"/></linearGradient>
+<linearGradient id="g-lav" x2="0" y2="1"><stop offset="0" stop-color="#a9a4c6"/><stop offset="1" stop-color="#e6e3ee"/></linearGradient>
+<filter id="f-ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+</defs></svg>
+<header><div class="w"><a href="../" style="color:var(--soft);font-weight:600;min-height:44px;display:flex;align-items:center">← Wiki</a><h1>Katalog gaya desain</h1>
+<nav role="tablist" aria-label="Tampilan"><a role="tab" href="#jelajah" id="t-jelajah">Satu per satu</a><a role="tab" href="#semua" id="t-semua">Semua</a><a role="tab" href="#banding" id="t-banding">Bandingkan</a></nav></div></header>
+<main class="w">
+<section id="p-jelajah" role="tabpanel" aria-labelledby="t-jelajah">
+ <div class="list" id="list" role="group" aria-label="Pilih gaya"></div>
+ <div class="main"><div><div class="stage" id="stage"></div><div class="step"><button id="prev">Sebelumnya</button><button id="next">Berikutnya</button></div></div><div id="info" aria-live="polite"></div></div>
+</section>
+<section id="p-semua" role="tabpanel" aria-labelledby="t-semua" hidden>
+ <h2>Satu kartu, 13 gaya</h2><p style="max-width:62ch;margin:0">Isi dan susunannya sama persis. Yang berubah hanya warna, huruf, garis, dan bayangan.</p>
+ <div class="grid" id="grid"></div>
+</section>
+<section id="p-banding" role="tabpanel" aria-labelledby="t-banding" hidden>
+ <h2>Bandingkan dua gaya</h2>
+ <div class="two"><div><select id="sa" aria-label="Gaya kiri"></select><div id="ca"></div></div><div><select id="sb" aria-label="Gaya kanan"></select><div id="cb"></div></div></div>
+ <h2>Nilai tiap gaya</h2>
+ <p style="max-width:62ch;margin:0">Skala 1–5. Ini opini sebagai panduan awal, bukan hasil riset. Pilih urutan:</p>
+ <div class="sort" id="sort" role="group" aria-label="Urutkan"></div>
+ <table><thead id="th"></thead><tbody id="tb"></tbody></table>
+ <h2 style="margin-top:48px">Pilih yang mana?</h2>
+ <div class="pick">
+  <div><h3 class="k">Aplikasi atau produk anak</h3><p>Neubrutalism pastel, claymorphism, atau doodle.</p></div>
+  <div><h3 class="k">Bank, kesehatan, pemerintahan</h3><p>Minimalis Swiss atau Material. Jelas dan mudah dipercaya.</p></div>
+  <div><h3 class="k">Aplikasi kerja dengan banyak data</h3><p>Flat atau Material. Hiasannya tidak mengganggu angka dan tabel.</p></div>
+  <div><h3 class="k">Portofolio atau merek yang ingin beda</h3><p>Brutalism, neubrutalism, atau Memphis.</p></div>
+  <div><h3 class="k">Pemutar musik, cuaca, layar media</h3><p>Glassmorphism, karena ada gambar menarik di belakang kacanya.</p></div>
+  <div><h3 class="k">Game</h3><p>Pixel art untuk nuansa retro, claymorphism untuk game kasual, sumi-e pastel untuk game yang tenang dan puitis.</p></div>
+ </div>
+</section>
+</main>
+<script>
+{
+const N=[['baca','Mudah dibaca'],['buat','Mudah dibuat'],['anak','Cocok untuk anak'],['serius','Kesan profesional']];
+const D=[
+{id:'flat',n:'Flat design',s:'Bentuk dan warna polos, tanpa bayangan atau tekstur.',m:'Populer sejak sekitar 2012 lewat Windows 8, lalu iOS 7 pada 2013.',c:['Warna solid tanpa gradasi','Ikon berbentuk sederhana','Tidak ada kesan timbul'],p:['Ringan dan cepat dimuat','Mudah dibuat dan dirawat','Rapi di semua ukuran layar'],k:['Tombol bisa sulit dibedakan dari hiasan','Mudah terlihat seperti situs lain'],u:'Aplikasi kerja, infografik, situs umum.',a:'Produk yang harus langsung terlihat beda.',v:[4,5,4,4]},
+{id:'swiss',n:'Minimalis (Swiss)',s:'Huruf besar, susunan rapi, dan banyak ruang kosong. Hiasan hampir tidak ada.',m:'Berakar pada desain grafis Swiss tahun 1950-an.',c:['Susunan grid yang ketat','Huruf tanpa kait, seperti Helvetica','Satu warna aksen'],p:['Sangat mudah dibaca','Isi menjadi pusat perhatian','Tidak cepat ketinggalan zaman'],k:['Bisa terasa dingin dan kaku','Kesalahan kecil pada jarak langsung terlihat'],u:'Portofolio, media, perusahaan.',a:'Anak kecil, karena kurang gambar dan warna.',v:[5,4,2,5]},
+{id:'material',n:'Material Design',s:'Lembaran digital bertumpuk, dengan bayangan lembut yang menunjukkan mana yang di atas.',m:'Dibuat Google pada 2014. Banyak dipakai di Android.',c:['Bayangan menunjukkan ketinggian','Tombol lonjong dan sudut bulat','Aturan warna dan gerak yang lengkap'],p:['Panduan dan komponennya siap pakai','Akrab bagi pengguna Android','Aksesibilitas sudah dipikirkan'],k:['Mudah terlihat seperti aplikasi Google','Banyak aturan yang perlu dipelajari'],u:'Aplikasi Android dan aplikasi kerja.',a:'Merek yang butuh karakter kuat.',v:[5,4,3,5]},
+{id:'skeuo',n:'Skeuomorphism',s:'Meniru benda asli: kertas, kayu, kulit, dan tombol mengilap.',m:'Terkenal lewat iPhone generasi awal, sampai iOS 6.',c:['Tekstur bahan nyata','Kilau dan bayangan detail','Bentuk seperti benda sehari-hari'],p:['Fungsinya mudah ditebak','Hangat dan penuh detail'],k:['Lama dibuat','Ramai di layar kecil','Mudah terlihat kuno'],u:'Aplikasi musik, simulasi alat, game.',a:'Aplikasi dengan banyak teks dan data.',v:[3,1,4,2]},
+{id:'neumorph',n:'Neumorphism',s:'Elemen seperti timbul dari latar, dengan warna yang hampir sama.',m:'Ramai dibicarakan sekitar 2020.',c:['Warna kartu sama dengan latar','Dua bayangan: terang dan gelap','Sudut bulat dan lembut'],p:['Tampak halus dan tenang','Unik untuk layar kecil dengan sedikit tombol'],k:['Kontrasnya rendah, sulit bagi orang dengan penglihatan lemah','Tombol aktif dan tidak aktif mirip','Sulit dipakai dengan banyak warna'],u:'Pemutar musik, kontrol rumah pintar, konsep visual.',a:'Aplikasi umum dan formulir penting.',v:[2,3,2,3]},
+{id:'glass',n:'Glassmorphism',s:'Panel seperti kaca buram di atas latar yang berwarna.',m:'Populer sekitar 2020. Liquid Glass dari Apple (2025) memakai ide serupa.',c:['Panel tembus pandang dan buram','Garis tepi putih tipis','Latar penuh warna'],p:['Terlihat modern dan mewah','Kesan berlapisnya jelas'],k:['Teks sulit dibaca kalau latarnya ramai','Efek buram bisa berat di HP lama','Kurang menarik di atas latar polos'],u:'Layar media, cuaca, halaman promosi.',a:'Halaman dengan teks panjang.',v:[3,3,3,4]},
+{id:'clay',n:'Claymorphism',s:'Benda 3D gemuk dan lembut, seperti tanah liat atau balon.',m:'Muncul sekitar 2021–2022, sering bersama ilustrasi 3D.',c:['Sudut sangat bulat','Bayangan di dalam dan di luar','Warna pastel'],p:['Ramah dan lucu','Tombol jelas bisa ditekan'],k:['Makan banyak tempat','Kurang cocok untuk kesan serius','Paling bagus dengan ilustrasi 3D, yang lama dibuat'],u:'Aplikasi anak, game kasual, belajar.',a:'Bank, hukum, dan data padat.',v:[4,3,5,2]},
+{id:'brutal',n:'Brutalism',s:'Web yang mentah: huruf bawaan, tautan biru, tanpa polesan.',m:'Namanya dari arsitektur beton mentah. Craigslist sering disebut sebagai contohnya di web.',c:['Huruf bawaan browser','Garis tipis dan latar polos','Susunan yang sengaja kasar'],p:['Sangat ringan','Jujur dan mudah diingat'],k:['Bisa dikira belum selesai','Kurang ramah bagi pengguna umum'],u:'Portofolio seniman, acara, proyek eksperimen.',a:'Toko online dan produk keluarga.',v:[3,5,1,2]},
+{id:'neubrut',n:'Neubrutalism',s:'Garis hitam tebal, bayangan keras, dan warna cerah.',m:'Populer sejak awal 2020-an. Gumroad adalah contoh yang terkenal.',c:['Garis tepi hitam 2–4 px','Bayangan hitam tanpa blur','Warna datar dan huruf tebal'],p:['Tombol dan kartu sangat jelas','Mudah dibuat dengan CSS sederhana','Berkarakter dan ceria'],k:['Melelahkan kalau semua elemen dibuat tebal','Kurang cocok untuk kesan resmi','Bisa cepat terasa ikut tren'],u:'Aplikasi anak, startup, kreator. Main Pintar memakai gaya ini.',a:'Bank, rumah sakit, laporan resmi.',v:[4,5,5,2]},
+{id:'memphis',n:'Memphis',s:'Bentuk geometris acak, pola ramai, dan warna yang saling bertabrakan.',m:'Dari Memphis Group di Milan, dipimpin Ettore Sottsass, tahun 1981.',c:['Zig-zag, titik, dan segitiga','Warna kontras','Bentuk tidak simetris'],p:['Penuh energi','Kuat untuk poster dan promosi'],k:['Pola mudah mengganggu teks','Sulit dibuat seimbang','Sangat terikat pada nuansa 80-an'],u:'Poster, acara, kemasan, media sosial.',a:'Aplikasi yang dipakai lama setiap hari.',v:[3,3,4,1]},
+{id:'doodle',n:'Doodle (gambar tangan)',s:'Seperti coretan pensil di buku tulis. Garisnya sengaja tidak lurus.',m:'Contoh yang terkenal adalah papan gambar Excalidraw.',c:['Garis goyang','Huruf tulisan tangan','Latar kertas'],p:['Hangat dan terasa pribadi','Cocok untuk menjelaskan ide'],k:['Huruf tulisan tangan melelahkan untuk teks panjang','Gambar harus konsisten','Kurang resmi'],u:'Buku anak, materi belajar, sketsa ide.',a:'Dokumen resmi dan angka penting.',v:[3,3,5,1]},
+{id:'pixel',n:'Pixel art (retro)',s:'Kotak-kotak kecil seperti game konsol 8-bit.',m:'Berasal dari keterbatasan layar game tahun 1980-an.',c:['Huruf dan gambar berbentuk piksel','Jumlah warna terbatas','Sudut tajam'],p:['Nostalgia yang kuat','Ukuran gambarnya kecil'],k:['Huruf piksel sulit dibaca kalau kecil','Terbatas pada tema game'],u:'Game, acara game, halaman seru-seruan.',a:'Teks panjang dan layanan umum.',v:[2,3,4,1]},
+{id:'sumie',n:'Sumi-e pastel',s:'Lukisan kuas tinta Jepang dengan warna pastel lembut, kabut berlapis, dan banyak ruang kosong.',m:'Menggabungkan sumi-e (lukisan tinta) dengan palet shin-hanga, cetak kayu Jepang awal abad ke-20.',c:['Garis tinta tebal dengan lebar tidak rata','Gradasi bokashi dan lapisan kabut','Tekstur kertas washi','Aksen merah vermilion kecil'],p:['Suasananya tenang dan berkarakter','Siluet jelas, objek game mudah dikenali','Paletnya terbatas, jadi mudah konsisten'],k:['Garis kuas yang bagus lama digambar','Warna redup kurang memancing untuk game cepat','Tekstur dan kabut bisa berat kalau digambar ulang tiap frame'],u:'Game santai, puzzle, petualangan, dan cerita.',a:'Game aksi yang ramai dan aplikasi penuh data.',v:[4,2,3,3],prompt:"Pastel sumi-e art style: hand-drawn Japanese ink brush illustration, bold expressive ink outlines with uneven stroke width, soft pastel shin-hanga color palette, flat muted colors, smooth bokashi gradients, layered misty shapes for depth, washi paper texture, dark ink (#2b2a33) linework, pale blue (#bcd9dc), warm cream (#f6e3d3), soft pink (#f3cfc8), muted lavender (#c9c6da), sage green (#d6dcc4), muted teal (#6f9fa3), small vermilion red (#d2472f) accents, clear silhouettes, generous empty space, calm and poetic mood. Avoid: photorealism, 3D render, neon colors, heavy shading, cluttered composition, text, watermark."}
+];
+const $=i=>document.getElementById(i),by=id=>D.find(d=>d.id==id);
+const st={cur:'neubrut',a:'neubrut',b:'neumorph',sort:2};
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({...st}));
+const cup=(x,y,c)=>`<path class="cu ${c}" d="M${x} ${y}h30l-4 34h-22z"/>`;
+const art=`<svg viewBox="-3 -3 106 112" aria-hidden="true">${cup(0,72,'ca')+cup(35,72,'cb')+cup(70,72,'cc')+cup(17.5,36,'cc')+cup(52.5,36,'ca')+cup(35,0,'cb')}</svg>`;
+const demo=id=>`<div class="demo s-${id}"><div class="pane"><span class="tag">Fokus</span><h4>Menara gelas</h4><p>Susun 6 gelas jadi piramida.</p>${art}<div class="prog"><i></i></div><div class="bt"><button class="b1" type="button">Mulai</button><button class="b2" type="button">Nanti</button></div><label class="sw">Pengingat<input type="checkbox" checked><span></span></label></div></div>`;
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const pc=d=>`<div class="pc"><div class="plus"><h3 class="k">Kelebihan</h3><ul>${li(d.p)}</ul></div><div class="min"><h3 class="k">Kekurangan</h3><ul>${li(d.k)}</ul></div></div>`;
+function show(){
+ const d=by(st.cur);
+ $('list').innerHTML=D.map(x=>`<button data-s="${x.id}" aria-pressed="${x.id==st.cur}">${x.n}</button>`).join('');
+ const b=$('list').querySelector('[aria-pressed=true]');$('list').scrollLeft=b.offsetLeft-$('list').offsetLeft-40;
+ $('stage').innerHTML=demo(d.id);
+ $('info').innerHTML=`<h2>${d.n}</h2><p class="sum">${d.s}</p><p class="meta">${d.m}</p><h3 class="k">Ciri utama</h3><ul class="ciri">${li(d.c)}</ul>${pc(d)}<div class="fit"><p><b>Cocok untuk:</b> ${d.u}</p><p><b>Hindari untuk:</b> ${d.a}</p></div>${d.prompt?`<div class="prompt"><h3 class="k">Prompt untuk gambar</h3><p id="ptext">${d.prompt}</p><button class="open" id="copy" type="button">Salin prompt</button></div>`:''}`;
+ snap();
+}
+function comp(){
+ for(const [s,c,k] of [['sa','ca','a'],['sb','cb','b']]){
+  $(s).innerHTML=D.map(d=>`<option value="${d.id}"${d.id==st[k]?' selected':''}>${d.n}</option>`).join('');
+  const d=by(st[k]);$(c).innerHTML=`<div class="stage">${demo(d.id)}</div>${pc(d)}`;
+ }
+ snap();
+}
+function table(){
+ $('sort').innerHTML=N.map((n,i)=>`<button data-i="${i}" aria-pressed="${i==st.sort}">${n[1]}</button>`).join('');
+ $('th').innerHTML=`<tr><th>Gaya</th>${N.map((n,i)=>`<th class="${i==st.sort?'on':''}">${n[1]}</th>`).join('')}</tr>`;
+ $('tb').innerHTML=[...D].sort((x,y)=>y.v[st.sort]-x.v[st.sort]).map(d=>`<tr><td>${d.n}</td>${d.v.map((v,i)=>`<td class="${i==st.sort?'on':''}"><span class="lab">${N[i][1]}</span><span class="dots" role="img" aria-label="${v} dari 5">${'●'.repeat(v)}<i>${'●'.repeat(5-v)}</i></span></td>`).join('')}</tr>`).join('');
+ snap();
+}
+const T=['jelajah','semua','banding'];
+function route(){
+ let h=location.hash.slice(1);
+ if(by(h)){st.cur=h;h='jelajah'}
+ if(!T.includes(h))h='jelajah';
+ T.forEach(t=>{$('p-'+t).hidden=t!=h;$('t-'+t).setAttribute('aria-selected',t==h)});
+ if(h=='jelajah')show();
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){st.cur=b.dataset.s;show()}});
+const mv=n=>{const i=D.findIndex(d=>d.id==st.cur);st.cur=D[(i+n+D.length)%D.length].id;show()};
+$('prev').addEventListener('click',()=>mv(-1));$('next').addEventListener('click',()=>mv(1));
+$('info').addEventListener('click',async e=>{const b=e.target.closest('#copy');if(!b)return;try{await navigator.clipboard.writeText(by(st.cur).prompt);b.textContent='Tersalin'}catch{getSelection().selectAllChildren($('ptext'));b.textContent='Teks dipilih, tekan Ctrl+C'}});
+$('sa').addEventListener('change',e=>{st.a=e.target.value;comp()});$('sb').addEventListener('change',e=>{st.b=e.target.value;comp()});
+$('sort').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){st.sort=+b.dataset.i;table()}});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)location.hash=b.dataset.s});
+function start(d){
+ if(d&&typeof d=='object'){for(const k of ['cur','a','b'])if(by(d[k]))st[k]=d[k];if(N[d.sort])st.sort=d.sort}
+ $('grid').innerHTML=D.map(d=>`<div class="cell"><div class="stage">${demo(d.id)}</div><div class="h"><b>${d.n}</b><button class="open" data-s="${d.id}" aria-label="Lihat detail ${d.n}">Detail</button></div><p>${d.s}</p></div>`).join('');
+ comp();table();route();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

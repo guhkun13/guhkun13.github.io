@@ -1,0 +1,303 @@
+{
+ "updated": "2026-12-23",
+ "tweets": [
+  {
+   "id": "2135432241446883338",
+   "url": "https://x.com/0xTrackmind/status/2135432241446883338",
+   "account": "@0xTrackmind",
+   "name": "Trackmind",
+   "date": "2026-12-23",
+   "added": "2026-12-23",
+   "kind": "Tweet dan gambar",
+   "title": "God Mode: prompt yang mengkritik jawabannya sendiri",
+   "cats": [
+    "Tools & Prompt",
+    "AI Agent & Harness"
+   ],
+   "tags": [
+    "prompt",
+    "self-review"
+   ],
+   "status": "baru",
+   "tldr": "Satu prompt yang menyuruh model membuat draf, mencari kelemahannya, mengecek, lalu merevisi sebelum menjawab. Namanya heboh, isinya pola self-review biasa yang tidak khusus untuk Gemini.",
+   "points": [
+    "Draf: ubah tugas jadi tiga cek lolos atau gagal, lalu buat versi pertama tanpa ditampilkan.",
+    "Tantang: bayangkan draf itu gagal, lalu cari penyebab yang paling masuk akal.",
+    "Verifikasi: jalankan cek yang cocok dengan jenis tugas. Jangan mengaku lolos test yang tidak dijalankan.",
+    "Revisi: perbaiki hanya yang terbukti salah, lalu kirim hasil beserta sisa keraguannya."
+   ],
+   "note": "Model yang sama membuat dan menilai jawabannya. Post ini tidak menunjukkan perbandingan hasil dengan dan tanpa prompt.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135435440664518675",
+   "url": "https://x.com/warren__biz/status/2135435440664518675",
+   "account": "@warren__biz",
+   "name": "Warren Lee",
+   "date": "2026-12-22",
+   "added": "2026-12-23",
+   "kind": "Tweet, 3 infografik, dan artikel X",
+   "title": "How to create addictive content",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "hook",
+    "storytelling"
+   ],
+   "status": "baru",
+   "tldr": "Pakai kemasan yang sudah terbukti menarik, tahan rasa penasaran lewat cerita, lalu tutup dengan hasil yang melebihi janji.",
+   "points": [
+    "Pelajari post yang meledak, tiru kemasannya, lalu perbaiki 10 sampai 20%.",
+    "Hook menjawab tiga hal: kenapa percaya kamu, kenapa peduli, dan ini untuk siapa.",
+    "Sambung kejadian dengan \"tetapi\" dan \"karena itu\", bukan \"lalu\".",
+    "Pakai separuh waktu untuk dua baris pertama dan dua baris terakhir.",
+    "Simpan yang terbaik untuk akhir, misalnya template atau bonus."
+   ],
+   "note": "Klaim komunitas Reddit 30.000+ anggota tidak terverifikasi.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135418949013520848",
+   "url": "https://x.com/georgewritess/status/2135418949013520848",
+   "account": "@georgewritess",
+   "name": "George Writes",
+   "date": "2026-12-22",
+   "added": "2026-12-23",
+   "kind": "Tweet, video, dan artikel X",
+   "title": "Scientifically addictive hooks",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "hook",
+    "copywriting"
+   ],
+   "status": "baru",
+   "tldr": "Konten AI terasa seragam. Yang menonjol adalah yang membuat orang merasakan sesuatu, dan itu dimulai dari baris pertama.",
+   "points": [
+    "Cerminkan pembaca: tunjukkan identitas atau momen dari hidup mereka.",
+    "Biarkan mereka setengah menebak isinya. Tes ke 3 orang.",
+    "Taruh satu detail tak terduga, sisanya sederhana.",
+    "Pakai angka persis yang benar, bukan yang dibulatkan.",
+    "Harus terbaca dalam satu napas. Tulis 10 versi, terbitkan satu."
+   ],
+   "note": "Klaim 2,4 miliar views tidak terverifikasi dan risetnya disebut tanpa tautan. Video MrBeast di tweet ini tidak ditonton, hanya kutipannya yang dibaca.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135399255661515013",
+   "url": "https://x.com/realbrianmoran/status/2135399255661515013",
+   "account": "@realbrianmoran",
+   "name": "Brian Moran",
+   "date": "2026-12-22",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 2 screenshot",
+   "title": "Replace your salary with one digital product",
+   "cats": [
+    "Produk Digital",
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "layoff",
+    "ebook"
+   ],
+   "status": "baru",
+   "tldr": "Pengalaman kerjamu adalah modal. Ambil satu masalah yang sering dikeluhkan di bidangmu, jadikan ebook $27, lalu jual lewat satu halaman dan satu kanal.",
+   "points": [
+    "Minta AI mendaftar 20 keluhan terbesar di bidangmu, lalu pilih satu.",
+    "Lanjut hanya kalau 3 sampai 5 orang menyebut masalah yang sama.",
+    "Judul harus dipahami orang asing dalam 3 detik.",
+    "Buat satu halaman penjualan, tanpa blog, dan pilih satu kanal.",
+    "Target awal cukup setengah gaji lama."
+   ],
+   "note": "Hitungan $8.100 per bulan memakai asumsi konversi 10% tanpa data. Pada konversi 1%, hasilnya sekitar $810. \"Guy on Reddit\" di tweet ini memakai nama akun yang sama dengan penulisnya, yang juga co-founder SamCart.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135375168075956474",
+   "url": "https://x.com/tuanle/status/2135375168075956474",
+   "account": "@tuanle",
+   "name": "Tuan Le",
+   "date": "2026-12-22",
+   "added": "2026-12-23",
+   "kind": "Artikel X",
+   "title": "The 6 step Pixar Storytelling Playbook",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "storytelling"
+   ],
+   "status": "baru",
+   "tldr": "Ceritakan hal yang cuma kamu alami. Buat orang peduli pada tokohnya dulu, dan tentukan akhirnya sebelum menulis tengahnya.",
+   "points": [
+    "Kalau pesaing bisa mengucapkan cerita yang sama persis, itu bukan ceritamu.",
+    "Buka dengan satu orang yang sedang berusaha, bukan fitur atau angka.",
+    "Beri tokoh satu keinginan, lalu taruh di situasi yang paling sulit baginya.",
+    "Tulis akhir dulu. Setiap kejadian harus menyebabkan kejadian berikutnya.",
+    "Beri penonton 2 + 2, bukan 4.",
+    "Draf pertama pasti jelek. Minta kritik jujur, lalu tulis ulang."
+   ],
+   "note": "Klaim 4 miliar views tidak terverifikasi. Kutipan Pixar belum dicek ke sumber aslinya.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135368681542795748",
+   "url": "https://x.com/Ikhwanhsn/status/2135368681542795748",
+   "account": "@Ikhwanhsn",
+   "name": "Ikhwan Hsn",
+   "date": "2026-12-22",
+   "added": "2026-12-23",
+   "kind": "Tweet yang mengutip artikel X",
+   "title": "The New Rules of Building Profitable Apps in 2027",
+   "cats": [
+    "Riset & Data",
+    "Produk Digital",
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "layoff",
+    "mobile app",
+    "pricing"
+   ],
+   "status": "baru",
+   "tldr": "Bikin aplikasi langganan sekarang gampang, tetapi hanya 17,3% yang tembus $1K per bulan dalam dua tahun. Pilih kategori dan jalur distribusi dulu, baru tulis kodenya.",
+   "points": [
+    "Median pendapatan setelah setahun hanya $72 per bulan.",
+    "Health & Fitness paling seimbang. Business jebakan: hanya 1,6% tembus $10K per bulan.",
+    "Aplikasi AI menghasilkan 41% lebih banyak per pelanggan, tetapi retensi tahunannya 31% lebih rendah.",
+    "Satu install di Amerika Utara bernilai 5 kali install di India dan Asia Tenggara.",
+    "Hard paywall menghasilkan $3,09 per install, freemium $0,38.",
+    "Nilai utama harus terasa dalam 3 menit pertama."
+   ],
+   "note": "Data berupa korelasi, bukan uji A/B. Laporan RevenueCat aslinya belum dicek.",
+   "via": "@pfernan95dev",
+   "source": "https://x.com/pfernan95dev/status/2135082306075328545"
+  },
+  {
+   "id": "2134522710244106445",
+   "url": "https://x.com/whotfiszackk/status/2134522710244106445",
+   "account": "@whotfiszackk",
+   "name": "Zack",
+   "date": "2026-12-20",
+   "added": "2026-12-23",
+   "kind": "Artikel X",
+   "title": "How to build an offer people actually buy",
+   "cats": [
+    "Offer & Penjualan"
+   ],
+   "tags": [
+    "offer",
+    "pricing"
+   ],
+   "status": "dipelajari",
+   "tldr": "Kebanyakan orang tidak punya masalah traffic. Mereka punya offer yang sulit dijawab \"ya\".",
+   "points": [
+    "Bangun untuk satu pembeli yang spesifik, bukan semua orang.",
+    "Buat hasil \"sesudah\" yang spesifik, masuk akal, dan dekat.",
+    "Harga berdasarkan hasil, bukan jam kerja. Pakai tiga tingkat.",
+    "Tawarkan garansi yang sungguh ditepati.",
+    "Jual sebelum dibangun: tawarkan ke 20 orang, bangun kalau 3 membayar."
+   ],
+   "note": "Angka hasil milik penulis adalah klaim pribadi, tidak terverifikasi.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2134316062695207028",
+   "url": "https://x.com/hanifproduktif/status/2134316062695207028",
+   "account": "@hanifproduktif",
+   "name": "Hanif",
+   "date": "2026-12-19",
+   "added": "2026-12-23",
+   "kind": "Tweet yang mengutip artikel X",
+   "title": "AI 10X acceleration in 2027",
+   "cats": [
+    "Karier & Mindset",
+    "Riset & Data"
+   ],
+   "tags": [
+    "prediksi",
+    "adopsi AI"
+   ],
+   "status": "baru",
+   "tldr": "AI melaju eksponensial, tetapi pemahaman dan pemakaiannya jauh tertinggal. Peluang ada pada orang yang memakai AI secara serius lebih awal.",
+   "points": [
+    "Ada dua celah: orang belum paham kemampuan AI, dan perusahaan lebih lambat lagi memakainya.",
+    "Penulis membagi dunia jadi 99% pemakai biasa dan 1% yang bekerja dengan AI sebagai cara utama.",
+    "Cara kerja bergeser dari satu chatbot ke tim agent yang bekerja bersamaan.",
+    "Perusahaan perlu menata ulang alur kerja, bukan sekadar menambah alat.",
+    "Serangan siber diperkirakan naik di 2027, begitu juga kebutuhan pertahanannya.",
+    "Startup yang tidak cepat tumbuh sebaiknya cepat ditinggalkan."
+   ],
+   "note": "Hanif \"menjamin\" artikel ini bisa mengeluarkanmu dari middle class. Isinya prediksi, bukan panduan karier, dan penulis aslinya sendiri bilang banyak yang mungkin salah.",
+   "via": "@eladgil",
+   "source": "https://x.com/i/article/2133660391771426816"
+  },
+  {
+   "id": "2133543461823676707",
+   "url": "https://x.com/0xcodard/status/2133543461823676707",
+   "account": "@0xcodard",
+   "name": "Codard",
+   "date": "2026-12-17",
+   "added": "2026-12-23",
+   "kind": "Artikel X",
+   "title": "We're in the middle of an AI renaissance",
+   "cats": [
+    "Niche & Ide Bisnis AI",
+    "Offer & Penjualan"
+   ],
+   "tags": [
+    "jasa AI",
+    "outreach"
+   ],
+   "status": "dipelajari",
+   "tldr": "Uang mengalir ke orang yang memakai AI untuk memberi yang diinginkan pasar. Jual hasilnya, bukan AI-nya.",
+   "points": [
+    "Jual ke orang yang sudah rugi uang, misalnya karena telepon terlewat.",
+    "Tunjukkan demo yang jalan dulu, baru minta bayar.",
+    "Ada tujuh jalur. Yang tercepat menghasilkan: freelancing paket tetap dan kampanye pelanggan lama.",
+    "Rencana 7 hari: pilih niche, bangun demo, daftar 50 bisnis, kontak 25 per hari.",
+    "Produk digital baru masuk akal setelah menjalankan salah satu jalur lain."
+   ],
+   "note": "Target pendapatan adalah klaim penulis dengan konteks pasar AS. Data studi yang dikutip belum dicek.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2124105677748527453",
+   "url": "https://x.com/0xTrackmind/status/2124105677748527453",
+   "account": "@0xTrackmind",
+   "name": "Trackmind",
+   "date": "2026-11-21",
+   "added": "2026-12-23",
+   "kind": "Artikel X",
+   "title": "Harness Engineering: memperbaiki agent tanpa ganti model",
+   "cats": [
+    "AI Agent & Harness"
+   ],
+   "tags": [
+    "agent",
+    "workflow"
+   ],
+   "status": "baru",
+   "tldr": "Kalau agent gagal, curigai dulu lingkungannya, bukan modelnya. Ubah aturan yang cuma ditulis di prompt menjadi mekanisme yang tidak bisa dilanggar.",
+   "points": [
+    "Tulis tujuan, batas, dan syarat selesai sebelum agent mulai.",
+    "Simpan progres di file, misalnya PROGRESS.md, supaya keputusan tidak hilang.",
+    "Pasang cek yang bisa gagal: test, lint, atau screenshot.",
+    "Berhenti kalau error yang sama muncul dua kali atau budget habis.",
+    "Tambah bagian harness sesuai kegagalan yang benar-benar terjadi."
+   ],
+   "note": "Contoh migrasi 40 endpoint dengan hasil 11 lawan 39 tidak disertai data atau log.",
+   "via": "",
+   "source": ""
+  }
+ ]
+}

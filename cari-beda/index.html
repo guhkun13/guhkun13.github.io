@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cari Beda</title>
+<meta name="description" content="Dua gambar yang hampir sama, ketuk bagian yang berbeda. Ada 50 gambar dalam 5 kategori, yaitu makanan, hewan, kendaraan, bangunan, dan mainan. Cukup melihat gambar, tanpa perlu membaca, tanpa timer, tanpa kalah. Kalau lama diam, bagian yang belum ketemu berkedip sebagai petunjuk. Progres tersimpan di perangkat.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cari Beda">
+<meta property="og:description" content="Dua gambar yang hampir sama, ketuk bagian yang berbeda. Ada 50 gambar dalam 5 kategori, yaitu makanan, hewan, kendaraan, bangunan, dan mainan. Cukup melihat gambar, tanpa perlu membaca, tanpa timer, tanpa kalah. Kalau lama diam, bagian yang belum ketemu berkedip sebagai petunjuk. Progres tersimpan di perangkat.">
+<meta property="og:url" content="https://guhkun13.github.io/cari-beda/">
+<meta property="og:image" content="https://guhkun13.github.io/cari-beda/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cari Beda">
+<meta name="twitter:description" content="Dua gambar yang hampir sama, ketuk bagian yang berbeda. Ada 50 gambar dalam 5 kategori, yaitu makanan, hewan, kendaraan, bangunan, dan mainan. Cukup melihat gambar, tanpa perlu membaca, tanpa timer, tanpa kalah. Kalau lama diam, bagian yang belum ketemu berkedip sebagai petunjuk. Progres tersimpan di perangkat.">
+<meta name="twitter:image" content="https://guhkun13.github.io/cari-beda/og.png">
+<meta name="description" content="Game mencari perbedaan dua gambar untuk anak 4-6 tahun. 50 gambar dalam 5 kategori: makanan, hewan, kendaraan, bangunan, mainan. Ketuk bagian yang berbeda. Tanpa timer, tanpa kalah.">
+<style>
+:root{--ink:#1b2540;--paper:#fff6dc;--sun:#ffd23f;--blue:#2f6bff;--green:#1fa95b;--red:#ee3b3b;
+  --font:ui-rounded,'Baloo 2',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);overflow:hidden;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:5px solid var(--blue);outline-offset:3px}
+.screen{display:none;height:100%;flex-direction:column}
+.screen.on{display:flex}
+
+/* menu kategori */
+#menu{overflow-y:auto;align-items:center;padding:18px 16px 28px;gap:16px}
+#menu h1{margin:0;font-size:clamp(34px,8vw,60px);font-weight:800;line-height:1}
+#menu h1 span{display:inline-block;background:var(--sun);border:5px solid var(--ink);border-radius:16px;
+  padding:2px 18px 6px;transform:rotate(-2deg)}
+#grid{width:100%;max-width:620px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kcard{border:5px solid var(--ink);border-radius:24px;padding:10px 6px 12px;box-shadow:0 6px 0 var(--ink);
+  display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .12s}
+.kcard:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.kcard svg{width:62%;aspect-ratio:1;overflow:visible}
+.kcard .nama{font-size:21px;font-weight:800}
+.kcard .prog{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:150px}
+.kcard .prog i{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}
+.kcard .prog i.on{background:var(--green)}
+
+/* daftar gambar satu kategori */
+#kat{overflow-y:auto;align-items:center;padding:8px 12px 28px;gap:12px}
+#katTop{width:100%;max-width:760px;display:flex;align-items:center;gap:12px}
+#katJudul{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px;font-weight:800}
+#katJudul span{display:flex;align-items:center;gap:8px;border:4px solid var(--ink);border-radius:16px;padding:2px 14px 4px}
+#katJudul svg{width:40px;height:40px;overflow:visible}
+#katGrid{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{position:relative;background:#fff;border:5px solid var(--ink);border-radius:20px;padding:0;overflow:hidden;
+  aspect-ratio:4/3;box-shadow:0 6px 0 var(--ink);transition:transform .12s}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.card svg{width:100%;height:100%;display:block;overflow:visible}
+.card .tick{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:var(--green);
+  color:#fff;border:4px solid var(--ink);display:none;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.card.done .tick{display:flex}
+
+/* main */
+#top{flex:none;display:flex;align-items:center;gap:12px;padding:8px 12px}
+.btn{flex:none;width:64px;height:64px;border-radius:50%;border:4px solid var(--ink);background:#fff;font-size:30px;
+  line-height:1;box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.spacer{width:64px;flex:none}
+#dots{flex:1;display:flex;gap:12px;justify-content:center}
+.dot{width:30px;height:30px;border-radius:50%;border:4px solid var(--ink);background:#fff;transition:background .2s,transform .2s}
+.dot.on{background:var(--green);transform:scale(1.2)}
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:4px 10px 12px;touch-action:none}
+@media (orientation:landscape){#stage{flex-direction:row}}
+@media (max-width:520px),(max-height:520px){#stage{gap:6px;padding:2px 4px 6px}.pic{border-width:4px;border-radius:14px}#top{padding:4px 8px}}
+.pic{flex:1;min-height:0;min-width:0;background:#fff;border:5px solid var(--ink);border-radius:18px;overflow:hidden;touch-action:none;cursor:pointer}
+.pic svg{width:100%;height:100%;display:block;overflow:visible}
+.pic.goyang{animation:goyang .32s}
+@keyframes goyang{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ring{animation:muncul .4s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes muncul{from{transform:scale(0)}to{transform:scale(1)}}
+.petunjuk{animation:kedip .8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes kedip{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
+/* menang */
+#win{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(27,37,64,.55);z-index:20}
+#win.on{display:flex}
+#win .box{background:#fff;border:6px solid var(--ink);border-radius:28px;padding:22px 28px 26px;text-align:center;
+  animation:muncul .5s cubic-bezier(.3,1.6,.5,1) both}
+#win .star{font-size:96px;line-height:1.05}
+#win .row{display:flex;gap:18px;justify-content:center;margin-top:10px}
+#win .btn{width:84px;height:84px;font-size:40px}
+#win .btn.go{background:var(--green);color:#fff}
+.konfeti{position:fixed;top:-20px;width:14px;height:20px;border-radius:3px;z-index:30;pointer-events:none;
+  animation:jatuh 2.4s linear forwards}
+@keyframes jatuh{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.pic.goyang,.petunjuk,.konfeti{animation:none}.ring,#win .box{animation:none}}
+</style>
+<script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head>
+<body>
+<!-- gradasi bersama: SVG tersembunyi tapi tetap dirender (bukan display:none) supaya url(#...) selalu jalan -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="g-langit" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="210"><stop offset="0" stop-color="#6cc4ff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient>
+  <linearGradient id="g-langit-laut" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="90"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#eaf9ff"/></linearGradient>
+  <linearGradient id="g-langit-penuh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300"><stop offset="0" stop-color="#5bb8ff"/><stop offset="1" stop-color="#dff4ff"/></linearGradient>
+  <radialGradient id="g-matahari" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#ffc21a"/></radialGradient>
+  <linearGradient id="g-bukit" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="230"><stop offset="0" stop-color="#b6ee8c"/><stop offset="1" stop-color="#86d466"/></linearGradient>
+  <linearGradient id="g-rumput" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="300"><stop offset="0" stop-color="#8ade62"/><stop offset="1" stop-color="#4bb043"/></linearGradient>
+  <linearGradient id="g-laut" gradientUnits="userSpaceOnUse" x1="0" y1="88" x2="0" y2="240"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#1d84cf"/></linearGradient>
+  <linearGradient id="g-dalam" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300"><stop offset="0" stop-color="#46c6f5"/><stop offset="1" stop-color="#14589a"/></linearGradient>
+  <linearGradient id="g-pasir" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="300"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#f0c374"/></linearGradient>
+  <linearGradient id="g-dinding" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="225"><stop offset="0" stop-color="#fff4dd"/><stop offset="1" stop-color="#ffe2b8"/></linearGradient>
+  <linearGradient id="g-kamar-malam" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="225"><stop offset="0" stop-color="#26346a"/><stop offset="1" stop-color="#3f5294"/></linearGradient>
+  <linearGradient id="g-lantai" gradientUnits="userSpaceOnUse" x1="0" y1="228" x2="0" y2="300"><stop offset="0" stop-color="#dca46a"/><stop offset="1" stop-color="#b8783f"/></linearGradient>
+  <linearGradient id="g-jalan" gradientUnits="userSpaceOnUse" x1="0" y1="210" x2="0" y2="300"><stop offset="0" stop-color="#6b7383"/><stop offset="1" stop-color="#4b5262"/></linearGradient>
+  <linearGradient id="g-malam" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="220"><stop offset="0" stop-color="#13204a"/><stop offset="1" stop-color="#3b4f94"/></linearGradient>
+  <linearGradient id="g-salju" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="210"><stop offset="0" stop-color="#b6dcff"/><stop offset="1" stop-color="#eef7ff"/></linearGradient>
+  <linearGradient id="g-pesta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="190"><stop offset="0" stop-color="#ffe0ef"/><stop offset="1" stop-color="#eedcff"/></linearGradient>
+  <clipPath id="klip-bola"><circle cx="335" cy="254" r="22"/></clipPath>
+  <clipPath id="klip-tikar"><path d="M-130-82H130L184 0H-184Z"/></clipPath>
+</defs></svg>
+
+<section id="menu" class="screen on">
+  <h1><span>Cari Beda</span></h1>
+  <div id="grid"></div>
+</section>
+
+<section id="kat" class="screen">
+  <div id="katTop">
+    <button class="btn" id="katKembali" aria-label="Kembali">&#x2190;</button>
+    <h2 id="katJudul"></h2>
+    <span class="spacer"></span>
+  </div>
+  <div id="katGrid"></div>
+</section>
+
+<section id="main" class="screen">
+  <div id="top">
+    <button class="btn" id="kembali" aria-label="Kembali">&#x2190;</button>
+    <div id="dots"></div>
+    <span class="spacer"></span>
+  </div>
+  <div id="stage">
+    <div class="pic" id="picA"></div>
+    <div class="pic" id="picB"></div>
+  </div>
+</section>
+
+<div id="win">
+  <div class="box">
+    <div class="star">&#x2B50;</div>
+    <div class="row">
+      <button class="btn" id="menuBtn" aria-label="Daftar gambar">&#x2630;</button>
+      <button class="btn go" id="lanjutBtn" aria-label="Lanjut">&#x25B6;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ---------- alat gambar (gaya buku cerita: garis tinta tebal, warna cerah) ---------- */
+const I = '#1b2540';
+const O = `stroke="${I}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const O2 = `stroke="${I}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+/* bentuk gabungan bergaris tepi rapi: digambar dua kali, tinta tebal di bawah lalu isi di atas */
+const gumpal = (bentuk, isi, w = 6) => `<g fill="${I}" stroke="${I}" stroke-width="${w}" stroke-linejoin="round">${bentuk}</g><g fill="${isi}">${bentuk}</g>`;
+/* garis tebal bergaris tepi (batang, rumput laut) */
+const tali = (d, warna, w = 6) => `<path d="${d}" fill="none" stroke="${I}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${warna}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const bayang = (x, y, rx, ry = 5) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${I}" opacity=".13"/>`;
+const awan = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${gumpal('<circle cx="-18" cy="2" r="13"/><circle cx="0" cy="-6" r="17"/><circle cx="19" cy="3" r="12"/><rect x="-30" y="2" width="60" height="13" rx="6.5"/>', '#fff')}<path d="M-22 10h30" stroke="#dbeeff" stroke-width="4" stroke-linecap="round"/></g>`;
+const matahari = (x, y, r = 24) => { const a = r + 6, b = r + 15, c = (r + 5) * .72, e = (r + 13) * .72;
+  return `<g transform="translate(${x} ${y})">
+  <path d="M0 ${-a}V${-b}M0 ${a}V${b}M${-a} 0H${-b}M${a} 0H${b}M${c} ${-c}L${e} ${-e}M${-c} ${-c}L${-e} ${-e}M${c} ${c}L${e} ${e}M${-c} ${c}L${-e} ${e}" stroke="#ffb703" stroke-width="5" stroke-linecap="round"/>
+  <circle r="${r}" fill="url(#g-matahari)" ${O}/>
+  <circle cx="-8" cy="-3" r="2.6" fill="${I}"/><circle cx="8" cy="-3" r="2.6" fill="${I}"/>
+  <path d="M-8 5Q0 12 8 5" fill="none" ${O2}/>
+  <circle cx="-14" cy="5" r="4" fill="#ff8fa3" opacity=".7"/><circle cx="14" cy="5" r="4" fill="#ff8fa3" opacity=".7"/></g>`; };
+const rumput = (x, y) => `<path d="M${x - 6} ${y}q1-8 -3-12M${x} ${y}q0-10 2-14M${x + 6} ${y}q0-8 4-11" stroke="#3a9a3c" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+const bintang = (cx, cy, R, r, rot = 0) => Array.from({length: 10}, (_, k) => {
+  const t = (k * 36 + rot - 90) * Math.PI / 180, q = k % 2 ? r : R;
+  return (cx + q * Math.cos(t)).toFixed(1) + ',' + (cy + q * Math.sin(t)).toFixed(1); }).join(' ');
+const apel = (x, y) => `<g transform="translate(${x} ${y})"><path d="M1-8q1-5 4-7" fill="none" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/><path d="M3-12q6-5 10 0q-6 4 -10 0Z" fill="#5cc85a" ${O2}/><circle r="9" fill="#ee3b3b" ${O2}/><ellipse cx="-3.5" cy="-3" rx="2.6" ry="2" fill="#fff" opacity=".75"/></g>`;
+const bunga = (x, y, warna, h = 28) => `${tali(`M${x} ${y + h}V${y + 4}`, '#3fae49', 3)}<path d="M${x} ${y + h - 7}q10-11 17-5q-7 9 -17 5Z" fill="#5cc85a" ${O2}/>
+  <g transform="translate(${x} ${y})">${gumpal([0, 72, 144, 216, 288].map(a => `<circle cx="${(8.5 * Math.sin(a * Math.PI / 180)).toFixed(1)}" cy="${(-8.5 * Math.cos(a * Math.PI / 180)).toFixed(1)}" r="7"/>`).join(''), warna, 4.4)}<circle r="5.5" fill="#8b5a2b" ${O2}/><circle cx="-1.5" cy="-1.5" r="1.6" fill="#fff" opacity=".6"/></g>`;
+const semak = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${gumpal('<circle cx="-18" cy="-10" r="15"/><circle cx="0" cy="-18" r="18"/><circle cx="19" cy="-10" r="15"/><rect x="-33" y="-12" width="67" height="12" rx="6"/>', '#3ea34a')}<circle cx="-4" cy="-24" r="6" fill="#6fd06a" opacity=".8"/><circle cx="-20" cy="-14" r="4" fill="#6fd06a" opacity=".8"/></g>`;
+const pohon = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${bayang(0, 0, 50, 8)}
+  <path d="M-13 0Q-8-50 -9-96L9-96Q8-50 15 0Z" fill="#a0632f" ${O}/>
+  <path d="M-3-30q-4-6 -2-14M4-58q3-6 1-12" stroke="#7a4520" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  ${gumpal('<circle cx="0" cy="-128" r="46"/><circle cx="-42" cy="-108" r="30"/><circle cx="42" cy="-108" r="30"/><circle cx="-25" cy="-154" r="28"/><circle cx="26" cy="-154" r="28"/>', '#46b04a')}
+  <circle cx="-28" cy="-160" r="13" fill="#77d462" opacity=".85"/><circle cx="-46" cy="-116" r="9" fill="#77d462" opacity=".85"/><circle cx="18" cy="-166" r="7" fill="#77d462" opacity=".85"/></g>`;
+const ikan = (x, y, warna, s = 1) => `<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})">
+  <path d="M26 0L48-16Q43 0 48 16Z" fill="${warna}" ${O}/>
+  <path d="M-10-17Q3-34 18-15Z" fill="${warna}" ${O}/>
+  <ellipse rx="32" ry="20" fill="${warna}" ${O}/>
+  <path d="M4-17Q10 0 4 17M15-14Q20 0 15 14" stroke="#fff" stroke-width="4" opacity=".5" fill="none" stroke-linecap="round"/>
+  <path d="M-2 7q10-1 14 9q-10 1 -14-9Z" fill="#fff" opacity=".45"/>
+  <circle cx="-16" cy="-5" r="7" fill="#fff" ${O2}/><circle cx="-17.5" cy="-5" r="3.6" fill="${I}"/><circle cx="-18.6" cy="-6.6" r="1.3" fill="#fff"/>
+  <path d="M-29 7q4 3 8 0" fill="none" ${O2}/></g>`;
+const gelembung = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2.4"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .25}" fill="#fff"/>`;
+const ombak = (x, y) => `<path d="M${x} ${y}q6-5 12 0t12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/>`;
+const pagar = (y) => { let s = `<rect x="-300" y="${y + 12}" width="1000" height="7" fill="#f3dcb8" ${O2}/><rect x="-300" y="${y + 26}" width="1000" height="7" fill="#f3dcb8" ${O2}/>`;
+  for (let x = -300; x <= 700; x += 26) s += `<path d="M${x} ${y + 40}V${y + 6}l7-8l7 8V${y + 40}Z" fill="#fff6e6" ${O2}/>`; return s; };
+
+const HIT = 34; // radius ketuk minimum (satuan viewBox 400x300), longgar supaya jari kecil kena
+const NS = 'http://www.w3.org/2000/svg';
+const svgOf = (inner) => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" xmlns="${NS}">${inner}<g class="marks"></g></svg>`;
+
+/* ================= PUSTAKA BENDA =================
+   def(nama, r, c, warna, warnaLain, gambar, opsi)
+   - titik asal: tengah-bawah untuk benda yang berdiri, tengah untuk benda melayang
+   - r: radius lingkaran yang memuat SELURUH benda, berpusat di (0, c). Dipakai untuk beda "hilang".
+   - opsi.hit {x,y,r}: area yang berubah saat warna diganti (bila lebih kecil dari seluruh benda).
+   - warnaLain null = benda ini tidak boleh dipakai untuk beda warna. */
+const OB = {};
+const def = (n, r, c, w, alt, f, o = {}) => { OB[n] = {r, c, w, alt, f, ...o}; };
+
+/* ---- alam ---- */
+def('matahari', 44, 0, '#ffc21a', null, () => matahari(0, 0));
+def('awan', 34, -2, '#fff', null, () => awan(0, 0));
+def('pohon', 100, -92, '#46b04a', null, () => pohon(0, 0));
+def('semak', 40, -18, '#3ea34a', null, () => semak(0, 0));
+def('bunga', 26, -22, '#ee3b3b', '#ffd23f', w => bunga(0, -28, w, 28), {hit: {x: 0, y: -28, r: 20}});
+def('jamur', 26, -16, '#ee3b3b', '#4d96ff', w => `<rect x="-6" y="-14" width="12" height="14" rx="3" fill="#fff3e0" ${O2}/><path d="M-18-12Q-18-32 0-32Q18-32 18-12Z" fill="${w}" ${O}/><g fill="#fff"><circle cx="-8" cy="-21" r="3"/><circle cx="5" cy="-25" r="2.6"/><circle cx="10" cy="-16" r="2"/></g>`);
+def('batu', 28, -12, '#a8b0bd', null, w => `<path d="M-22 0Q-26-16 -9-21Q4-29 17-17Q25-7 21 0Z" fill="${w}" ${O}/><path d="M-10-14q6-4 12-2" stroke="#fff" stroke-width="2.4" fill="none" opacity=".6"/>`);
+def('cemara', 47, -45, '#2f9e5a', null, w => `<rect x="-5" y="-14" width="10" height="14" fill="#8b5a2b" ${O2}/><path d="M0-90L-26-50H-14L-34-14H34L14-50H26Z" fill="${w}" ${O}/><path d="M0-90L-12-72Q0-66 12-72Z" fill="#fff"/><path d="M-20-48Q-2-42 16-48" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-28-16Q0-8 28-16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+def('kolam', 96, -20, '#5fd0ff', null, w => `<ellipse cy="-20" rx="90" ry="20" fill="${w}" ${O}/><path d="M-50-24q10-4 20 0M20-16q10-4 20 0M-10-28q8-3 16 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/>`);
+def('rumputLaut', 42, -35, '#3fae49', null, w => tali('M-6 0q-12-20 0-40q10-16 -2-30M6 0q10-18 0-34q-8-14 4-24', w, 5));
+def('karang', 36, -21, '#ff8fab', '#b388ff', w => tali('M0 0V-20M0-14L-12-26M0-20L10-34M-12-26V-38M10-34L18-42M-12-30L-20-36', w, 6));
+def('kerang', 22, -12, '#ffb4c8', '#4d96ff', w => `<path d="M-15 0Q-19-25 0-25Q19-25 15 0Z" fill="${w}" ${O2}/><path d="M0-1V-23M-7-2L-9-22M7-2L9-22M-12-3L-15-17M12-3L15-17" stroke="${I}" stroke-width="1.5" opacity=".5"/><rect x="-5" y="-2" width="10" height="4" rx="2" fill="${w}" ${O2}/>`);
+def('gelembung', 32, -12, '#fff', null, () => gelembung(0, 0, 6) + gelembung(8, -16, 4) + gelembung(-4, -28, 3));
+def('bintangLangit', 20, 0, '#ffd23f', '#ff8fc7', w => `<polygon points="${bintang(0, 0, 14, 6)}" fill="${w}" ${O2}/>`);
+def('bulan', 32, 0, '#fff3a0', '#ff8fc7', w => `<path d="M8-22A24 24 0 1 0 8 22A22 22 0 0 1 8-22Z" fill="${w}" ${O}/><circle cx="-19" cy="-5" r="1.9" fill="${I}"/><path d="M-22 5q3 3 6 0" fill="none" ${O2}/>`);
+def('asap', 38, 0, '#eef1f6', null, w => gumpal('<circle cx="-12" cy="20" r="10"/><circle cx="-2" cy="0" r="12"/><circle cx="12" cy="-20" r="13"/>', w, 5));
+def('tikar', 190, -41, '#ff6b6b', null, w => { let g = ''; for (let k = 0; k <= 8; k++) g += `M${-130 + k * 32.5} -82L${-184 + k * 46} 0`;
+  return `<g clip-path="url(#klip-tikar)"><rect x="-200" y="-90" width="400" height="100" fill="${w}"/><path d="${g}" stroke="#fff" stroke-width="12" opacity=".5"/><path d="M-200-60H200M-200-34H200M-200-10H200" stroke="#fff" stroke-width="11" opacity=".5"/></g><path d="M-130-82H130L184 0H-184Z" fill="none" ${O}/>`; });
+
+/* ---- makanan ---- */
+def('apel', 26, -16, '#ee3b3b', '#ffd23f', w => `<path d="M1-25q1-6 5-9" fill="none" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/><path d="M4-30q7-6 13 0q-7 5 -13 0Z" fill="#5cc85a" ${O2}/><path d="M0-24C-8-30-19-24-17-11C-15 1-7 3 0 0C7 3 15 1 17-11C19-24 8-30 0-24Z" fill="${w}" ${O}/><ellipse cx="-9" cy="-15" rx="3" ry="5" fill="#fff" opacity=".6"/>`);
+def('pisang', 28, -11, '#ffd23f', '#5cc85a', w => `<path d="M-22-14Q0 12 24-16Q26-22 21-21Q0-2 -18-18Q-23-18 -22-14Z" fill="${w}" ${O}/><path d="M21-21l3-5" ${O}/><path d="M-14-12Q2 2 18-14" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`);
+def('jeruk', 22, -17, '#ff9f43', '#5cc85a', w => `<circle cy="-15" r="15" fill="${w}" ${O}/><path d="M0-30q2-5 6-6" fill="none" ${O2}/><path d="M3-33q7-6 12 0q-7 5 -12 0Z" fill="#5cc85a" ${O2}/><circle cx="-6" cy="-20" r="3.5" fill="#fff" opacity=".55"/>`);
+def('anggur', 26, -20, '#9b5de5', '#5cc85a', w => `<path d="M0-34v-7" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/><path d="M1-39q8-6 13 0q-8 5 -13 0Z" fill="#5cc85a" ${O2}/>${gumpal('<circle cx="-10" cy="-27" r="6.5"/><circle cx="0" cy="-28" r="6.5"/><circle cx="10" cy="-27" r="6.5"/><circle cx="-5" cy="-17" r="6.5"/><circle cx="5" cy="-17" r="6.5"/><circle cx="0" cy="-7" r="6.5"/>', w, 4.4)}<g fill="#fff" opacity=".5"><circle cx="-12" cy="-29" r="1.8"/><circle cx="-2" cy="-30" r="1.8"/><circle cx="8" cy="-29" r="1.8"/><circle cx="-7" cy="-19" r="1.8"/><circle cx="3" cy="-19" r="1.8"/><circle cx="-2" cy="-9" r="1.8"/></g>`);
+def('stroberi', 24, -17, '#ee3b3b', '#ffd23f', w => `<path d="M0 0C-10-4-16-16-14-24C-12-30-4-30 0-27C4-30 12-30 14-24C16-16 10-4 0 0Z" fill="${w}" ${O}/><path d="M-10-27l3-7l5 4l2-6l2 6l5-4l3 7Q0-23 -10-27Z" fill="#3fae49" ${O2}/><g fill="#fff3a0"><ellipse cx="-6" cy="-18" rx="1.2" ry="1.8"/><ellipse cx="4" cy="-20" rx="1.2" ry="1.8"/><ellipse cx="-2" cy="-10" rx="1.2" ry="1.8"/><ellipse cx="7" cy="-12" rx="1.2" ry="1.8"/><ellipse cx="-8" cy="-11" rx="1.2" ry="1.8"/></g>`);
+def('semangka', 32, -13, '#ee3b3b', '#ffd23f', w => `<path d="M-27-27A27 27 0 0 0 27-27Z" fill="#1fa95b" ${O}/><path d="M-23-27A23 23 0 0 0 23-27Z" fill="#d8f5c8"/><path d="M-20-27A20 20 0 0 0 20-27Z" fill="${w}"/><g fill="${I}"><ellipse cx="-9" cy="-19" rx="1.6" ry="2.4"/><ellipse cx="0" cy="-13" rx="1.6" ry="2.4"/><ellipse cx="9" cy="-19" rx="1.6" ry="2.4"/><ellipse cx="-3" cy="-22" rx="1.6" ry="2.4"/><ellipse cx="5" cy="-23" rx="1.6" ry="2.4"/></g><path d="M-27-27H27" ${O}/>`);
+def('wortel', 30, -28, '#ff8a3d', '#9b5de5', w => `${tali('M0-34q-10-12 -7-22M0-34q0-14 4-22M0-34q9-10 13-14', '#3fae49', 3)}<path d="M-11-34Q0-38 11-34L2 0H-2Z" fill="${w}" ${O}/><path d="M-6-26h6M2-18h5M-4-10h5" stroke="${I}" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>`);
+def('roti', 30, -23, '#fff6b0', '#ee3b3b', w => `<path d="M-16 0V-28Q-24-44 -8-46H8Q24-44 16-28V0Z" fill="#d98b3a" ${O}/><path d="M-11-4V-28Q-17-39 -6-40H6Q17-39 11-28V-4Z" fill="#ffd99a"/><rect x="-7" y="-28" width="14" height="11" rx="2.5" fill="${w}" ${O2}/>`);
+def('kue', 74, -55, '#ffb4c8', '#9edcff', w => { const lilin = x => `<rect x="${x - 3.5}" y="-96" width="7" height="22" rx="2" fill="#7fd0ff" ${O2}/><path d="M${x}-96v-4" stroke="${I}" stroke-width="2"/><path d="M${x}-112q7 7 0 12q-7-5 0-12Z" fill="#ffb703" ${O2}/>`;
+  return `<ellipse cy="-6" rx="52" ry="8" fill="#fff" ${O}/><rect x="-46" y="-50" width="92" height="44" rx="9" fill="#c98a4b" ${O}/><path d="M-44-40V-42Q-44-50 -36-50H36Q44-50 44-42V-40Q39-30 33-40Q26-28 19-40Q12-30 5-40Q-2-28 -9-40Q-16-30 -23-40Q-30-28 -37-40Q-41-32 -44-40Z" fill="${w}" ${O2}/><rect x="-30" y="-78" width="60" height="30" rx="7" fill="${w}" ${O}/><path d="M-28-70V-72Q-28-78 -22-78H22Q28-78 28-72V-70Q24-62 18-70Q12-62 6-70Q0-62 -6-70Q-12-62 -18-70Q-24-62 -28-70Z" fill="#fff" ${O2}/>${lilin(-14)}${lilin(0)}${lilin(14)}<g fill="#ffd23f"><circle cx="-30" cy="-22" r="2.4"/><circle cx="-8" cy="-17" r="2.4"/><circle cx="16" cy="-23" r="2.4"/><circle cx="32" cy="-17" r="2.4"/></g>`; },
+  {hit: {x: 0, y: -55, r: 54}});
+def('cupcake', 30, -25, '#ff8fc7', '#9edcff', w => `<path d="M-14 0L-17-20H17L14 0Z" fill="#4d96ff" ${O}/><path d="M-8 0l-2-20M0 0v-20M8 0l2-20" stroke="#fff" stroke-width="2" opacity=".6"/>${gumpal('<circle cx="-9" cy="-24" r="9"/><circle cx="9" cy="-24" r="9"/><circle cx="0" cy="-32" r="10"/><rect x="-18" y="-26" width="36" height="7" rx="3.5"/>', w, 5)}<circle cy="-45" r="4.5" fill="#ee3b3b" ${O2}/><g fill="#fff"><circle cx="-6" cy="-30" r="1.6"/><circle cx="6" cy="-26" r="1.6"/><circle cx="2" cy="-36" r="1.6"/></g>`);
+def('donat', 28, -11, '#ff8fc7', '#8b5a2b', w => `<ellipse cy="-12" rx="23" ry="12" fill="#e0a050" ${O}/><path d="M-19-14Q-20-24 0-24Q20-24 19-14Q16-8 10-11Q4-6 -2-10Q-9-6 -13-11Q-17-8 -19-14Z" fill="${w}"/><ellipse cy="-15" rx="6.5" ry="3.6" fill="#c98a4b" ${O2}/><g stroke-width="2.2" stroke-linecap="round"><path d="M-12-18l3-2" stroke="#ffd23f"/><path d="M8-20l3 1" stroke="#4d96ff"/><path d="M12-14l2-2" stroke="#fff"/><path d="M-6-21l2 1" stroke="#1fa95b"/></g>`);
+def('eskrim', 32, -30, '#ff8fc7', '#9edcff', w => `<path d="M-12-28L0 0L12-28Z" fill="#e0a050" ${O}/><path d="M-6-20l9 8M6-20l-9 8" stroke="#a0632f" stroke-width="1.6" opacity=".7"/>${gumpal('<circle cy="-38" r="14"/><circle cx="-10" cy="-30" r="7"/><circle cx="10" cy="-30" r="7"/>', w, 5)}<circle cx="-5" cy="-42" r="3.5" fill="#fff" opacity=".6"/><circle cx="3" cy="-55" r="4.5" fill="#ee3b3b" ${O2}/>`);
+def('lolipop', 34, -30, '#ff6b8b', '#4d96ff', w => `${tali('M0 0V-28', '#fff', 3)}<circle cy="-44" r="16" fill="${w}" ${O}/><path d="M0-44m-9 0a9 9 0 1 1 9 9a5 5 0 1 1 -5-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`);
+def('pizza', 34, -22, '#ee3b3b', '#5cc85a', w => `<path d="M-20-36L0 0L20-36Z" fill="#ffd23f" ${O}/><rect x="-23" y="-44" width="46" height="10" rx="5" fill="#e0a050" ${O}/><g fill="${w}" ${O2}><circle cx="-7" cy="-27" r="4.5"/><circle cx="7" cy="-25" r="4.5"/><circle cx="0" cy="-12" r="4"/></g>`);
+def('burger', 35, -23, '#ffd23f', '#ee3b3b', w => `<rect x="-22" y="-10" width="44" height="10" rx="5" fill="#e0a050" ${O}/><rect x="-23" y="-19" width="46" height="9" rx="4" fill="#7a4520" ${O2}/><path d="M-24-19H24L16-13L8-19L0-13L-8-19L-16-13Z" fill="${w}" ${O2}/><path d="M-24-22Q-20-17 -14-22Q-8-17 -2-22Q4-17 10-22Q16-17 24-22V-19H-24Z" fill="#5cc85a" ${O2}/><path d="M-22-23Q-22-46 0-46Q22-46 22-23Z" fill="#e0a050" ${O}/><g fill="#fff3d6"><ellipse cx="-8" cy="-36" rx="2" ry="1.2"/><ellipse cx="4" cy="-40" rx="2" ry="1.2"/><ellipse cx="10" cy="-32" rx="2" ry="1.2"/></g>`);
+def('gelas', 44, -38, '#fff', '#ffb347', w => `<path d="M-18-64H18L14 0H-14Z" fill="#eaf6ff"/><path d="M-15-50H15L12-3H-12Z" fill="${w}"/>${tali('M6-48L12-76H22', '#ff6b8b', 3)}<path d="M-18-64H18L14 0H-14Z" fill="none" ${O}/><path d="M-11-56v46" stroke="#fff" stroke-width="4" opacity=".8" stroke-linecap="round"/>`, {hit: {x: 0, y: -27, r: 32}});
+def('piring', 44, -10, '#fff', null, w => `<ellipse cy="-10" rx="40" ry="13" fill="${w}" ${O}/><ellipse cy="-11" rx="30" ry="8.5" fill="none" stroke="#d9e4f0" stroke-width="3"/>`);
+def('telur', 25, -9, '#ffc21a', null, w => `<g transform="translate(0 -9)">${gumpal('<ellipse cx="-6" cy="0" rx="14" ry="8"/><ellipse cx="8" cy="-2" rx="12" ry="7"/><ellipse cx="2" cy="3" rx="11" ry="6"/>', '#fff', 5)}<ellipse cy="-1" rx="7" ry="5" fill="${w}" ${O2}/><circle cx="-2" cy="-3" r="1.8" fill="#fff" opacity=".8"/></g>`);
+def('toples', 23, -17, '#ee3b3b', '#1fa95b', w => `<rect x="-12" y="-26" width="24" height="26" rx="5" fill="${w}" ${O2}/><rect x="-13" y="-33" width="26" height="8" rx="2" fill="#ffd23f" ${O2}/><rect x="-7" y="-20" width="14" height="9" rx="2" fill="#fff" opacity=".85"/>`);
+def('teko', 42, -21, '#4d96ff', '#ff8fc7', w => `${tali('M-17-28q-14 2 -12 14q2 6 10 4', w, 3)}<path d="M16-20q12-4 14-16l4 2q-2 16 -16 22Z" fill="${w}" ${O2}/><ellipse cy="-18" rx="20" ry="17" fill="${w}" ${O}/><ellipse cy="-34" rx="12" ry="4" fill="${w}" ${O2}/><circle cy="-40" r="3.5" fill="${w}" ${O2}/><g fill="#fff" opacity=".8"><circle cx="-8" cy="-20" r="2.5"/><circle cx="2" cy="-12" r="2.5"/><circle cx="8" cy="-24" r="2.5"/></g>`);
+def('mangkuk', 42, -26, '#4d96ff', '#ee3b3b', w => `<path d="M-8-32q-4-6 0-12q4-6 0-12M8-32q-4-6 0-12q4-6 0-12" fill="none" stroke="#c9d2e0" stroke-width="3" stroke-linecap="round"/><path d="M-28-20H28Q26 0 0 0Q-26 0 -28-20Z" fill="${w}" ${O}/><ellipse cy="-20" rx="28" ry="6" fill="#ffd99a" ${O2}/><path d="M-18-10H18" stroke="#fff" stroke-width="3" opacity=".5"/>`);
+def('keju', 30, -14, '#ffd23f', '#ff9f43', w => `<path d="M-24 0H24V-30Z" fill="${w}" ${O}/><g fill="#e0a83a"><circle cx="10" cy="-7" r="3.5"/><circle cx="17" cy="-17" r="2.5"/><circle cx="-6" cy="-3" r="2"/></g>`);
+def('susuKotak', 26, -21, '#4d96ff', '#ee3b3b', w => `<rect x="-13" y="-30" width="26" height="30" fill="#fff" ${O}/><rect x="-13" y="-22" width="26" height="10" fill="${w}"/><path d="M-13-30L0-42L13-30Z" fill="${w}" ${O2}/><rect x="-13" y="-30" width="26" height="30" fill="none" ${O}/><circle cy="-6" r="3" fill="${w}"/>`);
+def('cangkir', 26, -12, '#ff8fc7', '#4d96ff', w => `<ellipse cy="-3" rx="20" ry="5" fill="#fff" ${O2}/>${tali('M12-18q10 0 8 8q-2 5 -9 4', '#fff', 2.5)}<path d="M-13-24H13Q13-4 0-4Q-13-4 -13-24Z" fill="${w}" ${O}/><ellipse cy="-24" rx="13" ry="3.5" fill="#a0632f" ${O2}/>`);
+def('keranjang', 38, -22, '#c98a4b', null, w => `${tali('M-24-22Q0-60 24-22', '#c98a4b', 3)}<path d="M-30-22H30L24 0H-24Z" fill="${w}" ${O}/><path d="M-28-15H28M-26-7H26" stroke="#8b5a2b" stroke-width="2.4"/><path d="M-30-22H30" ${O}/>`);
+def('kado', 33, -22, '#4d96ff', '#ee3b3b', w => `<rect x="-18" y="-28" width="36" height="28" rx="3" fill="${w}" ${O}/><rect x="-21" y="-36" width="42" height="10" rx="3" fill="${w}" ${O}/><rect x="-4" y="-36" width="8" height="36" fill="#ffd23f" ${O2}/><ellipse cx="-9" cy="-40" rx="8" ry="4.5" transform="rotate(-20 -9 -40)" fill="#ffd23f" ${O2}/><ellipse cx="9" cy="-40" rx="8" ry="4.5" transform="rotate(20 9 -40)" fill="#ffd23f" ${O2}/>`);
+def('balon', 96, 34, '#ee3b3b', '#1fa95b', w => `<path d="M0 25q-6 18 2 34t-2 34" fill="none" stroke="${I}" stroke-width="1.6"/><ellipse rx="18" ry="22" fill="${w}" ${O}/><path d="M-4 26h8l-4-5Z" fill="${w}" ${O2}/><ellipse cx="-7" cy="-9" rx="4" ry="6.5" transform="rotate(20 -7 -9)" fill="#fff" opacity=".6"/>`, {hit: {x: 0, y: 2, r: 30}});
+def('topi', 30, -26, '#b388ff', '#ffd23f', w => `<path d="M-18 0L0-44L18 0Z" fill="${w}" ${O}/><g fill="#fff"><circle cx="-4" cy="-26" r="2.6"/><circle cx="5" cy="-14" r="2.6"/><circle cx="-8" cy="-8" r="2.6"/><circle cx="2" cy="-36" r="2"/></g><circle cy="-46" r="6" fill="#ff8fc7" ${O2}/>`);
+
+/* ---- hewan ---- */
+def('kelinci', 46, -36, '#fff', '#e0a050', w => `<g transform="translate(0 -19)">${bayang(4, 14, 28, 5)}
+  <circle cx="26" cy="-2" r="7" fill="${w}" ${O}/>
+  <ellipse cx="-17" cy="-36" rx="6" ry="15" transform="rotate(-12 -17 -36)" fill="${w}" ${O}/><ellipse cx="-17" cy="-35" rx="2.6" ry="9" transform="rotate(-12 -17 -35)" fill="#ffb4c8"/>
+  <ellipse cx="-3" cy="-38" rx="6" ry="15" transform="rotate(10 -3 -38)" fill="${w}" ${O}/><ellipse cx="-3" cy="-37" rx="2.6" ry="9" transform="rotate(10 -3 -37)" fill="#ffb4c8"/>
+  <ellipse cx="5" cy="2" rx="22" ry="15" fill="${w}" ${O}/><circle cx="-10" cy="-14" r="14" fill="${w}" ${O}/>
+  <circle cx="-14" cy="-16" r="2.6" fill="${I}"/><circle cx="-15" cy="-17" r=".9" fill="#fff"/>
+  <ellipse cx="-23" cy="-12" rx="2.4" ry="1.8" fill="#ff6b8b"/><circle cx="-11" cy="-9" r="3.4" fill="#ffb4c8" opacity=".8"/>
+  <ellipse cx="-6" cy="13" rx="7" ry="4" fill="${w}" ${O2}/><ellipse cx="16" cy="14" rx="8" ry="4" fill="${w}" ${O2}/></g>`);
+def('kucing', 38, -31, '#ff9f43', '#fff', w => `${bayang(2, -1, 20, 4)}${tali('M13-6q18-2 14-22', w, 4)}<ellipse cy="-16" rx="16" ry="16" fill="${w}" ${O}/><ellipse cy="-12" rx="9" ry="10" fill="#fff" opacity=".75"/><path d="M-12-48l2-15l10 9ZM12-48l-2-15l-10 9Z" fill="${w}" ${O2}/><path d="M-9-51l1-7l4 4ZM9-51l-1-7l-4 4Z" fill="#ffb4c8"/><circle cy="-40" r="14" fill="${w}" ${O}/><circle cx="-5" cy="-42" r="2.3" fill="${I}"/><circle cx="5" cy="-42" r="2.3" fill="${I}"/><path d="M-2-37h4l-2 2.5Z" fill="#ff6b8b"/><path d="M-3-33q3 2 3-1q0 3 3 1M-14-37h-8M-14-34l-7 2M14-37h8M14-34l7 2" fill="none" stroke="${I}" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="-6" cy="-1" rx="5.5" ry="3.5" fill="${w}" ${O2}/><ellipse cx="6" cy="-1" rx="5.5" ry="3.5" fill="${w}" ${O2}/>`);
+def('anjing', 38, -31, '#e0a050', '#fff', w => `${bayang(0, -1, 22, 4)}${tali('M15-8q16-4 13-20', w, 4)}<ellipse cy="-18" rx="18" ry="18" fill="${w}" ${O}/><ellipse cy="-14" rx="10" ry="11" fill="#fff" opacity=".7"/><ellipse cx="-7" cy="-1" rx="6" ry="3.6" fill="${w}" ${O2}/><ellipse cx="7" cy="-1" rx="6" ry="3.6" fill="${w}" ${O2}/><rect x="-11" y="-36" width="22" height="5" rx="2.5" fill="#ee3b3b" ${O2}/><circle cy="-30" r="3" fill="#ffd23f" ${O2}/><circle cy="-48" r="15" fill="${w}" ${O}/><ellipse cx="-14" cy="-46" rx="6" ry="12" transform="rotate(12 -14 -46)" fill="#8b5a2b" ${O2}/><ellipse cx="14" cy="-46" rx="6" ry="12" transform="rotate(-12 14 -46)" fill="#8b5a2b" ${O2}/><ellipse cy="-42" rx="8" ry="6" fill="#fff" ${O2}/><ellipse cy="-45" rx="3.5" ry="2.6" fill="${I}"/><circle cx="-6" cy="-52" r="2.4" fill="${I}"/><circle cx="6" cy="-52" r="2.4" fill="${I}"/><path d="M-3-40q3 3 6 0" fill="none" ${O2}/>`);
+def('ayam', 34, -25, '#fff', '#e0a050', w => `<g transform="translate(0 -24)">${bayang(0, 23, 16, 3.5)}<path d="M-4 12v12M5 12v12M-8 24h8M1 24h8" stroke="#ff9f43" stroke-width="3" stroke-linecap="round"/><path d="M12-4q14-14 16 2q-4 8 -14 8Z" fill="${w}" ${O2}/><ellipse cy="2" rx="17" ry="14" fill="${w}" ${O}/><path d="M-2 0q8-2 12 6q-6 6 -12 0Z" fill="${w}" ${O2}/><circle cx="-12" cy="-12" r="9" fill="${w}" ${O}/><path d="M-18-20q2-8 6-4q2-7 6-2q3-3 4 3Z" fill="#ee3b3b" ${O2}/><path d="M-21-12l-7 2l7 3Z" fill="#ffb703" ${O2}/><ellipse cx="-19" cy="-5" rx="2.4" ry="3.4" fill="#ee3b3b"/><circle cx="-13" cy="-14" r="1.9" fill="${I}"/></g>`);
+def('anakAyam', 20, -13, '#ffd23f', '#fff', w => `<path d="M-2-2v2M3-2v2" stroke="#ff9f43" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="2" cy="-10" rx="11" ry="9" fill="${w}" ${O2}/><circle cx="-6" cy="-20" r="7" fill="${w}" ${O2}/><path d="M-12-20l-5 1.5l5 2.5Z" fill="#ff9f43" ${O2}/><circle cx="-7" cy="-21.5" r="1.4" fill="${I}"/><path d="M2-12q5-1 7 4" fill="none" ${O2}/>`);
+def('bebek', 32, -20, '#ffd23f', '#fff', w => `<path d="M14-16l12-8l-2 13Z" fill="${w}" ${O2}/><ellipse cy="-12" rx="20" ry="12" fill="${w}" ${O}/><path d="M-2-14q10-4 14 4q-8 4 -14-4Z" fill="${w}" ${O2}/><circle cx="-12" cy="-30" r="10" fill="${w}" ${O}/><path d="M-21-31l-10 2l10 4Z" fill="#ff9f43" ${O2}/><circle cx="-14" cy="-32" r="1.9" fill="${I}"/><circle cx="-9" cy="-27" r="2.4" fill="#ffb4c8" opacity=".7"/>`);
+def('babi', 44, -26, '#ffb4c8', '#c98a4b', w => { const s = w === '#ffb4c8' ? '#ff8fab' : '#a0632f';
+  return `<g transform="translate(0 -26)">${bayang(0, 24, 28, 4)}<rect x="-14" y="10" width="8" height="14" rx="3" fill="${w}" ${O2}/><rect x="8" y="10" width="8" height="14" rx="3" fill="${w}" ${O2}/><path d="M24-4q10-2 6-8q-4-4 -2 4" fill="none" ${O2}/><ellipse rx="25" ry="18" fill="${w}" ${O}/><path d="M-30-14l1-13l9 8Z" fill="${w}" ${O2}/><path d="M-17-17l6-10l4 10Z" fill="${w}" ${O2}/><circle cx="-22" cy="-4" r="14" fill="${w}" ${O}/><ellipse cx="-33" cy="0" rx="6.5" ry="5.5" fill="${s}" ${O2}/><circle cx="-35" cy="0" r="1.3" fill="${I}"/><circle cx="-31" cy="0" r="1.3" fill="${I}"/><circle cx="-24" cy="-8" r="2" fill="${I}"/><circle cx="-14" cy="0" r="3" fill="#ff6b8b" opacity=".4"/></g>`; });
+def('sapi', 82, -52, '#fff', null, w => `<g transform="translate(-103 -234)">${bayang(106, 233, 52, 6)}
+  ${[82, 98, 126, 142].map(x => `<rect x="${x}" y="198" width="11" height="34" rx="3" fill="${w}" ${O}/><rect x="${x}" y="226" width="11" height="7" rx="2" fill="${I}"/>`).join('')}
+  ${tali('M160 176q14 4 10 30', w, 3)}<circle cx="170" cy="208" r="5" fill="${I}"/>
+  <rect x="70" y="158" width="94" height="52" rx="24" fill="${w}" ${O}/>
+  <ellipse cx="98" cy="182" rx="13" ry="10" fill="#2b2b3a"/><ellipse cx="136" cy="190" rx="11" ry="9" fill="#2b2b3a"/><ellipse cx="146" cy="170" rx="8" ry="6" fill="#2b2b3a"/>
+  <ellipse cx="128" cy="210" rx="9" ry="5" fill="#ffb4c8" ${O2}/>
+  ${tali('M48 142q-6-8 0-14M76 142q6-8 0-14', '#ffd23f', 3)}
+  <ellipse cx="38" cy="150" rx="9" ry="5" transform="rotate(-20 38 150)" fill="${w}" ${O2}/><ellipse cx="86" cy="150" rx="9" ry="5" transform="rotate(20 86 150)" fill="${w}" ${O2}/>
+  <rect x="42" y="138" width="40" height="38" rx="15" fill="${w}" ${O}/><ellipse cx="72" cy="148" rx="6" ry="5" fill="#2b2b3a"/>
+  <ellipse cx="62" cy="172" rx="21" ry="12" fill="#ffb4c8" ${O2}/><circle cx="55" cy="172" r="2.4" fill="${I}"/><circle cx="69" cy="172" r="2.4" fill="${I}"/>
+  <circle cx="53" cy="153" r="3.2" fill="${I}"/><circle cx="71" cy="153" r="3.2" fill="${I}"/></g>`);
+def('domba', 37, -24, '#fff', '#ffb4c8', w => `<rect x="-12" y="-14" width="6" height="14" rx="2" fill="${I}"/><rect x="8" y="-14" width="6" height="14" rx="2" fill="${I}"/>${gumpal('<circle cx="-12" cy="-26" r="12"/><circle cx="2" cy="-32" r="13"/><circle cx="15" cy="-25" r="12"/><circle cx="4" cy="-17" r="12"/><circle cx="-8" cy="-16" r="10"/>', w, 5)}<ellipse cx="-22" cy="-30" rx="9" ry="11" fill="#3b3b4a" ${O2}/><ellipse cx="-30" cy="-34" rx="5" ry="3" transform="rotate(-20 -30 -34)" fill="#3b3b4a" ${O2}/><circle cx="-24" cy="-33" r="2" fill="#fff"/><circle cx="-18" cy="-33" r="2" fill="#fff"/>`);
+def('ikan', 47, -4, '#ff9f43', '#9b5de5', w => ikan(-7, 0, w));
+def('kepiting', 40, -24, '#ee3b3b', '#9b5de5', w => `<g transform="translate(0 -21)">${bayang(0, 16, 26, 5)}
+  <path d="M-16 4l-12 8M-14 8l-9 11M16 4l12 8M14 8l9 11" stroke="${I}" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M-15-3L-26-12M15-3L26-12" stroke="${I}" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="-28" cy="-15" r="8" fill="${w}" ${O2}/><circle cx="28" cy="-15" r="8" fill="${w}" ${O2}/>
+  <path d="M-28-15l-6-6M28-15l6-6" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M-7-10v-10M7-10v-10" stroke="${I}" stroke-width="3"/>
+  <ellipse rx="20" ry="13" fill="${w}" ${O}/>
+  <circle cx="-7" cy="-21" r="4.6" fill="#fff" ${O2}/><circle cx="7" cy="-21" r="4.6" fill="#fff" ${O2}/><circle cx="-6.5" cy="-21" r="2" fill="${I}"/><circle cx="7.5" cy="-21" r="2" fill="${I}"/>
+  <path d="M-6 0q6 5 12 0" fill="none" ${O2}/></g>`);
+def('bintangLaut', 25, 0, '#ff8a3d', '#4d96ff', w => `<polygon points="${bintang(0, 0, 21, 9, -8)}" fill="${w}" ${O}/><g fill="#fff" opacity=".7"><circle r="3"/><circle cx="-2" cy="-12" r="1.8"/><circle cx="11" cy="-3" r="1.8"/><circle cx="-10" cy="-2" r="1.8"/></g>`);
+def('kura', 42, -19, '#1fa95b', '#c98a4b', w => `<ellipse cx="-16" cy="-3" rx="7" ry="4.5" fill="#8fd35a" ${O2}/><ellipse cx="14" cy="-3" rx="7" ry="4.5" fill="#8fd35a" ${O2}/><circle cx="30" cy="-14" r="8.5" fill="#8fd35a" ${O}/><circle cx="33" cy="-16" r="1.8" fill="${I}"/><path d="M30-10q3 2 6 0" fill="none" stroke="${I}" stroke-width="1.4"/><path d="M-30-8l-6 2l6 2Z" fill="#8fd35a" ${O2}/><rect x="-28" y="-11" width="54" height="7" rx="3.5" fill="#8fd35a" ${O2}/><path d="M-24-10Q-22-38 0-38Q22-38 24-10Z" fill="${w}" ${O}/><path d="M-8-36L-4-24H8L12-34M-4-24L-14-12M8-24L16-12" fill="none" stroke="${I}" stroke-width="1.8" opacity=".45"/>`);
+def('siput', 32, -16, '#ff9f43', '#b388ff', w => `<path d="M-24 0Q-26-8 -16-9H18Q26-8 26 0Z" fill="#ffd99a" ${O2}/><path d="M-18-9L-22-24M-13-9L-13-25" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/><circle cx="-22" cy="-25" r="2.6" fill="${I}"/><circle cx="-13" cy="-26" r="2.6" fill="${I}"/><circle cx="4" cy="-18" r="14" fill="${w}" ${O}/><path d="M4-18m-2 0a2.5 2.5 0 1 1 5 0a6 6 0 1 1 -11 0a9 9 0 1 1 18 0" fill="none" stroke="${I}" stroke-width="2" opacity=".55"/><circle cx="-18" cy="-4" r="1.6" fill="${I}"/>`);
+def('kupu', 30, 0, '#ff9f43', '#4d96ff', w => `<g transform="rotate(-12)">${gumpal('<ellipse cx="-11" cy="-7" rx="12" ry="13"/><ellipse cx="11" cy="-7" rx="12" ry="13"/><ellipse cx="-8" cy="9" rx="8" ry="8"/><ellipse cx="8" cy="9" rx="8" ry="8"/>', w, 5)}<circle cx="-12" cy="-9" r="4.5" fill="#ffd23f"/><circle cx="12" cy="-9" r="4.5" fill="#ffd23f"/><circle cx="-8" cy="10" r="2.6" fill="#fff"/><circle cx="8" cy="10" r="2.6" fill="#fff"/><ellipse rx="3.2" ry="13" fill="${I}"/><path d="M-1-12q-3-8 -8-10M1-12q3-8 8-10" fill="none" ${O2}/><circle cx="-9" cy="-22" r="2" fill="${I}"/><circle cx="9" cy="-22" r="2" fill="${I}"/></g>`);
+def('burung', 30, -4, '#4d96ff', '#ee3b3b', w => { const g = w === '#4d96ff' ? '#2f6bff' : '#b82e2e';
+  return `<path d="M-13 0l-9-5l2 9Z" fill="${g}" ${O2}/><ellipse rx="14" ry="10" fill="${w}" ${O}/><circle cx="12" cy="-6" r="7.5" fill="${w}" ${O}/><path d="M19-7l8 2l-8 3Z" fill="#ffb703" ${O2}/><circle cx="13.5" cy="-8" r="2" fill="${I}"/><path d="M-5-1Q3-19 14-11Q8 1 -5-1Z" fill="${g}" ${O2}/><ellipse cx="2" cy="4" rx="6" ry="3.5" fill="#fff" opacity=".6"/>`; });
+def('katak', 30, -15, '#5cc85a', '#ffd23f', w => `<path d="M-20 0Q-22-24 0-24Q22-24 20 0Z" fill="${w}" ${O}/><ellipse cy="-6" rx="11" ry="6" fill="#fff" opacity=".45"/><circle cx="-10" cy="-24" r="7" fill="${w}" ${O2}/><circle cx="10" cy="-24" r="7" fill="${w}" ${O2}/><circle cx="-10" cy="-25" r="4" fill="#fff"/><circle cx="10" cy="-25" r="4" fill="#fff"/><circle cx="-9.5" cy="-25" r="2.2" fill="${I}"/><circle cx="10.5" cy="-25" r="2.2" fill="${I}"/><path d="M-9-13q9 6 18 0" fill="none" ${O2}/><ellipse cx="-17" cy="-1" rx="7" ry="3.5" fill="${w}" ${O2}/><ellipse cx="17" cy="-1" rx="7" ry="3.5" fill="${w}" ${O2}/>`);
+def('gurita', 44, -30, '#ff8fc7', '#b388ff', w => `${['M-16-28q-4 14 -12 26', 'M-6-28q-4 16 -6 28', 'M6-28q4 16 6 28', 'M16-28q4 14 12 26'].map(d => tali(d, w, 6)).join('')}<ellipse cy="-42" rx="22" ry="22" fill="${w}" ${O}/><circle cx="-8" cy="-42" r="5" fill="#fff" ${O2}/><circle cx="8" cy="-42" r="5" fill="#fff" ${O2}/><circle cx="-7" cy="-42" r="2.4" fill="${I}"/><circle cx="9" cy="-42" r="2.4" fill="${I}"/><path d="M-5-33q5 4 10 0" fill="none" ${O2}/><circle cx="-6" cy="-56" r="4" fill="#fff" opacity=".5"/>`);
+def('ubur', 36, 5, '#c9a7ff', '#ffd23f', w => `<path d="M-14 2q-4 10 2 18t-2 14M-4 2q4 10 -2 18t2 14M6 2q-4 10 2 18t-2 14M15 2q4 10 -2 16" fill="none" stroke="${w}" stroke-width="3.4" stroke-linecap="round"/><path d="M-22 0Q-22-24 0-24Q22-24 22 0Q16 4 11 0Q6 4 0 0Q-6 4 -11 0Q-16 4 -22 0Z" fill="${w}" ${O}/><circle cx="-7" cy="-10" r="2.4" fill="${I}"/><circle cx="7" cy="-10" r="2.4" fill="${I}"/><path d="M-4-5q4 3 8 0" fill="none" ${O2}/><ellipse cx="-9" cy="-17" rx="4" ry="2.5" fill="#fff" opacity=".6"/>`);
+def('lebah', 24, -5, '#ffd23f', '#ff8fc7', w => `<ellipse cx="-4" cy="-12" rx="7" ry="9" transform="rotate(-20 -4 -12)" fill="#fff" opacity=".85" ${O2}/><ellipse cx="6" cy="-12" rx="7" ry="9" transform="rotate(20 6 -12)" fill="#fff" opacity=".85" ${O2}/><ellipse rx="14" ry="10" fill="${w}" ${O}/><path d="M-3-9.5v19M5-8.5v17" stroke="${I}" stroke-width="4"/><path d="M14 0h6" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/><circle cx="-8" cy="-2" r="2" fill="${I}"/>`);
+def('pinguin', 30, -25, '#ee3b3b', '#4d96ff', w => `<ellipse cx="-7" cy="-1" rx="7" ry="3.5" fill="#ff9f43" ${O2}/><ellipse cx="7" cy="-1" rx="7" ry="3.5" fill="#ff9f43" ${O2}/><ellipse cy="-26" rx="18" ry="25" fill="#2b2f45" ${O}/><ellipse cy="-22" rx="12" ry="18" fill="#fff"/><circle cx="-6" cy="-43" r="3.2" fill="#fff"/><circle cx="6" cy="-43" r="3.2" fill="#fff"/><circle cx="-6" cy="-43" r="1.6" fill="${I}"/><circle cx="6" cy="-43" r="1.6" fill="${I}"/><path d="M-4-38h8l-4 5Z" fill="#ff9f43" ${O2}/><path d="M-17-31q17 6 34 0v6q-17 6 -34 0Z" fill="${w}" ${O2}/><path d="M7-26l4 14h-8Z" fill="${w}" ${O2}/>`, {hit: {x: 0, y: -22, r: 24}});
+def('burungHantu', 32, -25, '#a0632f', '#fff', w => `<path d="M-14-44l2-10l7 6ZM14-44l-2-10l-7 6Z" fill="${w}" ${O2}/><ellipse cy="-24" rx="18" ry="22" fill="${w}" ${O}/><ellipse cy="-16" rx="11" ry="12" fill="#e9c08f"/><path d="M-6-18q2 2 4 0M2-14q2 2 4 0M-4-10q2 2 4 0" fill="none" stroke="#a0632f" stroke-width="1.6"/><circle cx="-7" cy="-32" r="7" fill="#fff" ${O2}/><circle cx="7" cy="-32" r="7" fill="#fff" ${O2}/><circle cx="-6" cy="-32" r="3.2" fill="${I}"/><circle cx="8" cy="-32" r="3.2" fill="${I}"/><path d="M-3-26h6l-3 5Z" fill="#ffb703" ${O2}/><path d="M-6 0l-2 3M-3 0v3M3 0v3M6 0l2 3" stroke="#ff9f43" stroke-width="2.4" stroke-linecap="round"/>`);
+def('akuarium', 30, -27, '#ff9f43', '#4d96ff', w => `<rect x="-16" y="-6" width="32" height="6" rx="2" fill="#8b5a2b" ${O2}/><circle cy="-28" r="24" fill="#bfe8ff" ${O}/><path d="M-21-40Q0-36 21-40" stroke="#fff" stroke-width="2.6" fill="none"/>${tali('M-10-8q-4-8 0-16', '#3fae49', 2.5)}<g transform="translate(2 -26) scale(.35)">${ikan(-7, 0, w)}</g><ellipse cy="-52" rx="12" ry="3" fill="#fff" ${O2}/>`, {hit: {x: 2, y: -27, r: 18}});
+
+/* ---- kendaraan ---- */
+def('mobil', 47, -26, '#ee3b3b', '#1fa95b', w => `<g transform="translate(-259 -259)">${bayang(259, 259, 34, 5)}<path d="M222 250V236Q222 226 232 226H240L250 210H272L284 226H286Q296 226 296 236V250Z" fill="${w}" ${O}/><path d="M246 226L254 214H260V226ZM265 226V214H271L279 226Z" fill="#cfeeff" ${O2}/><path d="M262.5 228V248" stroke="${I}" stroke-width="2"/><rect x="289" y="231" width="5" height="7" rx="1.5" fill="#ffd23f"/><rect x="223" y="231" width="4" height="6" rx="1.5" fill="#ff8a80"/><circle cx="238" cy="250" r="9" fill="${I}"/><circle cx="238" cy="250" r="4" fill="#cfd4dc"/><circle cx="280" cy="250" r="9" fill="${I}"/><circle cx="280" cy="250" r="4" fill="#cfd4dc"/></g>`, {hit: {x: 0, y: -29, r: 44}});
+def('bus', 58, -25, '#ffd23f', '#4d96ff', w => `${bayang(0, 0, 46, 4)}<rect x="-50" y="-52" width="100" height="42" rx="8" fill="${w}" ${O}/>${[0, 1, 2, 3].map(k => `<rect x="${-42 + k * 19}" y="-46" width="14" height="14" rx="2" fill="#cfeeff" ${O2}/>`).join('')}<rect x="34" y="-46" width="11" height="30" rx="2" fill="#cfeeff" ${O2}/><path d="M-50-24H30" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="44" y="-20" width="5" height="6" rx="1.5" fill="#fff3a0"/><circle cx="-28" cy="-10" r="9" fill="${I}"/><circle cx="-28" cy="-10" r="4" fill="#cfd4dc"/><circle cx="28" cy="-10" r="9" fill="${I}"/><circle cx="28" cy="-10" r="4" fill="#cfd4dc"/>`);
+def('truk', 58, -24, '#4d96ff', '#ee3b3b', w => `${bayang(0, 0, 46, 4)}<rect x="-50" y="-50" width="66" height="38" rx="4" fill="#fff" ${O}/><path d="M-48-30H14" stroke="#ff9f43" stroke-width="5"/><path d="M16-40H34Q40-40 44-30L50-24V-12H16Z" fill="${w}" ${O}/><path d="M22-36H33L38-26H22Z" fill="#cfeeff" ${O2}/><rect x="-52" y="-14" width="104" height="6" rx="2" fill="#4b5563" ${O2}/><circle cx="-30" cy="-9" r="9" fill="${I}"/><circle cx="-30" cy="-9" r="4" fill="#cfd4dc"/><circle cx="32" cy="-9" r="9" fill="${I}"/><circle cx="32" cy="-9" r="4" fill="#cfd4dc"/>`, {hit: {x: 33, y: -26, r: 28}});
+def('sepeda', 40, -21, '#ee3b3b', '#4d96ff', w => `${[-19, 19].map(x => `<circle cx="${x}" cy="-14" r="13" fill="none" stroke="${I}" stroke-width="3.5"/><path d="M${x}-27V-1M${x - 13}-14H${x + 13}" stroke="${I}" stroke-width="1.2" opacity=".5"/>`).join('')}${tali('M-19-14L-5-34H13L19-14M-5-34L1-14L-19-14M1-14L13-34', w, 3)}<path d="M-11-38h12" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="M9-40h9" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`);
+def('pesawat', 62, 0, '#ee3b3b', '#1fa95b', w => `<g transform="scale(.62) translate(-152 -113)"><path d="M150 108L140 90H152L170 108Z" fill="#dfe6ee" ${O}/><path d="M84 106L68 72H86L108 106Z" fill="${w}" ${O}/><path d="M74 118Q66 104 84 104H206Q238 104 244 118Q238 130 206 130H86Q70 130 74 118Z" fill="#fff" ${O}/><path d="M86 123H232" stroke="#4d96ff" stroke-width="4"/><path d="M88 114L62 110L66 120Z" fill="#dfe6ee" ${O2}/>${[120, 136, 152, 168, 184].map(x => `<circle cx="${x}" cy="113" r="4.5" fill="#9edcff" stroke="${I}" stroke-width="1.6"/>`).join('')}<path d="M222 108Q236 108 240 116H222Z" fill="#9edcff" ${O2}/><path d="M136 124L118 154H136L168 124Z" fill="#dfe6ee" ${O}/></g>`, {hit: {x: -40, y: -15, r: 22}});
+def('heli', 46, 0, '#ffd23f', '#ee3b3b', w => `<g transform="translate(-96 -210)"><path d="M64 186H120" stroke="${I}" stroke-width="4" stroke-linecap="round"/><path d="M92 186V196" stroke="${I}" stroke-width="3"/><path d="M102 206L128 202V210L102 220Z" fill="${w}" ${O2}/><circle cx="130" cy="206" r="6" fill="none" stroke="${I}" stroke-width="2.4"/><path d="M130 200V212" stroke="${I}" stroke-width="2.4"/><ellipse cx="88" cy="212" rx="22" ry="16" fill="${w}" ${O}/><ellipse cx="78" cy="208" rx="9" ry="7" fill="#cfeeff" ${O2}/><path d="M70 236H110M78 228V236M100 228V236" stroke="${I}" stroke-width="3" stroke-linecap="round"/></g>`);
+def('balonUdara', 56, 0, '#ffd23f', '#4d96ff', w => `<g transform="translate(-310 -106)"><path d="M310 56C350 56 352 104 324 124H296C268 104 270 56 310 56Z" fill="#ee3b3b" ${O}/><path d="M310 56C324 56 326 104 316 124H304C294 104 296 56 310 56Z" fill="${w}" ${O2}/><ellipse cx="292" cy="80" rx="5" ry="10" fill="#fff" opacity=".4"/><path d="M298 124L302 142M322 124L318 142" stroke="${I}" stroke-width="2"/><rect x="300" y="140" width="20" height="16" rx="2" fill="#c98a4b" ${O2}/></g>`, {hit: {x: 0, y: -16, r: 38}});
+def('perahu', 56, 0, '#ee3b3b', '#ffd23f', w => `<g transform="translate(-316 -60)"><path d="M290 102q8-3 16 0t16 0t16 0t16 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7" stroke-linecap="round"/><path d="M276 80H356L344 96H288Z" fill="#c8553d" ${O}/><path d="M282 87H350" stroke="#fff" stroke-width="3"/><rect x="314" y="24" width="5" height="57" fill="#7a4a24" ${O2}/><path d="M319 24l12 4l-12 4Z" fill="#ffd23f" ${O2}/><path d="M314 36V74H291Z" fill="#fff" ${O}/><path d="M319 29V74H351Z" fill="${w}" ${O}/></g>`, {hit: {x: 19, y: -9, r: 30}});
+def('roket', 48, -1, '#ee3b3b', '#4d96ff', w => `<path d="M-8 14Q0 40 8 14Z" fill="#ffb703" ${O2}/><path d="M-4 14Q0 28 4 14Z" fill="#fff3a0"/><path d="M-13 0L-26 18L-13 12ZM13 0L26 18L13 12Z" fill="${w}" ${O}/><path d="M0-42Q17-26 14 14H-14Q-17-26 0-42Z" fill="#fff" ${O}/><path d="M0-42Q8-34 11-24H-11Q-8-34 0-42Z" fill="${w}" ${O2}/><circle cy="-6" r="7" fill="#9edcff" ${O2}/><rect x="-14" y="10" width="28" height="5" rx="2" fill="#9aa3b2" ${O2}/>`);
+def('traktor', 50, -30, '#1fa95b', '#ee3b3b', w => `${bayang(4, 0, 34, 4)}<rect x="-4" y="-38" width="42" height="22" rx="4" fill="${w}" ${O}/><rect x="24" y="-50" width="6" height="14" fill="${I}"/><rect x="-28" y="-62" width="26" height="40" rx="4" fill="${w}" ${O}/><rect x="-23" y="-57" width="16" height="16" rx="2" fill="#cfeeff" ${O2}/><circle cx="-18" cy="-20" r="20" fill="${I}"/><circle cx="-18" cy="-20" r="9" fill="#ffd23f" ${O2}/><circle cx="28" cy="-11" r="11" fill="${I}"/><circle cx="28" cy="-11" r="5" fill="#ffd23f" ${O2}/>`);
+def('lok', 78, -46, '#ee3b3b', null, w => `<path d="M-38-55V-77H-42V-85H-20V-77H-24V-55Z" fill="${I}"/><rect x="-48" y="-57" width="74" height="40" rx="8" fill="${w}" ${O}/><path d="M-22-56V-18M4-56V-18" stroke="#ffd23f" stroke-width="4"/><path d="M-12-56a9 9 0 0 1 18 0Z" fill="#ffd23f" ${O2}/><circle cx="-50" cy="-45" r="5" fill="#fff3a0" ${O2}/><path d="M-44-21L-58-1H-40Z" fill="#ffd23f" ${O2}/><rect x="22" y="-87" width="36" height="70" rx="4" fill="${w}" ${O}/><rect x="18" y="-93" width="44" height="9" rx="3" fill="${I}"/><rect x="30" y="-77" width="20" height="20" rx="2" fill="#cfeeff" ${O2}/><circle cx="40" cy="-63" r="6" fill="#f1c99a"/><path d="M33-68h14v-4h-14Z" fill="#4d96ff"/>${[-26, -2].map(x => `<circle cx="${x}" cy="-9" r="8" fill="${w}" ${O2}/><circle cx="${x}" cy="-9" r="2.5" fill="${I}"/>`).join('')}<circle cx="36" cy="-13" r="13" fill="#ffd23f" ${O}/><path d="M36-26V0M23-13H49" stroke="${I}" stroke-width="2"/><circle cx="36" cy="-13" r="4" fill="${I}"/><path d="M-26-9H36" stroke="#9aa3b2" stroke-width="3"/>`);
+def('gerbongDatar', 52, -20, '#4d96ff', null, w => `<rect x="-50" y="-27" width="6" height="5" fill="${I}"/><rect x="-44" y="-35" width="88" height="20" rx="3" fill="${w}" ${O}/>${[-26, 26].map(x => `<circle cx="${x}" cy="-8" r="8" fill="#4b5563" ${O2}/><circle cx="${x}" cy="-8" r="2.5" fill="${I}"/>`).join('')}`);
+def('krat', 30, -20, '#e0a050', '#ee3b3b', w => `<rect x="-20" y="-40" width="40" height="40" rx="3" fill="${w}" ${O}/><path d="M-20-40L20 0M20-40L-20 0" stroke="#a0632f" stroke-width="4"/><rect x="-20" y="-40" width="40" height="40" rx="3" fill="none" ${O}/>`);
+def('gerbong', 66, -40, '#1fa95b', '#ff9f43', w => `<rect x="-53" y="-27" width="6" height="5" fill="${I}"/><rect x="-47" y="-71" width="94" height="56" rx="6" fill="${w}" ${O}/><rect x="-51" y="-79" width="102" height="11" rx="4" fill="#ffd23f" ${O}/>${[-37, -10, 17].map(x => `<rect x="${x}" y="-59" width="20" height="20" rx="2" fill="#cfeeff" ${O2}/>`).join('')}<g transform="translate(-27 -46)"><path d="M-6-3l1-7l4 4ZM6-3l-1-7l-4 4Z" fill="#ff9f43" ${O2}/><circle r="6.5" fill="#ff9f43" ${O2}/><circle cx="-2.5" cy="-1" r="1.2" fill="${I}"/><circle cx="2.5" cy="-1" r="1.2" fill="${I}"/></g><path d="M-45-27H45" stroke="#fff" stroke-width="3" opacity=".6"/>${[-29, 29].map(x => `<circle cx="${x}" cy="-8" r="8" fill="#4b5563" ${O2}/><circle cx="${x}" cy="-8" r="2.5" fill="${I}"/>`).join('')}`);
+def('lampuLalin', 70, -66, '#ff4d4d', '#34d27b', w => { const g = w === '#34d27b';
+  return `<g transform="translate(-362 -200)"><rect x="358" y="134" width="8" height="66" fill="#4b5563" ${O2}/><rect x="345" y="70" width="34" height="66" rx="9" fill="#374151" ${O}/>${g ? '' : '<circle cx="362" cy="87" r="13" fill="#ff4d4d" opacity=".35"/>'}<circle cx="362" cy="87" r="8" fill="${g ? '#5b2a2a' : '#ff4d4d'}" ${O2}/><circle cx="362" cy="103" r="8" fill="#5c5326" ${O2}/>${g ? '<circle cx="362" cy="119" r="13" fill="#34d27b" opacity=".35"/>' : ''}<circle cx="362" cy="119" r="8" fill="${g ? '#34d27b' : '#234a33'}" ${O2}/></g>`; },
+  {hit: {x: 0, y: -97, r: 34}});
+def('kapalSelam', 56, -10, '#ffd23f', '#ee3b3b', w => `<path d="M40-6l10-8v28l-10-8Z" fill="#9aa3b2" ${O2}/><rect x="-12" y="-30" width="24" height="16" rx="4" fill="${w}" ${O}/><path d="M4-30V-42H14" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/><ellipse rx="42" ry="18" fill="${w}" ${O}/>${[-22, -6, 10].map(x => `<circle cx="${x}" cy="0" r="6" fill="#9edcff" ${O2}/>`).join('')}`);
+
+/* ---- bangunan ---- */
+def('rumah', 84, -62, '#ffd8a8', null, w => `<rect x="-52" y="-80" width="104" height="80" fill="${w}" ${O}/><path d="M-64-76L0-124L64-76Z" fill="#e05a47" ${O}/><path d="M-36-96H36M-18-110H18" stroke="#b8402f" stroke-width="2.2"/>`);
+def('pintu', 26, -20, '#8b5a2b', '#4d96ff', w => `<path d="M-13 0V-26a13 13 0 0 1 26 0V0Z" fill="${w}" ${O}/><circle cx="7" cy="-14" r="2.4" fill="#ffd23f" ${O2}/>`);
+def('jendela', 18, 0, '#9edcff', '#ffd23f', w => `<rect x="-12" y="-12" width="24" height="24" rx="2" fill="${w}" ${O2}/><path d="M0-12V12M-12 0H12" stroke="${I}" stroke-width="2"/>`);
+def('cerobong', 22, -17, '#c44536', null, w => `<rect x="-8" y="-30" width="16" height="30" fill="${w}" ${O}/><rect x="-11" y="-35" width="22" height="7" fill="#a83a2c" ${O2}/>`);
+def('bendera', 30, -22, '#ee3b3b', '#ffd23f', w => `<path d="M0 0V-42" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/><path d="M0-42L22-36L0-30Z" fill="${w}" ${O2}/>`, {hit: {x: 10, y: -36, r: 18}});
+def('jam', 22, 0, '#fff', '#ffd23f', w => `<circle r="16" fill="${w}" ${O}/><path d="M0-12v3M12 0h-3M0 12v-3M-12 0h3" stroke="${I}" stroke-width="2"/><path d="M0 0V-9M0 0H7" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/><circle r="2" fill="${I}"/>`);
+def('antena', 22, -18, '#ee3b3b', null, w => `<path d="M0 0V-28" stroke="${I}" stroke-width="3" stroke-linecap="round"/><circle cy="-31" r="4.5" fill="${w}" ${O2}/>`);
+def('menara', 70, -65, '#e6e9f2', null, w => `<rect x="-22" y="-130" width="44" height="130" fill="${w}" ${O}/><path d="M-12-110h12M4-86h14M-16-60h12M2-36h14M-10-16h12" stroke="#b8bfd0" stroke-width="2.4" stroke-linecap="round"/>`);
+def('kerucut', 37, -20, '#b388ff', '#ffd23f', w => `<path d="M-27 0L0-46L27 0Z" fill="${w}" ${O}/><path d="M-14-6L-4-36" stroke="#fff" stroke-width="3" opacity=".4" stroke-linecap="round"/>`);
+def('tembok', 90, -50, '#d9dde8', null, w => `<rect x="-80" y="-92" width="160" height="92" fill="${w}" ${O}/>${[-76, -54, -32, -10, 12, 34, 56].map(x => `<rect x="${x}" y="-102" width="14" height="11" fill="${w}" ${O2}/>`).join('')}<path d="M-60-70h14M30-74h16M-40-40h14M50-30h14M-70-20h12M10-56h12" stroke="#b8bfd0" stroke-width="2.4" stroke-linecap="round"/>`);
+def('gerbang', 36, -26, '#8b5a2b', '#4d96ff', w => `<path d="M-22 0V-30a22 22 0 0 1 44 0V0Z" fill="${w}" ${O}/><path d="M-11 0V-48M0 0V-51M11 0V-48M-21-14H21M-21-30H21" stroke="${I}" stroke-width="2" opacity=".45"/>`);
+def('gedung', 96, -92, '#8fd0f0', null, w => { let s = ''; for (let y = -160; y < 0; y += 20) s += `M-30 ${y}H30`;
+  return `<rect x="-30" y="-180" width="60" height="180" fill="${w}" ${O}/><path d="${s}M-10-180V0M10-180V0" stroke="#fff" stroke-width="2" opacity=".55"/><rect x="-24" y="-188" width="48" height="10" rx="2" fill="#5b7fa6" ${O2}/>`; });
+def('apartemen', 80, -72, '#ffd59e', null, w => { let j = ''; for (const y of [-128, -102, -76, -50]) for (const x of [-26, -7, 12]) j += `<rect x="${x}" y="${y}" width="14" height="16" rx="2" fill="#9edcff" ${O2}/>`;
+  return `<rect x="-40" y="-142" width="80" height="142" fill="${w}" ${O}/><rect x="-44" y="-146" width="88" height="6" rx="2" fill="#e0a050" ${O2}/>${j}<rect x="-10" y="-26" width="20" height="26" fill="#4d96ff" ${O2}/>`; });
+def('toko', 60, -36, '#ffb4c8', null, w => `<rect x="-44" y="-74" width="88" height="6" rx="2" fill="#e0a050" ${O2}/><rect x="-40" y="-70" width="80" height="70" fill="${w}" ${O}/><rect x="-32" y="-46" width="34" height="34" rx="2" fill="#cfeeff" ${O2}/><g transform="translate(-15 -14) scale(.3)">${OB.kue.f('#fff')}</g><rect x="10" y="-40" width="20" height="40" fill="#8b5a2b" ${O2}/><circle cx="25" cy="-20" r="2" fill="#ffd23f"/>`);
+def('kanopi', 46, -8, '#ee3b3b', '#1fa95b', w => [0, 1, 2, 3].map(k => `<path d="M${-40 + k * 20}-16h20v10q-10 9 -20 0Z" fill="${k % 2 ? '#fff' : w}" ${O2}/>`).join(''));
+def('mercusuar', 80, -73, '#ee3b3b', null, w => `<path d="M-18 0L-12-110H12L18 0Z" fill="#fff" ${O}/><path d="M-16.4-30L-15.3-50H15.3L16.4-30ZM-14.2-70L-13.1-90H13.1L14.2-70Z" fill="${w}"/><path d="M-18 0L-12-110H12L18 0Z" fill="none" ${O}/><rect x="-18" y="-113" width="36" height="5" rx="2" fill="#4b5563" ${O2}/><rect x="-12" y="-128" width="24" height="16" rx="2" fill="#ffd23f" ${O2}/><path d="M-18-128L0-146L18-128Z" fill="${w}" ${O}/><path d="M-6 0V-14a6 6 0 0 1 12 0V0Z" fill="#8b5a2b" ${O2}/>`);
+def('cahaya', 38, 0, '#ffb703', null, w => `<path d="M-20 0H-34M-18-10L-30-18M-18 10L-30 18M20 0H34M18-10L30-18M18 10L30 18" stroke="${w}" stroke-width="5" stroke-linecap="round"/>`);
+def('kincir', 92, -50, '#f3dcb8', null, w => `<path d="M-22 0L-13-82H13L22 0Z" fill="${w}" ${O}/><path d="M-26-80L0-96L26-80Z" fill="#c44536" ${O}/><path d="M-8 0V-18a8 8 0 0 1 16 0V0Z" fill="#8b5a2b" ${O2}/><rect x="-6" y="-56" width="12" height="12" fill="#9edcff" ${O2}/>`);
+def('baling', 50, 0, '#fff', '#ffd23f', w => `${[45, 135, 225, 315].map(a => `<g transform="rotate(${a})"><rect x="-6" y="-46" width="12" height="40" rx="2" fill="${w}" ${O2}/><path d="M0-46V-6M-6-26H6" stroke="${I}" stroke-width="1.4"/></g>`).join('')}<circle r="6" fill="#8b5a2b" ${O2}/>`);
+def('tenda', 48, -28, '#ff9f43', '#1fa95b', w => `<path d="M-36 0L0-52L36 0Z" fill="${w}" ${O}/><path d="M0-52L-11 0H11Z" fill="${I}" opacity=".35"/><path d="M0-52l-4-8M0-52l4-8" ${O2}/><path d="M-36 0H36" ${O}/>`);
+def('igloo', 46, -21, '#f4fbff', null, w => `<path d="M-42 0A42 42 0 0 1 42 0Z" fill="${w}" ${O}/><path d="M-38-16H38M-26-32H26M-20 0V-16M28 0V-16M-12-16V-32M14-16V-32" stroke="#b9cde0" stroke-width="2"/><path d="M-12 0V-12a12 12 0 0 1 24 0V0Z" fill="#7d93ad" ${O2}/>`);
+def('apiUnggun', 32, -21, '#ff9f43', null, w => `<path d="M-20-2L20-10M-20-10L20-2" stroke="${I}" stroke-width="9" stroke-linecap="round"/><path d="M-20-2L20-10M-20-10L20-2" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><path d="M0-44Q16-26 10-12Q4-6 0-8Q-4-6 -10-12Q-16-26 0-44Z" fill="${w}" ${O2}/><path d="M0-30Q8-20 4-12H-4Q-8-20 0-30Z" fill="#ffd23f"/>`);
+def('lumbung', 82, -64, '#d64545', null, w => `<rect x="-46" y="-82" width="92" height="82" fill="${w}" ${O}/><path d="M-30-80V0M-14-80V-48M14-80V-48M30-80V0" stroke="#b83232" stroke-width="2"/><path d="M-54-78L-38-112L0-130L38-112L54-78Z" fill="#8b2f2f" ${O}/><rect x="-20" y="-48" width="40" height="48" fill="#b83232" stroke="#fff" stroke-width="4"/><path d="M-18-46L18-2M18-46L-18-2" stroke="#fff" stroke-width="4"/>`);
+
+/* ---- mainan & isi rumah ---- */
+def('bola', 27, -21, '#ee3b3b', '#1fa95b', w => `${bayang(0, 0, 18, 3.5)}<circle cy="-22" r="22" fill="#fff" ${O}/><path d="M-20.5-30A22 22 0 0 1 20.5-30Z" fill="${w}"/><path d="M-20.5-14A22 22 0 0 0 20.5-14Z" fill="#4d96ff"/><circle cy="-22" r="22" fill="none" ${O}/><ellipse cx="-9" cy="-35" rx="5" ry="3" fill="#fff" opacity=".7"/>`);
+def('balok', 23, -15, '#4d96ff', '#ee3b3b', w => `<rect x="-15" y="-30" width="30" height="30" rx="4" fill="${w}" ${O}/><polygon points="${bintang(0, -15, 9, 4)}" fill="#ffd23f"/>`);
+def('beruang', 78, -67, '#ee3b3b', '#4d96ff', w => `<g transform="translate(-200 -252)">${bayang(200, 252, 46, 6)}
+  <ellipse cx="200" cy="208" rx="34" ry="36" fill="#b07a47" ${O}/><ellipse cx="200" cy="216" rx="20" ry="22" fill="#f1c99a"/>
+  <ellipse cx="164" cy="200" rx="11" ry="20" transform="rotate(25 164 200)" fill="#b07a47" ${O}/><ellipse cx="236" cy="200" rx="11" ry="20" transform="rotate(-25 236 200)" fill="#b07a47" ${O}/>
+  <circle cx="177" cy="238" r="14" fill="#b07a47" ${O}/><circle cx="177" cy="240" r="7" fill="#f1c99a"/><circle cx="223" cy="238" r="14" fill="#b07a47" ${O}/><circle cx="223" cy="240" r="7" fill="#f1c99a"/>
+  <circle cx="176" cy="124" r="12" fill="#b07a47" ${O}/><circle cx="176" cy="124" r="6" fill="#f1c99a"/><circle cx="224" cy="124" r="12" fill="#b07a47" ${O}/><circle cx="224" cy="124" r="6" fill="#f1c99a"/>
+  <circle cx="200" cy="148" r="30" fill="#b07a47" ${O}/><ellipse cx="200" cy="160" rx="13" ry="10" fill="#f1c99a" ${O2}/><ellipse cx="200" cy="155" rx="5" ry="3.6" fill="${I}"/>
+  <path d="M200 158v4M194 163q6 5 12 0" fill="none" ${O2}/>
+  <circle cx="189" cy="143" r="3.6" fill="${I}"/><circle cx="211" cy="143" r="3.6" fill="${I}"/><circle cx="188" cy="141.6" r="1.2" fill="#fff"/><circle cx="210" cy="141.6" r="1.2" fill="#fff"/>
+  <circle cx="181" cy="156" r="4.5" fill="#ff8fa3" opacity=".6"/><circle cx="219" cy="156" r="4.5" fill="#ff8fa3" opacity=".6"/>
+  <path d="M200 180L182 170V190ZM200 180L218 170V190Z" fill="${w}" ${O}/><circle cx="200" cy="180" r="5" fill="${w}" ${O2}/></g>`, {hit: {x: 0, y: -72, r: 26}});
+def('layangan', 70, 23, '#ee3b3b', '#1fa95b', w => `<path d="M0 21q-8 14 -2 24q6 12 -4 22" fill="none" stroke="${I}" stroke-width="2"/><path d="M-3 33l-6-3v6ZM1 47l6-3v6ZM-3 60l-6-3v6Z" fill="#ffd23f" ${O2}/><path d="M0-21L16 0L0 21L-16 0Z" fill="${w}" ${O}/><path d="M0-21V21M-16 0H16" stroke="${I}" stroke-width="1.6"/><path d="M0-21L-16 0H0Z" fill="#fff" opacity=".35"/>`, {hit: {x: 0, y: 0, r: 26}});
+def('robot', 42, -38, '#9aa3b2', '#ffd23f', w => `<rect x="-12" y="-12" width="9" height="12" rx="2" fill="#6b7280" ${O2}/><rect x="3" y="-12" width="9" height="12" rx="2" fill="#6b7280" ${O2}/>${tali('M-17-34l-9 14M17-34l9 14', '#6b7280', 4)}<rect x="-17" y="-42" width="34" height="32" rx="5" fill="${w}" ${O}/><rect x="-9" y="-34" width="18" height="12" rx="2" fill="#ffd23f" ${O2}/><circle cx="-4" cy="-28" r="2" fill="#ee3b3b"/><circle cx="4" cy="-28" r="2" fill="#1fa95b"/><rect x="-13" y="-64" width="26" height="22" rx="5" fill="${w}" ${O}/><circle cx="-6" cy="-54" r="4" fill="#9edcff" ${O2}/><circle cx="6" cy="-54" r="4" fill="#9edcff" ${O2}/><path d="M-5-47h10" ${O2}/><path d="M0-64v-8" ${O2}/><circle cy="-74" r="3.5" fill="#ee3b3b" ${O2}/>`);
+def('drum', 32, -22, '#ee3b3b', '#4d96ff', w => `<rect x="-20" y="-26" width="40" height="26" rx="3" fill="${w}" ${O}/><path d="M-20-24L-10-2L0-24L10-2L20-24" fill="none" stroke="#fff" stroke-width="2.4"/><ellipse cy="-26" rx="20" ry="6" fill="#fff" ${O}/>${tali('M-18-46L-2-30M18-46L2-30', '#e0a050', 2.5)}`);
+def('ember', 28, -20, '#4d96ff', '#ee3b3b', w => `<path d="M-15-28q15-24 30 0" fill="none" ${O}/><path d="M-17-28H17L13 0H-13Z" fill="${w}" ${O}/><path d="M-15-20H15" stroke="#fff" stroke-width="3" opacity=".6"/>`);
+def('buku', 30, -14, '#ee3b3b', '#1fa95b', w => `<rect x="-22" y="-10" width="44" height="10" rx="2" fill="#4d96ff" ${O2}/><rect x="-19" y="-19" width="40" height="9" rx="2" fill="#ffd23f" ${O2}/><rect x="-21" y="-28" width="42" height="9" rx="2" fill="${w}" ${O2}/><path d="M-16-6H16M-14-15H16M-16-24H16" stroke="#fff" stroke-width="1.6" opacity=".7"/>`, {hit: {x: 0, y: -23.5, r: 24}});
+def('lampuMeja', 40, -31, '#ffd23f', '#4d96ff', w => `<ellipse cy="-4" rx="14" ry="4.5" fill="#8b5a2b" ${O2}/><rect x="-3" y="-30" width="6" height="26" fill="#8b5a2b" ${O2}/><path d="M-24-28H24L14-62H-14Z" fill="${w}" ${O}/><path d="M-19-42H19" stroke="#fff" stroke-width="3" opacity=".55"/>`, {hit: {x: 0, y: -45, r: 32}});
+def('manusiaSalju', 50, -46, '#ee3b3b', '#4d96ff', w => `${tali('M-22-30l-16-12M22-30l16-12', '#8b5a2b', 2.5)}<circle cy="-24" r="24" fill="#fff" ${O}/><circle cy="-62" r="17" fill="#fff" ${O}/><rect x="-13" y="-90" width="26" height="12" rx="2" fill="${I}"/><rect x="-18" y="-80" width="36" height="5" rx="2" fill="${I}"/><circle cx="-6" cy="-66" r="2.4" fill="${I}"/><circle cx="6" cy="-66" r="2.4" fill="${I}"/><path d="M0-61l14 3l-14 3Z" fill="#ff8a3d" ${O2}/><g fill="${I}"><circle cy="-32" r="2.6"/><circle cy="-22" r="2.6"/><circle cy="-12" r="2.6"/></g><path d="M-16-48q16 6 32 0v7q-16 6 -32 0Z" fill="${w}" ${O2}/><path d="M8-44l4 18h-8Z" fill="${w}" ${O2}/>`, {hit: {x: 0, y: -38, r: 24}});
+def('kotakMainan', 60, -28, '#4d96ff', '#ee3b3b', w => `<path d="M-50-50L-58-62H58L50-50Z" fill="${w}" ${O2}/><rect x="-50" y="-50" width="100" height="50" rx="5" fill="${w}" ${O}/><polygon points="${bintang(-24, -25, 12, 5)}" fill="#ffd23f"/><circle cx="4" cy="-25" r="9" fill="#ff8fc7"/><rect x="22" y="-34" width="18" height="18" rx="3" fill="#5cc85a"/>`);
+def('rak', 64, 10, '#c98a4b', null, w => `<path d="M-46 8l8 12M46 8l-8 12" ${O}/><rect x="-60" y="0" width="120" height="8" rx="3" fill="${w}" ${O}/>`);
+def('meja', 70, -24, '#c98a4b', null, w => `<rect x="-56" y="-40" width="8" height="40" fill="#a0632f" ${O2}/><rect x="48" y="-40" width="8" height="40" fill="#a0632f" ${O2}/><rect x="-64" y="-48" width="128" height="10" rx="3" fill="${w}" ${O}/>`);
+def('nakas', 44, -30, '#c98a4b', null, w => `<g transform="translate(-60 -229)"><rect x="26" y="168" width="68" height="14" rx="4" fill="${w}" ${O}/><rect x="32" y="182" width="56" height="38" fill="#b5763d" ${O}/><rect x="40" y="189" width="40" height="13" rx="3" fill="${w}" ${O2}/><circle cx="60" cy="195.5" r="2.6" fill="#ffd23f" ${O2}/><rect x="34" y="220" width="7" height="9" fill="#8b5a2b" ${O2}/><rect x="79" y="220" width="7" height="9" fill="#8b5a2b" ${O2}/></g>`);
+def('jendelaKamar', 80, 0, '#a8e0ff', null, w => `<g transform="translate(-312 -90)"><rect x="262" y="44" width="100" height="94" rx="6" fill="#fff" ${O}/><rect x="270" y="52" width="84" height="78" fill="${w}"/>${w === '#a8e0ff' ? awan(296, 80, .55) + awan(334, 110, .4) : '<g fill="#fff3a0"><circle cx="290" cy="70" r="1.6"/><circle cx="340" cy="64" r="1.6"/><circle cx="300" cy="116" r="1.4"/><circle cx="345" cy="112" r="1.4"/></g>'}<rect x="309" y="52" width="6" height="78" fill="#fff" ${O2}/><rect x="270" y="88" width="84" height="6" fill="#fff" ${O2}/><path d="M252 38H284Q276 92 290 148Q271 140 252 148Z" fill="#ff8fab" ${O}/><path d="M262 44q-2 50 4 98M274 44q-4 50 6 96" stroke="#e06a8a" stroke-width="2" fill="none"/><path d="M372 38H340Q348 92 334 148Q353 140 372 148Z" fill="#ff8fab" ${O}/><path d="M362 44q2 50 -4 98M350 44q4 50 -6 96" stroke="#e06a8a" stroke-width="2" fill="none"/><rect x="244" y="32" width="136" height="7" rx="3.5" fill="#8b5a2b" ${O2}/><circle cx="244" cy="35.5" r="5" fill="#ffd23f" ${O2}/><circle cx="380" cy="35.5" r="5" fill="#ffd23f" ${O2}/></g>`);
+
+/* ================= LATAR ================= */
+const tuft = (pts) => pts.map(([x, y]) => rumput(x, y)).join('');
+const langit = (h = 520) => `<rect x="-300" y="-300" width="1000" height="${h}" fill="url(#g-langit)"/>`;
+const bukit = (warna = 'url(#g-bukit)') => `<path d="M-300 188Q-120 140 40 168T300 150T700 168V400H-300Z" fill="${warna}"/>`;
+const tanah = (warna = 'url(#g-rumput)', extra = '') => `<path d="M-300 214Q100 196 200 210T700 208V700H-300Z" fill="${warna}" ${extra}/>`;
+const BG = {
+  taman: () => langit() + bukit() + tanah() + tuft([[30, 262], [170, 274], [240, 294], [330, 296], [380, 262], [70, 292]]),
+  pertanian: () => langit() + bukit() + pagar(162) + tanah() + tuft([[30, 266], [200, 296], [380, 270]]),
+  hutan: () => { let a = '', b = ''; for (let k = 0, x = -300; x <= 700; x += 34, k++) { a += `<circle cx="${x}" cy="${172 + (k % 3) * 6}" r="${26 + (k % 2) * 5}"/>`; b += `<circle cx="${x + 17}" cy="${198 + (k % 2) * 4}" r="${20 + (k % 3) * 3}"/>`; }
+    return langit() + bukit() + gumpal(a, '#2f8a46', 5) + gumpal(b, '#3ea34a', 5) + tanah() + tuft([[40, 266], [150, 290], [260, 296], [370, 268]]); },
+  pantai: () => `<rect x="-300" y="-300" width="1000" height="390" fill="url(#g-langit-laut)"/><rect x="-300" y="88" width="1000" height="160" fill="url(#g-laut)"/><path d="M-300 88H700" stroke="#2a8fd0" stroke-width="2"/>${ombak(30, 104)}${ombak(200, 112)}${ombak(100, 205)}${ombak(260, 120)}${ombak(360, 160)}${ombak(20, 150)}${ombak(300, 210)}<path d="M-300 232H20Q120 214 220 232T420 228H700V700H-300Z" fill="url(#g-pasir)"/><path d="M-300 232H20Q120 214 220 232T420 228H700" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><g fill="#e0ad5c"><circle cx="150" cy="282" r="2"/><circle cx="240" cy="296" r="2"/><circle cx="40" cy="296" r="2"/><circle cx="360" cy="250" r="2"/></g>`,
+  bawahLaut: () => `<rect x="-300" y="-300" width="1000" height="1000" fill="url(#g-dalam)"/><g fill="#fff" opacity=".09"><path d="M40-300H90L50 300H10Z"/><path d="M180-300H220L230 300H200Z"/><path d="M300-300H360L380 300H340Z"/></g><path d="M-300 266Q100 250 200 264T700 262V700H-300Z" fill="url(#g-pasir)"/>${gelembung(60, 60, 5)}${gelembung(250, 30, 4)}${gelembung(380, 200, 5)}${gelembung(20, 190, 3)}`,
+  kamar: () => kamarBg('url(#g-dinding)', '#f7c98b', '.55'),
+  kamarMalam: () => kamarBg('url(#g-kamar-malam)', '#fff3a0', '.3'),
+  dapur: () => { let u = '', k = ''; for (let x = -300; x <= 700; x += 30) u += `M${x} -300V168`; for (let y = 0; y < 168; y += 30) u += `M-300 ${y}H700`;
+    for (let x = -100; x <= 500; x += 28) k += `<rect x="${x}" y="168" width="14" height="200"/>`; for (let y = 176; y < 360; y += 28) k += `<rect x="-100" y="${y}" width="600" height="14"/>`;
+    return `<rect x="-300" y="-300" width="1000" height="470" fill="url(#g-dinding)"/><path d="${u}" stroke="#f1cf9c" stroke-width="2"/><rect x="-300" y="168" width="1000" height="532" fill="#fff3f1"/><g fill="#ff8a80" opacity=".3">${k}</g><path d="M-300 168H700" stroke="${I}" stroke-width="3"/>`; },
+  kota: () => { let s = ''; for (let x = -300, k = 0; x < 700; x += 44, k++) { const h = [60, 96, 74, 120, 84, 52][k % 6]; s += `<rect x="${x}" y="${232 - h}" width="44" height="${h}" fill="#d3e2f5"/>`; }
+    return langit(540) + s + `<rect x="-300" y="232" width="1000" height="18" fill="#d6dae1" ${O2}/><rect x="-300" y="250" width="1000" height="450" fill="url(#g-jalan)"/><path d="M-300 298H700" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>`; },
+  langit: () => { let s = ''; const tg = [46, 70, 56, 34, 78, 50, 62, 40], wk = ['#b8c4e8', '#cdb8e8', '#a8d8e8', '#c4e0b8'];
+    for (let x = -300, k = 0; x < 700; x += 40, k++) { const h = tg[k % 8]; s += `<rect x="${x}" y="${286 - h}" width="40" height="${h + 420}" fill="${wk[k % 4]}" stroke="#8a96b8" stroke-width="2"/><path d="M${x + 10} ${292 - h}v6M${x + 20} ${292 - h}v6M${x + 30} ${292 - h}v6" stroke="#fff" stroke-width="4" opacity=".7"/>`; }
+    return `<rect x="-300" y="-300" width="1000" height="1000" fill="url(#g-langit-penuh)"/>${s}`; },
+  malam: () => `<rect x="-300" y="-300" width="1000" height="520" fill="url(#g-malam)"/><g fill="#fff" opacity=".8">${[[20, 92], [100, 22], [172, 112], [228, 150], [290, 18], [362, 172], [392, 82], [58, 162], [130, 28], [318, 124]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="${k % 3 ? 1.4 : 2}"/>`).join('')}</g>${bukit('#2e5e63')}${tanah('#3b7d4f')}`,
+  angkasa: () => `<rect x="-300" y="-300" width="1000" height="1000" fill="url(#g-malam)"/><g fill="#fff" opacity=".8">${[[20, 92], [100, 22], [172, 112], [228, 150], [290, 18], [362, 172], [392, 82], [58, 162], [130, 28], [318, 124], [210, 200], [30, 230]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="${k % 3 ? 1.4 : 2}"/>`).join('')}</g><circle cx="236" cy="58" r="13" fill="#ff9f43" ${O2}/><ellipse cx="236" cy="58" rx="24" ry="6" fill="none" stroke="#ffd23f" stroke-width="3" transform="rotate(-15 236 58)"/><path d="M-300 268Q200 238 700 268V700H-300Z" fill="#b8bfd0" ${O}/><g fill="#9aa3b2" ${O2}><ellipse cx="60" cy="276" rx="20" ry="6"/><ellipse cx="240" cy="282" rx="26" ry="7"/><ellipse cx="360" cy="272" rx="14" ry="4"/></g>`,
+  salju: () => langit().replace('g-langit', 'g-salju') + bukit('#e3eff9') + tanah('#fff', 'stroke="#c9dcec" stroke-width="3"') + `<g fill="#fff">${[[30, 100], [90, 150], [150, 64], [210, 124], [270, 84], [330, 140], [384, 104], [60, 30], [240, 22], [120, 186]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>`,
+  pesta: () => { let fl = '', k = 0, dot = ''; for (let x = -300; x < 700; x += 34) fl += `<path d="M${x} 24h24l-12 22Z" fill="${['#ee3b3b', '#ffd23f', '#4d96ff', '#1fa95b', '#ff8fc7'][k++ % 5]}" ${O2}/>`;
+    for (let y = 206, r = 0; y < 330; y += 26, r++) for (let x = -100 + (r % 2) * 13; x < 500; x += 26) dot += `<circle cx="${x}" cy="${y}" r="3"/>`;
+    const kf = [[30, 70, '#ffd23f'], [130, 60, '#4d96ff'], [250, 70, '#1fa95b'], [290, 150, '#ee3b3b'], [110, 150, '#ff8fc7'], [370, 160, '#b388ff'], [20, 175, '#4d96ff'], [200, 132, '#ffd23f'], [330, 110, '#1fa95b'], [160, 100, '#ee3b3b']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}" opacity=".7"/>`).join('');
+    return `<rect x="-300" y="-300" width="1000" height="490" fill="url(#g-pesta)"/>${kf}<path d="M-300 24H700" stroke="${I}" stroke-width="2"/>${fl}<rect x="-300" y="190" width="1000" height="510" fill="#8ecbff"/><g fill="#fff" opacity=".5">${dot}</g><path d="M-300 190H700" stroke="${I}" stroke-width="3"/>`; },
+  rel: () => { let b = ''; for (let x = -300; x < 700; x += 22) b += `<rect x="${x}" y="246" width="11" height="8" fill="#7a5230"/>`;
+    return langit() + `<path d="M-300 200L-120 110L0 190L90 120L170 190L250 80L360 190L430 120L700 200Z" fill="#a9b6d6"/><path d="M90 120L76 134L84 132L90 138L97 132L104 134ZM250 80L230 102L240 98L250 106L260 98L270 102ZM-120 110L-136 124L-126 122L-120 128L-113 122L-104 124Z" fill="#fff"/><path d="M-300 212Q-50 176 150 204T700 198V700H-300Z" fill="url(#g-bukit)"/><rect x="-300" y="230" width="1000" height="470" fill="url(#g-rumput)"/><rect x="-300" y="244" width="1000" height="14" fill="#b3a184"/>${b}<rect x="-300" y="241" width="1000" height="5" fill="#6b7280" stroke="${I}" stroke-width="1.6"/>`; }
+};
+function kamarBg(dinding, titikWarna, op){ let t = '';
+  for (let y = 14, r = 0; y < 215; y += 34, r++) for (let x = -100 + (r % 2) * 17; x < 500; x += 34) t += `<circle cx="${x}" cy="${y}" r="3"/>`;
+  return `<rect x="-300" y="-300" width="1000" height="530" fill="${dinding}"/><g fill="${titikWarna}" opacity="${op}">${t}</g><rect x="-300" y="228" width="1000" height="472" fill="url(#g-lantai)"/><path d="M-300 252H700M-300 280H700M60 228v24M210 228v24M350 228v24M0 252v28M140 252v28M280 252v28M100 280v30M240 280v30M380 280v30" stroke="#a66a37" stroke-width="2" opacity=".7"/><rect x="-300" y="218" width="1000" height="10" fill="#fff" ${O2}/>`; }
+
+/* ================= PERAKIT ADEGAN =================
+   Adegan = latar + daftar benda [nama, x, y, skala, warna]. Skala negatif = dibalik kiri-kanan.
+   beda: [indeks benda, 'h' (hilang di gambar B) | 'w' (warnanya lain di gambar B)] */
+function adegan(sp){
+  const diffs = sp.beda.map(([i, t]) => {
+    const [n, x, y, s = 1] = sp.o[i], ob = OB[n], a = Math.abs(s);
+    if (!ob) throw new Error('benda tidak dikenal: ' + n);
+    if (t === 'w' && !ob.alt) throw new Error(sp.id + ': ' + n + ' tidak punya warna lain');
+    const h = t === 'w' && ob.hit ? ob.hit : {x: 0, y: ob.c, r: ob.r};
+    return {id: 'd' + i, cx: x + h.x * s, cy: y + h.y * a, r: Math.max(HIT, h.r * a)};
+  });
+  return {id: sp.id, kat: sp.kat, diffs, potong: true, build(on){
+    return BG[sp.bg]() + sp.o.map(([n, x, y, s = 1, w], i) => {
+      const ob = OB[n], b = sp.beda.find(d => d[0] === i);
+      let warna = w || ob.w;
+      if (b && on.has('d' + i)) { if (b[1] === 'h') return ''; warna = ob.alt !== warna ? ob.alt : ob.w; }
+      return `<g class="ob" transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})">${ob.f(warna)}</g>`;
+    }).join('');
+  }};
+}
+
+/* adegan lama yang digambar tangan */
+const LAMA = [
+  { id:'kebun', kat:'hewan', /* kebun */
+    diffs: [{id:'apel',cx:141,cy:90,r:30},{id:'bunga',cx:300,cy:234},{id:'kupu',cx:300,cy:112,r:36}],
+    build(on){ let tuft = ''; [[30,262],[170,272],[240,282],[330,284],[380,262],[70,286]].forEach(([x,y]) => tuft += rumput(x, y));
+      return `
+      <rect x="-300" y="-300" width="1000" height="520" fill="url(#g-langit)"/>
+      ${matahari(350, 46)}
+      ${awan(70, 46)}${awan(215, 30, .75)}
+      <path d="M-300 188Q-120 140 40 168T300 150T700 168V400H-300Z" fill="url(#g-bukit)"/>
+      ${pagar(170)}
+      <path d="M-300 214Q100 196 200 210T700 208V700H-300Z" fill="url(#g-rumput)"/>
+      ${tuft}
+      ${semak(24, 224, .9)}
+      ${pohon(110, 240)}
+      ${apel(80, 134)}${apel(116, 150)}${apel(152, 128)}${apel(96, 98)}
+      ${on.has('apel') ? '' : apel(141, 92)}
+      ${apel(52, 246)}
+      <g transform="translate(196 236)">${bayang(4, 14, 28, 5)}
+        <circle cx="26" cy="-2" r="7" fill="#fff" ${O}/>
+        <ellipse cx="-17" cy="-36" rx="6" ry="15" transform="rotate(-12 -17 -36)" fill="#fff" ${O}/><ellipse cx="-17" cy="-35" rx="2.6" ry="9" transform="rotate(-12 -17 -35)" fill="#ffb4c8"/>
+        <ellipse cx="-3" cy="-38" rx="6" ry="15" transform="rotate(10 -3 -38)" fill="#fff" ${O}/><ellipse cx="-3" cy="-37" rx="2.6" ry="9" transform="rotate(10 -3 -37)" fill="#ffb4c8"/>
+        <ellipse cx="5" cy="2" rx="22" ry="15" fill="#fff" ${O}/>
+        <circle cx="-10" cy="-14" r="14" fill="#fff" ${O}/>
+        <circle cx="-14" cy="-16" r="2.6" fill="${I}"/><circle cx="-15" cy="-17" r=".9" fill="#fff"/>
+        <ellipse cx="-23" cy="-12" rx="2.4" ry="1.8" fill="#ff6b8b"/><circle cx="-11" cy="-9" r="3.4" fill="#ffb4c8" opacity=".8"/>
+        <ellipse cx="-6" cy="13" rx="7" ry="4" fill="#fff" ${O2}/><ellipse cx="16" cy="14" rx="8" ry="4" fill="#fff" ${O2}/></g>
+      ${bunga(250, 238, '#ff8fc7')}
+      ${bunga(300, 234, on.has('bunga') ? '#ffd23f' : '#ee3b3b')}
+      ${bunga(348, 242, '#b388ff')}
+      ${semak(392, 226, .8)}
+      ${on.has('kupu') ? '' : `<g transform="translate(300 112) rotate(-12)">
+        ${gumpal('<ellipse cx="-11" cy="-7" rx="12" ry="13"/><ellipse cx="11" cy="-7" rx="12" ry="13"/><ellipse cx="-8" cy="9" rx="8" ry="8"/><ellipse cx="8" cy="9" rx="8" ry="8"/>', '#ff9f43', 5)}
+        <circle cx="-12" cy="-9" r="4.5" fill="#ffd23f"/><circle cx="12" cy="-9" r="4.5" fill="#ffd23f"/><circle cx="-8" cy="10" r="2.6" fill="#fff"/><circle cx="8" cy="10" r="2.6" fill="#fff"/>
+        <ellipse rx="3.2" ry="13" fill="${I}"/>
+        <path d="M-1-12q-3-8 -8-10M1-12q3-8 8-10" fill="none" ${O2}/><circle cx="-9" cy="-22" r="2" fill="${I}"/><circle cx="9" cy="-22" r="2" fill="${I}"/></g>`}
+    `; }
+  },
+  { id:'laut', kat:'hewan', /* laut */
+    diffs: [{id:'layar',cx:333,cy:54,r:36},{id:'ikan',cx:140,cy:148,r:48},{id:'kepiting',cx:90,cy:258,r:44},{id:'bintang',cx:305,cy:266}],
+    build(on){ const ik = on.has('ikan') ? '#9b5de5' : '#ff9f43';
+      return `
+      <rect x="-300" y="-300" width="1000" height="390" fill="url(#g-langit-laut)"/>
+      ${matahari(56, 40, 22)}
+      ${awan(170, 40, .85)}${awan(245, 22, .6)}
+      <path d="M120 64q6-6 12 0q6-6 12 0M210 70q5-5 10 0q5-5 10 0" fill="none" ${O2}/>
+      <rect x="-300" y="88" width="1000" height="160" fill="url(#g-laut)"/>
+      <path d="M-300 88H700" stroke="#2a8fd0" stroke-width="2"/>
+      ${ombak(30, 104)}${ombak(200, 112)}${ombak(100, 205)}${ombak(260, 120)}${ombak(360, 160)}${ombak(20, 150)}${ombak(300, 210)}
+      <path d="M290 102q8-3 16 0t16 0t16 0t16 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>
+      <path d="M276 80H356L344 96H288Z" fill="#c8553d" ${O}/><path d="M282 87H350" stroke="#fff" stroke-width="3"/>
+      <rect x="314" y="24" width="5" height="57" fill="#7a4a24" ${O2}/>
+      <path d="M319 24l12 4l-12 4Z" fill="#ffd23f" ${O2}/>
+      <path d="M314 36V74H291Z" fill="#fff" ${O}/>
+      <path d="M319 29V74H351Z" fill="${on.has('layar') ? '#ffd23f' : '#ee3b3b'}" ${O}/>
+      ${tali('M34 246q-14-24 0-48q12-22 -2-44', '#3fae49', 6)}${tali('M50 246q12-20 0-40q-10-18 4-34', '#5cc85a', 5)}
+      ${ikan(255, 192, '#4d96ff', -.7)}
+      ${ikan(132, 150, ik)}
+      ${gelembung(176, 116, 6)}${gelembung(188, 98, 4)}${gelembung(70, 180, 5)}${gelembung(288, 170, 4)}
+      <path d="M-300 232H20Q120 214 220 232T420 228H700V700H-300Z" fill="url(#g-pasir)"/>
+      <path d="M-300 232H20Q120 214 220 232T420 228H700" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      <g fill="#e0ad5c"><circle cx="150" cy="282" r="2"/><circle cx="240" cy="290" r="2"/><circle cx="40" cy="290" r="2"/><circle cx="360" cy="250" r="2"/></g>
+      <path d="M182 246H214L210 276H186Z" fill="#4d96ff" ${O}/><path d="M184 254H212" stroke="#fff" stroke-width="3" opacity=".6"/>
+      <path d="M185 248q13-22 26 0" fill="none" ${O}/>
+      ${bayang(198, 278, 20, 4)}
+      <path d="M352 288q13-26 26 0Z" fill="#ffb4c8" ${O2}/><path d="M365 266v20M358 271l3 15M372 271l-3 15" stroke="${I}" stroke-width="1.6" stroke-linecap="round"/>
+      ${on.has('kepiting') ? '' : `<g transform="translate(90 262)">${bayang(0, 16, 26, 5)}
+        <path d="M-16 4l-12 8M-14 8l-9 11M16 4l12 8M14 8l9 11" stroke="${I}" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M-15-3L-26-12M15-3L26-12" stroke="${I}" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="-28" cy="-15" r="8" fill="#ee3b3b" ${O2}/><circle cx="28" cy="-15" r="8" fill="#ee3b3b" ${O2}/>
+        <path d="M-28-15l-6-6M28-15l6-6" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M-7-10v-10M7-10v-10" stroke="${I}" stroke-width="3"/>
+        <ellipse rx="20" ry="13" fill="#ee3b3b" ${O}/><circle cx="-9" cy="2" r="2.4" fill="#ff8a80"/><circle cx="9" cy="3" r="2" fill="#ff8a80"/>
+        <circle cx="-7" cy="-21" r="4.6" fill="#fff" ${O2}/><circle cx="7" cy="-21" r="4.6" fill="#fff" ${O2}/><circle cx="-6.5" cy="-21" r="2" fill="${I}"/><circle cx="7.5" cy="-21" r="2" fill="${I}"/>
+        <path d="M-6 0q6 5 12 0" fill="none" ${O2}/></g>`}
+      ${on.has('bintang') ? '' : `<polygon points="${bintang(305, 268, 21, 9, -8)}" fill="#ff8a3d" ${O}/><g fill="#ffd23f"><circle cx="305" cy="268" r="3"/><circle cx="303" cy="256" r="1.8"/><circle cx="316" cy="265" r="1.8"/><circle cx="295" cy="266" r="1.8"/></g>`}
+    `; }
+  },
+  { id:'kamar', kat:'mainan', /* kamar */
+    diffs: [{id:'dasi',cx:200,cy:180},{id:'bola',cx:335,cy:254},{id:'lampu',cx:60,cy:126},{id:'gambar',cx:140,cy:62,r:40}],
+    build(on){ let titik = '';
+      for (let y = 14, r = 0; y < 215; y += 34, r++) for (let x = -300 + (r % 2) * 17; x < 700; x += 34) titik += `<circle cx="${x}" cy="${y}" r="3"/>`;
+      return `
+      <rect x="-300" y="-300" width="1000" height="530" fill="url(#g-dinding)"/>
+      <g fill="#f7c98b" opacity=".55">${titik}</g>
+      <rect x="-300" y="228" width="1000" height="472" fill="url(#g-lantai)"/>
+      <path d="M-300 252H700M-300 280H700M60 228v24M210 228v24M350 228v24M0 252v28M140 252v28M280 252v28M100 280v30M240 280v30M380 280v30" stroke="#a66a37" stroke-width="2" opacity=".7"/>
+      <rect x="-300" y="218" width="1000" height="10" fill="#fff" ${O2}/>
+      <rect x="262" y="44" width="100" height="94" rx="6" fill="#fff" ${O}/>
+      <rect x="270" y="52" width="84" height="78" fill="#a8e0ff"/>
+      ${awan(296, 80, .55)}${awan(334, 110, .4)}
+      <rect x="309" y="52" width="6" height="78" fill="#fff" ${O2}/><rect x="270" y="88" width="84" height="6" fill="#fff" ${O2}/>
+      <path d="M252 38H284Q276 92 290 148Q271 140 252 148Z" fill="#ff8fab" ${O}/><path d="M262 44q-2 50 4 98M274 44q-4 50 6 96" stroke="#e06a8a" stroke-width="2" fill="none"/>
+      <path d="M372 38H340Q348 92 334 148Q353 140 372 148Z" fill="#ff8fab" ${O}/><path d="M362 44q2 50 -4 98M350 44q4 50 -6 96" stroke="#e06a8a" stroke-width="2" fill="none"/>
+      <rect x="244" y="32" width="136" height="7" rx="3.5" fill="#8b5a2b" ${O2}/><circle cx="244" cy="35.5" r="5" fill="#ffd23f" ${O2}/><circle cx="380" cy="35.5" r="5" fill="#ffd23f" ${O2}/>
+      ${on.has('gambar') ? '' : `<rect x="110" y="38" width="60" height="48" rx="3" fill="#c98a4b" ${O}/><rect x="117" y="45" width="46" height="34" fill="#bfe8ff" stroke="${I}" stroke-width="2"/>
+        <path d="M117 79V67Q130 57 142 66T163 64V79Z" fill="#7ed957"/><circle cx="153" cy="54" r="5" fill="#ffd23f"/><path d="M117 79V67Q130 57 142 66T163 64V79" fill="none" stroke="${I}" stroke-width="1.6"/>`}
+      <rect x="26" y="168" width="68" height="14" rx="4" fill="#c98a4b" ${O}/>
+      <rect x="32" y="182" width="56" height="38" fill="#b5763d" ${O}/>
+      <rect x="40" y="189" width="40" height="13" rx="3" fill="#c98a4b" ${O2}/><circle cx="60" cy="195.5" r="2.6" fill="#ffd23f" ${O2}/>
+      <rect x="34" y="220" width="7" height="9" fill="#8b5a2b" ${O2}/><rect x="79" y="220" width="7" height="9" fill="#8b5a2b" ${O2}/>
+      <ellipse cx="60" cy="166" rx="14" ry="4.5" fill="#8b5a2b" ${O2}/><rect x="57" y="140" width="6" height="26" fill="#8b5a2b" ${O2}/>
+      <path d="M36 142H84L74 108H46Z" fill="${on.has('lampu') ? '#4d96ff' : '#ffd23f'}" ${O}/><path d="M41 128H79" stroke="#fff" stroke-width="3" opacity=".55"/>
+      <ellipse cx="200" cy="260" rx="122" ry="22" fill="#8fd3a8" ${O}/><ellipse cx="200" cy="260" rx="100" ry="15" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 7" opacity=".8"/>
+      <rect x="118" y="220" width="26" height="26" rx="4" fill="#1fa95b" ${O}/><path d="M131 239l-7-7a4.2 4.2 0 0 1 7-4.5a4.2 4.2 0 0 1 7 4.5Z" fill="#fff"/>
+      <rect x="104" y="246" width="30" height="30" rx="4" fill="#4d96ff" ${O}/><polygon points="${bintang(119, 261.5, 9, 4)}" fill="#ffd23f"/>
+      <rect x="134" y="252" width="24" height="24" rx="4" fill="#ffd23f" ${O}/><circle cx="146" cy="264" r="6" fill="#ee3b3b"/>
+      ${bayang(200, 252, 46, 6)}
+      <ellipse cx="200" cy="208" rx="34" ry="36" fill="#b07a47" ${O}/><ellipse cx="200" cy="216" rx="20" ry="22" fill="#f1c99a"/>
+      <ellipse cx="164" cy="200" rx="11" ry="20" transform="rotate(25 164 200)" fill="#b07a47" ${O}/>
+      <ellipse cx="236" cy="200" rx="11" ry="20" transform="rotate(-25 236 200)" fill="#b07a47" ${O}/>
+      <circle cx="177" cy="238" r="14" fill="#b07a47" ${O}/><circle cx="177" cy="240" r="7" fill="#f1c99a"/>
+      <circle cx="223" cy="238" r="14" fill="#b07a47" ${O}/><circle cx="223" cy="240" r="7" fill="#f1c99a"/>
+      <circle cx="176" cy="124" r="12" fill="#b07a47" ${O}/><circle cx="176" cy="124" r="6" fill="#f1c99a"/>
+      <circle cx="224" cy="124" r="12" fill="#b07a47" ${O}/><circle cx="224" cy="124" r="6" fill="#f1c99a"/>
+      <circle cx="200" cy="148" r="30" fill="#b07a47" ${O}/>
+      <ellipse cx="200" cy="160" rx="13" ry="10" fill="#f1c99a" ${O2}/><ellipse cx="200" cy="155" rx="5" ry="3.6" fill="${I}"/>
+      <path d="M200 158v4M194 163q6 5 12 0" fill="none" ${O2}/>
+      <circle cx="189" cy="143" r="3.6" fill="${I}"/><circle cx="211" cy="143" r="3.6" fill="${I}"/><circle cx="188" cy="141.6" r="1.2" fill="#fff"/><circle cx="210" cy="141.6" r="1.2" fill="#fff"/>
+      <circle cx="181" cy="156" r="4.5" fill="#ff8fa3" opacity=".6"/><circle cx="219" cy="156" r="4.5" fill="#ff8fa3" opacity=".6"/>
+      <path d="M200 180L182 170V190ZM200 180L218 170V190Z" fill="${on.has('dasi') ? '#4d96ff' : '#ee3b3b'}" ${O}/><circle cx="200" cy="180" r="5" fill="${on.has('dasi') ? '#4d96ff' : '#ee3b3b'}" ${O2}/>
+      ${on.has('bola') ? '' : `${bayang(335, 277, 19, 4)}<g clip-path="url(#klip-bola)"><circle cx="335" cy="254" r="22" fill="#ee3b3b"/><path d="M300 244Q335 260 370 244V258Q335 274 300 258Z" fill="#fff"/><path d="M300 260Q335 276 370 260V300H300Z" fill="#4d96ff"/></g>
+        <circle cx="335" cy="254" r="22" fill="none" ${O}/><ellipse cx="326" cy="243" rx="6" ry="4" fill="#fff" opacity=".7"/>`}
+    `; }
+  },
+  { id:'jalan', kat:'kendaraan', /* jalan */
+    diffs: [{id:'pintu',cx:73,cy:180},{id:'mobil',cx:259,cy:234,r:44},{id:'lampu',cx:362,cy:103},{id:'burung',cx:162,cy:62}],
+    build(on){ const lampu = on.has('lampu');
+      return `
+      <rect x="-300" y="-300" width="1000" height="500" fill="url(#g-langit)"/>
+      ${matahari(300, 42, 20)}
+      ${awan(36, 36, .7)}${awan(372, 22, .6)}
+      <path d="M-300 180Q-100 140 100 170T420 160T700 175V400H-300Z" fill="url(#g-bukit)"/>
+      <rect x="-300" y="196" width="1000" height="18" fill="#d6dae1" ${O2}/>
+      <path d="M-280 196v18M-240 196v18M-200 196v18M-160 196v18M-120 196v18M-80 196v18M-40 196v18M0 196v18M40 196v18M80 196v18M120 196v18M160 196v18M200 196v18M240 196v18M280 196v18M320 196v18M360 196v18M400 196v18M440 196v18M480 196v18M520 196v18M560 196v18M600 196v18M640 196v18M680 196v18" stroke="#aeb4bf" stroke-width="2"/>
+      <rect x="-300" y="214" width="1000" height="486" fill="url(#g-jalan)"/>
+      <path d="M-300 276H700" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>
+      <rect x="98" y="78" width="15" height="32" fill="#c44536" ${O}/><rect x="95" y="74" width="21" height="7" fill="#a83a2c" ${O2}/>
+      <rect x="24" y="118" width="102" height="80" fill="#ffd8a8" ${O}/>
+      <path d="M12 122L75 74L138 122Z" fill="#e05a47" ${O}/><path d="M34 106H116M52 92H98" stroke="#b8402f" stroke-width="2.2"/>
+      <rect x="33" y="134" width="20" height="22" rx="2" fill="#9edcff" ${O2}/><path d="M43 134v22M33 145h20" stroke="${I}" stroke-width="2"/>
+      <rect x="97" y="134" width="20" height="22" rx="2" fill="#9edcff" ${O2}/><path d="M107 134v22M97 145h20" stroke="${I}" stroke-width="2"/>
+      <rect x="94" y="156" width="26" height="8" rx="2" fill="#a0632f" ${O2}/><circle cx="101" cy="155" r="3.5" fill="#ff8fc7"/><circle cx="108" cy="154" r="3.5" fill="#ffd23f"/><circle cx="115" cy="155" r="3.5" fill="#ff8fc7"/>
+      <path d="M60 198V172a13 13 0 0 1 26 0V198Z" fill="${on.has('pintu') ? '#4d96ff' : '#8b5a2b'}" ${O}/><circle cx="80" cy="184" r="2.6" fill="#ffd23f" ${O2}/>
+      <rect x="55" y="196" width="36" height="5" rx="2" fill="#b0b7c3" ${O2}/>
+      ${semak(150, 198, .7)}
+      ${pohon(228, 200, .72)}
+      ${on.has('burung') ? '' : `<g transform="translate(162 62)">
+        <path d="M-13 0l-9-5l2 9Z" fill="#2f6bff" ${O2}/>
+        <ellipse rx="14" ry="10" fill="#4d96ff" ${O}/>
+        <circle cx="12" cy="-6" r="7.5" fill="#4d96ff" ${O}/>
+        <path d="M19-7l8 2l-8 3Z" fill="#ffb703" ${O2}/>
+        <circle cx="13.5" cy="-8" r="2" fill="${I}"/>
+        <path d="M-5-1Q3-19 14-11Q8 1 -5-1Z" fill="#2f6bff" ${O2}/>
+        <ellipse cx="2" cy="4" rx="6" ry="3.5" fill="#cfe3ff"/></g>`}
+      ${bayang(259, 259, 40, 5)}
+      <path d="M222 250V236Q222 226 232 226H240L250 210H272L284 226H286Q296 226 296 236V250Z" fill="${on.has('mobil') ? '#1fa95b' : '#ee3b3b'}" ${O}/>
+      <path d="M246 226L254 214H260V226ZM265 226V214H271L279 226Z" fill="#cfeeff" ${O2}/>
+      <path d="M262.5 228V248" stroke="${I}" stroke-width="2"/><rect x="289" y="231" width="5" height="7" rx="1.5" fill="#ffd23f"/><rect x="223" y="231" width="4" height="6" rx="1.5" fill="#ff8a80"/>
+      <circle cx="238" cy="250" r="9" fill="${I}"/><circle cx="238" cy="250" r="4" fill="#cfd4dc"/>
+      <circle cx="280" cy="250" r="9" fill="${I}"/><circle cx="280" cy="250" r="4" fill="#cfd4dc"/>
+      <rect x="358" y="134" width="8" height="66" fill="#4b5563" ${O2}/>
+      <rect x="345" y="70" width="34" height="66" rx="9" fill="#374151" ${O}/>
+      ${lampu ? '' : '<circle cx="362" cy="87" r="13" fill="#ff4d4d" opacity=".35"/>'}
+      <circle cx="362" cy="87" r="8" fill="${lampu ? '#5b2a2a' : '#ff4d4d'}" ${O2}/>
+      <circle cx="362" cy="103" r="8" fill="#5c5326" ${O2}/>
+      ${lampu ? '<circle cx="362" cy="119" r="13" fill="#34d27b" opacity=".35"/>' : ''}
+      <circle cx="362" cy="119" r="8" fill="${lampu ? '#34d27b' : '#234a33'}" ${O2}/>
+    `; }
+  }
+];
+const L = id => LAMA.find(s => s.id === id);
+
+/* ================= 50 ADEGAN ================= */
+const SPEC = [
+  /* ---------- MAKANAN ---------- */
+  {id: 'sarapan', kat: 'makanan', bg: 'dapur', o: [['rak', 268, 132, 1.9], ['toples', 200, 132, 2.3], ['toples', 268, 132, 2.3, '#c98a4b'], ['toples', 336, 132, 2.3, '#ffd23f'], ['jam', 72, 82, 2.6],
+    ['gelas', 56, 294, 1.9], ['piring', 192, 294, 2.4], ['telur', 158, 280, 2.2], ['roti', 240, 282, 1.9], ['apel', 340, 294, 2.2]],
+    beda: [[2, 'h'], [5, 'w'], [8, 'h'], [9, 'w']]},
+  {id: 'pesta', kat: 'makanan', bg: 'pesta', o: [['balon', 60, 84], ['balon', 24, 112, 1, '#b388ff'], ['balon', 345, 84, 1, '#4d96ff'], ['balon', 378, 108, 1, '#ffd23f'],
+    ['kue', 200, 216], ['topi', 74, 238], ['kado', 330, 242], ['cupcake', 272, 252, .8], ['cupcake', 128, 254, .8, '#9edcff']],
+    beda: [[0, 'w'], [4, 'w'], [5, 'h'], [6, 'w']]},
+  {id: 'piknik', kat: 'makanan', bg: 'taman', o: [['matahari', 350, 46], ['awan', 70, 46], ['pohon', 50, 236, .8], ['layangan', 290, 64], ['tikar', 200, 296],
+    ['apel', 106, 212, .8], ['keranjang', 110, 230], ['semangka', 190, 266], ['susuKotak', 262, 260, 1, '#ff9f43'], ['roti', 322, 274, .9], ['kupu', 220, 140]],
+    beda: [[3, 'w'], [5, 'h'], [7, 'h'], [8, 'w']]},
+  {id: 'buah', kat: 'makanan', bg: 'dapur', o: [['rak', 100, 90], ['toples', 72, 90, 1, '#9b5de5'], ['toples', 100, 90, 1, '#ff9f43'], ['toples', 128, 90], ['jam', 310, 64, 1.2],
+    ['semangka', 92, 216], ['teko', 205, 216], ['keju', 322, 214], ['apel', 50, 274], ['pisang', 126, 278], ['jeruk', 200, 274], ['anggur', 268, 276], ['stroberi', 342, 274]],
+    beda: [[2, 'w'], [6, 'w'], [9, 'w'], [12, 'h']]},
+  {id: 'toko-kue', kat: 'makanan', bg: 'dapur', o: [['rak', 300, 92], ['cupcake', 270, 92, .7], ['cupcake', 300, 92, .7, '#ffd23f'], ['cupcake', 330, 92, .7, '#9edcff'], ['jam', 90, 64, 1.2],
+    ['kue', 200, 268, .9], ['donat', 72, 232], ['donat', 72, 280, 1, '#8b5a2b'], ['roti', 332, 240, .9], ['cupcake', 124, 280, .8], ['lolipop', 384, 292, .8]],
+    beda: [[2, 'w'], [5, 'w'], [7, 'w'], [8, 'h']]},
+  {id: 'es-krim', kat: 'makanan', bg: 'pantai', o: [['matahari', 56, 40, .9], ['awan', 180, 40, .8], ['perahu', 320, 60, .9], ['ikan', 150, 160, .8],
+    ['eskrim', 90, 284], ['eskrim', 140, 290, 1, '#9edcff'], ['lolipop', 200, 288], ['ember', 270, 286], ['bintangLaut', 330, 272], ['kerang', 372, 290, .9]],
+    beda: [[2, 'w'], [3, 'w'], [4, 'w'], [7, 'h']]},
+  {id: 'kebun-sayur', kat: 'makanan', bg: 'taman', o: [['matahari', 350, 46], ['awan', 80, 44], ['awan', 220, 30, .7], ['semak', 30, 226, .8], ['semak', 380, 230, .8],
+    ['wortel', 70, 266], ['wortel', 110, 272], ['wortel', 150, 266], ['kelinci', 222, 270], ['jamur', 300, 276], ['bunga', 344, 268], ['kupu', 290, 130]],
+    beda: [[6, 'w'], [8, 'w'], [9, 'w'], [11, 'h']]},
+  {id: 'makan-siang', kat: 'makanan', bg: 'dapur', o: [['rak', 110, 92], ['cangkir', 80, 92, .8], ['cangkir', 110, 92, .8, '#4d96ff'], ['cangkir', 140, 92, .8, '#ffd23f'], ['jam', 310, 66, 1.2],
+    ['piring', 120, 264, 1.2], ['burger', 120, 254], ['piring', 268, 264, 1.2], ['pizza', 268, 256], ['gelas', 356, 254], ['jeruk', 40, 252]],
+    beda: [[3, 'w'], [6, 'w'], [8, 'w'], [9, 'w']]},
+  {id: 'permen', kat: 'makanan', bg: 'pesta', o: [['balon', 50, 90, 1, '#ffd23f'], ['balon', 350, 90, 1, '#ff8fc7'],
+    ['lolipop', 86, 266], ['lolipop', 130, 274, 1, '#4d96ff'], ['donat', 200, 266], ['cupcake', 268, 266], ['kado', 336, 266]],
+    beda: [[1, 'w'], [3, 'w'], [4, 'h'], [6, 'w']]},
+  {id: 'teh-sore', kat: 'makanan', bg: 'kamar', o: [['jendelaKamar', 300, 90], ['rak', 90, 120], ['buku', 90, 120, .9], ['jam', 160, 60],
+    ['meja', 200, 286], ['teko', 160, 238], ['cangkir', 216, 238], ['donat', 252, 238, .8], ['kucing', 336, 280]],
+    beda: [[2, 'w'], [5, 'w'], [6, 'h'], [8, 'w']]},
+
+  /* ---------- HEWAN ---------- */
+  L('kebun'), L('laut'),
+  {id: 'peternakan', kat: 'hewan', bg: 'pertanian', o: [['matahari', 200, 40, .9], ['awan', 70, 44], ['awan', 290, 30, .7], ['lumbung', 330, 212], ['jendela', 330, 116, .9, '#5b2a2a'],
+    ['sapi', 110, 238, .85], ['anakAyam', 172, 288], ['ayam', 222, 274], ['babi', 304, 282, .9]],
+    beda: [[2, 'h'], [4, 'w'], [7, 'h'], [8, 'w']]},
+  {id: 'kolam', kat: 'hewan', bg: 'taman', o: [['matahari', 350, 44], ['awan', 90, 40], ['pohon', 50, 224, .75], ['kolam', 220, 268, 1.3],
+    ['bebek', 180, 252], ['bebek', 252, 258, .8, '#fff'], ['katak', 356, 240], ['kura', 86, 290], ['siput', 362, 292], ['kupu', 262, 120]],
+    beda: [[4, 'w'], [6, 'w'], [7, 'h'], [9, 'w']]},
+  {id: 'bawah-laut', kat: 'hewan', bg: 'bawahLaut', o: [['rumputLaut', 30, 290], ['karang', 92, 292], ['rumputLaut', 372, 292, .9], ['gelembung', 200, 120],
+    ['ikan', 110, 130, .8], ['ikan', 290, 186, -.7, '#4d96ff'], ['ubur', 332, 70, .9], ['bintangLaut', 150, 284], ['gurita', 215, 286], ['kepiting', 300, 296]],
+    beda: [[4, 'w'], [6, 'h'], [7, 'w'], [9, 'h']]},
+  {id: 'hutan', kat: 'hewan', bg: 'hutan', o: [['pohon', 60, 240, .8], ['pohon', 340, 236, .9], ['burungHantu', 330, 128], ['burung', 190, 70], ['kupu', 240, 156],
+    ['jamur', 82, 276], ['jamur', 108, 282, .7, '#ffd23f'], ['siput', 146, 290], ['semak', 290, 270, .8], ['kura', 220, 290], ['batu', 380, 292]],
+    beda: [[2, 'w'], [3, 'h'], [5, 'w'], [9, 'w']]},
+  {id: 'malam-hewan', kat: 'hewan', bg: 'malam', o: [['bulan', 330, 56], ['bintangLangit', 60, 40, .8], ['bintangLangit', 150, 70, .6], ['bintangLangit', 250, 36, .7], ['bintangLangit', 382, 124, .5],
+    ['pohon', 80, 244, .85], ['burungHantu', 100, 142], ['kucing', 240, 280], ['anjing', 322, 284], ['katak', 168, 290]],
+    beda: [[0, 'w'], [2, 'h'], [6, 'w'], [7, 'w']]},
+  {id: 'salju-hewan', kat: 'hewan', bg: 'salju', o: [['matahari', 350, 44, .8], ['awan', 80, 40], ['igloo', 90, 240], ['cemara', 382, 238, .9], ['manusiaSalju', 318, 274],
+    ['pinguin', 194, 270], ['pinguin', 232, 276, .8, '#ffd23f'], ['burung', 220, 110], ['kucing', 142, 290, .8]],
+    beda: [[4, 'w'], [5, 'w'], [7, 'w'], [8, 'h']]},
+  {id: 'rumah-hewan', kat: 'hewan', bg: 'kamar', o: [['jendelaKamar', 300, 90], ['jam', 120, 60], ['rak', 110, 140], ['buku', 110, 140, .8],
+    ['kucing', 100, 286], ['anjing', 200, 290], ['bola', 266, 292, .8], ['akuarium', 334, 292]],
+    beda: [[4, 'w'], [5, 'w'], [6, 'h'], [7, 'w']]},
+  {id: 'taman-bunga', kat: 'hewan', bg: 'taman', o: [['matahari', 350, 46], ['awan', 70, 44], ['semak', 380, 228, .8], ['bunga', 40, 278], ['bunga', 82, 266, 1, '#ff8fc7'], ['bunga', 130, 280, 1, '#b388ff'],
+    ['bunga', 272, 268, 1, '#ffd23f'], ['bunga', 342, 280, 1, '#ff8fc7'], ['lebah', 110, 180], ['kupu', 232, 120], ['kupu', 302, 172, .8, '#ff8fc7'], ['siput', 200, 290], ['burung', 150, 70]],
+    beda: [[4, 'w'], [8, 'h'], [10, 'w'], [11, 'w']]},
+
+  /* ---------- KENDARAAN ---------- */
+  L('jalan'),
+  {id: 'kereta', kat: 'kendaraan', bg: 'rel', o: [['matahari', 330, 40, .8], ['awan', 220, 36, .8], ['asap', 47, 135, .9], ['lok', 66, 242], ['gerbongDatar', 172, 242], ['krat', 172, 207], ['gerbong', 272, 242], ['semak', 370, 290, .7]],
+    beda: [[1, 'h'], [2, 'h'], [5, 'h'], [6, 'w']]},
+  {id: 'langit', kat: 'kendaraan', bg: 'langit', o: [['matahari', 370, 40, .8], ['awan', 40, 40, .8], ['awan', 200, 46, .9], ['awan', 250, 178, .7],
+    ['pesawat', 150, 110], ['balonUdara', 310, 104], ['heli', 96, 210]],
+    beda: [[2, 'h'], [4, 'w'], [5, 'w'], [6, 'h']]},
+  {id: 'pelabuhan', kat: 'kendaraan', bg: 'pantai', o: [['matahari', 56, 40, .9], ['awan', 180, 40, .85], ['perahu', 300, 80, .8], ['perahu', 110, 150, .9, '#ffd23f'], ['mercusuar', 364, 244, .8],
+    ['ember', 70, 290], ['bintangLaut', 150, 276], ['kepiting', 240, 294], ['kerang', 306, 292]],
+    beda: [[2, 'h'], [3, 'w'], [6, 'w'], [7, 'h']]},
+  {id: 'kapal-selam', kat: 'kendaraan', bg: 'bawahLaut', o: [['rumputLaut', 40, 290], ['karang', 120, 292], ['karang', 334, 292, 1, '#ffd23f'], ['gelembung', 262, 130],
+    ['kapalSelam', 190, 140], ['ikan', 70, 78, .6], ['ikan', 330, 206, -.7, '#4d96ff'], ['ubur', 340, 76, .8], ['gurita', 232, 290, .8], ['bintangLaut', 290, 286]],
+    beda: [[4, 'w'], [5, 'h'], [7, 'w'], [9, 'h']]},
+  {id: 'kota-kendaraan', kat: 'kendaraan', bg: 'kota', o: [['matahari', 80, 40, .8], ['awan', 300, 40, .7], ['toko', 70, 232], ['apartemen', 170, 232, .8], ['toko', 280, 232, 1, '#9edcff'], ['lampuLalin', 362, 232],
+    ['sepeda', 312, 250], ['bus', 110, 292], ['mobil', 252, 292]],
+    beda: [[5, 'w'], [6, 'h'], [7, 'w'], [8, 'w']]},
+  {id: 'traktor', kat: 'kendaraan', bg: 'pertanian', o: [['matahari', 60, 40, .9], ['awan', 220, 40, .8], ['lumbung', 330, 212], ['jendela', 330, 116, .9, '#5b2a2a'],
+    ['domba', 240, 238, .8], ['traktor', 150, 278], ['truk', 304, 294, .8], ['ayam', 46, 288]],
+    beda: [[3, 'w'], [5, 'w'], [6, 'w'], [7, 'h']]},
+  {id: 'luar-angkasa', kat: 'kendaraan', bg: 'angkasa', o: [['bulan', 80, 60], ['bintangLangit', 180, 40, .7], ['bintangLangit', 250, 96, .6], ['bintangLangit', 380, 40, .8], ['bintangLangit', 140, 150, .5],
+    ['roket', 304, 136], ['roket', 150, 214, .7, '#4d96ff']],
+    beda: [[0, 'w'], [2, 'h'], [5, 'w'], [6, 'w']]},
+  {id: 'taman-sepeda', kat: 'kendaraan', bg: 'taman', o: [['matahari', 350, 46], ['awan', 80, 44], ['pohon', 56, 234, .75], ['pohon', 364, 228, .6], ['heli', 160, 96, .6], ['layangan', 252, 70],
+    ['bunga', 104, 290], ['sepeda', 172, 274], ['sepeda', 264, 282, .8, '#4d96ff'], ['anjing', 336, 290, .8]],
+    beda: [[4, 'h'], [5, 'w'], [7, 'w'], [8, 'h']]},
+  {id: 'salju-kendaraan', kat: 'kendaraan', bg: 'salju', o: [['awan', 80, 40], ['matahari', 340, 44, .8], ['cemara', 36, 238], ['cemara', 384, 234, .8], ['manusiaSalju', 232, 238, .7],
+    ['heli', 300, 108, .8], ['truk', 140, 288], ['mobil', 296, 290]],
+    beda: [[4, 'w'], [5, 'h'], [6, 'w'], [7, 'w']]},
+
+  /* ---------- BANGUNAN ---------- */
+  {id: 'istana', kat: 'bangunan', bg: 'taman', o: [['matahari', 372, 40, .8], ['awan', 40, 40, .8], ['awan', 250, 30, .6], ['tembok', 200, 236], ['menara', 104, 236], ['menara', 296, 236],
+    ['kerucut', 104, 108], ['kerucut', 296, 108, 1, '#ff8fc7'], ['bendera', 104, 66], ['bendera', 296, 66, 1, '#1fa95b'], ['gerbang', 200, 236],
+    ['jendela', 104, 150, .8, '#3b4a6b'], ['jendela', 296, 150, .8, '#3b4a6b'], ['jendela', 154, 182, .8, '#3b4a6b'], ['jendela', 246, 182, .8, '#3b4a6b'], ['semak', 40, 254, .8], ['semak', 362, 254, .8]],
+    beda: [[6, 'w'], [9, 'w'], [10, 'w'], [14, 'w']]},
+  {id: 'kota-gedung', kat: 'bangunan', bg: 'kota', o: [['matahari', 100, 40, .8], ['awan', 340, 40, .7], ['toko', 66, 232], ['kanopi', 66, 178], ['bendera', 40, 162],
+    ['apartemen', 166, 232], ['kucing', 186, 90, .7], ['gedung', 256, 232, .9], ['antena', 256, 63], ['menara', 344, 232, .9], ['kerucut', 344, 116, .9, '#c44536'], ['jam', 344, 150], ['mobil', 120, 294, .8]],
+    beda: [[4, 'w'], [6, 'h'], [8, 'h'], [11, 'w']]},
+  {id: 'rumah-desa', kat: 'bangunan', bg: 'taman', o: [['matahari', 350, 46], ['awan', 70, 40], ['awan', 250, 30, .7], ['cerobong', 160, 142], ['rumah', 130, 238], ['pintu', 130, 238],
+    ['jendela', 100, 182], ['jendela', 160, 182], ['asap', 176, 84, .6], ['pohon', 300, 238, .8], ['apel', 286, 134, .8], ['apel', 322, 152, .8], ['bunga', 220, 276], ['bunga', 250, 286, 1, '#ff8fc7'], ['kucing', 52, 290, .8]],
+    beda: [[5, 'w'], [7, 'w'], [8, 'h'], [11, 'h']]},
+  {id: 'mercusuar', kat: 'bangunan', bg: 'pantai', o: [['matahari', 56, 40, .9], ['awan', 190, 40, .8], ['mercusuar', 320, 254], ['cahaya', 320, 158], ['perahu', 140, 132, .8], ['burung', 220, 70, .8],
+    ['ember', 74, 290], ['bola', 160, 294, .8], ['kerang', 230, 292], ['bintangLaut', 262, 274]],
+    beda: [[3, 'h'], [4, 'w'], [7, 'w'], [8, 'w']]},
+  {id: 'kincir', kat: 'bangunan', bg: 'pertanian', o: [['matahari', 60, 40, .9], ['awan', 230, 36, .8], ['kincir', 300, 236], ['baling', 300, 156], ['rumah', 110, 238, .7], ['pintu', 110, 238, .7],
+    ['jendela', 90, 204, .7], ['jendela', 130, 204, .7], ['domba', 200, 272], ['bunga', 40, 288], ['bunga', 372, 290, 1, '#ff8fc7']],
+    beda: [[1, 'h'], [3, 'w'], [5, 'w'], [8, 'w']]},
+  {id: 'kemah', kat: 'bangunan', bg: 'malam', o: [['bulan', 320, 56, .9], ['bintangLangit', 60, 40, .8], ['bintangLangit', 160, 70, .6], ['bintangLangit', 240, 40, .7], ['pohon', 50, 238, .8], ['burungHantu', 66, 130, .8],
+    ['tenda', 172, 278], ['bendera', 172, 226], ['tenda', 266, 268, .8, '#4d96ff'], ['apiUnggun', 90, 290], ['batu', 360, 292]],
+    beda: [[2, 'h'], [6, 'w'], [7, 'w'], [9, 'h']]},
+  {id: 'igloo', kat: 'bangunan', bg: 'salju', o: [['matahari', 340, 44, .8], ['awan', 80, 40], ['igloo', 150, 256], ['bendera', 150, 214], ['cemara', 300, 240], ['cemara', 362, 244, .8],
+    ['manusiaSalju', 54, 280, .8], ['pinguin', 240, 284]],
+    beda: [[3, 'w'], [4, 'h'], [6, 'w'], [7, 'w']]},
+  {id: 'toko-kota', kat: 'bangunan', bg: 'kota', o: [['matahari', 340, 40, .8], ['awan', 100, 36, .7], ['toko', 70, 232], ['kanopi', 70, 178], ['toko', 200, 232, 1, '#9edcff'], ['kanopi', 200, 178, 1, '#4d96ff'],
+    ['toko', 330, 232, 1, '#ffd59e'], ['kanopi', 330, 178, 1, '#ffd23f'], ['kucing', 265, 232, .6], ['mobil', 140, 294, .8]],
+    beda: [[3, 'w'], [7, 'w'], [8, 'h'], [9, 'w']]},
+  {id: 'rumah-malam', kat: 'bangunan', bg: 'malam', o: [['bulan', 330, 56], ['bintangLangit', 60, 40, .7], ['bintangLangit', 200, 56, .6], ['bintangLangit', 382, 132, .5], ['cerobong', 230, 150],
+    ['rumah', 200, 242], ['pintu', 200, 242], ['jendela', 168, 186, 1, '#ffd23f'], ['jendela', 232, 186, 1, '#3b4a6b'], ['pohon', 60, 242, .75], ['burungHantu', 72, 128, .8], ['kucing', 322, 282, .8]],
+    beda: [[2, 'h'], [8, 'w'], [10, 'w'], [11, 'w']]},
+  {id: 'menara-jam', kat: 'bangunan', bg: 'kota', o: [['awan', 60, 40, .8], ['matahari', 350, 44, .8], ['toko', 70, 232, 1, '#ffd59e'], ['kanopi', 70, 178, 1, '#ffd23f'], ['menara', 200, 232, 1.1],
+    ['kerucut', 200, 92, 1.1, '#c44536'], ['bendera', 200, 44, .9], ['jam', 200, 130, 1.1], ['jendela', 200, 190, .8, '#3b4a6b'], ['toko', 330, 232, 1, '#9edcff'], ['kanopi', 330, 178], ['bus', 200, 296, .8]],
+    beda: [[3, 'w'], [6, 'w'], [7, 'w'], [11, 'w']]},
+
+  /* ---------- MAINAN ---------- */
+  L('kamar'),
+  {id: 'kamar-robot', kat: 'mainan', bg: 'kamar', o: [['jendelaKamar', 300, 90], ['rak', 100, 130], ['buku', 80, 130, .8], ['balok', 126, 130, .7],
+    ['robot', 90, 286], ['balok', 170, 286], ['balok', 200, 286, 1, '#ffd23f'], ['balok', 185, 256, 1, '#1fa95b'], ['drum', 282, 288], ['bola', 352, 290, .9]],
+    beda: [[3, 'w'], [4, 'w'], [7, 'h'], [8, 'w']]},
+  {id: 'pantai-main', kat: 'mainan', bg: 'pantai', o: [['matahari', 56, 40, .9], ['awan', 200, 36, .8], ['layangan', 320, 56], ['perahu', 140, 150, .7], ['bebek', 252, 196, .8],
+    ['ember', 80, 288], ['bola', 160, 292], ['ember', 240, 290, .8, '#ffd23f'], ['bintangLaut', 300, 278], ['kerang', 362, 292]],
+    beda: [[2, 'w'], [4, 'w'], [5, 'w'], [6, 'h']]},
+  {id: 'pesta-mainan', kat: 'mainan', bg: 'pesta', o: [['balon', 40, 90, 1, '#b388ff'], ['balon', 320, 110, 1, '#1fa95b'], ['balon', 360, 90],
+    ['kado', 80, 252], ['kado', 128, 258, .8, '#1fa95b'], ['beruang', 220, 288, .7], ['topi', 300, 256], ['drum', 352, 266, .8]],
+    beda: [[0, 'w'], [3, 'w'], [5, 'w'], [6, 'h']]},
+  {id: 'taman-bermain', kat: 'mainan', bg: 'taman', o: [['matahari', 350, 46], ['awan', 70, 46], ['semak', 30, 228, .8], ['layangan', 120, 64], ['layangan', 262, 56, .8, '#ffd23f'], ['balon', 332, 120, .9, '#ff8fc7'],
+    ['bola', 90, 288], ['sepeda', 200, 280, .8], ['ember', 300, 290], ['anjing', 362, 288, .8]],
+    beda: [[3, 'w'], [4, 'w'], [6, 'w'], [8, 'h']]},
+  {id: 'rak-mainan', kat: 'mainan', bg: 'kamar', o: [['rak', 120, 100], ['rak', 120, 160], ['robot', 96, 100, .5], ['balok', 144, 100, .7], ['buku', 106, 160, .8], ['bola', 152, 160, .6], ['jendelaKamar', 300, 90],
+    ['drum', 60, 290], ['bebek', 152, 290, .8], ['beruang', 252, 292, .8], ['kado', 352, 290]],
+    beda: [[2, 'w'], [5, 'h'], [8, 'w'], [9, 'w']]},
+  {id: 'mainan-mobil', kat: 'mainan', bg: 'kamar', o: [['jendelaKamar', 300, 90], ['rak', 100, 120], ['roket', 80, 96, .5], ['balok', 126, 120, .7],
+    ['mobil', 90, 290, .7], ['bus', 220, 290, .6], ['truk', 330, 288, .6], ['balok', 150, 290, .6, '#ffd23f']],
+    beda: [[2, 'w'], [4, 'w'], [5, 'w'], [6, 'w']]},
+  {id: 'salju-mainan', kat: 'mainan', bg: 'salju', o: [['awan', 80, 40], ['matahari', 340, 44, .8], ['cemara', 40, 240, .8], ['cemara', 370, 242], ['layangan', 240, 74],
+    ['manusiaSalju', 150, 278], ['manusiaSalju', 272, 266, .7, '#1fa95b'], ['bola', 212, 290, .7], ['pinguin', 332, 290, .8]],
+    beda: [[4, 'w'], [5, 'w'], [6, 'h'], [7, 'w']]},
+  {id: 'kotak-mainan', kat: 'mainan', bg: 'kamar', o: [['jendelaKamar', 300, 90], ['jam', 110, 60], ['bintangLangit', 130, 140, .8], ['bintangLangit', 86, 172, .6, '#ff8fc7'],
+    ['kotakMainan', 200, 290], ['bola', 168, 240, .7], ['balok', 204, 240, .8], ['robot', 240, 240, .6], ['drum', 60, 290], ['bebek', 336, 290]],
+    beda: [[2, 'h'], [5, 'w'], [7, 'w'], [8, 'w']]},
+  {id: 'kamar-malam', kat: 'mainan', bg: 'kamarMalam', o: [['jendelaKamar', 300, 90, 1, '#24336b'], ['bulan', 292, 72, .45], ['bintangLangit', 140, 60, .7], ['bintangLangit', 200, 40, .5, '#ff8fc7'],
+    ['nakas', 60, 229], ['lampuMeja', 60, 168], ['beruang', 200, 290, .8], ['buku', 120, 290, .8], ['bola', 342, 292, .8]],
+    beda: [[2, 'h'], [5, 'w'], [6, 'w'], [8, 'w']]}
+];
+const SCENES = SPEC.map(s => s.build ? s : adegan(s));
+
+const KATEGORI = [
+  {id: 'makanan', nama: 'Makanan', warna: '#ffd0dc', ikon: `<g transform="translate(50 86) scale(2.2)">${OB.apel.f('#ee3b3b')}</g>`},
+  {id: 'hewan', nama: 'Hewan', warna: '#c9f0a8', ikon: `<g transform="translate(46 94) scale(1.25)">${OB.kelinci.f('#fff')}</g>`},
+  {id: 'kendaraan', nama: 'Kendaraan', warna: '#bfe6ff', ikon: `<g transform="translate(50 76) scale(1.15)">${OB.mobil.f('#ee3b3b')}</g>`},
+  {id: 'bangunan', nama: 'Bangunan', warna: '#ffe0b0', ikon: `<g transform="translate(50 94) scale(.62)">${OB.rumah.f('#ffd8a8')}${OB.pintu.f('#8b5a2b')}<g transform="translate(-28 -50)">${OB.jendela.f('#9edcff')}</g><g transform="translate(28 -50)">${OB.jendela.f('#9edcff')}</g></g>`},
+  {id: 'mainan', nama: 'Mainan', warna: '#e3d4ff', ikon: `<g transform="translate(50 88) scale(1.6)">${OB.bola.f('#ee3b3b')}</g>`}
+];
+
+/* ---------- penyimpanan (id adegan yang sudah selesai) ---------- */
+const store = {
+  get(){ try { const v = JSON.parse(localStorage.getItem('beda-selesai') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } },
+  set(v){ try { localStorage.setItem('beda-selesai', JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- suara (dibuat setelah gestur pertama) ---------- */
+let ac = null;
+function audio(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} return ac; }
+function nada(f, dur, jenis, vol, delay){
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = jenis || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+const bunyiBenar = () => { nada(660, .18, 'triangle', .18); nada(880, .28, 'triangle', .18, .09); };
+const bunyiSalah = () => nada(180, .16, 'sine', .08);
+const bunyiMenang = () => [523, 659, 784, 1047].forEach((f, i) => nada(f, .3, 'triangle', .18, i * .12));
+
+/* ---------- layar ---------- */
+const $ = (id) => document.getElementById(id);
+const menu = $('menu'), kat = $('kat'), main = $('main'), grid = $('grid'), katGrid = $('katGrid'), dotsEl = $('dots'), win = $('win');
+const picA = $('picA'), picB = $('picB');
+let cur = 0, found = new Set(), selesai = false, idleHint = null;
+
+function layar(el){ [menu, kat, main].forEach(s => s.classList.toggle('on', s === el)); win.classList.remove('on'); clearTimeout(idleHint); }
+
+function tampilMenu(){
+  const done = new Set(store.get());
+  grid.innerHTML = '';
+  KATEGORI.forEach(k => {
+    const ss = SCENES.filter(s => s.kat === k.id);
+    const b = document.createElement('button');
+    b.className = 'kcard'; b.style.background = k.warna; b.setAttribute('aria-label', k.nama);
+    b.innerHTML = `<svg viewBox="0 0 100 100">${k.ikon}</svg><span class="nama">${k.nama}</span><span class="prog">${ss.map(s => `<i class="${done.has(s.id) ? 'on' : ''}"></i>`).join('')}</span>`;
+    b.addEventListener('click', () => { audio(); tampilKat(k.id); });
+    grid.appendChild(b);
+  });
+  layar(menu);
+}
+
+function tampilKat(id){
+  const k = KATEGORI.find(x => x.id === id), done = new Set(store.get());
+  $('katJudul').innerHTML = `<span style="background:${k.warna}"><svg viewBox="0 0 100 100">${k.ikon}</svg>${k.nama}</span>`;
+  katGrid.innerHTML = '';
+  SCENES.forEach((s, i) => {
+    if (s.kat !== id) return;
+    const b = document.createElement('button');
+    b.className = 'card' + (done.has(s.id) ? ' done' : '');
+    b.setAttribute('aria-label', 'Gambar ' + (katGrid.children.length + 1));
+    b.innerHTML = svgOf(s.build(new Set())) + '<span class="tick">&#x2713;</span>';
+    b.addEventListener('click', () => mulai(i));
+    katGrid.appendChild(b);
+  });
+  layar(kat); kat.scrollTop = 0;
+}
+
+function mulai(i){
+  audio();
+  cur = i; found = new Set(); selesai = false;
+  const s = SCENES[i];
+  picA.innerHTML = svgOf(s.build(new Set()));
+  picB.innerHTML = svgOf(s.build(new Set(s.diffs.map(d => d.id))));
+  dotsEl.innerHTML = s.diffs.map(() => '<span class="dot"></span>').join('');
+  layar(main);
+  potong();
+  jadwalPetunjuk();
+}
+
+/* Potong ruang kosong di sekeliling benda dan samakan bentuk viewBox dengan kotak gambar,
+   supaya benda tampil sebesar mungkin, terutama di HP. Latar digambar melebar, jadi aman. */
+function potong(){
+  const s = SCENES[cur], svgA = picA.querySelector('svg'), svgB = picB.querySelector('svg');
+  if (!svgA || !svgB) return;
+  svgA.setAttribute('viewBox', '0 0 400 300'); svgB.setAttribute('viewBox', '0 0 400 300');
+  if (!s.potong) return;
+  const m = svgA.getScreenCTM(); if (!m) return;
+  const inv = m.inverse(), pt = svgA.createSVGPoint();
+  let x0 = 400, y0 = 300, x1 = 0, y1 = 0;
+  svgA.querySelectorAll('.ob').forEach(g => {
+    const r = g.getBoundingClientRect();
+    for (const [cx, cy] of [[r.left, r.top], [r.right, r.bottom]]) {
+      pt.x = cx; pt.y = cy; const p = pt.matrixTransform(inv);
+      x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y);
+    }
+  });
+  const pad = 14;
+  x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(400, x1 + pad); y1 = Math.min(300, y1 + pad);
+  let w = Math.max(x1 - x0, 200), h = Math.max(y1 - y0, 150);
+  const W = svgA.clientWidth, H = svgA.clientHeight, a = W / H;
+  if (w / h < a) { const nw = h * a; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / a; y0 -= (nh - h) / 2; h = nh; }
+  const vb = `${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+  svgA.setAttribute('viewBox', vb); svgB.setAttribute('viewBox', vb);
+}
+addEventListener('resize', () => { if (main.classList.contains('on')) potong(); });
+
+function titikSvg(svg, e){
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const m = svg.getScreenCTM(); if (!m) return null;
+  return pt.matrixTransform(m.inverse());
+}
+
+function tandai(d, kelas){
+  [picA, picB].forEach(p => {
+    const g = p.querySelector('.marks'); if (!g) return;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', d.cx); c.setAttribute('cy', d.cy); c.setAttribute('r', (d.r || HIT) * 0.8);
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', kelas === 'petunjuk' ? '#ffd23f' : '#1fa95b');
+    c.setAttribute('stroke-width', 6); c.setAttribute('class', kelas); c.dataset.id = d.id;
+    g.appendChild(c);
+  });
+}
+
+function hapusPetunjuk(){ document.querySelectorAll('.petunjuk').forEach(n => n.remove()); }
+
+function ketuk(pic, e){
+  if (selesai) return;
+  audio();
+  const svg = pic.querySelector('svg'); const p = svg && titikSvg(svg, e); if (!p) return;
+  const s = SCENES[cur];
+  const kena = s.diffs.find(d => !found.has(d.id) && Math.hypot(d.cx - p.x, d.cy - p.y) <= (d.r || HIT));
+  hapusPetunjuk();
+  if (kena){
+    found.add(kena.id); tandai(kena, 'ring'); bunyiBenar();
+    [...dotsEl.children].forEach((el, i) => el.classList.toggle('on', i < found.size));
+    if (found.size === s.diffs.length){ selesai = true; clearTimeout(idleHint); setTimeout(menang, 700); return; }
+  } else {
+    bunyiSalah();
+    pic.classList.remove('goyang'); void pic.offsetWidth; pic.classList.add('goyang');
+  }
+  jadwalPetunjuk();
+}
+[picA, picB].forEach(p => p.addEventListener('pointerdown', e => { e.preventDefault(); ketuk(p, e); }));
+
+/* petunjuk lembut bila lama diam: bagian yang belum ketemu berkedip */
+function jadwalPetunjuk(){
+  clearTimeout(idleHint);
+  idleHint = setTimeout(() => {
+    if (selesai || document.hidden) return;
+    const sisa = SCENES[cur].diffs.filter(d => !found.has(d.id));
+    if (!sisa.length) return;
+    hapusPetunjuk(); tandai(sisa[0], 'petunjuk');
+  }, 9000);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearTimeout(idleHint);
+  else if (main.classList.contains('on') && !selesai) jadwalPetunjuk();
+});
+
+function menang(){
+  const d = new Set(store.get()); d.add(SCENES[cur].id); store.set([...d]);
+  bunyiMenang(); win.classList.add('on');
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const warna = ['#ee3b3b', '#ffd23f', '#2f6bff', '#1fa95b', '#ff8fc7'];
+    for (let i = 0; i < 36; i++){
+      const k = document.createElement('i'); k.className = 'konfeti';
+      k.style.left = Math.random() * 100 + 'vw'; k.style.background = warna[i % warna.length];
+      k.style.animationDelay = Math.random() * .6 + 's'; k.style.animationDuration = 1.8 + Math.random() * 1.2 + 's';
+      document.body.appendChild(k); setTimeout(() => k.remove(), 3800);
+    }
+  }
+}
+
+$('kembali').addEventListener('click', () => tampilKat(SCENES[cur].kat));
+$('menuBtn').addEventListener('click', () => tampilKat(SCENES[cur].kat));
+$('lanjutBtn').addEventListener('click', () => mulai((cur + 1) % SCENES.length));
+$('katKembali').addEventListener('click', tampilMenu);
+tampilMenu();
+</script>
+<a id="back-menu" href="/games/index.html" aria-label="Kembali ke menu utama" style="position:fixed;left:8px;top:8px;z-index:2147483647;font:800 14px/1 system-ui,sans-serif;color:#2d2018;background:#fffc;border:2px solid #2d2018;border-radius:999px;padding:8px 14px;text-decoration:none;box-shadow:0 2px 8px #0003;-webkit-tap-highlight-color:transparent">&#8962; Menu</a>
+</body>
+</html>

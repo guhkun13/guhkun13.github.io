@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Program Main Pintar</title><link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Program Main Pintar"><meta property="og:type" content="website">
+<meta property="og:description" content="30 kegiatan bermain 10 menit sehari untuk anak 4-9 tahun, dengan barang di rumah.">
+<meta property="og:url" content="https://guhkun13.github.io/main-pintar/"><meta property="og:image" content="https://guhkun13.github.io/img/games/main-pintar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Program main 10 menit sehari untuk anak 4 sampai 9 tahun, memakai barang rumah seperti gelas plastik, balon, sedotan dan balok. Empat tab: Hari ini, Kegiatan, Rencana 4 minggu dan Panduan orang tua, dengan 30 kegiatan dalam 5 modul, pengatur waktu 10 menit dan catatan kemajuan. Tampilan gaya stiker: garis tepi tebal, bayangan keras, latar krem dengan coretan pastel, serta ikon barang dan gambar langkah, mirip aplikasi parenting atau buku aktivitas anak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#16142a);--sun:light-dark(#ffd23f,#2a2550);--ink:light-dark(#1d1a33,#f6f2ff);
+--card:light-dark(#ffffff,#221f3d);--soft:light-dark(#5b5672,#c9c3e0);--red:#c93512;--hi:light-dark(#c93512,#ff8a6a);
+--line:light-dark(#eadfc4,#3a3560);
+--m1:#3f86ff;--m2:#ff4f8b;--m3:#ff9430;--m4:#9562ff;--m5:#1fbf88}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:800}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+/* top bar + tabs */
+.top{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding-top:env(safe-area-inset-top,0px)}
+.brand{font:800 24px/1 Fredoka,sans-serif;margin-right:auto}
+.tabs{display:flex;gap:4px}
+.tab{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:16px}
+.tab svg{width:22px;height:22px;flex:none}
+.tab[aria-selected=true]{background:var(--ink);color:var(--sun)}
+.tab:hover:not([aria-selected=true]){background:light-dark(#ffffff80,#ffffff18)}
+.inbg{margin-bottom:16px}.inbg .tiles li{background:var(--bg)}
+.sheet{background:var(--card);border-radius:24px;padding:22px}
+.ics{display:flex;flex-wrap:wrap;gap:6px}
+.ics svg{width:40px;height:40px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.tiles li{background:var(--card);border-radius:14px;padding:10px 6px;text-align:center;font-size:15px;line-height:1.25;font-weight:700}
+.tiles svg{width:54px;height:54px;display:block;margin:0 auto 6px}
+.ill{width:100%;height:auto;display:block;border-radius:16px}
+[role=tabpanel][hidden]{display:none}
+/* controls */
+button,.btn{font:800 17px Nunito,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* today */
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:start}
+.next{background:var(--card);border-radius:24px;padding:22px;border:3px solid var(--c)}
+.next .when{font-weight:800;color:var(--soft);font-size:16px}
+.next h3{font-size:30px;margin:4px 0 6px}
+.pill{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px}
+.mp{display:grid;gap:10px;margin-top:8px}
+.mp div{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:12px;align-items:center;font-weight:800;font-size:16px}
+.mp i{display:block;height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.mp i b{display:block;height:100%;background:var(--c);border-radius:9px}
+/* activities */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+input[type=search]{font:17px Nunito,sans-serif;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.chip{border-color:var(--c);min-height:44px;padding:0 16px;font-size:16px}
+.chip[aria-pressed=true]{background:var(--c);color:#fff}
+.chip[data-f=""][aria-pressed=true]{color:var(--bg)}
+.mdesc{font-weight:700;min-height:1.6em;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.act{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;border:2px solid var(--line);border-radius:20px;background:var(--card);padding:16px;min-height:150px;gap:8px;font-weight:400;height:auto}
+.act h3{font-size:22px}
+.act .it{font-size:16px;color:var(--soft)}
+.act .ok{display:none;font-weight:800;color:light-dark(#0b6b50,#7fe3bf);font-size:15px}
+.act.done{border-color:var(--m5)}
+.act.done .ok{display:block}
+/* plan */
+.weeks{display:grid;gap:18px;margin-top:18px}
+.wk h3{margin-bottom:8px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.day{flex-direction:column;align-items:flex-start;justify-content:flex-start;border:0;border-radius:14px;padding:10px 12px;min-height:72px;text-align:left;font:800 16px/1.25 Nunito,sans-serif;color:#fff;background:var(--c)}
+.day small{display:block;font-weight:400;font-size:14px;opacity:.95}
+.day.done{text-decoration:line-through;opacity:.7}
+.day.done small::after{content:" · selesai"}
+.day.now{outline:4px solid var(--ink);outline-offset:2px}
+/* guide */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.notes div{background:var(--card);border-radius:20px;padding:20px}
+.notes h3{margin-bottom:6px}
+.notes p{margin:0}
+/* dialog */
+dialog{border:0;border-radius:24px;padding:0;width:min(680px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink);display:none;flex-direction:column}
+dialog[open]{display:flex}
+dialog::backdrop{background:#0009}
+.dh{padding:18px 22px;background:var(--c);color:#fff;display:flex;gap:12px;align-items:flex-start}
+.dh h2{font-size:30px}
+.dh .x{margin-left:auto;background:#ffffff26;border:0;color:#fff;min-width:48px;padding:0;font-size:26px;line-height:1}
+.db{padding:18px 22px;overflow-y:auto;flex:1}
+.items{background:var(--bg);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.steps{list-style:none;padding:0;margin:0 0 16px;counter-reset:s}
+.steps li{counter-increment:s;margin-bottom:16px;font-size:18px;line-height:1.5}
+.steps li.pic{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:20px}
+.steps .n{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps .n::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font:800 20px Fredoka,sans-serif}
+details{border:2px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:10px}
+summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+details p{margin:0 0 10px}
+.df{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line)}
+.df output{font:800 34px/1 Fredoka,sans-serif;min-width:104px}
+.df .sp{flex:1}
+@media(max-width:760px){
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+ .tab{flex:1;flex-direction:column;gap:2px;padding:6px 2px;min-height:58px;border-radius:14px;font-size:13px}
+ .tab[aria-selected=true]{background:var(--sun);color:var(--ink)}
+ .today{grid-template-columns:1fr}
+ .df{gap:6px;padding-left:12px;padding-right:12px}.df output{font-size:26px;min-width:72px}.df button{font-size:15px;padding:0 10px}.df .sp{display:none}#ddone{margin-left:auto}
+ .steps li.pic{grid-template-columns:1fr}.steps li.pic .n{grid-template-columns:40px minmax(0,1fr)}
+ .days{grid-template-columns:1fr}
+ .act{min-height:0}
+ .day{flex-direction:row;align-items:center;min-height:56px;gap:12px}
+ .day small{width:64px;flex:none}
+ dialog{width:100%;max-width:none;max-height:100%;height:100%;border-radius:0;margin:0}
+}
+/* ===== gaya doodle: garis tebal, bayangan keras, pastel ===== */
+:root{--bg:light-dark(#fff7e8,#1b1830);--ink:light-dark(#221f33,#f7f2ff);--card:light-dark(#ffffff,#2a2645);--sun:light-dark(#fff7e8,#1b1830);--line:light-dark(#221f33,#efe9ff);
+--ol:light-dark(#221f33,#efe9ff);--sh:light-dark(#221f33,#6f63bd);--d:#221f33;--yl:#ffc93c}
+html{background:var(--bg)}
+body{background:none}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(circle at 4% 22%,light-dark(#ffe6b5,#3a3150) 0 210px,transparent 211px),radial-gradient(circle at 99% 40%,light-dark(#dfe6f5,#262c55) 0 230px,transparent 231px),radial-gradient(circle at 2% 98%,light-dark(#d9efdc,#1f3b41) 0 240px,transparent 241px),radial-gradient(circle at 98% 104%,light-dark(#ffdcdc,#46284a) 0 210px,transparent 211px)}
+body::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23f2b632' d='M60 48l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1zM330 250l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z'/%3E%3Cpath stroke='%2385a9e8' d='M200 40q8-9 16 0t16 0 16 0M30 300q8-9 16 0t16 0 16 0'/%3E%3Cpath stroke='%2355b99a' d='M350 80v16M342 88h16M150 210v16M142 218h16'/%3E%3Cpath stroke='%23ee8fa8' d='M250 350c-16-10-14-21-7-21 5 0 7 5 7 5s2-5 7-5c7 0 9 11-7 21z'/%3E%3Ccircle stroke='%23ee8fa8' cx='90' cy='180' r='9'/%3E%3Cg stroke='none'%3E%3Ccircle fill='%23b59af0' cx='280' cy='160' r='4'/%3E%3Ccircle fill='%2355b99a' cx='130' cy='110' r='4'/%3E%3Ccircle fill='%23f59a55' cx='180' cy='370' r='4'/%3E%3Ccircle fill='%2385a9e8' cx='390' cy='350' r='4'/%3E%3C/g%3E%3C/svg%3E");opacity:.36}
+h1,h2,h3,.brand{font-weight:700;letter-spacing:-.01em}
+mark{color:inherit;background:linear-gradient(transparent 58%,light-dark(#ffc93c,#a87708) 58% 94%,transparent 94%);border-radius:6px;padding:0 .12em;margin:0 -.12em}
+mark.pk{background-image:linear-gradient(transparent 58%,light-dark(#ffa3c0,#a33a63) 58% 94%,transparent 94%)}
+mark.gr{background-image:linear-gradient(transparent 58%,light-dark(#7fdcb4,#1d7a5b) 58% 94%,transparent 94%)}
+mark.bl{background-image:linear-gradient(transparent 58%,light-dark(#a9c6ff,#3a59a8) 58% 94%,transparent 94%)}
+.top{border-bottom:3px solid var(--ol)}
+.brand{font-size:26px}
+.tab{border:2.5px solid transparent;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:17px}
+.tab[aria-selected=true]{background:var(--yl);color:var(--d);border-color:var(--ol);box-shadow:3px 3px 0 var(--sh)}
+[role=tabpanel]{padding-top:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding-top:28px;padding-bottom:24px}
+.hero p{font-size:19px;margin:12px 0 0;max-width:38ch}
+.hero .pic{display:flex;align-items:center}
+.hero .pic svg:not(.play){width:104px;height:104px;margin-left:-6px}
+.hero .pic svg:nth-child(1):not(.play){transform:rotate(-9deg)}.hero .pic svg:nth-child(3){transform:rotate(9deg)}.hero .pic svg:nth-child(2){transform:translateY(-10px)}
+.play{width:300px;height:auto;display:block}
+.next,.sheet,.act,.notes div,.day,.go,.btn,button,input[type=search]{border:2.5px solid var(--ol)}
+.next,.sheet,.notes div{border-radius:22px;padding:22px;background:var(--card);box-shadow:6px 6px 0 var(--sh)}
+button,.btn{font-family:Fredoka,Nunito,sans-serif;font-weight:600;box-shadow:3px 3px 0 var(--sh);transition:transform .1s,box-shadow .1s}
+button:active,.btn:active{transform:translate(3px,3px);box-shadow:none}
+.go{background:var(--yl);color:var(--d)}
+input[type=search]{box-shadow:4px 4px 0 var(--sh)}
+input::placeholder{color:var(--soft);opacity:1}
+.pill{background:color-mix(in srgb,var(--c) 30%,#fff);color:var(--d);border:2px solid var(--ol);padding:1px 11px;font-size:15px}
+.chip{border-color:var(--ol)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 34%,#fff);color:var(--d)}
+.chip[data-f=""][aria-pressed=true]{background:var(--yl);color:var(--d)}
+.act{border-radius:20px;box-shadow:5px 5px 0 var(--sh);font-family:Nunito,sans-serif}
+.act.done{border-color:var(--ol);background:light-dark(#dcf5e6,#1f4a40)}
+.ics svg{width:50px;height:50px}
+.tiles li,.inbg .tiles li{background:#fff3d6;color:var(--d);border:2.5px solid var(--ol)}
+.tiles li:nth-child(2){background:#dff3e6}.tiles li:nth-child(3){background:#e2eafc}.tiles li:nth-child(4){background:#ffe0e6}
+.items{background:none;padding:0}
+.mp i{height:18px;border:2.5px solid var(--ol);background:var(--card)}
+.mp i b{border-radius:0;background:color-mix(in srgb,var(--c) 60%,#fff)}
+.day{background:color-mix(in srgb,var(--c) 28%,#fff);color:var(--d);box-shadow:4px 4px 0 var(--sh);border-radius:16px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:17px}
+.day small{font-family:Nunito,sans-serif;font-weight:700;font-size:14px}
+.day.now{background:var(--yl);outline:0}
+.day.done{opacity:1;background:var(--card);color:var(--soft)}
+.days{gap:12px}.weeks{gap:24px}
+dialog{border:3px solid var(--ol);box-shadow:8px 8px 0 var(--sh)}
+.dh{background:color-mix(in srgb,var(--c) 32%,#fff);color:var(--d);border-bottom:3px solid var(--ol)}
+.dh .x{background:#ff8f8f;color:var(--d);border:2.5px solid var(--d);box-shadow:none;border-radius:50%;flex:none;width:48px}
+.steps .n::before{background:color-mix(in srgb,var(--c) 32%,#fff);color:var(--d);border:2.5px solid var(--ol);font-family:Fredoka,sans-serif}
+.ill{border:2.5px solid var(--ol);border-radius:18px}
+details{border:2.5px solid var(--ol)}
+.df{border-top:3px solid var(--ol)}
+@media(max-width:760px){
+ .tabs{border-top:3px solid var(--ol);background:var(--card)}
+ .tab{font-size:14px;border-radius:16px}.tab[aria-selected=true]{background:var(--yl);color:var(--d)}
+ .hero{grid-template-columns:1fr;gap:10px;padding-top:20px;padding-bottom:18px}.hero p{font-size:18px}
+ .hero .pic{justify-content:center}.hero .pic svg:not(.play){width:84px;height:84px}.play{width:240px}
+ dialog{border:0;box-shadow:none}
+ .df button{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <span class="brand">Main Pintar</span>
+  <nav class="tabs" role="tablist" aria-label="Menu">
+   <a class="tab" role="tab" id="t-hari-ini" href="#hari-ini" aria-controls="p-hari-ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Hari ini</a>
+   <a class="tab" role="tab" id="t-kegiatan" href="#kegiatan" aria-controls="p-kegiatan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Kegiatan</a>
+   <a class="tab" role="tab" id="t-rencana" href="#rencana" aria-controls="p-rencana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Rencana</a>
+   <a class="tab" role="tab" id="t-panduan" href="#panduan" aria-controls="p-panduan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>Panduan</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <section id="p-hari-ini" role="tabpanel" aria-labelledby="t-hari-ini">
+  <div class="wrap hero"><div><h1><mark>10 menit</mark> main bersama hari ini</h1><p>Satu kegiatan, barang dari rumah, anak 4–9 tahun.</p></div><div class="pic" data-pic="play" aria-hidden="true"></div></div>
+  <div class="wrap today">
+    <div id="next"></div>
+    <div class="sheet"><h3>Kemajuan per modul</h3><div class="mp" id="mp"></div></div>
+  </div>
+ </section>
+
+ <section id="p-kegiatan" role="tabpanel" aria-labelledby="t-kegiatan" hidden>
+  <div class="wrap hero"><div><h2><mark class="pk">30 kegiatan</mark> siap main</h2><p>Cari dari barang yang ada, atau pilih modulnya.</p></div><div class="pic" data-pic="ember boneka balok" aria-hidden="true"></div></div>
+  <div class="wrap">
+   <div class="tools"><input type="search" id="q" placeholder="Cari kegiatan atau barang, misal: balon" aria-label="Cari kegiatan"></div>
+   <div class="tools" id="chips"></div>
+   <p class="mdesc" id="mdesc"></p>
+   <div class="grid" id="list"></div>
+  </div>
+ </section>
+
+ <section id="p-rencana" role="tabpanel" aria-labelledby="t-rencana" hidden>
+  <div class="wrap hero"><div><h2>Rencana <mark class="gr">4 minggu</mark></h2><p>Senin sampai Jumat, satu kegiatan sehari. Jumat selalu kreasi.</p></div><div class="pic" data-pic="kertas spidol gunting" aria-hidden="true"></div></div>
+  <div class="wrap">
+   <div class="weeks" id="weeks"></div>
+  </div>
+ </section>
+
+ <section id="p-panduan" role="tabpanel" aria-labelledby="t-panduan" hidden>
+  <div class="wrap hero"><div><h2>Panduan <mark class="bl">orang tua</mark></h2><p>Baca sekali sebelum mulai. Sesudah itu, cukup buka tab Hari ini.</p></div><div class="pic" data-pic="cermin tangan musik" aria-hidden="true"></div></div>
+  <div class="wrap">
+   <div class="notes">
+    <div><h3>Cara main</h3><p>Pilih waktu yang tetap, misalnya setelah mandi sore. Buka kegiatan, siapkan barangnya, lalu tekan Mulai. Berhenti saat anak masih senang, sebelum dia bosan.</p></div>
+    <div><h3>Mudah atau sulit</h3><p>Setiap kegiatan punya versi lebih mudah dan versi lebih sulit. Kalau anak frustrasi, pakai yang mudah. Kalau terlalu gampang, naikkan tingkatnya.</p></div>
+    <div><h3>Puji usahanya</h3><p>Katakan "Kamu terus mencoba walaupun menaranya jatuh", bukan hanya "Pintar". Anak belajar bahwa usaha itu penting.</p></div>
+    <div><h3>Keamanan</h3><p>Balon yang pecah, kelereng, manik dan tutup botol bisa tertelan. Untuk anak di bawah 5 tahun, selalu temani dan simpan barang kecil sesudah main.</p></div>
+    <div><h3>Batas program ini</h3><p>Ini kegiatan bermain, bukan terapi atau alat diagnosis. Kalau Anda khawatir dengan perkembangan anak, bicarakan dengan dokter anak atau psikolog anak.</p></div>
+    <div><h3>Kemajuan</h3><p>Tanda "selesai" hanya tersimpan di browser ini. Di perangkat lain, kemajuannya mulai dari awal.</p></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <div class="dh" id="dhead"><div><span id="dmod" style="font-size:15px;font-weight:800;opacity:.95"></span><h2 id="dt"></h2></div><button class="x" id="dclose" aria-label="Tutup">×</button></div>
+ <div class="db">
+  <div class="items"><b>Siapkan:</b><div id="ditems"></div></div>
+  <ol class="steps" id="dsteps"></ol>
+  <details><summary>Terlalu sulit? Versi lebih mudah</summary><p id="deasy"></p></details>
+  <details><summary>Terlalu mudah? Versi lebih sulit</summary><p id="dhard"></p></details>
+ </div>
+ <div class="df"><output id="tout" aria-live="off">10:00</output><button id="tgo" class="go">Mulai</button><button id="treset" aria-label="Ulang waktu">Ulang</button><span class="sp"></span><button id="ddone">Tandai selesai</button></div>
+</dialog>
+
+<script src="art.js"></script>
+<script>
+{
+const M=[
+ {k:'f',n:'Fokus',c:'var(--m1)',d:'Menahan perhatian pada satu tugas, menunggu giliran, mendengar aturan.'},
+ {k:'e',n:'Emosi',c:'var(--m2)',d:'Mengenal nama perasaan dan cara menenangkan diri.'},
+ {k:'g',n:'Gerak',c:'var(--m3)',d:'Motorik halus (jari) dan motorik kasar (seimbang, lompat, lempar).'},
+ {k:'i',n:'Ingatan',c:'var(--m4)',d:'Mengingat benda, urutan dan instruksi, lalu menceritakannya.'},
+ {k:'k',n:'Kreasi',c:'var(--m5)',d:'Membuat mainan sendiri, lalu memakainya untuk main.'}];
+const A=[
+ ['f1','f','Menara gelas','10–15 gelas plastik',['Susun gelas jadi piramida: 4 di bawah, lalu 3, 2, 1.','Bongkar dari atas satu per satu, susun lagi jadi tumpukan.','Ulangi 3 kali. Catat waktunya kalau anak mau.'],'Mulai dengan 6 gelas (3-2-1).','Pakai satu tangan saja, atau susun sambil orang tua menghitung mundur.'],
+ ['f2','f','Lampu merah, lampu hijau','Ruang kosong',['"Hijau" artinya jalan, "merah" artinya diam seperti patung.','Main 2 menit, lalu tukar peran: anak yang memberi aba-aba.','Ronde akhir: balik aturannya, merah = jalan.'],'Pakai kertas warna, bukan suara.','Tambah "kuning" = jalan pelan sekali.'],
+ ['f3','f','Pemburu warna','Benda di rumah, keranjang',['Sebut satu warna, misalnya biru.','Anak punya 60 detik untuk membawa 5 benda biru ke keranjang.','Sebut nama setiap benda bersama-sama, lalu kembalikan.'],'3 benda dan waktu 2 menit.','Dua syarat: biru dan bisa dipegang satu tangan.'],
+ ['f4','f','Balon jangan jatuh','1 balon',['Tiup balon, ikat.','Pukul balon ke atas dengan tangan. Hitung berapa kali sebelum jatuh.','Coba kalahkan angka sebelumnya.'],'Boleh ditangkap lalu dilempar lagi.','Hanya pakai siku, kepala atau kaki.'],
+ ['f5','f','Tepuk ulang','Tidak perlu',['Orang tua tepuk pola pendek: tepuk, tepuk, jeda, tepuk.','Anak mengulang pola yang sama.','Tambah satu tepukan setiap kali berhasil.'],'Pola 2–3 tepukan saja.','Campur tepuk tangan, tepuk paha dan hentak kaki.'],
+ ['f6','f','Sedotan penyedot','Sedotan, potongan kertas kecil, 2 mangkuk',['Taruh 10 potongan kertas di satu mangkuk.','Anak isap lewat sedotan, angkat kertas, pindahkan ke mangkuk lain.','Tangan tidak boleh membantu.'],'Potongan kertas lebih besar.','Pindahkan sesuai warna ke mangkuk berbeda.'],
+ ['e1','e','Napas balon','Tidak perlu',['Duduk tegak. Tangan di perut.','Tarik napas lewat hidung 4 hitungan, perut mengembang seperti balon.','Tiup pelan lewat mulut 6 hitungan. Ulangi 5 kali.'],'3 hitungan masuk, 4 keluar.','Bayangkan meniup lilin tanpa memadamkannya.'],
+ ['e2','e','Termometer perasaan','Kertas, spidol',['Gambar termometer dengan angka 1 (tenang) sampai 5 (sangat marah atau sedih).','Anak tunjuk angkanya hari ini dan ceritakan kenapa.','Tulis bersama satu hal yang menolong saat angkanya tinggi.'],'Pakai 3 wajah: senang, biasa, sedih.','Tanya: "Di bagian tubuh mana kamu merasakannya?"'],
+ ['e3','e','Botol tenang','Botol plastik bening, air, sabun cair, manik atau glitter',['Isi botol dengan air, sedikit sabun cair dan manik. Tutup rapat dengan lakban.','Kocok botol. Lihat bersama sampai semua manik turun sambil napas pelan.','Simpan botol di "pojok tenang" untuk dipakai lagi.'],'Orang tua yang mengisi, anak memilih warna.','Hitung napas sampai manik terakhir turun.'],
+ ['e4','e','Wajah cermin','Cermin (boleh tanpa cermin)',['Orang tua membuat wajah: senang, kaget, marah, takut, bosan.','Anak tiru dan sebut nama perasaannya.','Tukar peran: anak membuat wajah, orang tua menebak.'],'Hanya 3 perasaan dasar.','Ceritakan kapan terakhir merasakan perasaan itu.'],
+ ['e5','e','Kotak tenang','Kardus kecil, benda kesukaan',['Hias kardus bersama.','Isi dengan benda yang membuat anak tenang: boneka kecil, gambar, bola remas, buku.','Sepakati: kalau sedang kesal, boleh buka kotak ini.'],'Orang tua menyarankan isinya.','Anak membuat kartu "cara tenang" sendiri di dalamnya.'],
+ ['e6','e','Patung perasaan','Musik',['Putar musik, anak menari bebas.','Musik berhenti: orang tua sebut satu perasaan, anak jadi patung perasaan itu.','Lanjut 5–6 ronde.'],'Perasaan yang mudah: senang, sedih.','Perasaan yang sulit: malu, bangga, kecewa.'],
+ ['g1','g','Jalan tali','Lakban kertas',['Tempel lakban lurus 2–3 meter di lantai.','Anak jalan di atas garis, tumit menyentuh jari kaki depan.','Lalu jalan mundur, lalu sambil membawa sendok berisi bola kertas.'],'Garis lebar dari dua lakban.','Garis zig-zag, atau jalan sambil melihat ke atas.'],
+ ['g2','g','Jepit warna','Jepitan baju, kardus, spidol warna',['Warnai tepi kardus dengan beberapa warna.','Anak pasang jepitan sesuai warnanya.','Lepas lagi satu per satu.'],'Jepitan besar dan longgar.','Pakai jempol dan telunjuk saja, atau pakai tangan yang jarang dipakai.'],
+ ['g3','g','Meronce sedotan','Sedotan dipotong pendek, tali atau benang wol',['Potong sedotan 2–3 cm.','Anak masukkan potongan ke tali jadi kalung.','Buat pola warna kalau mau.'],'Pakai tali sepatu yang ujungnya keras.','Ikuti pola yang orang tua buat: merah, biru, biru, merah.'],
+ ['g4','g','Batu sungai','Koran atau kertas bekas',['Taruh lembar koran di lantai sebagai batu di sungai.','Anak lompat dari batu ke batu tanpa menyentuh "air".','Geser batu makin jauh setiap ronde.'],'Batu dekat, boleh melangkah.','Lompat satu kaki, atau sambil membawa bantal.'],
+ ['g5','g','Mozaik sobek','Kertas bekas berwarna, lem, kertas gambar',['Gambar bentuk besar (ikan, rumah) di kertas.','Anak sobek kertas warna jadi potongan kecil dengan jari.','Tempel potongan untuk mengisi bentuk.'],'Potongan lebih besar.','Potongan sekecil kuku, tanpa celah.'],
+ ['g6','g','Lempar kaus kaki','Kaus kaki digulung, ember',['Taruh ember 1 langkah dari anak.','Lempar 5 gulungan kaus kaki ke ember.','Mundur satu langkah setiap berhasil 3 kali.'],'Ember besar dan dekat.','Lempar dengan tangan yang jarang dipakai.'],
+ ['i1','i','Nampan hilang','Nampan, 6 benda kecil, kain',['Taruh 6 benda di nampan. Anak lihat 20 detik.','Tutup dengan kain, ambil satu benda diam-diam.','Buka: benda apa yang hilang?'],'4 benda.','8 benda, atau ubah posisi benda yang tersisa.'],
+ ['i2','i','Ke pasar','Tidak perlu',['Orang tua mulai: "Aku ke pasar beli apel."','Anak ulangi dan tambah satu: "...beli apel dan telur."','Bergantian sampai ada yang lupa.'],'Boleh pakai gambar barangnya.','Barang harus urut huruf: apel, bawang, cabai...'],
+ ['i3','i','Pola balok','Balok mainan atau LEGO',['Orang tua buat menara 4 balok warna.','Anak lihat 10 detik, lalu menara ditutup.','Anak buat menara yang sama dari ingatan.'],'3 balok, boleh lihat lebih lama.','6 balok, atau bentuk mendatar dan bertingkat.'],
+ ['i4','i','Kapten bilang','Tidak perlu',['Ikuti perintah hanya kalau diawali "Kapten bilang".','"Kapten bilang sentuh hidung!" (ikuti). "Lompat!" (jangan ikuti).','Tukar peran setelah 2 menit.'],'Perintah pelan dan sederhana.','Dua perintah sekaligus: "Kapten bilang sentuh hidung lalu putar badan."'],
+ ['i5','i','Cerita 3 gambar','Kertas, pensil',['Gambar bersama 3 kotak: awal, tengah, akhir sebuah cerita kecil.','Acak kotaknya.','Anak susun lagi dan ceritakan urutannya.'],'Pakai kejadian sehari-hari: bangun, mandi, makan.','5 kotak, atau anak yang menggambar ceritanya.'],
+ ['i6','i','Peta harta','Kertas, satu "harta" (mainan)',['Gambar peta sederhana ruangan: meja, kursi, pintu.','Sembunyikan harta, beri tanda X di peta.','Anak cari harta memakai peta.'],'Harta terlihat sedikit.','Anak yang menyembunyikan dan menggambar peta untuk orang tua.'],
+ ['k1','k','Roket sedotan','2 sedotan (besar dan kecil), kertas, selotip',['Buat roket kecil dari kertas, gulung di sedotan besar, tutup ujungnya.','Lepas dari sedotan besar, masukkan sedotan kecil ke dalamnya.','Tiup sedotan kecil, roket terbang. Siapa yang paling jauh?'],'Orang tua yang menggulung.','Tembak ke sasaran (ember atau gelas).'],
+ ['k2','k','Labirin kardus','Tutup kardus, sedotan atau stik es, lem, kelereng',['Tempel sedotan di dalam tutup kardus jadi jalan labirin.','Tandai mulai dan selesai.','Miringkan kardus untuk membawa kelereng ke garis selesai.'],'Jalan lebar dan lurus.','Tambah lubang jebakan.'],
+ ['k3','k','Boneka kaus kaki','Kaus kaki bekas, kancing atau kertas, lem',['Tempel mata dan mulut di kaus kaki.','Beri nama bonekanya.','Boneka bercerita tentang perasaannya hari ini.'],'Gambar wajah dengan spidol.','Buat dua boneka dan mainkan percakapan.'],
+ ['k4','k','Gelas kepiting','Gelas kertas, kertas warna, gunting anak, lem',['Balik gelas. Tempel kaki dan capit dari kertas.','Gambar mata.','Main "kepiting jalan": bawa gelas menyamping ke "pantai".'],'Kaki sudah dipotong orang tua.','Anak menggunting sendiri mengikuti garis.'],
+ ['k5','k','Jam pasir botol','2 botol kecil, beras, lakban',['Isi satu botol dengan beras.','Lubangi kecil kedua tutup, tempel kedua tutup jadi satu dengan lakban.','Balik botol: berapa lama beras turun? Pakai untuk tantangan.'],'Orang tua melubangi tutup.','Atur isi supaya pas 1 menit.'],
+ ['k6','k','Topeng piring','Piring kertas, karet, krayon',['Lubangi mata pada piring.','Anak hias jadi hewan.','Pakai topeng dan bergerak seperti hewan itu.'],'Topeng dipegang dengan stik.','Orang lain menebak hewan dari gerakannya.']
+].map(([id,m,n,it,s,ea,ha])=>({id,m,n,it,s,ea,ha}));
+// barang per kegiatan: ikon:label
+const BR={
+ f1:"gelas:10–15 gelas plastik",
+ f2:"ruang:Ruang kosong",
+ f3:"keranjang:Keranjang|balok:Benda di rumah",
+ f4:"balon:1 balon",
+ f5:"tangan:Cukup tangan",
+ f6:"sedotan:Sedotan|warna:Potongan kertas kecil|mangkuk:2 mangkuk",
+ e1:"tangan:Tanpa barang",
+ e2:"kertas:Kertas|spidol:Spidol",
+ e3:"botol:Botol bening berisi air|sabun:Sabun cair|manik:Manik atau glitter",
+ e4:"cermin:Cermin (boleh tanpa)",
+ e5:"kardus:Kardus kecil|boneka:Benda kesukaan",
+ e6:"musik:Musik",
+ g1:"lakban:Lakban kertas",
+ g2:"jepitan:Jepitan baju|kardus:Kardus|spidol:Spidol warna",
+ g3:"sedotan:Sedotan dipotong pendek|tali:Tali atau benang wol",
+ g4:"koran:Koran atau kertas bekas",
+ g5:"warna:Kertas bekas berwarna|lem:Lem|kertas:Kertas gambar",
+ g6:"kauskaki:Kaus kaki digulung|ember:Ember",
+ i1:"nampan:Nampan|manik:6 benda kecil|kain:Kain",
+ i2:"tangan:Tanpa barang",
+ i3:"balok:Balok mainan",
+ i4:"tangan:Tanpa barang",
+ i5:"kertas:Kertas|pensil:Pensil",
+ i6:"kertas:Kertas|boneka:Mainan sebagai harta",
+ k1:"sedotan:2 sedotan, besar dan kecil|kertas:Kertas|lakban:Selotip",
+ k2:"kardus:Tutup kardus|stik:Sedotan atau stik es|lem:Lem|kelereng:Kelereng",
+ k3:"kauskaki:Kaus kaki bekas|kancing:Kancing atau kertas|lem:Lem",
+ k4:"gelas:Gelas kertas|warna:Kertas warna|gunting:Gunting anak|lem:Lem",
+ k5:"botol:2 botol kecil|beras:Beras|lakban:Lakban",
+ k6:"piring:Piring kertas|karet:Karet|krayon:Krayon"};
+const barang=id=>BR[id].split('|').map(x=>x.split(':'));
+const ics=id=>`<span class="ics">${barang(id).map(b=>ART.icon(b[0])).join('')}</span>`;
+const tiles=id=>`<ul class="tiles">${barang(id).map(b=>`<li>${ART.icon(b[0])}${esc(b[1])}</li>`).join('')}</ul>`;
+const mod=k=>M.find(x=>x.k==k);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+const KEY='mainpintar-done';
+const TABS=['hari-ini','kegiatan','rencana','panduan'];
+const st={done:[],f:'',q:'',open:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st.done))}catch(e){}};
+const days=['Senin','Selasa','Rabu','Kamis','Jumat'];
+const order=['f','e','g','i'];
+// minggu w: Senin-Kamis modul bergilir, Jumat kreasi ke-w. Setiap kegiatan dipakai sekali.
+const plan=[0,1,2,3].map(w=>[...[0,1,2,3].map(d=>A.filter(a=>a.m==order[(d+w)%4])[w]),A.filter(a=>a.m=='k')[w]]);
+const isDone=id=>st.done.includes(id);
+
+function nextUp(){for(let w=0;w<4;w++)for(let d=0;d<5;d++)if(!isDone(plan[w][d].id))return{w,d,a:plan[w][d]};return null}
+
+function drawToday(){
+ const n=nextUp();
+ if(n){const m=mod(n.a.m);
+  $('next').innerHTML=`<div class="next" style="--c:${m.c}"><div class="when">Minggu ${n.w+1}, ${days[n.d]} · <span class="pill">${m.n}</span></div><h3>${esc(n.a.n)}</h3><b>Siapkan:</b><div class="inbg">${tiles(n.a.id)}</div><div class="row"><button class="go" data-id="${n.a.id}">Buka kegiatan</button><a class="btn" href="#rencana">Lihat rencana</a></div></div>`;
+ }else $('next').innerHTML=`<div class="next" style="--c:var(--m5)"><h3>Rencana 4 minggu selesai!</h3><p>Ulangi kegiatan favorit anak dengan versi lebih sulit, atau pilih kegiatan baru di tab Kegiatan.</p><a class="btn go" href="#kegiatan">Pilih kegiatan</a></div>`;
+ $('mp').innerHTML=M.map(m=>{const c=A.filter(a=>a.m==m.k&&isDone(a.id)).length;return `<div style="--c:${m.c}"><span>${m.n}</span><i><b style="width:${c/6*100}%"></b></i><span>${c}/6</span></div>`}).join('');
+}
+function drawList(){
+ const q=st.q.trim().toLowerCase();
+ const L=A.filter(a=>(!st.f||a.m==st.f)&&(!q||(a.n+' '+a.it).toLowerCase().includes(q)));
+ $('chips').innerHTML=[{k:'',n:'Semua',c:'var(--ink)'},...M].map(m=>`<button class="chip" data-f="${m.k}" aria-pressed="${st.f==m.k}" style="--c:${m.c}">${m.n}</button>`).join('');
+ $('mdesc').textContent=st.f?mod(st.f).d:`${st.done.length} dari ${A.length} kegiatan selesai.`;
+ $('list').innerHTML=L.length?L.map(a=>{const m=mod(a.m);return `<button class="act${isDone(a.id)?' done':''}" data-id="${a.id}" style="--c:${m.c}"><span class="pill">${m.n}</span><h3>${esc(a.n)}</h3>${ics(a.id)}<span class="it">${esc(a.it)}</span><span class="ok">✓ Selesai</span></button>`}).join(''):'<p>Tidak ada kegiatan yang cocok. Coba kata lain.</p>';
+}
+function drawPlan(){
+ const n=nextUp();
+ $('weeks').innerHTML=plan.map((r,w)=>`<div class="wk"><h3>Minggu ${w+1}</h3><div class="days">${r.map((a,d)=>`<button class="day${isDone(a.id)?' done':''}${n&&n.a.id==a.id?' now':''}" data-id="${a.id}" style="--c:${mod(a.m).c}"><small>${days[d]}</small>${esc(a.n)}</button>`).join('')}</div></div>`).join('');
+}
+function draw(){drawToday();drawList();drawPlan();snap()}
+
+function route(){
+ const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):TABS[0];
+ TABS.forEach(id=>{$('p-'+id).hidden=id!=t;$('t-'+id).setAttribute('aria-selected',id==t);$('t-'+id).tabIndex=id==t?0:-1});
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+document.querySelector('.tabs').addEventListener('keydown',e=>{
+ const i=TABS.indexOf(location.hash.slice(1))<0?0:TABS.indexOf(location.hash.slice(1));
+ const j=e.key=='ArrowRight'?(i+1)%4:e.key=='ArrowLeft'?(i+3)%4:-1;
+ if(j>=0){e.preventDefault();location.hash=TABS[j];$('t-'+TABS[j]).focus()}
+});
+
+let left=600,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function stopT(){clearInterval(tick);tick=null;$('tgo').textContent='Mulai'}
+function resetT(){stopT();left=600;$('tout').textContent=fmt(left)}
+function setDone(){const d=isDone(st.open);$('ddone').textContent=d?'✓ Sudah selesai':'Tandai selesai';$('ddone').className=d?'':'go'}
+function drawSteps(){
+ const a=A.find(x=>x.id==st.open);if(!a)return;
+ $('dsteps').innerHTML=a.s.map((x,i)=>{const g=ART.step(a.id,i);return `<li class="${g?'pic':''}">${g}<div class="n"><span>${esc(x)}</span></div></li>`}).join('');
+}
+function openA(id){
+ const a=A.find(x=>x.id==id);if(!a)return;const m=mod(a.m);st.open=id;
+ $('dlg').style.setProperty('--c',m.c);$('dmod').textContent='Modul '+m.n;$('dt').textContent=a.n;$('ditems').innerHTML=tiles(a.id);
+ drawSteps();$('deasy').textContent=a.ea;$('dhard').textContent=a.ha;
+ document.querySelectorAll('#dlg details').forEach(d=>d.open=false);
+ setDone();resetT();
+ if(!$('dlg').open)$('dlg').showModal();
+ $('dlg').querySelector('.db').scrollTop=0;
+ snap();
+}
+function snap(){window.claude?.hot?.snapshot?.(()=>({f:st.f,q:st.q,open:st.open}))}
+document.querySelector('main').addEventListener('click',e=>{
+ const b=e.target.closest('[data-id]');if(b){openA(b.dataset.id);return}
+ const c=e.target.closest('[data-f]');if(c){st.f=c.dataset.f;drawList();snap()}
+});
+$('q').addEventListener('input',e=>{st.q=e.target.value;drawList();snap()});
+$('ddone').addEventListener('click',()=>{const i=st.done.indexOf(st.open);i<0?st.done.push(st.open):st.done.splice(i,1);save();setDone();draw()});
+$('dclose').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('close',()=>{stopT();st.open='';snap()});
+$('tgo').addEventListener('click',()=>{
+ if(tick){stopT();return}
+ if(left<=0)left=600;
+ $('tgo').textContent='Jeda';
+ tick=setInterval(()=>{left--;$('tout').textContent=left>0?fmt(left):'Selesai!';if(left<=0)stopT()},1000);
+});
+$('treset').addEventListener('click',resetT);
+function start(d){
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(s))st.done=s.filter(x=>A.some(a=>a.id==x))}catch(e){}
+ if(d&&typeof d=='object'){st.f=d.f||'';st.q=d.q||'';$('q').value=st.q}
+ document.querySelectorAll('[data-pic]').forEach(e=>{e.innerHTML=e.dataset.pic=='play'?ART.play:e.dataset.pic.split(' ').map(ART.icon).join('')});route();draw();
+ if(d?.open)openA(d.open);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

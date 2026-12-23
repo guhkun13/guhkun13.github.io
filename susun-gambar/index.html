@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Susun Gambar</title>
+<meta name="description" content="Seret kepingan untuk menyusun gambar robot, mobil, bus, pesawat, kereta, dan kapal. Warna kontras, tanpa tulisan, tanpa timer, tanpa kalah. Pilih 4, 6, atau 9 kepingan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Susun gambar">
+<meta property="og:description" content="Seret kepingan untuk menyusun gambar robot, mobil, bus, pesawat, kereta, dan kapal. Warna kontras, tanpa tulisan, tanpa timer, tanpa kalah. Pilih 4, 6, atau 9 kepingan.">
+<meta property="og:url" content="https://guhkun13.github.io/susun-gambar/">
+<meta property="og:image" content="https://guhkun13.github.io/susun-gambar/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Susun gambar">
+<meta name="twitter:description" content="Seret kepingan untuk menyusun gambar robot, mobil, bus, pesawat, kereta, dan kapal. Warna kontras, tanpa tulisan, tanpa timer, tanpa kalah. Pilih 4, 6, atau 9 kepingan.">
+<meta name="twitter:image" content="https://guhkun13.github.io/susun-gambar/og.png">
+<meta name="claude:search" content="Game puzzle susun gambar untuk anak di bawah 6 tahun yang belum bisa membaca. Anak menyeret kepingan bergambar kendaraan (robot, mobil, bus, pesawat, kereta, kapal), hewan, bangunan, buah, sayuran, alam, dan mainan ke tempatnya. Warna jenuh dengan garis tebal, pilihan 4, 6, atau 9 kepingan, dan suara tepuk saat berhasil. Mirip jigsaw puzzle anak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one chunky menu (theme tabs, piece count, picture cards), then a game screen where the board sits beside (landscape) or above (portrait) a loose pile of pieces. */
+:root{
+  --ink:#1b2540;
+  --paper:#eef3ff;
+  --sun:#ffd23f;
+  --blue:#2f6bff;
+  --red:#ee3b3b;
+  --green:#1fa95b;
+  --line:#8b99ba;
+  --font:'Baloo 2',ui-rounded,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:600;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:5px solid var(--blue);outline-offset:3px}
+.screen{display:none;height:100%;flex-direction:column}
+.screen.on{display:flex}
+
+/* menu */
+#menu{overflow-y:auto;align-items:center;padding:20px 16px 28px;gap:16px}
+#menu h1{margin:0;font-size:clamp(34px,7vw,60px);font-weight:800;letter-spacing:.01em;line-height:1}
+#menu h1 span{display:inline-block;background:var(--sun);border:5px solid var(--ink);border-radius:16px;padding:2px 16px 6px;transform:rotate(-2deg)}
+.themes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.theme{background:#fff;border:4px solid var(--ink);border-radius:999px;padding:2px 18px 4px;font-size:22px;font-weight:800;line-height:1.3}
+.theme[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
+.theme:disabled{opacity:.45;cursor:default;border-style:dashed}
+.theme small{display:block;font-size:12px;font-weight:600;line-height:1;margin-top:-4px;padding-bottom:2px}
+.sizes{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.sizes .lbl{font-size:18px;opacity:.8}
+.size{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:5px solid var(--ink);border-radius:18px;padding:8px 16px 4px;min-width:84px}
+.size[aria-pressed="true"]{background:var(--sun);transform:translateY(-3px);box-shadow:0 5px 0 var(--ink)}
+.mini{display:grid;gap:3px}
+.mini i{display:block;width:16px;height:14px;background:var(--blue);border:2.5px solid var(--ink);border-radius:3px}
+.size b{font-size:24px;line-height:1}
+.cards{display:grid;gap:16px;width:100%;max-width:940px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{position:relative;background:#fff;border:6px solid var(--ink);border-radius:24px;padding:8px 8px 4px;text-align:center;box-shadow:0 6px 0 var(--ink);transition:transform .12s}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.card svg.pic{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:4px solid var(--ink)}
+.card .nm{font-size:26px;font-weight:800;line-height:1.1;padding:4px 0}
+.stars{position:absolute;top:14px;right:14px;display:flex;gap:2px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:2px 6px}
+.stars svg{width:20px;height:20px}
+
+/* game */
+.top{display:flex;align-items:center;gap:12px;padding:10px 14px;flex:0 0 auto}
+.btn{width:60px;height:60px;border-radius:50%;background:#fff;border:5px solid var(--ink);display:grid;place-items:center;padding:0;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.top .sp{flex:1}
+#dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#dots i{width:22px;height:22px;border-radius:50%;border:4px solid var(--ink);background:#fff;transition:background .2s,transform .2s}
+#dots i.on{background:var(--green);transform:scale(1.15)}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}
+#board{position:absolute;background:#fff;border:0;border-radius:6px;outline:5px solid var(--line);outline-offset:0}
+#board .ghost{position:absolute;inset:0;opacity:.3;filter:grayscale(1)}
+#board .ghost svg,.piece svg{display:block;width:100%;height:100%}
+.slot{position:absolute;border:3px dashed var(--line);border-radius:6px}
+.slot.hint{border-color:var(--blue);background:rgba(47,107,255,.18);animation:glow .8s ease-in-out infinite alternate}
+@keyframes glow{to{background:rgba(47,107,255,.4)}}
+.piece{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;overflow:hidden;border-radius:6px;background:#fff}
+.piece::after{content:"";position:absolute;inset:0;border:4px solid var(--ink);border-radius:6px;pointer-events:none;transition:opacity .4s}
+.piece.drag{cursor:grabbing;transform:scale(1.07);filter:drop-shadow(0 10px 8px rgba(27,37,64,.35));overflow:visible}
+.piece.drag svg{overflow:hidden;border-radius:6px}
+.piece.snapping{transition:left .16s ease-out,top .16s ease-out}
+.piece.placed{z-index:2;cursor:default;pointer-events:none}
+.piece.hint{animation:wig .6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) scale(1.05)}75%{transform:rotate(5deg) scale(1.05)}}
+.won .piece::after{opacity:0}
+.won .slot{display:none}
+.won .piece{animation:hop .6s ease-in-out both;animation-delay:var(--d)}
+@keyframes hop{40%{transform:translateY(-18px) scale(1.03)}}
+#bar{position:absolute;display:flex;gap:18px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:50}
+#bar.show{opacity:1;pointer-events:auto}
+#bar .btn{width:92px;height:92px;box-shadow:0 6px 0 var(--ink)}
+#bar .btn svg{width:48px;height:48px;stroke-width:2.8}
+#bar .btn.go{background:var(--green)}
+#bar .btn.go svg{stroke:#fff}
+#bar .btn.again{background:var(--sun)}
+.spark{position:absolute;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:40}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media (max-width:520px){
+  .top{gap:8px;padding:8px 10px}
+  .btn{width:48px;height:48px;border-width:4px}
+  .btn svg{width:24px;height:24px}
+  #dots{gap:5px;flex-wrap:nowrap}
+  #dots i{width:14px;height:14px;border-width:3px}
+}
+@media (prefers-reduced-motion:reduce){.piece.hint,.slot.hint,.won .piece{animation:none}.piece.snapping{transition:none}}
+</style>
+<script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head>
+<body>
+
+<main id="menu" class="screen on">
+  <h1><span>Susun Gambar</span></h1>
+  <div class="themes" id="themes" role="group" aria-label="Tema"></div>
+  <div class="sizes" role="group" aria-label="Jumlah kepingan">
+    <span class="lbl">Kepingan</span>
+    <button class="size" data-s="0" aria-pressed="true" aria-label="4 kepingan"><span class="mini" style="grid-template-columns:repeat(2,auto)"><i></i><i></i><i></i><i></i></span><b>4</b></button>
+    <button class="size" data-s="1" aria-pressed="false" aria-label="6 kepingan"><span class="mini" style="grid-template-columns:repeat(3,auto)"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6</b></button>
+    <button class="size" data-s="2" aria-pressed="false" aria-label="9 kepingan"><span class="mini" style="grid-template-columns:repeat(3,auto)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>9</b></button>
+  </div>
+  <div class="cards" id="cards"></div>
+</main>
+
+<section id="game" class="screen">
+  <div class="top">
+    <button class="btn" id="bHome" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
+    <button class="btn" id="bAgain" aria-label="Acak ulang"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
+    <div class="sp"><div id="dots"></div></div>
+    <button class="btn" id="bSound" aria-label="Suara"><svg viewBox="0 0 24 24" id="icoSound"></svg></button>
+  </div>
+  <div id="stage">
+    <div id="board"></div>
+    <div id="bar">
+      <button class="btn again" id="wAgain" aria-label="Main lagi"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
+      <button class="btn go" id="wNext" aria-label="Gambar berikutnya"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn" id="wHome" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
+    </div>
+  </div>
+  <canvas id="confetti"></canvas>
+</section>
+
+<script>
+const K = '#1b2540';
+
+/* ---------- pictures: 800x600, flat colours, thick outline ---------- */
+const cloud = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-60 20Q-88 20-80-6Q-74-30-44-25Q-38-56-4-56Q32-56 36-26Q72-30 74 0Q82 20 56 20Z" fill="#fff"/>`;
+const waves = (y, amp, step, fill) => {
+  let d = `M0 ${y}`;
+  for (let x = 0; x < 800; x += step) d += `Q${x + step / 2} ${y - amp * 2} ${x + step} ${y}`;
+  return `<path d="${d}L800 600L0 600Z" fill="${fill}"/>`;
+};
+const road = (y, col) => `<rect x="-10" y="${y}" width="820" height="${610 - y}" fill="${col}"/>` +
+  [40, 260, 480, 700].map(x => `<rect x="${x}" y="${y + 70}" width="120" height="14" rx="5" fill="#ffd23f" stroke="none"/>`).join('');
+const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#d9e0ee"/>`;
+const wrap = (bg, body) => `<rect width="800" height="600" fill="${bg}"/><g stroke="${K}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">${body}</g>`;
+const tree = (x) => `<rect x="${x - 9}" y="330" width="18" height="100" fill="#8b5a2b"/><circle cx="${x}" cy="305" r="46" fill="#1fa95b"/>`;
+
+const limb = (d, w, c) => `<path d="${d}" fill="none" stroke="${K}" stroke-width="${w + 14}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const speck = (list, col = '#fff') => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`).join('');
+
+/* circles that merge into one outlined shape: ink discs first, fills on top */
+const blob = (list, c) => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 3.5}" fill="${K}" stroke="none"/>`).join('') +
+  list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`).join('');
+const wedge = (cx, cy, r, a0, a1, c) => {
+  const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `<path d="M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}Z" fill="${c}"/>`;
+};
+
+const star = (x, y, r, c = '#fff') => {
+  const p = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p.push((x + rr * Math.cos(a)).toFixed(1) + ',' + (y + rr * Math.sin(a)).toFixed(1)); }
+  return `<polygon points="${p.join(' ')}" fill="${c}"/>`;
+};
+
+/* Themes. An empty theme would show as "Segera". */
+const THEMES = [
+  { id: 'kendaraan', name: 'Kendaraan' },
+  { id: 'hewan', name: 'Hewan' },
+  { id: 'bangunan', name: 'Bangunan' },
+  { id: 'buah', name: 'Buah' },
+  { id: 'sayuran', name: 'Sayuran' },
+  { id: 'alam', name: 'Alam' },
+  { id: 'mainan', name: 'Mainan' },
+];
+
+const PICS = [
+  { id: 'robot', theme: 'kendaraan', name: 'Robot', say: 'Robot', svg: wrap('#ffe27a', `
+    <circle cx="690" cy="105" r="52" fill="#ff8a1f"/>
+    ${cloud(130, 110)}
+    <circle cx="70" cy="300" r="11" fill="#fff"/><circle cx="740" cy="320" r="11" fill="#fff"/><circle cx="80" cy="450" r="11" fill="#fff"/><circle cx="725" cy="455" r="11" fill="#fff"/>
+    <rect x="-10" y="540" width="820" height="70" fill="#7a4dff"/>
+    <line x1="400" y1="112" x2="400" y2="152" />
+    <circle cx="400" cy="95" r="22" fill="#ee3b3b"/>
+    <rect x="375" y="296" width="50" height="34" fill="#8aa0c8"/>
+    <rect x="305" y="495" width="70" height="60" rx="10" fill="#14b8a6"/>
+    <rect x="425" y="495" width="70" height="60" rx="10" fill="#14b8a6"/>
+    <rect x="280" y="540" width="120" height="44" rx="20" fill="#ff8a1f"/>
+    <rect x="400" y="540" width="120" height="44" rx="20" fill="#ff8a1f"/>
+    <rect x="190" y="340" width="70" height="130" rx="35" fill="#14b8a6"/>
+    <circle cx="225" cy="488" r="32" fill="#ff8a1f"/>
+    <rect x="540" y="340" width="70" height="130" rx="35" fill="#14b8a6"/>
+    <circle cx="575" cy="488" r="32" fill="#ff8a1f"/>
+    <rect x="270" y="322" width="260" height="190" rx="30" fill="#2f6bff"/>
+    <rect x="320" y="352" width="160" height="104" rx="16" fill="#ffd23f"/>
+    <circle cx="358" cy="404" r="16" fill="#ee3b3b"/><circle cx="402" cy="404" r="16" fill="#2f6bff"/><circle cx="446" cy="404" r="16" fill="#fff"/>
+    <rect x="276" y="200" width="26" height="62" rx="10" fill="#ff8a1f"/>
+    <rect x="498" y="200" width="26" height="62" rx="10" fill="#ff8a1f"/>
+    <rect x="300" y="150" width="200" height="150" rx="34" fill="#e8eeff"/>
+    <circle cx="352" cy="218" r="31" fill="#fff"/><circle cx="448" cy="218" r="31" fill="#fff"/>
+    <circle cx="358" cy="223" r="14" fill="${K}"/><circle cx="454" cy="223" r="14" fill="${K}"/>
+    <rect x="360" y="262" width="80" height="22" rx="11" fill="#ee3b3b"/>`) },
+
+  { id: 'mobil', theme: 'kendaraan', name: 'Mobil', say: 'Mobil', svg: wrap('#8fd8ff', `
+    <circle cx="110" cy="100" r="50" fill="#ffd23f"/>
+    ${cloud(600, 110, 1.1)}${cloud(330, 75, .8)}
+    ${tree(65)}${tree(740)}
+    ${road(430, '#5b6477')}
+    <path d="M270 322L320 228Q330 212 350 212L470 212Q490 212 502 228L560 322Z" fill="#ee3b3b"/>
+    <rect x="150" y="320" width="500" height="130" rx="40" fill="#ee3b3b"/>
+    <path d="M300 315L336 245Q340 236 352 236L395 236L395 315Z" fill="#bfe9ff"/>
+    <path d="M415 236L462 236Q473 236 479 245L522 315L415 315Z" fill="#bfe9ff"/>
+    <circle cx="632" cy="372" r="17" fill="#ffd23f"/>
+    <rect x="148" y="360" width="18" height="36" rx="6" fill="#ff8a1f"/>
+    ${wheel(270, 455, 52)}${wheel(530, 455, 52)}`) },
+
+  { id: 'bus', theme: 'kendaraan', name: 'Bus', say: 'Bus', svg: wrap('#5fd3c4', `
+    ${cloud(160, 90, .9)}${cloud(620, 120, 1)}
+    <rect x="30" y="200" width="130" height="260" fill="#8a4dff"/>
+    <rect x="640" y="150" width="130" height="310" fill="#2f6bff"/>
+    ${[0, 1, 2].map(i => `<rect x="55" y="${225 + i * 65}" width="30" height="34" fill="#ffd23f"/><rect x="105" y="${225 + i * 65}" width="30" height="34" fill="#ffd23f"/>`).join('')}
+    ${[0, 1, 2, 3].map(i => `<rect x="665" y="${175 + i * 65}" width="30" height="34" fill="#ffd23f"/><rect x="715" y="${175 + i * 65}" width="30" height="34" fill="#ffd23f"/>`).join('')}
+    ${road(440, '#5b6477')}
+    <rect x="120" y="250" width="560" height="200" rx="36" fill="#ffc928"/>
+    <rect x="120" y="388" width="560" height="24" fill="#ee3b3b"/>
+    ${[160, 270, 380, 490].map(x => `<rect x="${x}" y="278" width="90" height="82" rx="12" fill="#bfe9ff"/>`).join('')}
+    <rect x="598" y="278" width="62" height="82" rx="12" fill="#bfe9ff"/>
+    <circle cx="664" cy="425" r="12" fill="#fff"/>
+    ${wheel(230, 455, 48)}${wheel(560, 455, 48)}`) },
+
+  { id: 'pesawat', theme: 'kendaraan', name: 'Pesawat', say: 'Pesawat', svg: wrap('#3d8bff', `
+    <circle cx="110" cy="110" r="48" fill="#ffd23f"/>
+    ${cloud(650, 110, 1.1)}${cloud(150, 505, 1.2)}${cloud(690, 505, 1)}${cloud(430, 550, .9)}
+    <polygon points="360,255 325,160 405,160 455,255" fill="#c92a2a"/>
+    <polygon points="205,285 165,185 250,185 300,265" fill="#ee3b3b"/>
+    <polygon points="340,320 285,455 380,455 480,320" fill="#ee3b3b"/>
+    <ellipse cx="400" cy="300" rx="235" ry="62" fill="#fff"/>
+    <path d="M520 262Q575 262 598 292L520 292Z" fill="#bfe9ff"/>
+    ${[300, 365, 430].map(x => `<circle cx="${x}" cy="292" r="17" fill="#bfe9ff"/>`).join('')}
+    <path d="M190 335Q400 365 600 330" fill="none" stroke="#ffd23f" stroke-width="12"/>
+    <ellipse cx="652" cy="300" rx="11" ry="64" fill="${K}"/>`) },
+
+  { id: 'kereta', theme: 'kendaraan', name: 'Kereta', say: 'Kereta api', svg: wrap('#ffd9a8', `
+    <circle cx="110" cy="100" r="46" fill="#ffd23f"/>
+    ${cloud(330, 80, .8)}
+    <ellipse cx="170" cy="530" rx="290" ry="170" fill="#1fa95b"/>
+    <ellipse cx="680" cy="540" rx="300" ry="160" fill="#1fa95b"/>
+    <rect x="-10" y="498" width="820" height="112" fill="#b07a3a"/>
+    ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(i => `<rect x="${i * 62 - 10}" y="520" width="34" height="16" fill="#7a4f1f" stroke="none"/>`).join('')}
+    <rect x="-10" y="494" width="820" height="14" fill="#d9e0ee"/>
+    <circle cx="575" cy="190" r="30" fill="#fff"/><circle cx="635" cy="150" r="36" fill="#fff"/><circle cx="705" cy="108" r="42" fill="#fff"/>
+    <rect x="330" y="300" width="300" height="135" rx="30" fill="#2f6bff"/>
+    <rect x="430" y="300" width="26" height="135" fill="#ffd23f"/>
+    <rect x="540" y="232" width="56" height="80" fill="#ffd23f"/>
+    <rect x="528" y="218" width="80" height="24" rx="8" fill="${K}"/>
+    <polygon points="630,380 705,470 630,470" fill="#ff8a1f"/>
+    <circle cx="628" cy="342" r="18" fill="#ffd23f"/>
+    <rect x="170" y="240" width="190" height="195" rx="16" fill="#ee3b3b"/>
+    <rect x="152" y="222" width="226" height="30" rx="10" fill="#ffd23f"/>
+    <rect x="205" y="278" width="115" height="72" rx="10" fill="#bfe9ff"/>
+    ${wheel(245, 452, 46)}${wheel(405, 460, 34)}${wheel(500, 460, 34)}${wheel(590, 460, 34)}`) },
+
+  { id: 'kapal', theme: 'kendaraan', name: 'Kapal', say: 'Kapal', svg: wrap('#bfe9ff', `
+    <circle cx="690" cy="100" r="52" fill="#ffd23f"/>
+    ${cloud(140, 100, 1.1)}${cloud(470, 60, .7)}
+    <rect x="-10" y="400" width="820" height="210" fill="#1f5fd0"/>
+    <rect x="378" y="125" width="62" height="85" rx="8" fill="#ff8a1f"/>
+    <rect x="372" y="118" width="74" height="22" rx="8" fill="${K}"/>
+    <circle cx="470" cy="80" r="22" fill="#fff"/><circle cx="515" cy="50" r="26" fill="#fff"/>
+    <rect x="335" y="205" width="130" height="70" rx="12" fill="#ffd23f"/>
+    <rect x="255" y="270" width="290" height="95" rx="12" fill="#fff"/>
+    ${[310, 380, 450, 510].map(x => `<circle cx="${x - 15}" cy="318" r="19" fill="#2f6bff"/>`).join('')}
+    <polygon points="125,362 675,362 605,475 205,475" fill="#ee3b3b"/>
+    ${waves(450, 12, 80, '#3d8bff')}
+    ${waves(520, 12, 80, '#1f5fd0')}`) },
+
+  /* ---- Hewan ---- */
+  { id: 'orangutan', theme: 'hewan', name: 'Orang utan', say: 'Orang utan', svg: wrap('#a8d8ff', `
+    <circle cx="700" cy="70" r="46" fill="#ffd23f"/>${cloud(150, 60, .9)}
+    <rect x="-10" y="110" width="820" height="38" fill="#8b5a2b"/>
+    <ellipse cx="95" cy="200" rx="70" ry="34" transform="rotate(25 95 200)" fill="#1fa95b"/>
+    <ellipse cx="715" cy="205" rx="70" ry="34" transform="rotate(-25 715 205)" fill="#1fa95b"/>
+    <ellipse cx="80" cy="500" rx="80" ry="38" transform="rotate(-30 80 500)" fill="#1fa95b"/>
+    <ellipse cx="725" cy="505" rx="80" ry="38" transform="rotate(30 725 505)" fill="#1fa95b"/>
+    ${limb('M320 380Q190 330 235 150', 50, '#ff8a1f')}${limb('M480 380Q610 330 565 150', 50, '#ff8a1f')}
+    <circle cx="235" cy="135" r="36" fill="#ff8a1f"/><circle cx="565" cy="135" r="36" fill="#ff8a1f"/>
+    <ellipse cx="400" cy="440" rx="150" ry="140" fill="#ff8a1f"/>
+    <ellipse cx="400" cy="475" rx="85" ry="75" fill="#ffc37a"/>
+    <circle cx="400" cy="250" r="105" fill="#ff8a1f"/>
+    <ellipse cx="400" cy="275" rx="75" ry="68" fill="#ffd9b0"/>
+    <circle cx="368" cy="255" r="13" fill="${K}"/><circle cx="432" cy="255" r="13" fill="${K}"/>
+    <ellipse cx="400" cy="302" rx="34" ry="22" fill="#f5b07a"/>
+    <circle cx="388" cy="298" r="5" fill="${K}"/><circle cx="412" cy="298" r="5" fill="${K}"/>
+    <path d="M380 326Q400 342 420 326" fill="none"/>`) },
+
+  { id: 'harimau', theme: 'hewan', name: 'Harimau', say: 'Harimau', svg: wrap('#7a4dff', `
+    ${speck([[90, 90, 14], [710, 80, 14], [70, 300, 12], [740, 330, 12], [100, 520, 14], [700, 520, 14]], '#ffd23f')}
+    <circle cx="245" cy="150" r="62" fill="#ff8a1f"/><circle cx="555" cy="150" r="62" fill="#ff8a1f"/>
+    <circle cx="245" cy="155" r="30" fill="#ffd9b0"/><circle cx="555" cy="155" r="30" fill="#ffd9b0"/>
+    <ellipse cx="400" cy="320" rx="215" ry="205" fill="#ff8a1f"/>
+    <path d="M400 118L400 200M338 130L355 195M462 130L445 195" stroke-width="16" fill="none"/>
+    <path d="M200 300L270 315M195 360L265 350M600 300L530 315M605 360L535 350" stroke-width="14" fill="none"/>
+    <ellipse cx="400" cy="405" rx="115" ry="90" fill="#fff6e8"/>
+    <ellipse cx="320" cy="290" rx="30" ry="26" fill="#fff"/><circle cx="326" cy="292" r="13" fill="${K}"/>
+    <ellipse cx="480" cy="290" rx="30" ry="26" fill="#fff"/><circle cx="474" cy="292" r="13" fill="${K}"/>
+    <path d="M365 362Q400 342 435 362Q420 396 400 402Q380 396 365 362Z" fill="#ff6b8a"/>
+    <path d="M400 402V428M400 428Q370 452 340 428M400 428Q430 452 460 428" fill="none"/>
+    ${speck([[350, 400, 5], [365, 416, 5], [450, 400, 5], [435, 416, 5]], K)}`) },
+
+  { id: 'badak', theme: 'hewan', name: 'Badak', say: 'Badak', svg: wrap('#ffe27a', `
+    <circle cx="110" cy="100" r="46" fill="#ff8a1f"/>${cloud(520, 90, 1)}${cloud(700, 200, .7)}
+    <rect x="-10" y="520" width="820" height="90" fill="#1fa95b"/>
+    <path d="M180 330Q130 335 125 410" fill="none" stroke-width="12"/>
+    <rect x="215" y="430" width="75" height="110" rx="22" fill="#7f8cab"/>
+    <rect x="470" y="430" width="75" height="110" rx="22" fill="#7f8cab"/>
+    <rect x="170" y="240" width="440" height="230" rx="100" fill="#9aa7c7"/>
+    <ellipse cx="620" cy="340" rx="115" ry="95" fill="#9aa7c7"/>
+    <polygon points="655,270 700,150 735,285" fill="#fff"/>
+    <circle cx="575" cy="268" r="28" fill="#7f8cab"/>
+    <circle cx="665" cy="322" r="12" fill="${K}"/><circle cx="718" cy="385" r="9" fill="${K}"/>
+    <path d="M600 412Q650 442 720 422" fill="none"/>`) },
+
+  { id: 'penyu', theme: 'hewan', name: 'Penyu', say: 'Penyu', svg: wrap('#3d8bff', `
+    ${speck([[100, 120, 18], [160, 200, 10], [700, 140, 16], [650, 80, 9], [90, 430, 14], [720, 440, 12]])}
+    <rect x="-10" y="520" width="820" height="90" fill="#ffd9a8"/>
+    <ellipse cx="260" cy="470" rx="75" ry="36" transform="rotate(-30 260 470)" fill="#9be15d"/>
+    <ellipse cx="540" cy="470" rx="75" ry="36" transform="rotate(30 540 470)" fill="#9be15d"/>
+    <ellipse cx="270" cy="200" rx="75" ry="36" transform="rotate(30 270 200)" fill="#9be15d"/>
+    <ellipse cx="530" cy="200" rx="75" ry="36" transform="rotate(-30 530 200)" fill="#9be15d"/>
+    <circle cx="660" cy="332" r="62" fill="#9be15d"/>
+    <polygon points="215,332 140,308 140,356" fill="#9be15d"/>
+    <ellipse cx="400" cy="335" rx="215" ry="150" fill="#1fa95b"/>
+    <path d="M290 335L400 262L510 335L400 408Z" fill="#ffd23f"/>
+    <path d="M290 335L195 335M510 335L605 335M400 262L400 190M400 408L400 480" fill="none"/>
+    <circle cx="682" cy="316" r="11" fill="${K}"/><path d="M650 360Q675 376 702 360" fill="none"/>`) },
+
+  /* ---- Bangunan ---- */
+  { id: 'rumah', theme: 'bangunan', name: 'Rumah', say: 'Rumah', svg: wrap('#8fd8ff', `
+    <circle cx="110" cy="95" r="46" fill="#ffd23f"/>${cloud(560, 90, 1)}
+    <rect x="-10" y="470" width="820" height="140" fill="#1fa95b"/>
+    <rect x="61" y="360" width="18" height="120" fill="#8b5a2b"/><circle cx="70" cy="335" r="46" fill="#1fa95b"/>
+    <rect x="726" y="360" width="18" height="120" fill="#8b5a2b"/><circle cx="735" cy="335" r="46" fill="#1fa95b"/>
+    <rect x="530" y="180" width="50" height="110" fill="#c0704a"/>
+    <rect x="220" y="280" width="360" height="200" fill="#ffc928"/>
+    <polygon points="190,290 400,130 610,290" fill="#ee3b3b"/>
+    <rect x="360" y="370" width="80" height="110" rx="8" fill="#2f6bff"/><circle cx="425" cy="428" r="6" fill="#ffd23f"/>
+    <rect x="250" y="330" width="80" height="80" rx="8" fill="#bfe9ff"/><path d="M290 330V410M250 370H330" fill="none" stroke-width="5"/>
+    <rect x="470" y="330" width="80" height="80" rx="8" fill="#bfe9ff"/><path d="M510 330V410M470 370H550" fill="none" stroke-width="5"/>`) },
+
+  { id: 'gedung', theme: 'bangunan', name: 'Gedung', say: 'Gedung', svg: wrap('#bfe9ff', `
+    <circle cx="700" cy="90" r="44" fill="#ffd23f"/>${cloud(130, 100, 1)}
+    <rect x="-10" y="500" width="820" height="110" fill="#5b6477"/>
+    ${[60, 330, 600].map(x => `<rect x="${x}" y="560" width="120" height="14" rx="5" fill="#ffd23f" stroke="none"/>`).join('')}
+    <rect x="90" y="220" width="200" height="280" fill="#8a4dff"/>
+    <rect x="320" y="110" width="200" height="390" fill="#2f6bff"/>
+    <rect x="550" y="250" width="170" height="250" fill="#ff8a1f"/>
+    ${[0, 1, 2, 3].flatMap(i => [112, 172, 232].map(x => `<rect x="${x}" y="${245 + i * 62}" width="36" height="36" fill="#ffd23f"/>`)).join('')}
+    ${[0, 1, 2, 3, 4, 5].flatMap(i => [345, 405, 465].map(x => `<rect x="${x}" y="${135 + i * 62}" width="36" height="36" fill="#ffd23f"/>`)).join('')}
+    ${[0, 1, 2, 3].flatMap(i => [568, 622, 676].map(x => `<rect x="${x}" y="${275 + i * 55}" width="36" height="36" fill="#ffd23f"/>`)).join('')}
+    <rect x="392" y="430" width="56" height="70" fill="${K}"/>
+    <line x1="420" y1="110" x2="420" y2="62"/><circle cx="420" cy="52" r="10" fill="#ee3b3b"/>`) },
+
+  { id: 'masjid', theme: 'bangunan', name: 'Masjid', say: 'Masjid', svg: wrap('#ffd9a8', `
+    <circle cx="110" cy="95" r="44" fill="#ffd23f"/>${cloud(640, 90, 1)}
+    <rect x="-10" y="520" width="820" height="90" fill="#e3b25c"/>
+    <rect x="110" y="240" width="56" height="290" fill="#fff"/><polygon points="102,240 138,150 174,240" fill="#1fa95b"/>
+    <rect x="634" y="240" width="56" height="290" fill="#fff"/><polygon points="626,240 662,150 698,240" fill="#1fa95b"/>
+    <rect x="125" y="300" width="26" height="44" rx="12" fill="#bfe9ff"/><rect x="649" y="300" width="26" height="44" rx="12" fill="#bfe9ff"/>
+    <rect x="200" y="390" width="400" height="140" fill="#fff"/>
+    <path d="M250 390Q400 120 550 390Z" fill="#1fa95b"/>
+    <circle cx="400" cy="244" r="14" fill="#ffd23f"/>
+    <path d="M360 530V470Q400 420 440 470V530Z" fill="#2f6bff"/>
+    <path d="M230 505V455Q255 425 280 455V505Z" fill="#bfe9ff"/><path d="M520 505V455Q545 425 570 455V505Z" fill="#bfe9ff"/>`) },
+
+  { id: 'sekolah', theme: 'bangunan', name: 'Sekolah', say: 'Sekolah', svg: wrap('#c9b8ff', `
+    <circle cx="700" cy="90" r="44" fill="#ffd23f"/>${cloud(140, 90, 1)}
+    <rect x="-10" y="500" width="820" height="110" fill="#1fa95b"/>
+    <line x1="120" y1="500" x2="120" y2="140"/>
+    <rect x="120" y="140" width="100" height="36" fill="#ee3b3b"/><rect x="120" y="176" width="100" height="36" fill="#fff"/>
+    <rect x="250" y="270" width="460" height="230" fill="#ff8a1f"/>
+    <polygon points="230,280 480,160 730,280" fill="#2f6bff"/>
+    <circle cx="480" cy="235" r="26" fill="#fff"/><path d="M480 235V218M480 235L494 242" fill="none" stroke-width="5"/>
+    <rect x="440" y="360" width="80" height="140" rx="8" fill="#8b5a2b"/>
+    <rect x="285" y="320" width="80" height="70" rx="8" fill="#bfe9ff"/><rect x="595" y="320" width="80" height="70" rx="8" fill="#bfe9ff"/>
+    <rect x="285" y="410" width="80" height="70" rx="8" fill="#bfe9ff"/><rect x="595" y="410" width="80" height="70" rx="8" fill="#bfe9ff"/>`) },
+
+  /* ---- Buah ---- */
+  { id: 'apel', theme: 'buah', name: 'Apel', say: 'Apel', svg: wrap('#ffe27a', `
+    ${speck([[90, 100, 12], [710, 90, 12], [80, 330, 12], [730, 340, 12], [120, 470, 12]])}
+    <rect x="-10" y="520" width="820" height="90" fill="#7a4dff"/>
+    <path d="M400 210C250 150 150 300 205 430C250 540 350 560 400 535C450 560 550 540 595 430C650 300 550 150 400 210Z" fill="#ee3b3b"/>
+    ${limb('M400 215Q400 150 430 100', 16, '#8b5a2b')}
+    <path d="M435 150Q505 85 580 135Q515 195 435 150Z" fill="#1fa95b"/>
+    <ellipse cx="300" cy="320" rx="26" ry="52" transform="rotate(20 300 320)" fill="#fff" opacity=".55" stroke="none"/>`) },
+
+  { id: 'pisang', theme: 'buah', name: 'Pisang', say: 'Pisang', svg: wrap('#8fd8ff', `
+    <circle cx="110" cy="100" r="46" fill="#ffd23f"/>${cloud(640, 90, 1)}${cloud(380, 60, .7)}
+    <rect x="-10" y="520" width="820" height="90" fill="#14b8a6"/>
+    <polygon points="655,185 700,240 735,215 690,150" fill="#8b5a2b"/>
+    <polygon points="130,200 190,130 150,108 105,170" fill="#8b5a2b"/>
+    <path d="M130 200Q380 720 700 240L655 185Q420 500 190 130Z" fill="#ffd23f"/>
+    <path d="M175 190Q400 560 665 225" fill="none" stroke-width="5"/>`) },
+
+  { id: 'semangka', theme: 'buah', name: 'Semangka', say: 'Semangka', svg: wrap('#c9b8ff', `
+    <circle cx="700" cy="90" r="44" fill="#ffd23f"/>${cloud(120, 90, 1)}
+    ${speck([[70, 330, 11], [735, 340, 11], [60, 520, 11], [745, 525, 11]])}
+    <path d="M110 280A290 290 0 0 0 690 280Z" fill="#1fa95b"/>
+    <path d="M135 280A265 265 0 0 0 665 280Z" fill="#fff"/>
+    <path d="M160 280A240 240 0 0 0 640 280Z" fill="#ee3b3b"/>
+    ${[[280, 360], [400, 330], [520, 360], [340, 450], [460, 450], [400, 520]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="16" fill="${K}" stroke="none"/>`).join('')}`) },
+
+  { id: 'nanas', theme: 'buah', name: 'Nanas', say: 'Nanas', svg: wrap('#8fd8ff', `
+    <circle cx="110" cy="100" r="46" fill="#ffd23f"/>${cloud(660, 100, 1)}
+    <rect x="-10" y="530" width="820" height="80" fill="#7a4dff"/>
+    <polygon points="340,250 300,120 370,175 380,50 410,170 450,60 450,180 510,110 465,250" fill="#1fa95b"/>
+    <ellipse cx="400" cy="400" rx="135" ry="175" fill="#ff9d1f"/>
+    ${(() => { let s = ''; for (let y = 290; y <= 520; y += 46) for (let x = 300 + ((y - 290) / 46 % 2) * 23; x <= 500; x += 46) { if (((x - 400) / 115) ** 2 + ((y - 400) / 150) ** 2 < 1) s += `<path d="M${x - 17} ${y}L${x} ${y - 17}L${x + 17} ${y}L${x} ${y + 17}Z" fill="#ffd23f" stroke-width="4"/>`; } return s; })()}`) },
+
+  /* ---- Sayuran ---- */
+  { id: 'wortel', theme: 'sayuran', name: 'Wortel', say: 'Wortel', svg: wrap('#8fd8ff', `
+    ${speck([[90, 110, 14], [710, 100, 14], [80, 350, 12], [730, 380, 12], [110, 520, 12], [700, 520, 12]])}
+    <ellipse cx="350" cy="140" rx="26" ry="85" transform="rotate(-25 350 140)" fill="#1fa95b"/>
+    <ellipse cx="400" cy="110" rx="26" ry="90" fill="#1fa95b"/>
+    <ellipse cx="450" cy="140" rx="26" ry="85" transform="rotate(25 450 140)" fill="#1fa95b"/>
+    <path d="M290 215Q400 160 510 215L430 560Q400 595 370 560Z" fill="#ff8a1f"/>
+    <path d="M330 300H370M430 350H470M350 410H385M415 460H445" fill="none" stroke-width="6"/>`) },
+
+  { id: 'jagung', theme: 'sayuran', name: 'Jagung', say: 'Jagung', svg: wrap('#c9b8ff', `
+    ${speck([[90, 110, 14], [710, 100, 14], [80, 350, 12], [730, 380, 12], [110, 520, 12], [700, 520, 12]])}
+    <ellipse cx="400" cy="300" rx="105" ry="215" fill="#ffd23f"/>
+    ${(() => { let s = ''; for (let y = 130; y <= 470; y += 40) for (let x = 330 + ((y - 130) / 40 % 2) * 17; x <= 470; x += 35) { if (((x - 400) / 85) ** 2 + ((y - 300) / 185) ** 2 < 1) s += `<circle cx="${x}" cy="${y}" r="13" fill="#ffe27a" stroke-width="3"/>`; } return s; })()}
+    <path d="M400 570Q215 540 235 330Q310 430 400 570Z" fill="#1fa95b"/>
+    <path d="M400 570Q585 540 565 330Q490 430 400 570Z" fill="#1fa95b"/>`) },
+
+  { id: 'terong', theme: 'sayuran', name: 'Terong', say: 'Terong', svg: wrap('#ffe27a', `
+    ${speck([[90, 110, 14], [710, 100, 14], [80, 350, 12], [730, 380, 12]], '#fff')}
+    <rect x="-10" y="545" width="820" height="65" fill="#2f6bff"/>
+    <path d="M300 250C230 330 250 500 380 540C480 560 560 480 520 380C500 320 480 280 470 230Z" fill="#8a4dff"/>
+    <path d="M285 245Q390 195 485 230Q470 290 400 275Q335 300 285 245Z" fill="#1fa95b"/>
+    ${limb('M385 235Q380 160 340 120', 22, '#1fa95b')}
+    <ellipse cx="320" cy="410" rx="20" ry="60" transform="rotate(15 320 410)" fill="#fff" opacity=".4" stroke="none"/>`) },
+
+  { id: 'tomat', theme: 'sayuran', name: 'Tomat', say: 'Tomat', svg: wrap('#bfe9ff', `
+    ${speck([[90, 110, 14], [710, 100, 14], [80, 350, 12], [730, 380, 12]])}
+    <rect x="-10" y="535" width="820" height="75" fill="#7a4dff"/>
+    <ellipse cx="400" cy="350" rx="215" ry="185" fill="#ee3b3b"/>
+    <polygon points="400,235 335,205 370,170 325,135 395,150 400,95 410,150 480,135 435,170 470,205" fill="#1fa95b"/>
+    <ellipse cx="290" cy="330" rx="28" ry="56" transform="rotate(25 290 330)" fill="#fff" opacity=".5" stroke="none"/>`) },
+
+  /* ---- Alam ---- */
+  { id: 'pelangi', theme: 'alam', name: 'Pelangi', say: 'Pelangi', svg: wrap('#8fd8ff', `
+    <circle cx="700" cy="90" r="44" fill="#ffd23f"/>
+    ${[[300, '#ee3b3b'], [255, '#ff8a1f'], [210, '#ffd23f'], [165, '#1fa95b'], [120, '#2f6bff'], [75, '#8fd8ff']].map(([r, c]) => `<path d="M${400 - r} 520A${r} ${r} 0 0 1 ${400 + r} 520Z" fill="${c}"/>`).join('')}
+    ${waves(500, 16, 100, '#fff')}
+    ${cloud(110, 150, 1)}`) },
+
+  { id: 'bunga', theme: 'alam', name: 'Bunga', say: 'Bunga matahari', svg: wrap('#c9b8ff', `
+    ${cloud(120, 110, 1)}${cloud(690, 120, .9)}
+    <rect x="-10" y="540" width="820" height="70" fill="#1fa95b"/>
+    <rect x="390" y="320" width="20" height="230" fill="#1fa95b"/>
+    <ellipse cx="330" cy="450" rx="70" ry="30" transform="rotate(-25 330 450)" fill="#1fa95b"/>
+    <ellipse cx="470" cy="400" rx="70" ry="30" transform="rotate(25 470 400)" fill="#1fa95b"/>
+    ${Array.from({ length: 12 }, (_, i) => `<ellipse cx="400" cy="130" rx="34" ry="70" transform="rotate(${i * 30} 400 250)" fill="#ffd23f"/>`).join('')}
+    <circle cx="400" cy="250" r="78" fill="#8b5a2b"/>
+    ${[[370, 225], [425, 230], [395, 272], [440, 280], [355, 275]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#5a3a1a" stroke="none"/>`).join('')}`) },
+
+  { id: 'gunung', theme: 'alam', name: 'Gunung', say: 'Gunung', svg: wrap('#8fd8ff', `
+    <circle cx="110" cy="100" r="46" fill="#ff8a1f"/>${cloud(620, 90, 1)}
+    <polygon points="450,480 620,260 790,480" fill="#9a7bff"/>
+    <polygon points="130,480 380,150 630,480" fill="#7f8cab"/>
+    <polygon points="380,150 323,225 358,215 385,245 418,215 437,225" fill="#fff"/>
+    <rect x="-10" y="470" width="820" height="140" fill="#1fa95b"/>
+    ${[70, 150, 690, 760].map(x => `<polygon points="${x},370 ${x - 40},470 ${x + 40},470" fill="#0f7a3f"/>`).join('')}`) },
+
+  { id: 'pohon', theme: 'alam', name: 'Pohon', say: 'Pohon', svg: wrap('#ffd9a8', `
+    <circle cx="110" cy="100" r="46" fill="#ffd23f"/>${cloud(650, 100, 1)}
+    <rect x="-10" y="520" width="820" height="90" fill="#1fa95b"/>
+    <rect x="355" y="320" width="90" height="220" fill="#8b5a2b"/>
+    ${blob([[300, 280, 90], [500, 280, 90], [400, 190, 120]], '#1fa95b')}
+    ${speck([[350, 170, 14], [450, 215, 14], [290, 300, 14], [510, 300, 14], [400, 290, 14]], '#ee3b3b')}`) },
+
+  /* ---- Mainan ---- */
+  { id: 'bola', theme: 'mainan', name: 'Bola', say: 'Bola', svg: wrap('#8fd8ff', `
+    <circle cx="700" cy="90" r="44" fill="#ffd23f"/>${cloud(130, 100, 1)}
+    <rect x="-10" y="500" width="820" height="110" fill="#ffd9a8"/>
+    <ellipse cx="400" cy="522" rx="170" ry="24" fill="#b07a3a" stroke="none" opacity=".4"/>
+    ${['#ee3b3b', '#ffd23f', '#2f6bff', '#fff', '#ff8a1f', '#14b8a6'].map((c, i) => wedge(400, 300, 190, i * 60 - 90, (i + 1) * 60 - 90, c)).join('')}
+    <circle cx="400" cy="300" r="190" fill="none"/>
+    <circle cx="400" cy="300" r="26" fill="#fff"/>`) },
+
+  { id: 'layangan', theme: 'mainan', name: 'Layang-layang', say: 'Layang-layang', svg: wrap('#a8e0ff', `
+    <circle cx="110" cy="100" r="46" fill="#ffd23f"/>${cloud(660, 90, 1)}${cloud(150, 470, 1)}${cloud(660, 490, 1.1)}
+    <path d="M400 420Q330 460 400 500Q470 540 400 590" fill="none" stroke-width="6"/>
+    <circle cx="372" cy="466" r="16" fill="#ee3b3b"/><circle cx="430" cy="516" r="16" fill="#2f6bff"/><circle cx="402" cy="562" r="16" fill="#ff8a1f"/>
+    <polygon points="400,40 400,220 260,220" fill="#ee3b3b"/>
+    <polygon points="400,40 540,220 400,220" fill="#ffd23f"/>
+    <polygon points="260,220 400,220 400,420" fill="#2f6bff"/>
+    <polygon points="540,220 400,220 400,420" fill="#ff8a1f"/>`) },
+
+  { id: 'balok', theme: 'mainan', name: 'Balok', say: 'Balok', svg: wrap('#ffe27a', `
+    ${speck([[90, 100, 14], [710, 90, 14], [80, 330, 12], [730, 360, 12]])}
+    <rect x="-10" y="540" width="820" height="70" fill="#7a4dff"/>
+    <rect x="160" y="400" width="150" height="140" fill="#2f6bff"/><rect x="310" y="400" width="150" height="140" fill="#ee3b3b"/><rect x="460" y="400" width="150" height="140" fill="#14b8a6"/>
+    <rect x="235" y="260" width="150" height="140" fill="#ff8a1f"/><rect x="385" y="260" width="150" height="140" fill="#8a4dff"/>
+    <rect x="310" y="120" width="150" height="140" fill="#ee3b3b"/>
+    ${speck([[235, 470, 30], [385, 470, 30], [535, 470, 30], [310, 330, 30], [460, 330, 30], [385, 190, 30]])}`) },
+
+  { id: 'boneka', theme: 'mainan', name: 'Boneka beruang', say: 'Boneka beruang', svg: wrap('#bfe9ff', `
+    <circle cx="700" cy="90" r="44" fill="#ffd23f"/>${cloud(130, 100, 1)}
+    <rect x="-10" y="545" width="820" height="65" fill="#1fa95b"/>
+    <circle cx="290" cy="150" r="48" fill="#b07a3a"/><circle cx="510" cy="150" r="48" fill="#b07a3a"/>
+    <circle cx="290" cy="152" r="24" fill="#ffd9b0"/><circle cx="510" cy="152" r="24" fill="#ffd9b0"/>
+    <ellipse cx="255" cy="400" rx="55" ry="85" transform="rotate(20 255 400)" fill="#b07a3a"/>
+    <ellipse cx="545" cy="400" rx="55" ry="85" transform="rotate(-20 545 400)" fill="#b07a3a"/>
+    <ellipse cx="320" cy="535" rx="70" ry="50" fill="#b07a3a"/><ellipse cx="480" cy="535" rx="70" ry="50" fill="#b07a3a"/>
+    <ellipse cx="320" cy="542" rx="36" ry="26" fill="#ffd9b0"/><ellipse cx="480" cy="542" rx="36" ry="26" fill="#ffd9b0"/>
+    <ellipse cx="400" cy="420" rx="135" ry="140" fill="#b07a3a"/><ellipse cx="400" cy="445" rx="85" ry="85" fill="#ffd9b0"/>
+    <circle cx="400" cy="230" r="115" fill="#b07a3a"/>
+    <ellipse cx="400" cy="272" rx="55" ry="42" fill="#ffd9b0"/><ellipse cx="400" cy="255" rx="20" ry="14" fill="${K}"/>
+    <circle cx="355" cy="210" r="13" fill="${K}"/><circle cx="445" cy="210" r="13" fill="${K}"/>
+    <path d="M400 269V288M400 288Q385 300 372 290M400 288Q415 300 428 290" fill="none"/>
+    <polygon points="400,345 350,320 350,370" fill="#ee3b3b"/><polygon points="400,345 450,320 450,370" fill="#ee3b3b"/><circle cx="400" cy="345" r="14" fill="#ee3b3b"/>`) },
+
+  /* ---- 2 tambahan per tema ---- */
+  { id: 'gajah', theme: 'hewan', name: 'Gajah', say: 'Gajah', svg: wrap('#ffe27a', `
+    <circle cx="110" cy="100" r="46" fill="#ff8a1f"/>${cloud(620, 90, 1)}
+    <rect x="-10" y="530" width="820" height="80" fill="#1fa95b"/>
+    <rect x="205" y="440" width="75" height="100" rx="22" fill="#8693b3"/>
+    <rect x="290" y="450" width="75" height="90" rx="22" fill="#8693b3"/>
+    <rect x="410" y="450" width="75" height="90" rx="22" fill="#8693b3"/>
+    <rect x="495" y="440" width="75" height="100" rx="22" fill="#8693b3"/>
+    <path d="M175 340Q130 360 135 430" fill="none" stroke-width="10"/>
+    <ellipse cx="365" cy="350" rx="195" ry="135" fill="#9aa7c7"/>
+    ${limb('M650 330Q715 420 670 510', 55, '#9aa7c7')}
+    <circle cx="580" cy="290" r="105" fill="#9aa7c7"/>
+    <ellipse cx="520" cy="305" rx="62" ry="88" fill="#7f8cab"/>
+    <circle cx="615" cy="262" r="13" fill="${K}"/>`) },
+
+  { id: 'ikan', theme: 'hewan', name: 'Ikan', say: 'Ikan', svg: wrap('#3d8bff', `
+    ${speck([[100, 100, 16], [160, 180, 10], [700, 120, 14], [640, 60, 9], [90, 440, 12], [720, 300, 10]])}
+    <rect x="-10" y="530" width="820" height="80" fill="#ffd9a8"/>
+    ${limb('M90 540Q60 470 100 410', 20, '#1fa95b')}${limb('M730 540Q760 470 720 400', 20, '#1fa95b')}
+    <polygon points="210,300 90,190 90,410" fill="#ffd23f"/>
+    <polygon points="320,200 400,100 480,205" fill="#ffd23f"/>
+    <ellipse cx="390" cy="305" rx="195" ry="125" fill="#ff8a1f"/>
+    ${limb('M330 205Q300 305 330 405', 20, '#fff')}${limb('M420 190Q395 305 420 420', 20, '#fff')}
+    <circle cx="500" cy="265" r="28" fill="#fff"/><circle cx="507" cy="268" r="13" fill="${K}"/>
+    <path d="M560 330Q540 350 520 342" fill="none"/>`) },
+
+  { id: 'toko', theme: 'bangunan', name: 'Toko', say: 'Toko', svg: wrap('#8fd8ff', `
+    <circle cx="700" cy="90" r="44" fill="#ffd23f"/>${cloud(130, 100, 1)}
+    <rect x="-10" y="500" width="820" height="110" fill="#5b6477"/>
+    <rect x="-10" y="490" width="820" height="22" fill="#d9e0ee"/>
+    <rect x="160" y="170" width="480" height="330" fill="#14b8a6"/>
+    <rect x="280" y="190" width="240" height="64" rx="10" fill="#fff"/>
+    <circle cx="340" cy="222" r="16" fill="#ee3b3b"/><circle cx="400" cy="222" r="16" fill="#ffd23f"/><circle cx="460" cy="222" r="16" fill="#2f6bff"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${200 + i * 80}" cy="320" r="40" fill="${i % 2 ? '#fff' : '#ee3b3b'}"/>`).join('')}
+    ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${160 + i * 80}" y="270" width="80" height="50" fill="${i % 2 ? '#fff' : '#ee3b3b'}"/>`).join('')}
+    <rect x="195" y="375" width="200" height="110" rx="8" fill="#bfe9ff"/>
+    <circle cx="240" cy="455" r="18" fill="#ee3b3b"/><circle cx="295" cy="455" r="18" fill="#ffd23f"/><circle cx="350" cy="455" r="18" fill="#ff8a1f"/>
+    <rect x="450" y="370" width="130" height="130" rx="8" fill="#ffd23f"/>
+    <rect x="475" y="395" width="80" height="50" rx="6" fill="#bfe9ff"/><circle cx="560" cy="470" r="8" fill="${K}"/>`) },
+
+  { id: 'mercusuar', theme: 'bangunan', name: 'Mercusuar', say: 'Mercusuar', svg: wrap('#8fd8ff', `
+    ${cloud(150, 340, 1)}${cloud(660, 330, 1)}
+    <polygon points="360,160 100,90 100,240" fill="#ffe27a" stroke="none" opacity=".7"/>
+    <polygon points="440,160 700,90 700,240" fill="#ffe27a" stroke="none" opacity=".7"/>
+    <rect x="-10" y="500" width="820" height="110" fill="#1f5fd0"/>
+    <polygon points="340,520 460,520 435,200 365,200" fill="#fff"/>
+    <polygon points="361,250 439,250 444,320 356,320" fill="#ee3b3b"/>
+    <polygon points="350,390 450,390 455,460 345,460" fill="#ee3b3b"/>
+    <rect x="345" y="192" width="110" height="16" fill="#5b6477"/>
+    <rect x="362" y="130" width="76" height="62" fill="#ffd23f"/>
+    <polygon points="350,132 400,82 450,132" fill="#ee3b3b"/>
+    <polygon points="250,520 310,465 380,490 420,520" fill="#7f8cab"/>
+    <polygon points="380,520 450,478 520,500 560,520" fill="#7f8cab"/>
+    ${waves(545, 12, 80, '#3d8bff')}`) },
+
+  { id: 'jeruk', theme: 'buah', name: 'Jeruk', say: 'Jeruk', svg: wrap('#c9b8ff', `
+    ${speck([[90, 110, 14], [710, 100, 14], [80, 350, 12], [730, 380, 12]])}
+    <rect x="-10" y="545" width="820" height="65" fill="#14b8a6"/>
+    <circle cx="400" cy="345" r="195" fill="#ff8a1f"/>
+    ${[[300, 260], [420, 230], [500, 320], [340, 380], [450, 420], [260, 400], [540, 430], [380, 500]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#d96a00" stroke="none"/>`).join('')}
+    ${limb('M400 160Q402 130 398 110', 14, '#8b5a2b')}
+    <path d="M415 150Q485 80 565 120Q505 190 415 150Z" fill="#1fa95b"/>
+    <ellipse cx="300" cy="300" rx="28" ry="55" transform="rotate(25 300 300)" fill="#fff" opacity=".45" stroke="none"/>`) },
+
+  { id: 'stroberi', theme: 'buah', name: 'Stroberi', say: 'Stroberi', svg: wrap('#bfe9ff', `
+    ${speck([[90, 110, 14], [710, 100, 14], [80, 350, 12], [730, 380, 12]])}
+    <rect x="-10" y="545" width="820" height="65" fill="#7a4dff"/>
+    <path d="M400 540C220 440 190 300 230 240C270 180 360 190 400 230C440 190 530 180 570 240C610 300 580 440 400 540Z" fill="#ee3b3b"/>
+    ${[[330, 300], [400, 290], [470, 300], [300, 360], [365, 355], [435, 355], [500, 360], [340, 420], [400, 415], [460, 420], [400, 480]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="11" fill="#ffd23f" stroke="none"/>`).join('')}
+    ${[-72, -36, 0, 36, 72].map(a => `<ellipse cx="400" cy="195" rx="24" ry="60" transform="rotate(${a} 400 225)" fill="#1fa95b"/>`).join('')}
+    ${limb('M400 205Q408 160 440 125', 14, '#1fa95b')}`) },
+
+  { id: 'brokoli', theme: 'sayuran', name: 'Brokoli', say: 'Brokoli', svg: wrap('#ffe27a', `
+    ${speck([[90, 110, 14], [710, 100, 14], [80, 350, 12], [730, 380, 12]], '#fff')}
+    <rect x="-10" y="545" width="820" height="65" fill="#7a4dff"/>
+    <polygon points="350,320 450,320 470,545 330,545" fill="#9be15d"/>
+    ${blob([[300, 220, 80], [400, 170, 90], [500, 220, 80], [340, 290, 70], [460, 290, 70]], '#1fa95b')}
+    ${[[290, 210], [360, 150], [440, 170], [510, 215], [380, 250], [330, 290], [455, 285], [400, 215]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#0f7a3f" stroke="none"/>`).join('')}`) },
+
+  { id: 'cabai', theme: 'sayuran', name: 'Cabai', say: 'Cabai', svg: wrap('#ffe27a', `
+    ${speck([[90, 110, 14], [710, 100, 14], [80, 450, 12], [730, 500, 12]], '#fff')}
+    <g transform="rotate(35 400 330)">
+      <path d="M400 130C470 130 500 250 470 380C450 470 420 540 400 560C380 540 350 470 330 380C300 250 330 130 400 130Z" fill="#ee3b3b"/>
+      <ellipse cx="400" cy="135" rx="62" ry="28" fill="#1fa95b"/>
+      ${limb('M400 120Q400 70 440 40', 16, '#1fa95b')}
+      <ellipse cx="365" cy="300" rx="14" ry="70" fill="#fff" opacity=".45" stroke="none"/>
+    </g>`) },
+
+  { id: 'bulan', theme: 'alam', name: 'Bulan dan bintang', say: 'Bulan dan bintang', svg: wrap('#4a5fd0', `
+    ${star(130, 120, 34, '#ffd23f')}${star(660, 110, 28, '#fff')}${star(700, 260, 22, '#ffd23f')}${star(110, 330, 24, '#fff')}${star(240, 450, 20, '#ffd23f')}${star(600, 420, 30, '#fff')}
+    <path d="M415.8 141.1A120 120 0 1 0 504.6 318.7A100 100 0 1 1 415.8 141.1Z" fill="#ffd23f"/>
+    ${waves(520, 20, 200, '#1fa95b')}`) },
+
+  { id: 'hujan', theme: 'alam', name: 'Awan hujan', say: 'Hujan', svg: wrap('#ffe27a', `
+    <rect x="-10" y="540" width="820" height="70" fill="#1fa95b"/>
+    ${blob([[300, 220, 70], [400, 170, 90], [500, 220, 75], [360, 250, 60], [450, 255, 60]], '#8aa0c8')}
+    ${[[280, 340], [350, 380], [420, 340], [490, 380], [560, 340], [320, 450], [400, 470], [480, 450], [250, 430], [550, 440]].map(([x, y]) => `<path d="M${x} ${y}Q${x + 18} ${y + 30} ${x} ${y + 40}Q${x - 18} ${y + 30} ${x} ${y}Z" fill="#2f6bff"/>`).join('')}
+    <ellipse cx="400" cy="565" rx="160" ry="20" fill="#bfe9ff"/>`) },
+
+  { id: 'bebek', theme: 'mainan', name: 'Bebek karet', say: 'Bebek', svg: wrap('#bfe9ff', `
+    <circle cx="110" cy="100" r="46" fill="#ffd23f"/>${cloud(640, 90, 1)}
+    <polygon points="230,380 180,300 270,340" fill="#ffd23f"/>
+    <ellipse cx="400" cy="400" rx="180" ry="120" fill="#ffd23f"/>
+    <circle cx="500" cy="250" r="90" fill="#ffd23f"/>
+    <ellipse cx="595" cy="275" rx="48" ry="24" fill="#ff8a1f"/>
+    <circle cx="525" cy="232" r="12" fill="${K}"/>
+    <ellipse cx="360" cy="400" rx="80" ry="50" fill="#ffc928"/>
+    ${waves(470, 14, 100, '#3d8bff')}
+    ${speck([[120, 300, 14], [660, 380, 10], [90, 200, 9]])}`) },
+
+  { id: 'drum', theme: 'mainan', name: 'Drum', say: 'Drum', svg: wrap('#c9b8ff', `
+    <rect x="-10" y="545" width="820" height="65" fill="#ff8a1f"/>
+    <path d="M220 330V490A180 50 0 0 0 580 490V330Z" fill="#ee3b3b"/>
+    <path d="M240 390L290 480L340 390L390 480L440 390L490 480L540 390" fill="none" stroke="#ffd23f" stroke-width="12"/>
+    <ellipse cx="400" cy="330" rx="180" ry="50" fill="#fff"/>
+    ${limb('M250 120L385 325', 14, '#c0704a')}${limb('M550 120L415 325', 14, '#c0704a')}
+    <circle cx="250" cy="120" r="22" fill="#ffd23f"/><circle cx="550" cy="120" r="22" fill="#ffd23f"/>`) },
+];
+PICS.forEach(p => { p.thumb = `<svg class="pic" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">${p.svg}</svg>`; });
+
+const SIZES = [{ c: 2, r: 2 }, { c: 3, r: 2 }, { c: 3, r: 3 }];
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), board = $('#board'), bar = $('#bar'), dots = $('#dots');
+let size = 0, theme = 'kendaraan', cur = 0, pieces = [], slots = [], geo = null, zTop = 10, placed = 0, won = false, muted = false, idleT = 0, drag = null;
+const inTheme = () => PICS.map((p, i) => i).filter(i => PICS[i].theme === theme);
+
+/* ---------- storage ---------- */
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem('susun-done') || '{}'); } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem('susun-done', JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- sound ---------- */
+let ac;
+function tone(f, t0, d, type = 'sine', v = .2) {
+  if (muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime + t0, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .05);
+  } catch (e) {}
+}
+const pop = () => { tone(520, 0, .12); tone(780, .07, .16); };
+const fanfare = () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .13, .28, 'triangle', .22));
+function speak(t) {
+  if (muted) return;
+  try { const u = new SpeechSynthesisUtterance(t); u.lang = 'id-ID'; u.rate = .85; u.pitch = 1.25; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+const ICO_ON = '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>';
+const ICO_OFF = '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/>';
+$('#icoSound').innerHTML = ICO_ON;
+
+/* ---------- menu ---------- */
+const STAR = '<svg viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9" stroke="#1b2540" stroke-width="1.8" stroke-linejoin="round" fill="FILL"/></svg>';
+function buildMenu() {
+  $('#themes').innerHTML = THEMES.map(t => {
+    const has = PICS.some(p => p.theme === t.id);
+    return `<button class="theme" data-t="${t.id}" aria-pressed="${t.id === theme}" ${has ? '' : 'disabled'}>${t.name}${has ? '' : '<small>Segera</small>'}</button>`;
+  }).join('');
+  const done = store.get();
+  $('#cards').innerHTML = inTheme().map(i => {
+    const p = PICS[i], d = done[p.id] || {};
+    const stars = [0, 1, 2].map(s => STAR.replace('FILL', d[s] ? '#ffd23f' : '#fff')).join('');
+    return `<button class="card" data-i="${i}" aria-label="${p.name}">${p.thumb}<div class="nm">${p.name}</div><div class="stars">${stars}</div></button>`;
+  }).join('');
+}
+$('#cards').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  startGame(+c.dataset.i);
+});
+$('#themes').addEventListener('click', e => {
+  const b = e.target.closest('.theme'); if (!b || b.disabled) return;
+  theme = b.dataset.t; buildMenu();
+});
+document.querySelectorAll('.size').forEach(b => b.addEventListener('click', () => {
+  size = +b.dataset.s;
+  document.querySelectorAll('.size').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+}
+
+/* ---------- game ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function startGame(i) {
+  cur = i; won = false; placed = 0; zTop = 10;
+  clearTimeout(idleT);
+  show('game');
+  stage.classList.remove('won');
+  bar.classList.remove('show');
+  stage.querySelectorAll('.piece,.spark').forEach(n => n.remove());
+  const { c, r } = SIZES[size], pic = PICS[cur];
+  board.innerHTML = `<div class="ghost"><svg viewBox="0 0 800 600" preserveAspectRatio="none">${pic.svg}</svg></div>`;
+  slots = []; pieces = [];
+  for (let ro = 0; ro < r; ro++) for (let co = 0; co < c; co++) {
+    const idx = ro * c + co;
+    const s = document.createElement('div');
+    s.className = 'slot';
+    s.style.cssText = `left:${co / c * 100}%;top:${ro / r * 100}%;width:${100 / c}%;height:${100 / r}%`;
+    board.appendChild(s); slots.push(s);
+    const el = document.createElement('div');
+    el.className = 'piece'; el.dataset.i = idx;
+    el.style.setProperty('--d', (idx * 70) + 'ms');
+    el.innerHTML = `<svg viewBox="${co * 800 / c} ${ro * 600 / r} ${800 / c} ${600 / r}" preserveAspectRatio="none">${pic.svg}</svg>`;
+    stage.appendChild(el);
+    pieces.push({ el, i: idx, c: co, r: ro, placed: false, fx: null, fy: null });
+  }
+  dots.innerHTML = pieces.map(() => '<i></i>').join('');
+  layout(); scatter(); layout();
+  armIdle();
+  speak(pic.say);
+}
+
+function layout() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W || !H) return;
+  const { c, r } = SIZES[size], m = Math.max(10, Math.min(W, H) * .03);
+  let Bw, bx, by, tray;
+  if (W > H * 1.05) {
+    Bw = Math.min(W * .42, (H - 2 * m) * 4 / 3); bx = m; by = (H - Bw * .75) / 2;
+    tray = { x: bx + Bw + m * 1.5, y: m, w: W - (bx + Bw + m * 1.5) - m, h: H - 2 * m };
+  } else {
+    Bw = Math.min(W - 2 * m, H * .44 * 4 / 3); bx = (W - Bw) / 2; by = m;
+    tray = { x: m, y: by + Bw * .75 + m * 1.5, w: W - 2 * m, h: H - (by + Bw * .75 + m * 1.5) - m };
+  }
+  const Bh = Bw * .75, pw = Bw / c, ph = Bh / r;
+  geo = { W, H, bx, by, Bw, Bh, pw, ph, tray };
+  Object.assign(board.style, { left: bx + 'px', top: by + 'px', width: Bw + 'px', height: Bh + 'px' });
+  pieces.forEach(p => {
+    p.el.style.width = pw + 'px'; p.el.style.height = ph + 'px';
+    if (p.placed) { p.el.style.left = bx + p.c * pw + 'px'; p.el.style.top = by + p.r * ph + 'px'; }
+    else if (p.fx != null) {
+      p.el.style.left = Math.max(0, Math.min(W - pw, p.fx * W)) + 'px';
+      p.el.style.top = Math.max(0, Math.min(H - ph, p.fy * H)) + 'px';
+    }
+  });
+  bar.style.left = Math.max(8, tray.x + tray.w / 2 - 150) + 'px';
+  bar.style.top = Math.max(8, tray.y + tray.h / 2 - 46) + 'px';
+}
+
+function scatter() {
+  const { W, H, pw, ph, tray: t } = geo, n = pieces.length;
+  const cols = Math.max(1, Math.round(Math.sqrt(n * t.w / t.h))), rows = Math.ceil(n / cols);
+  const cw = t.w / cols, ch = t.h / rows;
+  shuffle([...pieces]).forEach((p, k) => {
+    const cx = t.x + (k % cols + .5) * cw + (Math.random() - .5) * cw * .16;
+    const cy = t.y + (Math.floor(k / cols) + .5) * ch + (Math.random() - .5) * ch * .16;
+    const x = Math.max(0, Math.min(W - pw, cx - pw / 2)), y = Math.max(0, Math.min(H - ph, cy - ph / 2));
+    p.fx = x / W; p.fy = y / H;
+  });
+}
+
+/* drag */
+stage.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.piece');
+  if (!el || won) return;
+  const p = pieces[+el.dataset.i];
+  if (p.placed) return;
+  clearHints();
+  el.setPointerCapture(e.pointerId);
+  const rect = el.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+  drag = { p, id: e.pointerId, dx: e.clientX - rect.left, dy: e.clientY - rect.top, sx: sr.left, sy: sr.top };
+  el.style.zIndex = ++zTop;
+  el.classList.add('drag');
+  tone(1, 0, .01, 'sine', .0001); // wakes audio on first touch
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { p } = drag, { W, H, pw, ph } = geo;
+  const x = Math.max(0, Math.min(W - pw, e.clientX - drag.sx - drag.dx));
+  const y = Math.max(0, Math.min(H - ph, e.clientY - drag.sy - drag.dy));
+  p.el.style.left = x + 'px'; p.el.style.top = y + 'px';
+});
+const endDrag = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { p } = drag; drag = null;
+  p.el.classList.remove('drag');
+  const { W, H, bx, by, pw, ph } = geo;
+  const x = parseFloat(p.el.style.left), y = parseFloat(p.el.style.top);
+  const tx = bx + p.c * pw, ty = by + p.r * ph;
+  if (Math.hypot(x - tx, y - ty) < Math.min(pw, ph) * .6) snap(p);
+  else { p.fx = x / W; p.fy = y / H; armIdle(); }
+};
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
+
+function snap(p) {
+  p.placed = true; placed++;
+  const { bx, by, pw, ph } = geo;
+  p.el.classList.add('snapping', 'placed');
+  p.el.style.left = bx + p.c * pw + 'px'; p.el.style.top = by + p.r * ph + 'px';
+  setTimeout(() => p.el.classList.remove('snapping'), 260);
+  slots[p.i].style.visibility = 'hidden';
+  dots.children[placed - 1].classList.add('on');
+  pop(); burst(bx + (p.c + .5) * pw, by + (p.r + .5) * ph);
+  if (placed === pieces.length) win(); else armIdle();
+}
+
+function burst(x, y) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const cols = ['#ffd23f', '#ee3b3b', '#2f6bff', '#1fa95b', '#ff8a1f'];
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement('div'); s.className = 'spark';
+    s.style.left = x - 7 + 'px'; s.style.top = y - 7 + 'px'; s.style.background = cols[i % 5];
+    stage.appendChild(s);
+    const a = i / 8 * Math.PI * 2, d = 50 + Math.random() * 30;
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.2)`, opacity: 0 }], { duration: 520, easing: 'ease-out' }).onfinish = () => s.remove();
+  }
+}
+
+function win() {
+  won = true; clearTimeout(idleT); clearHints();
+  stage.classList.add('won');
+  const d = store.get(); d[PICS[cur].id] = d[PICS[cur].id] || {}; d[PICS[cur].id][size] = 1; store.set(d);
+  setTimeout(() => { fanfare(); confetti(); }, 250);
+  setTimeout(() => speak(PICS[cur].say + '! Hebat!'), 900);
+  setTimeout(() => bar.classList.add('show'), 1400);
+}
+
+/* idle hint: after 9s without a move, wiggle one piece and glow its slot */
+function clearHints() { document.querySelectorAll('.hint').forEach(n => n.classList.remove('hint')); }
+function armIdle() {
+  clearTimeout(idleT); clearHints();
+  idleT = setTimeout(() => {
+    const left = pieces.filter(p => !p.placed);
+    if (!left.length || won) return;
+    const p = left[Math.floor(Math.random() * left.length)];
+    p.el.classList.add('hint'); slots[p.i].classList.add('hint');
+  }, 9000);
+}
+
+/* confetti */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const cv = $('#confetti'), g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
+  const cols = ['#ffd23f', '#ee3b3b', '#2f6bff', '#1fa95b', '#ff8a1f', '#8a4dff'];
+  const ps = Array.from({ length: 140 }, () => ({
+    x: Math.random() * cv.width, y: -Math.random() * cv.height * .5, w: (8 + Math.random() * 10) * dpr, h: (12 + Math.random() * 10) * dpr,
+    vy: (3 + Math.random() * 4) * dpr, vx: (Math.random() - .5) * 3 * dpr, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)]
+  }));
+  const t0 = performance.now();
+  (function f(t) {
+    g.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += p.va; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore(); });
+    if (t - t0 < 3400) requestAnimationFrame(f); else g.clearRect(0, 0, cv.width, cv.height);
+  })(t0);
+}
+
+/* buttons */
+const home = () => { clearTimeout(idleT); try { speechSynthesis.cancel(); } catch (e) {} buildMenu(); show('menu'); };
+$('#bHome').onclick = home; $('#wHome').onclick = home;
+$('#bAgain').onclick = () => startGame(cur); $('#wAgain').onclick = () => startGame(cur);
+$('#wNext').onclick = () => { const l = inTheme(); startGame(l[(l.indexOf(cur) + 1) % l.length]); };
+$('#bSound').onclick = () => { muted = !muted; $('#icoSound').innerHTML = muted ? ICO_OFF : ICO_ON; };
+addEventListener('resize', layout);
+
+buildMenu();
+</script>
+<a id="back-menu" href="/games/index.html" aria-label="Kembali ke menu utama" style="position:fixed;left:8px;top:8px;z-index:2147483647;font:800 14px/1 system-ui,sans-serif;color:#2d2018;background:#fffc;border:2px solid #2d2018;border-radius:999px;padding:8px 14px;text-decoration:none;box-shadow:0 2px 8px #0003;-webkit-tap-highlight-color:transparent">&#8962; Menu</a>
+</body>
+</html>

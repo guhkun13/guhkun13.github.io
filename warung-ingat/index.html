@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Ingat</title>
+<meta name="description" content="Jaga warung dan layani pelanggan hewan. Lihat pesanannya, ingat baik-baik, lalu ambil barangnya dari rak. Mulai dari 2 barang sampai 6 barang, dan menyesuaikan sendiri kalau anak lancar atau kesulitan. Tanpa timer, tanpa kalah, dan pesanan boleh dilihat lagi. Level tersimpan di perangkat.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Warung Ingat">
+<meta property="og:description" content="Jaga warung dan layani pelanggan hewan. Lihat pesanannya, ingat baik-baik, lalu ambil barangnya dari rak. Mulai dari 2 barang sampai 6 barang, dan menyesuaikan sendiri kalau anak lancar atau kesulitan. Tanpa timer, tanpa kalah, dan pesanan boleh dilihat lagi. Level tersimpan di perangkat.">
+<meta property="og:url" content="https://guhkun13.github.io/warung-ingat/">
+<meta property="og:image" content="https://guhkun13.github.io/warung-ingat/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Warung Ingat">
+<meta name="twitter:description" content="Jaga warung dan layani pelanggan hewan. Lihat pesanannya, ingat baik-baik, lalu ambil barangnya dari rak. Mulai dari 2 barang sampai 6 barang, dan menyesuaikan sendiri kalau anak lancar atau kesulitan. Tanpa timer, tanpa kalah, dan pesanan boleh dilihat lagi. Level tersimpan di perangkat.">
+<meta name="twitter:image" content="https://guhkun13.github.io/warung-ingat/og.png">
+<meta name="claude:search" content="Warung Ingat adalah game ingatan untuk anak 4 sampai 9 tahun. Pelanggan hewan datang ke warung dan menunjukkan pesanan, lalu anak mengambil barangnya dari rak berdasarkan ingatan. Tanpa timer dan tanpa kalah, pesanan memanjang sendiri kalau anak lancar. Gaya stiker pastel bergaris tebal. Mirip memory game atau game jaga toko.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--k:#221f33;--y:#ffc93c}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{font:600 17px/1.3 Fredoka,"Trebuchet MS",sans-serif;color:var(--k);background:#fff3d9;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #3f86ff;outline-offset:2px}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto minmax(0,1.05fr);max-width:620px;margin:0 auto;touch-action:none}
+/* bar atas */
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.dots{display:flex;gap:6px;flex:1}
+.dots i{width:22px;height:22px;border:2.5px solid var(--k);border-radius:50%;background:#fff}
+.dots i.ok{background:#7fdcb4}.dots i.now{background:var(--y)}
+.koin{display:flex;align-items:center;gap:6px;font-size:22px;font-weight:700}
+.koin svg{width:30px;height:30px}
+.ic{width:48px;height:48px;border:2.5px solid var(--k);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--k);padding:8px;flex:none}
+.ic svg{width:100%;height:100%;display:block}
+/* adegan */
+#scene{position:relative;overflow:hidden;background:#bfe3ff;border:solid var(--k);border-width:3px 0}
+.awn{position:absolute;inset:0 0 auto;height:34px;background:repeating-linear-gradient(90deg,#ff7a59 0 38px,#fff 38px 76px);border-bottom:3px solid var(--k);z-index:3}
+.hill{position:absolute;left:-10%;right:-10%;bottom:-30%;height:62%;border-radius:50% 50% 0 0;background:#a8e3bd;border:3px solid var(--k)}
+.meja{position:absolute;left:0;right:0;bottom:0;height:26px;background:#e3a560;border-top:3px solid var(--k);z-index:2}
+#cust{position:absolute;left:3%;bottom:14px;height:calc(100% - 56px);max-height:290px;aspect-ratio:1/1.1;max-width:46%;z-index:1;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+#cust.out{transform:translateX(-150%)}#cust.pergi{transform:translateX(420%);transition-timing-function:ease-in}
+#cust svg{width:100%;height:100%;display:block;overflow:visible}
+#cust.senang svg{animation:hop .45s 2}#cust.hmm svg{animation:geleng .4s}
+@keyframes hop{50%{transform:translateY(-16px)}}
+@keyframes geleng{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+#bub{position:absolute;right:4%;top:46px;width:49%;min-height:96px;max-height:calc(100% - 82px);background:#fff;border:3px solid var(--k);border-radius:22px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;z-index:2;transition:opacity .2s,transform .2s}
+#bub::before{content:"";position:absolute;left:-14px;bottom:26px;width:22px;height:22px;background:#fff;border:solid var(--k);border-width:0 0 3px 3px;transform:rotate(45deg) skew(12deg,12deg)}
+#bub.off{opacity:0;transform:scale(.6)}
+#bub .o{width:29%;max-width:78px;min-width:42px;aspect-ratio:1;animation:pop .3s}
+#bub.dikit .o{width:44%;max-width:96px}
+#bub .o svg{width:100%;height:100%;display:block}
+#bub .q{font-size:34px;font-weight:700}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.18)}}
+#lagi{border:2.5px solid var(--k);background:var(--y);border-radius:16px;min-height:56px;padding:6px 14px;box-shadow:3px 3px 0 var(--k);display:flex;align-items:center;gap:8px;font-size:18px}
+#lagi svg{width:30px;height:30px;flex:none}
+#lagi:active,.big:active,.ic:active{transform:translate(3px,3px);box-shadow:none}
+#lagi.ajak{animation:ajak .7s 3}
+@keyframes ajak{50%{transform:scale(1.1)}}
+/* nampan */
+#tray{display:flex;justify-content:center;gap:8px;padding:10px 12px;min-height:84px;background:#ffdfc1;border-bottom:3px solid var(--k)}
+.slot{width:64px;height:64px;min-width:0;flex:0 1 64px;border:3px dashed var(--k);border-radius:16px;background:#ffffff90;display:grid;place-items:center}
+.slot.isi{border-style:solid;background:#d6f5e3}
+.slot svg{width:88%;height:88%;display:block}
+/* rak */
+#rak{display:grid;gap:10px;padding:12px;grid-template-columns:repeat(var(--kol,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);transition:opacity .2s;min-height:0}
+#rak.tutup{opacity:.35;pointer-events:none}
+.it{border:3px solid var(--k);border-radius:18px;background:#fff;box-shadow:4px 4px 0 var(--k);padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden}
+.it svg{flex:1 1 0;min-height:0;width:100%;max-height:92px;display:block}
+.it span{font-size:15px;line-height:1.15;flex:none;text-align:center}
+.it:active{transform:translate(4px,4px);box-shadow:none}
+.it.ambil{visibility:hidden}.it.salah{animation:geleng .35s;background:#ffe0e0}
+.it.bantu{background:#fff0b8}
+.fly{position:fixed;z-index:20;pointer-events:none}
+/* layar awal & akhir */
+.over{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;overflow:auto;background:#fff3d9;background-image:radial-gradient(circle at 0 12%,#ffe6b5 0 150px,transparent 151px),radial-gradient(circle at 100% 40%,#dfe6f5 0 170px,transparent 171px),radial-gradient(circle at 0 100%,#d9efdc 0 170px,transparent 171px),radial-gradient(circle at 100% 104%,#ffdcdc 0 160px,transparent 161px)}
+.card{width:100%;max-width:440px;text-align:center;display:grid;gap:14px;justify-items:center}
+h1,h2{font-weight:700;line-height:1;font-size:clamp(42px,12vw,60px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,9vw,46px)}
+mark{color:inherit;background:linear-gradient(transparent 58%,var(--y) 58% 94%,transparent 94%);padding:0 .1em}
+.trio{display:flex;justify-content:center;align-items:end;width:100%}
+.trio svg{width:33%;max-width:140px;height:auto;margin:0 -4px}
+.big{border:3px solid var(--k);background:var(--y);border-radius:22px;box-shadow:5px 5px 0 var(--k);min-height:72px;padding:10px 34px;font-size:27px;font-weight:700}
+.big.putih{background:#fff;font-size:20px;min-height:60px}
+/* tombol Menu dari situs hanya tampil di halaman awal, supaya tidak menutupi bar */
+body.main #back-menu{display:none!important}
+.card p{font-weight:500;font-size:18px;max-width:34ch}
+.box{background:#fff;border:3px solid var(--k);border-radius:20px;box-shadow:5px 5px 0 var(--k);padding:14px 18px;width:100%}
+.angka{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.angka b{display:block;font-size:40px;line-height:1.1}
+.angka .box{padding:10px;font-weight:500}
+@media(orientation:landscape) and (max-height:620px),(min-width:900px){
+ #app{max-width:1180px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto}
+ .bar{grid-column:1/-1}#scene{grid-row:2;border-right-width:3px}#tray{grid-row:3;grid-column:1}#rak{grid-row:2/4;grid-column:2;border-top:3px solid var(--k)}
+ .it svg{max-height:130px}
+}
+@media(max-height:480px){#tray{padding:6px;min-height:60px}.slot{width:50px;height:50px;flex-basis:50px}.bar{padding:4px 12px}.it span{font-size:14px}#rak{padding:8px;gap:8px}.over .trio svg{max-width:80px}.card{gap:8px}}
+@media(max-height:700px) and (orientation:portrait){#tray{padding:7px 10px;min-height:70px}.slot{width:54px;height:54px;flex-basis:54px}#rak{gap:8px;padding:10px}}
+@media(max-width:380px){.it{padding:3px 1px}.it span{font-size:14px;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head>
+<body>
+<div id="app">
+ <div class="bar"><button class="ic" id="rumah" aria-label="Jeda dan menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16L16 5l12 11M8 14v13h16V14" fill="#ffc93c" stroke="#221f33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M13.500 27v-7h5v7" fill="#fff" stroke="#221f33" stroke-width="3" stroke-linejoin="round"/></svg></button><div class="dots" id="dots" role="img" aria-label="Pelanggan"></div><div class="koin"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#ffc93c" stroke="#221f33" stroke-width="3"/><path d="M16 9l2 4.500 5 .5-3.700 3.300 1.100 4.900L16 19.700l-4.400 2.500 1.100-4.900L9 14l5-.5z" fill="#fff"/></svg><span id="koin">0</span></div><button class="ic" id="bisu" aria-label="Suara"></button></div>
+ <div id="scene"><div class="hill"></div><div class="awn"></div><div id="cust" class="out"></div><div id="bub" class="off" aria-live="polite"></div><div class="meja"></div></div>
+ <div id="tray"></div>
+ <div id="rak"></div>
+</div>
+<div class="over" id="awal"><div class="card"><h1>Warung <mark>Ingat</mark></h1><div class="trio" id="trio"></div><p>Lihat pesanannya, ingat baik-baik, lalu ambil barangnya dari rak.</p><button class="big" id="mulai">Buka warung</button></div></div>
+<div class="over" id="jeda" role="dialog" aria-modal="true" aria-labelledby="jJudul" hidden><div class="card"><h2 id="jJudul">Istirahat <mark>dulu</mark></h2><div class="trio" id="trio3"></div>
+ <button class="big" id="lanjut">Lanjut main</button><button class="big putih" id="keluar">Tutup warung</button><p>Kalau ditutup, tingkatmu tetap tersimpan. Koin hari ini tidak.</p></div></div>
+<div class="over" id="akhir" hidden><div class="card"><h2>Warung <mark>laris!</mark></h2><div class="trio" id="trio2"></div>
+ <div class="angka"><div class="box"><b id="aKoin">0</b>koin terkumpul</div><div class="box"><b id="aBest">0</b>barang diingat sekaligus</div></div>
+ <div class="box"><p style="margin:0 auto"><b>Sekarang tanpa HP!</b><br><span id="ajak"></span></p></div>
+ <button class="big" id="ulang">Buka lagi</button><button class="big putih" id="selesai">Halaman awal</button></div></div>
+<script>
+{
+const K='#221f33',$=i=>document.getElementById(i),svg=(h,b='0 0 64 64')=>`<svg viewBox="${b}" aria-hidden="true"><g stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${h}</g></svg>`;
+const nil=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="none"/>`;
+const ln=(d,c=K,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+/* ---------- 12 barang warung ---------- */
+const B={
+pisang:['Pisang goreng',`<path d="M9 17q-2 34 32 37 14 0 15-8-22-2-31-29-3-9-9-8-6 1-7 8z" fill="#e9a23b"/>`+ln('M16 24q6 20 24 25','#b8711a',3)+[[14,32],[24,43],[36,52],[21,30]].map(a=>nil(a[0],a[1],1.8,'#ffe0a0')).join('')],
+esteh:['Es teh',ln('M38 20L44 4h8',K,8)+ln('M38 20L44 4h8','#ff7a59',3.5)+`<path d="M14 16h36l-5 42H19z" fill="#fff"/><path d="M16 25h32l-4 31H20z" fill="#d9822b" stroke="none"/><path d="M14 16h36l-5 42H19z" fill="none"/><rect x="22" y="28" width="11" height="11" rx="2" fill="#fff3d9" stroke-width="2"/><rect x="33" y="38" width="10" height="10" rx="2" fill="#fff3d9" stroke-width="2"/>`],
+kerupuk:['Kerupuk',`<path d="M32 6q7 5 13 4 1 7 8 10-2 7 4 13-6 5-4 12-8 2-9 9-7-2-13 4-5-6-12-4-1-7-9-9 2-7-3-13 6-5 4-12 7-2 9-9 7 1 12-5z" fill="#fff0cf"/>`+ln('M20 24q6-7 12 0t12 0M18 34q7-7 14 0t14 0M22 44q5-6 10 0t10 0','#d9a94f',3)],
+telur:['Telur',`<path d="M42 16c8 0 14 14 14 23s-6 14-14 14-14-5-14-14 6-23 14-23z" fill="#f2c9a0"/><path d="M23 12c9 0 15 16 15 26s-6 16-15 16S8 48 8 38s6-26 15-26z" fill="#fbe0c3"/>`+ln('M15 28q2-7 6-9','#fff',4)],
+apel:['Apel',`<path d="M32 20q-9-7-17 0-9 9-3 23 6 14 14 13 3-1 6-1t6 1q8 1 14-13 6-14-3-23-8-7-17 0z" fill="#f0483e"/><path d="M34 12q4-9 15-7-3 10-15 7z" fill="#5cc27a"/>`+ln('M32 20q0-6 2-10')+ln('M17 30q1-5 5-6','#ffb3a7',4)],
+permen:['Permen',`<path d="M20 26L5 17l3 14-4 13 16-6zM44 26l15-9-3 14 4 13-16-6z" fill="#ffa3c0"/><circle cx="32" cy="32" r="15" fill="#ff5c93"/>`+ln('M24 23q8 6 4 21M34 18q8 8 3 28','#fff',4)],
+roti:['Roti',`<path d="M12 28q-6-3-5-9 2-9 13-9h24q11 0 13 9 1 6-5 9v23q0 4-4 4H16q-4 0-4-4z" fill="#d98a3d"/><path d="M19 28q-5-2-5-6 1-6 8-6h20q7 0 8 6 0 4-5 6v20H19z" fill="#ffe6b8" stroke="none"/>`],
+susu:['Susu',`<path d="M16 24l7-13h18l7 13v32q0 3-3 3H19q-3 0-3-3z" fill="#fff"/><path d="M16 24l7-13h18l7 13z" fill="#5b9bff"/><rect x="23" y="5" width="18" height="7" rx="2" fill="#5b9bff"/><path d="M17.500 38q7-5 14.500 0t14.500 0V54q0 3-3 3h-23q-3 0-3-3z" fill="#bcd6ff" stroke="none"/>`],
+semangka:['Semangka',`<path d="M4 22h56q-2 32-28 32T4 22z" fill="#39ad6b"/><path d="M11 22h42q-2 24-21 24T11 22z" fill="#ff5f5f" stroke="#fff" stroke-width="3"/><path d="M4 22h56" fill="none"/>`+[[23,29],[33,33],[43,29],[28,39],[39,39]].map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="1.800" ry="2.800" fill="${K}" stroke="none"/>`).join('')],
+cabai:['Cabai',`<path d="M42 16q12 5 8 18-6 20-40 23 21-8 21-27 0-13 11-14z" fill="#ee3b32"/><path d="M34 19q1-9 10-7 8 1 7 9-8-4-17-2z" fill="#39ad6b"/>`+ln('M44 12q1-6 7-7',K,8)+ln('M44 12q1-6 7-7','#39ad6b',3)+ln('M43 27q0 9-7 15','#ffb3a7',3.5)],
+wortel:['Wortel',`<path d="M36 18q-3-12 4-14 4 4 4 9 5-7 12-5 0 7-7 11 7 0 9 5-6 5-14 1z" fill="#39ad6b"/><path d="M31 17q9-3 16 8 3 8-4 13L9 58q-4 1-3-4z" fill="#ff9430"/>`+ln('M25 30l7 5M18 41l6 4M35 25l5 4','#c9640c',3)],
+donat:['Donat',`<circle cx="32" cy="33" r="25" fill="#e3a560"/><path d="M32 11q22 0 22 21-3 8-9 4-5 9-12 4-7 8-12 0-7 5-11-6 0-23 22-23z" fill="#ff8fb5"/><circle cx="32" cy="32" r="7.500" fill="#fff3d9"/>`+ln('M18 24l3-3M28 17h4M43 20l3 3M46 32v3M20 35l3 2','#fff',3.5)]
+};
+/* ---------- 6 pelanggan ---------- */
+const H={
+kucing:{n:'Kucing',c:'#ffb35c',b:'#5b9bff',e:'<path d="M48 62L46 16l38 24zM152 62l2-46-38 24z" fill="#ffb35c"/><path d="M56 48l-1-17 15 10zM144 48l1-17-15 10z" fill="#ffa3c0" stroke="none"/>',f:ln('M34 88l-20-5M34 98l-20 4M166 88l20-5M166 98l20 4',K,4)+ln('M88 38v14M100 34v18M112 38v14','#d9822b',6)},
+kelinci:{n:'Kelinci',c:'#efe3ff',b:'#ff8fb5',e:'<path d="M66 54Q42-12 62-16q22 0 26 62zM134 54q24-66 4-70-22 0-26 62z" fill="#efe3ff"/><path d="M69 40Q56 0 64-3q10 6 13 40zM131 40q13-40 5-43-10 6-13 40z" fill="#ffa3c0" stroke="none"/>',g:'<path d="M91 112h18v14q-9 5-18 0z" fill="#fff"/><path d="M100 112v15" fill="none"/>'},
+beruang:{n:'Beruang',c:'#c98f5a',b:'#ffc93c',e:'<circle cx="52" cy="40" r="20" fill="#c98f5a"/><circle cx="148" cy="40" r="20" fill="#c98f5a"/><circle cx="52" cy="40" r="9" fill="#f2c9a0" stroke="none"/><circle cx="148" cy="40" r="9" fill="#f2c9a0" stroke="none"/>',s:'<ellipse cx="100" cy="104" rx="30" ry="23" fill="#f6dcbb"/>'},
+bebek:{n:'Bebek',c:'#ffdc4a',b:'#7fdcb4',e:'<path d="M92 32q-8-22 8-28 0 10 5 13 5-9 13-7-2 16-12 24z" fill="#ffdc4a"/>',beak:1},
+gajah:{n:'Gajah',c:'#a9c3ee',b:'#ff9430',e:'<ellipse cx="30" cy="80" rx="30" ry="38" fill="#a9c3ee"/><ellipse cx="170" cy="80" rx="30" ry="38" fill="#a9c3ee"/><ellipse cx="30" cy="82" rx="16" ry="23" fill="#ffc2d4" stroke="none"/><ellipse cx="170" cy="82" rx="16" ry="23" fill="#ffc2d4" stroke="none"/>',trunk:1},
+kodok:{n:'Kodok',c:'#8fd874',b:'#b99bff',e:'<circle cx="64" cy="38" r="22" fill="#8fd874"/><circle cx="136" cy="38" r="22" fill="#8fd874"/>',eye:[64,136,38]}
+};
+function hewan(id,mood='diam'){
+ const h=H[id],[x1,x2,ey]=h.eye||[72,128,80],hp=mood=='senang';
+ const mata=hp?ln(`M${x1-10} ${ey+3}q10-13 20 0M${x2-10} ${ey+3}q10-13 20 0`,K,6):nil(x1,ey,8.5,K)+nil(x2,ey,8.5,K)+nil(x1+3,ey-3,3,'#fff')+nil(x2+3,ey-3,3,'#fff');
+ let mulut=hp?`<path d="M82 104h36q-2 21-18 21t-18-21z" fill="#a3303f"/>`:mood=='hmm'?ln('M88 114q12-8 24 0',K,5):ln('M86 108q7 9 14 0q7 9 14 0',K,5);
+ if(h.beak)mulut=hp?'<path d="M72 98q28-14 56 0-6 9-14 10-4 17-14 17t-14-17q-8-1-14-10z" fill="#ff9430"/><path d="M86 108h28" fill="none"/>':'<path d="M72 102q28-20 56 0-28 20-56 0z" fill="#ff9430"/>'+ln('M75 102h50',K,4);
+ if(h.trunk)mulut=(hp?'<path d="M112 112h22q-2 13-12 13t-10-13z" fill="#a3303f"/>':ln('M116 116q8 5 15-1',K,5))+`<path d="M86 88h26q2 26-2 38-5 17-23 15-12-3-9-14 12 4 11-8z" fill="#a9c3ee"/>`+ln('M91 102h18M91 114h17','#6e8cc4',4);
+ const hid=h.beak||h.trunk?'':`<path d="M92 94h16l-8 9z" fill="${K}"/>`;
+ return `<svg viewBox="0 -18 200 238" role="img" aria-label="${h.n}"><g stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M46 232q-4-92 54-92t54 92z" fill="${h.b}"/>${hp?`<path d="M56 172Q26 160 24 128M144 172q30-12 32-44" fill="none" stroke-width="23"/><path d="M56 172Q26 160 24 128M144 172q30-12 32-44" fill="none" stroke="${h.c}" stroke-width="13"/>`:''}${h.e}<path d="M100 30q64 0 64 56t-64 56-64-56 64-56z" fill="${h.c}"/>${h.eye?h.e.replace(/r="22"/g,'r="20"').replace(/<circle/g,'<circle stroke="none"')+`<circle cx="64" cy="38" r="15" fill="#fff"/><circle cx="136" cy="38" r="15" fill="#fff"/>`:''}${h.s||''}${nil(54,102,9,'#ff8f8f')+nil(146,102,9,'#ff8f8f')}${mata}${h.f||''}${hid}${mulut}${!hp&&h.g?h.g:''}</g></svg>`;
+}
+const gb=id=>svg(B[id][1]);
+
+/* ---------- simpanan & suara ---------- */
+const KEY='warung-simpan';let S={len:2,best:0,bisu:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s=='object'){if(s.len>=1&&s.len<=6)S.len=s.len|0;if(s.best>=0&&s.best<=6)S.best=s.best|0;S.bisu=!!s.bisu}}catch(e){}
+const simpan=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let ac=null;
+const hidup=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume()}catch(e){}};
+function nada(f,t=0,d=.14,type='triangle',v=.16){if(S.bisu||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d+.02)}
+const bunyi={datang:()=>{nada(523);nada(659,.12)},muncul:i=>nada(440+i*70,0,.16,'sine'),ambil:()=>{nada(660);nada(880,.08)},salah:()=>nada(196,0,.2,'sine',.14),senang:()=>[523,659,784,1047].forEach((f,i)=>nada(f,i*.09,.2)),tutup:()=>[523,659,784,659,784,1047].forEach((f,i)=>nada(f,i*.13,.26))};
+// sebut nama barang kalau perangkat punya suara Indonesia
+function sebut(t){if(S.bisu||!('speechSynthesis' in window))return;try{const v=speechSynthesis.getVoices().find(x=>/^(id|in)\b/i.test(x.lang));if(!v)return;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+try{speechSynthesis.getVoices()}catch(e){}
+const diam=()=>{try{speechSynthesis.cancel()}catch(e){}};
+function ikonSuara(){$('bisu').innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h6l8-7v22l-8-7H5z" fill="#ffc93c" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>${S.bisu?ln('M23 12l7 8M30 12l-7 8'):ln('M23 11q4 5 0 10M27 7q7 9 0 18')}</svg>`;$('bisu').setAttribute('aria-label',S.bisu?'Nyalakan suara':'Matikan suara')}
+
+/* ---------- permainan ---------- */
+const PELANGGAN=5;
+const acak=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let tok=0,g=null; // tok: membatalkan rangkaian animasi lama
+let jeda=false,lepas=null;
+const tunggu=async ms=>{await new Promise(r=>setTimeout(r,ms));while(jeda)await new Promise(r=>{const l=lepas;lepas=()=>{l&&l();r()}})};
+const lanjutkan=()=>{jeda=false;const l=lepas;lepas=null;l&&l()};
+function istirahat(){if(!g||jeda||g.fase=='selesai')return;jeda=true;diam();$('trio3').innerHTML=hewan(g.siapa,'senang');$('jeda').hidden=false;$('lanjut').focus({preventScroll:true})}
+// saat pesanan sedang tampil, ulangi dari awal supaya tidak ada yang terlewat
+function lanjut(){hidup();$('jeda').hidden=true;const ulangi=g.fase=='lihat';if(ulangi)tok++;lanjutkan();if(ulangi)pesanan()}
+function keluar(){tok++;g=null;diam();lanjutkan();$('jeda').hidden=$('akhir').hidden=true;$('awal').hidden=false;document.body.classList.remove('main')}
+const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function titik(){$('dots').innerHTML=Array.from({length:PELANGGAN},(_,i)=>`<i class="${i<g.no?'ok':i==g.no?'now':''}"></i>`).join('');$('dots').setAttribute('aria-label',`Pelanggan ${Math.min(g.no+1,PELANGGAN)} dari ${PELANGGAN}`);$('koin').textContent=g.koin}
+function buka(){hidup();diam();$('awal').hidden=$('akhir').hidden=true;document.body.classList.add('main');g={no:0,koin:0,maks:0,lancar:0,antri:acak(Object.keys(H)).slice(0,PELANGGAN),dulu:[]};datang()}
+async function datang(){
+ const my=++tok,n=S.len;
+ g.fase='datang';g.salah=0;g.intip=0;g.dapat=[];g.siapa=g.antri[g.no];
+ // utamakan barang yang tidak ada di pesanan sebelumnya
+ const semua=acak(Object.keys(B)).sort((a,b)=>g.dulu.includes(a)-g.dulu.includes(b));
+ g.pesan=semua.slice(0,n);g.dulu=g.pesan;
+ const jml=n<=2?6:n<=4?8:12;
+ g.rak=acak([...g.pesan,...acak(semua.slice(n)).slice(0,jml-n)]);
+ titik();
+ $('rak').style.setProperty('--kol',jml==6?3:4);
+ $('rak').innerHTML=g.rak.map(id=>`<button class="it" data-id="${id}">${gb(id)}<span>${B[id][0]}</span></button>`).join('');
+ $('rak').classList.add('tutup');
+ $('tray').innerHTML=g.pesan.map(()=>'<div class="slot"></div>').join('');
+ $('bub').className='off';
+ const c=$('cust');c.style.transition='none';c.className='out';c.innerHTML=hewan(g.siapa);void c.offsetWidth;c.style.transition='';c.className='';
+ bunyi.datang();
+ await tunggu(650);if(my!=tok)return;
+ pesanan();
+}
+async function pesanan(){
+ const my=++tok,b=$('bub');g.fase='lihat';
+ $('rak').classList.add('tutup');
+ b.innerHTML='';b.className=g.pesan.length<=2?'dikit':'';
+ await tunggu(200);
+ for(let i=0;i<g.pesan.length;i++){
+  if(my!=tok)return;
+  b.insertAdjacentHTML('beforeend',`<div class="o" role="img" aria-label="${B[g.pesan[i]][0]}">${gb(g.pesan[i])}</div>`);
+  bunyi.muncul(i);sebut(B[g.pesan[i]][0]);
+  await tunggu(1050);
+ }
+ await tunggu(900);if(my!=tok)return;
+ g.fase='ambil';
+ b.innerHTML=`<button id="lagi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16q14-20 28 0-14 20-28 0z" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="${K}"/></svg>Lihat lagi</button>`;
+ $('rak').classList.remove('tutup');
+}
+function terbang(dari,ke,id){
+ if(tenang||!dari.animate)return;
+ const a=dari.getBoundingClientRect(),z=ke.getBoundingClientRect(),d=document.createElement('div');
+ d.className='fly';d.innerHTML=gb(id);d.style.cssText=`left:${z.left}px;top:${z.top}px;width:${z.width}px;height:${z.height}px`;document.body.append(d);
+ d.animate([{transform:`translate(${a.left+a.width/2-z.left-z.width/2}px,${a.top+a.height/2-z.top-z.height/2}px) scale(1.4)`},{transform:'none'}],{duration:260,easing:'ease-out'}).onfinish=()=>d.remove();
+}
+function mood(m){$('cust').innerHTML=hewan(g.siapa,m);$('cust').className=m=='diam'?'':m}
+async function ambil(el){
+ if(!g||g.fase!='ambil'||el.classList.contains('ambil'))return;
+ const id=el.dataset.id;
+ if(!g.pesan.includes(id)){
+  g.salah++;bunyi.salah();el.classList.remove('salah');void el.offsetWidth;el.classList.add('salah');mood('hmm');
+  const my=tok,no=g.no;setTimeout(()=>{el.classList.remove('salah');if(my==tok&&no==g.no&&g.fase=='ambil')mood('diam')},700);
+  if(g.salah>=2)$('lagi')?.classList.add('ajak');
+  if(g.salah>=4)document.querySelectorAll('.it').forEach(x=>{if(g.pesan.includes(x.dataset.id))x.classList.add('bantu')});
+  return;
+ }
+ const s=$('tray').children[g.dapat.length];g.dapat.push(id);
+ terbang(el,s,id);el.classList.add('ambil');s.classList.add('isi');s.innerHTML=gb(id);bunyi.ambil();
+ if(g.dapat.length==g.pesan.length)puas();
+}
+async function puas(){
+ const my=++tok,mulus=!g.salah&&!g.intip,n=g.pesan.length;
+ g.fase='puas';$('rak').classList.add('tutup');
+ g.koin+=mulus?2:1;
+ if(!g.salah&&!g.intip){g.maks=Math.max(g.maks,n);S.best=Math.max(S.best,n);if(++g.lancar>=3){S.len=Math.min(6,S.len+1);g.lancar=0}}
+ else{g.lancar=0;if(g.salah>=3)S.len=Math.max(1,S.len-1)}
+ simpan();
+ await tunggu(280);if(my!=tok)return;
+ mood('senang');bunyi.senang();
+ $('bub').className='';$('bub').innerHTML='<span class="q">Terima kasih!</span>'.replace('class="q"','class="q" style="font-size:24px;text-align:center"');sebut('Terima kasih!');
+ g.no++;titik();
+ await tunggu(1350);if(my!=tok)return;
+ $('bub').className='off';$('cust').className='pergi';
+ await tunggu(520);if(my!=tok)return;
+ g.no<PELANGGAN?datang():tutup();
+}
+const AJAK=['Main <b>Ke Pasar</b>: "Aku ke pasar beli apel." Bergantian tambah satu barang sampai ada yang lupa.','Main <b>Nampan hilang</b>: taruh 6 benda di nampan, tutup dengan kain, ambil satu. Apa yang hilang?','Bantu di dapur: Ayah atau Ibu sebut 3 bahan, kamu yang mengambilkan.'];
+function tutup(){
+ tok++;g.fase='selesai';bunyi.tutup();
+ $('aKoin').textContent=g.koin;$('aBest').textContent=S.best;
+ $('trio2').innerHTML=g.antri.slice(0,3).map(x=>hewan(x,'senang')).join('');
+ $('ajak').innerHTML=AJAK[Math.random()*AJAK.length|0];
+ $('akhir').hidden=false;
+}
+/* ---------- masukan ---------- */
+$('rak').addEventListener('pointerdown',e=>{const b=e.target.closest('.it');if(b){e.preventDefault();hidup();ambil(b)}});
+$('rak').addEventListener('click',e=>{const b=e.target.closest('.it');if(b&&e.detail===0)ambil(b)}); // papan ketik
+$('bub').addEventListener('click',e=>{if(e.target.closest('#lagi')&&g.fase=='ambil'){g.intip++;pesanan()}});
+$('mulai').addEventListener('click',buka);$('ulang').addEventListener('click',buka);
+$('rumah').addEventListener('click',istirahat);$('lanjut').addEventListener('click',lanjut);$('keluar').addEventListener('click',keluar);$('selesai').addEventListener('click',keluar);
+addEventListener('keydown',e=>{if(e.key=='Escape'){if(jeda)lanjut();else istirahat()}});
+$('bisu').addEventListener('click',()=>{hidup();S.bisu=!S.bisu;if(S.bisu)diam();simpan();ikonSuara()});
+// tab disembunyikan saat pesanan tampil: ulangi dari awal ketika kembali, supaya anak tidak ketinggalan
+document.addEventListener('visibilitychange',()=>{if(!g||jeda)return;if(document.hidden){diam();if(g.fase=='lihat')tok++}else if(g.fase=='lihat')pesanan()});
+ikonSuara();
+$('trio').innerHTML=['kelinci','kucing','kodok'].map(x=>hewan(x,'senang')).join('');
+}
+</script>
+<a id="back-menu" href="/games/index.html" aria-label="Kembali ke menu utama" style="position:fixed;left:8px;top:8px;z-index:2147483647;font:800 14px/1 system-ui,sans-serif;color:#2d2018;background:#fffc;border:2px solid #2d2018;border-radius:999px;padding:8px 14px;text-decoration:none;box-shadow:0 2px 8px #0003;-webkit-tap-highlight-color:transparent">&#8962; Menu</a>
+</body>
+</html>

@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princess Knight · Wiki</title>
+<meta name="description" content="Alat gratis untuk menyusun prioritas weapon dan skill di Princess Knight (Knight Survivor): urutan kartu Center dan Bottom, tier list, wiki, dan file build yang bisa dibagikan.">
+<meta name="theme-color" content="#14121c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Princess Knight: Weapon, Skill dan Tier List">
+<meta property="og:description" content="Susun prioritas weapon dan skill, lihat tier list dan wiki, bagikan build sebagai file.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--bg:#14121c;--card:#1e1b2b;--card2:#262238;--line:#363250;--tx:#ece9f7;--mut:#9b96b5;--acc:#f5b94a;
+    --R:#4aa8ff;--SR:#b072ff;--UR:#ffab3d;--ok:#4ade80;--bad:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px 14px 60px}
+  .app{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;max-width:1420px;margin:0 auto;align-items:start}
+  main{min-width:0}
+  .side{position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+  .side .brand{font-weight:800;font-size:.95rem;margin:2px 6px 8px;line-height:1.2}.side .brand small{display:block;color:var(--mut);font-weight:400;font-size:.72rem}
+  .side button{display:flex;align-items:center;gap:8px;text-align:left;padding:10px 12px;border:1px solid transparent;background:transparent;color:var(--mut);border-radius:10px;font-weight:600}
+  .side button:hover{border-color:var(--line);color:var(--tx)}
+  .side button[aria-current="page"]{background:var(--acc);color:#14121c}
+  .side .soon{margin-left:auto;font-size:.7rem;border:1px solid var(--line);border-radius:99px;padding:0 6px;color:var(--mut)}
+  .view{display:none}.view.on{display:block}
+  .view h1{font-size:1.3rem;margin:0 0 4px}
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+  .gcard h2{margin:0 0 6px;font-size:1.02rem}.gcard ul{margin:6px 0 0;padding-left:20px}.gcard li{margin:4px 0;font-size:.9rem}
+  .src{color:var(--mut);font-size:.78rem}
+  .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+  .tlh{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:800}
+  .tlh .big{display:inline-flex;width:34px;height:34px;border-radius:9px;align-items:center;justify-content:center;color:#14121c;font-size:1.05rem}
+  .tlh small{color:var(--mut);font-weight:400}
+  .S{background:#ff6b5e}.A{background:#ffab3d}.Bt{background:#ffd85a}.Ct{background:#7bd35a}.Nt{background:#8a86a0}
+  .tli{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+  .tli img{width:52px;height:39px;object-fit:cover;border-radius:6px;flex:none}
+  .tli b{display:block;font-size:.93rem}.tli small{color:var(--mut);font-size:.78rem;display:block}
+  @media(max-width:860px){.app{grid-template-columns:1fr}.side{position:static;flex-direction:row;flex-wrap:wrap;padding:8px}.side .brand{display:none}.side button{white-space:nowrap}}
+  h1{font-size:1.45rem;margin:0 0 4px}
+  .sub{color:var(--mut);margin:0 0 14px;font-size:.88rem}
+  .rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:.88rem}
+  .rule b{color:var(--acc)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .tabs{display:flex;gap:8px;flex:1;min-width:260px}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .tabs button,.btn{padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:10px;font-weight:600}
+  .tabs button{flex:1}
+  .tabs button[aria-selected="true"],.seg button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#14121c}
+  .btn:hover,.tabs button:hover{border-color:var(--acc)}
+  .panel{display:none}.panel.on{display:block}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.cols,.skl{grid-template-columns:1fr!important}}
+  .col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .col h2{margin:0 0 2px;font-size:1.02rem}
+  .col .hint{color:var(--mut);font-size:.8rem;margin:0 0 10px}
+  .list{min-height:64px;display:flex;flex-direction:column;gap:6px;border-radius:10px;padding:4px;border:2px dashed transparent}
+  .list.over{border-color:var(--acc);background:rgba(245,185,74,.06)}
+  .list:empty::before{content:"Seret ke sini, atau pakai tombol di kartu";color:var(--mut);font-size:.85rem;padding:14px;text-align:center}
+  .item{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;cursor:grab;position:relative}
+  .item:active{cursor:grabbing}
+  .item.drag,.sk.drag{opacity:.4}
+  .item.ins{box-shadow:0 -3px 0 0 var(--acc)}
+  .list.insend{box-shadow:inset 0 -3px 0 0 var(--acc)}
+  .item img{width:52px;height:39px;object-fit:cover;border-radius:6px;background:#000;flex:none}
+  .item .t{flex:1;min-width:0}
+  .item .t b{display:block;font-size:.93rem;line-height:1.2}
+  .item .t small{color:var(--mut);font-size:.74rem}
+  .rank{width:26px;text-align:center;font-weight:800;color:var(--acc);flex:none}
+  .tier{display:inline-block;font-size:.7rem;padding:0 6px;border-radius:99px;font-weight:700;color:#14121c;margin-right:4px}
+  .Rare{background:#7bd35a}.Elite{background:#4aa8ff}.Epic{background:#b072ff}.Legendary{background:#ffc83d}.Mythic{background:#ff6b5e}
+  .tag{display:inline-block;max-width:100%;vertical-align:top;font-size:.7rem;padding:0 6px;border-radius:6px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
+  .tag.eq{border-color:var(--ok);color:var(--ok)}.tag.lock{border-color:var(--bad);color:var(--bad)}
+  .mini{display:flex;gap:4px;flex:none}
+  .mini button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:1px 7px;font-size:.78rem;color:var(--mut)}
+  .mini button:hover{border-color:var(--acc);color:var(--acc)}
+  .mini button.on{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+  .pool{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;padding:6px;border-radius:12px;border:2px dashed transparent}
+  .pool.over{border-color:var(--bad);background:rgba(248,113,113,.06)}
+  .pool .item.in{opacity:.55}
+  .pool .item .chk{color:var(--ok);font-weight:700;font-size:.78rem}
+  h3{margin:18px 0 4px;font-size:1rem}
+  .skl{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+  .rankcol{position:sticky;top:10px}
+  .seg{display:flex;gap:6px;margin:6px 0 10px}
+  .seg button{flex:1;padding:6px;border:1px solid var(--line);background:var(--card2);border-radius:8px;color:var(--mut);font-weight:600}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+  .tools input[type=search]{flex:1;min-width:140px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit}
+  .tools label{color:var(--mut);font-size:.82rem;display:flex;gap:6px;align-items:center}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+  summary{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary img{width:52px;height:39px;object-fit:cover;border-radius:6px}
+  summary .t{flex:1;min-width:0}summary .t b{display:block}summary .t small{color:var(--mut);font-size:.74rem}
+  details[open]>summary{border-bottom:1px solid var(--line)}
+  .sk{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);cursor:grab;background:var(--card)}
+  .sk:last-child{border-bottom:0}
+  .sk.used{opacity:.45}
+  .sk .x{flex:1;min-width:0;font-size:.88rem}
+  .sk .x small{color:var(--mut)}
+  .rar{flex:none;width:30px;text-align:center;font-size:.68rem;font-weight:800;border-radius:6px;padding:2px 0;color:#14121c}
+  .rar.R{background:var(--R)}.rar.SR{background:var(--SR)}.rar.UR{background:var(--UR)}
+  .item.sk2 .t b{font-weight:600;font-size:.86rem}
+  .exp{margin-top:18px}
+  textarea{width:100%;min-height:150px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.4 ui-monospace,Menlo,monospace}
+  .foot{color:var(--mut);font-size:.78rem;margin-top:18px}
+  .grp{margin:18px 0 6px;display:flex;align-items:center;gap:8px;font-weight:700}
+  .grp small{color:var(--mut);font-weight:400}
+  .grp .tier{font-size:.8rem;padding:1px 12px;margin:0}
+  .typ{font-size:.7rem;padding:0 6px;border-radius:6px;font-weight:700;border:1px solid var(--line);margin-right:4px}
+  .typ[data-act]{cursor:pointer}
+  .typ.AoE{color:#4ade80;border-color:#4ade80}.typ.Single{color:#f87171;border-color:#f87171}.typ.Chain{color:#4aa8ff;border-color:#4aa8ff}.typ.DoT{color:#ffab3d;border-color:#ffab3d}.typ.Support{color:#b072ff;border-color:#b072ff}
+  .pct{background:#ff6b5e;color:#14121c;font-size:.7rem;font-weight:800;padding:0 6px;border-radius:6px;margin-right:4px}
+  .an{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .an h4{margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.98rem}
+  .an .pc{font-size:.84rem}.an .pro{color:var(--ok)}.an .con{color:var(--bad)}
+  .an ol{margin:8px 0 6px;padding-left:4px;list-style:none;font-size:.82rem}
+  .an li{margin:3px 0}
+  .cat{font-size:.7rem;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:4px}
+  .sl{display:grid;grid-template-columns:minmax(120px,210px) 1fr 38px;gap:8px;align-items:center;font-size:.84rem;margin:4px 0}
+  .sl b{text-align:right}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .slot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+  .slot h4{margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .slot .nm{flex:1;min-width:160px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-weight:700}
+  .slot .nt{width:100%;margin:6px 0;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font:inherit;font-size:.82rem}
+  .slot .cnt{font-size:.8rem;color:var(--mut)}.slot .cnt.bad{color:var(--bad);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+  .chip{padding:3px 9px;border:1px solid var(--line);background:var(--card2);color:var(--mut);border-radius:99px;font-size:.78rem}
+  .chip.on{background:var(--acc);border-color:var(--acc);color:#14121c;font-weight:700}
+  .chip .tier{margin-right:4px}
+  .ord{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.8rem;color:var(--mut)}
+  @media(max-width:760px){.ord{grid-template-columns:1fr}}
+  .ord b{color:var(--tx)}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .mini button{min-width:30px;min-height:30px}
+  .slotbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+  .slotb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;text-align:left;min-width:0}
+  .slotb b{font-size:.9rem}.slotb small{color:var(--mut);font-size:.74rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .slotb[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#14121c}.slotb[aria-selected="true"] small{color:#14121c}
+  .slotb .warn{color:var(--bad);font-weight:800}.slotb[aria-selected="true"] .warn{color:#7a0f0f}
+  .pool .item{flex-wrap:wrap}.pool .item .t{flex:1 1 120px}.pool .item .mini{flex:1 1 100%;margin-top:2px}.pool .item .mini button{flex:1}
+  details.tgrp>summary{font-weight:700;gap:10px}details.tgrp>summary::before{content:'▸';color:var(--acc);transition:transform .15s}details.tgrp[open]>summary::before{transform:rotate(90deg)}details.tgrp>summary small{color:var(--mut);font-weight:400}.tgb{padding:8px}.tgb>details:last-child{margin-bottom:0}
+  details.fold{margin-top:12px}.fold>summary{padding:10px 14px;gap:8px;flex-wrap:wrap;position:relative}.fold>summary::before{content:'▸';color:var(--acc);display:inline-block;transition:transform .15s}.fold[open]>summary::before{transform:rotate(90deg)}.fold>summary small{color:var(--mut);font-weight:400;flex:1 1 200px}.foldb{padding:12px}
+  .grp.sec{font-size:1.05rem;border-bottom:1px solid var(--line);padding-bottom:4px}
+  .sinfo{margin-bottom:14px}
+  .cols3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:1000px){.cols3{grid-template-columns:1fr!important}}
+  .sinfo .nm{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-weight:700}
+  .sinfo textarea{min-height:0;margin-top:8px;font:inherit;font-size:.84rem;line-height:1.4;resize:vertical;color:var(--mut);background:var(--card2)}
+  .sinrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start;margin-bottom:12px}
+  .sinrow .nmwrap{flex:1 1 220px}.sinrow textarea{flex:2 1 280px;margin-top:0}
+  .cprow{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .cprow select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;min-width:180px}
+  .cprow .btn:disabled{opacity:.5}
+  .cnt{font-size:.82rem;color:var(--mut)}.cnt.bad{color:var(--bad);font-weight:700}
+  .sum div{font-size:.82rem;color:var(--mut);margin:3px 0}.sum b{color:var(--tx)}
+  .chiplab{font-size:.74rem;color:var(--mut);margin:10px 0 0;font-weight:600}
+  .slot textarea.nt{min-height:0;resize:vertical;font:inherit;font-size:.82rem;line-height:1.4;display:block}
+  .msg{font-size:.82rem;color:var(--ok);min-height:1.3em;margin-top:6px}
+  @media(max-width:760px){.item{flex-wrap:wrap}.item .t{flex:1 1 120px}.item .mini{margin-left:auto}.tabs{min-width:100%}.tabs button{padding:9px 6px;font-size:.86rem}}
+  @media(pointer:coarse),(max-width:760px){.mini button{min-width:38px;min-height:38px}.chip{padding:8px 12px;min-height:38px}.btn{min-height:40px}}
+  .side .sgrp{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+  .side .sgl{font-size:.74rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:0 6px}
+  .side button.sub{padding-left:22px;margin:0}
+  .side a.brand{text-decoration:none;color:var(--tx)}
+  .side .navlink{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid transparent;border-radius:10px;color:var(--mut);font-weight:600;text-decoration:none}.side .navlink:hover{border-color:var(--line);color:var(--tx)}
+  @media(max-width:860px){.side .navlink{white-space:nowrap}}
+  .crumb{font-size:.82rem;color:var(--mut);margin:0 0 8px}.crumb a{color:var(--acc)}
+  .gamec{border-left:4px solid var(--acc)}
+  @media(max-width:860px){.side .sgrp{flex-direction:row;flex-wrap:wrap;gap:4px;margin:0;padding:0;border:0;align-items:center}.side .sgl{display:none}.side button.sub{padding-left:12px}}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#14121c;padding:8px 12px;border-radius:8px;z-index:9;font-weight:700}.skip:focus{left:8px}
+  a{color:var(--acc)}
+  .gcard code{background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:.85em ui-monospace,Menlo,Consolas,monospace}
+  .gcard ol{margin:6px 0 0;padding-left:22px}.gcard ol li{margin:4px 0;font-size:.9rem}.gcard pre.code{margin-top:8px;max-height:none}
+  .gcard.warn{border-left:4px solid var(--bad)}.gcard.note{border-left:4px solid var(--acc)}
+  pre.code{margin:0;padding:12px;background:#0e0c15;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:440px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;tab-size:4;white-space:pre}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  .wt{width:100%;border-collapse:collapse;font-size:.86rem;min-width:620px}.wt th,.wt td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.wt th{color:var(--mut);font-weight:600;background:var(--card)}
+  .wt td img{width:34px;height:26px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:8px}
+  .gl{margin:0}.gl dt{font-weight:700;margin-top:8px}.gl dd{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+  .site{border-top:1px solid var(--line);padding-top:12px;margin-top:28px;color:var(--mut);font-size:.78rem}
+  details.bk textarea{min-height:110px;margin-top:8px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<div class="app">
+<nav class="side" aria-label="Menu utama">
+  <a class="brand" href="../">Wiki Game<small>catatan dan tools</small></a>
+  <a class="navlink" href="../">📚 Wiki</a>
+  <div class="sgrp" role="group" aria-label="Princess Knight">
+    <div class="sgl">⚔️ Princess Knight</div>
+    <button class="sub" data-view="dasar">📘 Dasar game</button>
+    <button class="sub" data-view="build">🛠 My Build</button>
+    <button class="sub" data-view="guide">📖 Guide</button>
+    <button class="sub" data-view="tier">🏆 Tier List</button>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+<nav class="crumb" id="crumb" aria-label="Jejak halaman"><a href="../">Wiki</a> › Princess Knight</nav>
+<noscript><div class="gcard warn"><h2>JavaScript diperlukan</h2>Halaman ini bekerja di browser dan butuh JavaScript aktif.</div></noscript>
+<div class="view" id="v-build">
+  <h1 class="vh">My Build</h1>
+
+  <div class="slotbar" id="slotbar" role="tablist" aria-label="Pilih slot build"></div>
+  <div class="col sinfo sinrow">
+    <div class="nmwrap">
+      <label for="sname" class="cnt">Nama slot ini</label>
+      <input class="nm" id="sname" data-sin="name" maxlength="40" placeholder="Beri nama slot ini">
+    </div>
+    <textarea id="snote" rows="3" data-sin="note" aria-label="Catatan slot" placeholder="Catatan slot"></textarea>
+    <div class="cprow">
+      <select id="cpsrc" aria-label="Salin isi dari slot lain"></select>
+      <button class="btn" id="cpbtn" type="button" disabled>Salin dari slot…</button>
+      <span class="hint" id="cpmsg" role="status"></span>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="weapon">1 · Weapon</button>
+      <button role="tab" aria-selected="false" data-tab="skill">2 · Skill</button>
+    </div>
+    <button class="btn" id="copy">Salin slot</button>
+    <button class="btn" id="reset" title="Kembalikan slot ini ke isi awal">Reset slot</button>
+  </div>
+
+  <section class="panel on" id="weapon">
+    <p class="cnt" id="ecnt" role="status" style="margin:0 0 8px"></p>
+    <details class="fold" id="dsel" open>
+      <summary><b>Weapon dipilih</b> <small>Center dan Bottom edge</small></summary>
+      <div class="foldb">
+    <div class="cols">
+      <div class="col"><h2>Center</h2><p class="hint">Gold Treasure, Normal Stage 34 dan 36</p><button class="btn" id="clrwc" type="button" data-clrw="wc">Kosongkan Center</button><div class="list" data-list="wc" data-kind="w"></div></div>
+      <div class="col"><h2>Bottom edge</h2><p class="hint">Stage normal biasa</p><button class="btn" id="clrwb" type="button" data-clrw="wb">Kosongkan Bottom edge</button><div class="list" data-list="wb" data-kind="w"></div></div>
+    </div>
+    <p class="hint" id="clrwmsg" role="status" style="min-height:1.2em"></p>
+      </div>
+    </details>
+    <details class="fold" id="dall" open>
+      <summary><b>Semua weapon</b> <small>· seret ke Center atau Bottom, atau tekan C / B. Ikon gembok mengganti status weapon: ✅ digunakan, 🔒 terkunci (terkunci tidak dihitung sebagai equip). Seret balik ke area ini untuk menghapus dari urutan.</small></summary>
+      <div class="foldb">
+    <div class="pool" data-pool="w" id="wpool"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="skill">
+    <div class="col" style="margin-bottom:14px"><h2>Skill builder</h2>
+        <p class="hint">Menyusun otomatis seluruh urutan skill (daftar di bawah) hanya dari <b>weapon yang dipilih di posisi itu</b> (urutan Center atau Bottom di tab 1, tanpa yang terkunci): skor dasar weapon (posisi di tab 1) + skor skill. Ini menimpa urutan skill yang ada, jadi perlu klik dua kali.</p>
+        <div class="row"><button class="btn" id="autoc" data-act="autobuild" data-l="sc">Susun otomatis → Center</button><button class="btn" id="autob" data-act="autobuild" data-l="sb">Susun otomatis → Bottom</button></div>
+        <div class="sum" id="sum" style="margin-top:12px"></div>
+        <p class="hint" style="margin-top:12px">Tombol tipe (AoE, Single, Chain, DoT, Support) di tiap weapon pada Analisis per weapon (menu Weapon Tier List) bisa diklik untuk mengganti tipe kalau dugaan salah.</p>
+      </div>
+    <div class="skl">
+      <div>
+        <div class="tools">
+          <input type="search" id="q" placeholder="Cari skill atau weapon…">
+          <label><input type="checkbox" id="hidelock"> sembunyikan weapon terkunci</label>
+        </div>
+        <div id="catalog" data-pool="s"></div>
+      </div>
+      <div class="col rankcol">
+        <h2>Urutan skill</h2>
+        <p class="hint">Seret skill dari daftar kiri, atau tekan tombol +. Atas = paling diprioritaskan.</p>
+        <div class="seg" id="seg">
+          <button aria-selected="true" data-p="sc">Center</button>
+          <button aria-selected="false" data-p="sb">Bottom edge</button>
+        </div>
+        <button class="btn" id="clrsk" type="button">Kosongkan urutan</button>
+        <p class="hint" id="clrmsg" role="status" style="min-height:1.2em"></p>
+        <div class="list" id="sklist" data-list="sc" data-kind="s"></div>
+      </div>
+    </div>
+    <div class="rule" style="margin-top:16px">
+      <b>Logika skill builder (fokus: DMG)</b><br>
+      1. Weapon <b>AoE</b> lebih diutamakan daripada single target.<br>
+      2. <b>DMG persen HP</b> adalah game changer.<br>
+      3. Skor skill = bobot kategori + bonus rarity + bonus AoE + skor dasar dari posisi weapon di tab 1.<br>
+      4. <b>Compound</b>: saat battle, tiap skill yang sudah dipilih untuk satu weapon menambah skor skill berikutnya milik weapon itu (nilai di slider terakhir, dipakai bot, tidak mengubah urutan statis).
+    </div>
+    <div class="col"><h2>Bobot skill</h2><p class="hint">Geser untuk mengubah. Analisis per weapon di menu Weapon Tier List ikut berubah. Bobot ini milik slot yang dipilih.</p><div id="sliders"></div></div>
+  
+  </section>
+
+
+  <div class="exp">
+    <details id="exp"><summary style="background:var(--card);border-radius:12px"><b>Teks urutan (untuk dibagikan)</b></summary>
+      <div style="padding:10px"><textarea id="out" readonly></textarea></div>
+    </details>
+  </div>
+  <details class="fold bk" id="dbf">
+    <summary><b>Bagikan build (1 file)</b> <small>Salin atau unduh slot ini sebagai file .json, atau tempel build orang lain ke slot ini.</small></summary>
+    <div class="foldb">
+      <p class="hint" style="margin:0 0 8px">Satu build = satu file JSON berisi nama weapon dan skill (bisa dibaca dan diedit). Tempel hanya mengganti slot yang aktif, slot lain aman. Contoh: <a href="builds/contoh-setelan-awal.json">setelan awal</a>, <a href="builds/contoh-rare-elite.json">Rare + Elite</a>, <a href="builds/contoh-hybrid.json">Hybrid</a>, <a href="builds/saran-center-ujung.json">Saran Center + Ujung</a>.</p>
+      <div class="row" style="margin-top:0"><button class="btn" id="bfcopy" type="button">Salin build slot ini</button><button class="btn" id="bfdl" type="button">Unduh .json</button><button class="btn" id="bfpaste" type="button">Tempel ke slot ini</button></div>
+      <textarea id="bf" aria-label="Teks build" spellcheck="false" placeholder="Build slot ini muncul di sini. Untuk memakai build orang lain, tempel teks JSON-nya di sini lalu tekan Tempel ke slot ini."></textarea>
+      <p class="msg" id="bfmsg" role="status"></p>
+    </div>
+  </details>
+  <details class="fold bk" id="dbk">
+    <summary><b>Cadangan dan pindahkan data</b> <small>Ekspor semua slot ke teks, atau impor dari perangkat lain.</small></summary>
+    <div class="foldb">
+      <p class="hint" style="margin:0 0 8px">Data tersimpan hanya di browser ini. Ekspor untuk mencadangkan atau memindahkan ke perangkat lain, lalu impor di sana. Impor menimpa semua slot dan status kunci.</p>
+      <div class="row" style="margin-top:0"><button class="btn" id="bkexp" type="button">Ekspor semua (salin)</button><button class="btn" id="bkimp" type="button">Impor dari kotak</button><button class="btn" id="bkwipe" type="button">Hapus semua data tersimpan</button></div>
+      <textarea id="bk" aria-label="Teks cadangan" spellcheck="false" placeholder="Hasil ekspor muncul di sini. Untuk impor, tempel teks cadangan di sini."></textarea>
+      <p class="msg" id="bkmsg" role="status"></p>
+    </div>
+  </details>
+  <p class="foot">Warna rarity skill (R biru, SR ungu, UR oranye) dibaca dari bingkai ikon di game. Untuk weapon terkunci, rarity dan level unlock skill bisa meleset. Urutan tersimpan otomatis di browser ini (tidak dikirim ke server).</p>
+</div>
+
+<div class="view" id="v-guide">
+  <h1>Guide</h1>
+  <p class="sub">Rangkuman tips dari sumber online, ditambah catatan dari percobaan penulis sendiri. Isinya opini pemain, bukan data resmi game.</p>
+  <div class="gcard"><h2>Cara memakai halaman My Build</h2><ul>
+    <li>Pilih satu dari 3 slot di atas. Semua yang Anda ubah tersimpan otomatis di slot itu.</li>
+    <li><b>Tab 1 Weapon:</b> urutan kartu weapon baru untuk Center dan Bottom edge. Weapon yang tidak terkunci dan ada di salah satu urutan dihitung sebagai equip (harus 8).</li>
+    <li><b>Tab 2 Skill:</b> urutan kartu upgrade untuk weapon yang sudah dimiliki. Ada skill builder untuk menyusunnya otomatis.</li>
+    <li>Tekan <b>Salin slot</b> untuk menyalin urutan sebagai teks. Teks itu enak dibaca dan dibagikan. Untuk dipakai ulang atau ditempel ke slot lain, pakai <b>Bagikan build</b> (file .json).</li>
+    <li>Di ponsel, seret-dan-lepas tidak bekerja. Pakai tombol ▲ ▼ × (urutan), C dan B (tambah weapon), dan + (tambah skill).</li>
+    <li>Data tersimpan hanya di browser ini, tidak dikirim ke server. Untuk pindah perangkat atau berjaga-jaga, pakai <b>Cadangan dan pindahkan data</b> di bagian bawah My Build.</li>
+  </ul></div>
+  <div class="gcard"><h2>Tips dari video Game Hydro (15 Juli 2026)</h2><ul>
+    <li>Magic Stone dinilai sangat kuat. Blazing Axe, Toxic Boomerang, dan Explosive Arrow juga sangat bagus. Thor's Hammer lumayan.</li>
+    <li>Gale Sword sangat bagus di stage bulat, tapi tidak berguna di stage vertikal. Trident hanya bagus di stage vertikal. Stormstaff dinilai tidak berguna.</li>
+    <li>Untuk upgrade: Crit Rate lebih dulu daripada Crit DMG. Upgrade Speed hampir selalu tidak berguna, kecuali untuk pedang yang berputar. Size dan Count bagus. Upgrade Frost Bolt nilainya rendah.</li>
+    <li>Gold dipakai untuk menaikkan Attack lebih dulu. Ambil item yang bertanda titik merah, dan lakukan tugas harian.</li>
+  </ul><p class="src">Sumber: video YouTube Game Hydro, <a href="https://www.youtube.com/watch?v=h-EdXkcaDgQ" rel="noopener noreferrer" target="_blank">youtube.com/watch?v=h-EdXkcaDgQ</a></p></div>
+  <div class="gcard"><h2>Prinsip penyusun otomatis</h2><ul>
+    <li>Prioritas farming penulis: item lebih dulu, gold kedua, main aman.</li>
+    <li>Weapon AoE lebih diutamakan daripada single target.</li>
+    <li>Weapon dengan DMG persen HP (misalnya Meteor) dianggap game changer.</li>
+    <li>Kartu weapon baru dan kartu skill upgrade punya urutan dan logika terpisah.</li>
+    <li>Compound: tiap skill yang sudah dipilih untuk satu weapon menaikkan skor skill berikutnya milik weapon itu.</li>
+  </ul></div>
+  <div class="gcard"><h2>Batasan sumber</h2><ul>
+    <li>Tier list Clashiverse tampaknya turunan dari video yang sama, jadi dihitung satu sumber, bukan dua.</li>
+    <li>Weapon Mythic belum punya peringkat yang bisa dipercaya. Klaim bahwa Heart of Elements adalah S-tier berasal dari ringkasan AI dan satu klip yang belum diverifikasi.</li>
+    <li>Dante's Sword, Meteor, Illusion Orb, dan Arcane Prism tidak dibahas oleh sumber mana pun yang dibaca penulis.</li>
+    <li>Analisis win rate dari 245 run penulis sendiri tidak meyakinkan, karena weapon baru hanya muncul di stage 43 sampai 46 yang tingkat kesulitannya berbeda.</li>
+    <li>Tidak ada kode redeem yang ditemukan. Halaman ini tidak menyediakan mod atau hack.</li>
+  </ul></div>
+</div>
+
+<div class="view" id="v-tier">
+  <h1>Weapon Tier List</h1>
+  <p class="sub">Peringkat dari tier list Clashiverse (30 Juli 2026) dan video Game Hydro. Itu opini, bukan data resmi. Status ✅ digunakan dan 🔒 terkunci mengikuti pengaturan Anda di My Build.</p>
+  <div class="tl" id="tierbody"></div>
+  <details class="fold" id="danal" style="margin-top:20px"><summary><b>Analisis per weapon</b> <small>Dugaan penulis dari teks skill: kelebihan, kekurangan, dan urutan skill menurut bobot slot aktif di My Build. Klik tombol tipe untuk mengganti kalau salah.</small></summary>
+    <div class="foldb"><div id="anal"></div></div>
+  </details>
+</div>
+
+<div class="view on" id="v-dasar">
+  <h1>Dasar Princess Knight</h1>
+  <p class="sub">Catatan dasar Princess Knight (Knight Survivor, <code>com.zykj.princessknight</code>), dari pengamatan penulis. Bukan dokumen resmi, dan bisa berubah saat game diperbarui.</p>
+  <div class="gcard"><h2>Dasar battle</h2><ul>
+    <li>Dragon berbentuk ular yang bergerak turun. Princess menembak otomatis, dan geser horizontal menggerakkannya. Posisikan princess di bawah kepala dragon.</li>
+    <li>Setiap beberapa detik muncul kartu <b>Princess Blessing</b>. Pilih satu kartu.</li>
+    <li><b>Kartu weapon baru</b> memberi weapon yang belum dimiliki di battle itu. <b>Kartu skill</b> menaikkan weapon yang sudah dimiliki. Keduanya punya urutan prioritas sendiri di My Build.</li>
+    <li>Menurut catatan penulis, kartu UR yang meng-upgrade weapon yang sudah dimiliki layak diambil lebih dulu, karena itu evolusi weapon.</li>
+    <li>Equip yang dipakai halaman ini adalah 8 weapon.</li>
+  </ul></div>
+  <div class="gcard"><h2>Posisi: Center dan Bottom edge</h2><ul>
+    <li>Pada stage normal biasa, princess ada di <b>Bottom edge</b>. Beberapa stage (misalnya Gold Treasure dan Normal Stage 34 serta 36 menurut catatan penulis) menaruh princess di <b>Center</b>.</li>
+    <li>Nilai weapon bergantung posisi. Menurut catatan penulis, Dante's Sword kuat di bottom edge karena mengenai semua bagian dragon di jalurnya, dan Gale Sword kuat di center. Karena itu My Build menyimpan urutan terpisah untuk Center dan Bottom.</li>
+  </ul></div>
+  <div class="gcard"><h2>Rarity</h2><ul>
+    <li><b>Kartu skill:</b> <span class="rar R" style="display:inline-block;width:30px">R</span> biru, <span class="rar SR" style="display:inline-block;width:30px">SR</span> ungu, <span class="rar UR" style="display:inline-block;width:30px">UR</span> oranye.</li>
+    <li><b>Weapon:</b> <span class="tier Rare">Rare</span><span class="tier Elite">Elite</span><span class="tier Epic">Epic</span><span class="tier Legendary">Legendary</span><span class="tier Mythic">Mythic</span> dari paling rendah ke tertinggi.</li>
+  </ul></div>
+  <div class="gcard"><h2>Mode</h2><ul>
+    <li><b>Stage:</b> tingkat Normal, Hard, dan Nightmare. Nightmare terkunci sampai syarat game terpenuhi.</li>
+    <li><b>Mystic Realm:</b> tiga ruang bernama Gold, Equip, dan Trails.</li>
+  </ul></div>
+  <div class="gcard"><h2>Glosarium</h2><dl class="gl">
+    <dt>AoE</dt><dd>Serangan area, mengenai banyak target atau banyak bagian dragon.</dd>
+    <dt>Single</dt><dd>Serangan satu target.</dd>
+    <dt>Chain</dt><dd>Serangan yang melompat dari target ke target.</dd>
+    <dt>DoT</dt><dd>Damage over time: damage bertahap, misalnya racun atau api.</dd>
+    <dt>Support</dt><dd>Weapon yang menguatkan hal lain dan tidak terutama menambah DMG.</dd>
+    <dt>CD, Tick</dt><dd>Jeda antar serangan, dan jeda antar hit pada serangan yang berlangsung lama. Angka lebih kecil berarti lebih cepat.</dd>
+    <dt>Crit Rate, Crit DMG</dt><dd>Peluang serangan kritis, dan besar damage kritis.</dd>
+    <dt>% HP</dt><dd>Damage berdasarkan persen HP target. Dianggap sangat kuat melawan boss.</dd>
+    <dt>Stack</dt><dd>Bonus yang menumpuk setiap hit pada target yang sama sampai batas maksimum.</dd>
+    <dt>Compound</dt><dd>Istilah halaman ini: tiap skill yang sudah dipilih untuk satu weapon menaikkan skor skill berikutnya milik weapon itu.</dd>
+  </dl></div>
+  <h3>Daftar weapon</h3>
+  <p class="hint" style="margin:0 0 8px">Tipe adalah dugaan penulis. Ganti tipenya di Weapon Tier List, bagian Analisis per weapon.</p>
+  <div class="tools"><input type="search" id="wq" aria-label="Cari weapon" placeholder="Cari weapon, tier, atau tipe…"></div>
+  <div class="tblwrap"><table class="wt"><thead><tr><th>Weapon</th><th>Tier</th><th title="Level yang tercatat di data">Lv.</th><th>Kartu skill</th><th>Tipe</th><th>Skill</th></tr></thead><tbody id="wikirows"></tbody></table></div>
+</div>
+
+<footer class="site">
+  <p style="margin:0 0 6px">Situs penggemar tidak resmi. Princess Knight / Knight Survivor, juga nama, ikon, dan gambar weapon, adalah milik pengembangnya. Halaman ini tidak berafiliasi dengan mereka dan tidak memuat kode game.</p>
+  <p style="margin:0">Tier list dan tips adalah opini dari sumber yang disebut di Guide, bukan data resmi. Data Anda tersimpan di browser ini saja. Versi 2026-12-23.</p>
+</footer>
+</main>
+</div>
+
+<script>
+// ---------- data: [rarity, text, unlock level] ----------
+const R_='R',S_='SR',U_='UR';
+const W=[
+ {id:'valor',name:"Sword of Valor",tier:'Rare',lv:21,st:'eq',alias:'Frost Bolt',sk:[[S_,'Frost Bolt Pierce +3'],[S_,'Frost Bolt Proj. Speed +40%, DMG +100%'],[S_,'Frost Bolt Size +80%, DMG +50%'],[U_,'Attack has a chance to reset CD for 3s'],[U_,'Hit has a chance to slow Dragons'],[U_,'DMG +100%, Crit Rate +5%, 2x Crit DMG']]},
+ {id:'dantessword',name:"Dante's Sword",tier:'Epic',lv:13,st:'eq',alias:'Sword & Blade',sk:[[S_,"Dante's Sword CD -25%"],[S_,'Sword & Blade DMG +50%'],[S_,'Sword & Blade Size +30%'],[U_,'Sword Blade +4'],[U_,'Red Mode: Hits always crit'],[U_,'DMG +500%, Crit DMG +100%, but CD +50%']]},
+ {id:'galesword',name:'Gale Sword',tier:'Epic',lv:13,st:'eq',alias:'Hurricane Sword',sk:[[R_,'Hurricane Sword Size +30%'],[S_,'Hurricane Sword +4'],[S_,'Hurricane Sword Crit DMG +60%'],[S_,'Sword Thrust deals 500% AoE DMG'],[S_,'DMG +100%, Spin Speed +25%'],[U_,'Summon 10 swords, hits always crit']]},
+ {id:'illusionorb',name:'Illusion Orb',tier:'Epic',lv:12,st:'eq',alias:'Illusion Orb / Orb Swarm',sk:[[R_,'Illusion Orb Speed +50%, DMG +30%'],[S_,'Illusion Orb Crit Rate +30%'],[R_,'Illusion Orb Size +40%'],[S_,'Illusion Orb DMG +220%'],[U_,'Orb Swarm: Orbs dash at enemies'],[U_,'Fire massive Illusion Orb barrage']]},
+ {id:'dragonslayer',name:'Dragon Slayer',tier:'Epic',lv:10,st:'eq',alias:'Dragon Slayer',sk:[[R_,'Dragon Slayer Crit Rate +20%'],[S_,'Stays until target dies, DMG +50%'],[S_,'Grievous Wounds: DMG Taken +25%'],[S_,'Marks explode with AoE DMG on expiry or target death'],[U_,'Giant Blade: Massive AoE HP Leech']]},
+ {id:'galespell',name:'Gale Spell',tier:'Legendary',lv:6,st:'eq',alias:'Gale …',sk:[[S_,'Gale DMG +100%'],[S_,'Gale Tick Rate +30%'],[S_,'Gale Size +40%'],[S_,'Gale Duration +6s'],[U_,'Gale attacks always crit'],[U_,'Gale Vortex: Converge and scatter']]},
+ {id:'arcaneprism',name:'Arcane Prism',tier:'Legendary',lv:6,st:'eq',alias:'Arcane Beam / Arcane Prism',sk:[[R_,'Arcane Beam DMG +50%'],[S_,'Arcane Beam Duration +4s'],[S_,'Arcane Prism Beams +4'],[S_,'Arcane Beam DMG +200%'],[U_,'Summon extra Arcane Prism'],[U_,'Frost Beams: Slows Dragons by 15%']]},
+ {id:'meteor',name:'Meteor',tier:'Epic',lv:9,st:'eq',alias:'Meteor',sk:[[R_,'Meteor CD -25%'],[S_,'DMG +20% per hit on same target (Max 6 stacks)'],[S_,'Meteor deals +4% Current HP DMG'],[S_,'Meteor: Extra HP DMG increased to 6%'],[U_,'DMG +30% per hit on same target (Max 15 stacks)'],[U_,'Cataclysm: Giant Meteor strike for huge AoE DMG']]},
+ {id:'magicstone',name:'Magic Stone',tier:'Rare',lv:21,st:'own',alias:'Magic Stone',sk:[[R_,'Magic Stone DMG +50%'],[S_,'Magic Stone Duration +3s'],[S_,'Magic Stone DMG +200%'],[S_,'Magic Stone Beam Tick Rate +30%'],[U_,'Greatly increase Magic Stone Duration'],[U_,'Summon Magic Array for massive AoE DMG']]},
+ {id:'blazingaxe',name:'Blazing Axe',tier:'Rare',lv:21,st:'own',alias:'Blazing Axe',sk:[[S_,'Blazing Axe Crit Rate +50%'],[S_,'Blazing Axe Tick Interval -30%'],[R_,'Blazing Axe Duration +6s'],[S_,'Grows and performs a circular slash on expiry'],[S_,'Emits fire bolts for 200% DMG during duration'],[U_,'Summon dual axe rows to strike path']]},
+ {id:'thorshammer',name:"Thor's Hammer",tier:'Elite',lv:18,st:'own',alias:"Thor's Hammer",sk:[[R_,"Thor's Hammer +2"],[S_,"Thor's Hammer Size +60%"],[S_,"Thor's Hammer Tick Interval -30%"],[S_,"Thor's Hammer +4"],[U_,'Emits 11 arcs with Shock effect on expiry'],[U_,'Center-out Lightning Rings deal contact DMG']]},
+ {id:'stormstaff',name:'Stormstaff',tier:'Elite',lv:18,st:'own',alias:'Chain Lightning',sk:[[S_,'Chain Lightning +3'],[S_,'Chain Lightning DMG +100%'],[R_,'Chain Lightning Crit Rate +40%'],[S_,'Bounces at the map edge and deals DMG again'],[S_,'Chain Lightning Crit DMG +120%'],[U_,'Grows and gains scaling DMG while moving']]},
+ {id:'flamering',name:'Flame Ring',tier:'Epic',lv:13,st:'own',alias:'Flame Ring / Orbiting Ring',sk:[[S_,'Flame Ring DMG +100%'],[S_,'Flame Ring Range +30%, Size +30%'],[S_,'Orbiting Ring: DMG +200%, Crit Rate +30%'],[S_,'Flame Ring has a chance to deal 5x DMG'],[U_,'Extra giant Ring deals 2x DMG'],[U_,'Summon multiple Flame Rings to bombard enemies']]},
+ {id:'explosivearrow',name:'Explosive Arrow',tier:'Elite',lv:18,st:'own',alias:'Explosive Arrow',sk:[[S_,'Explosive Arrow Crit Rate +50%'],[S_,'Explosive Arrow Speed +60%, Bounces +1'],[S_,'Explosive Arrow +3'],[S_,'Explosive Arrow Crit DMG +120%'],[S_,'Explosive Arrow DMG +160%, Crit DMG +50%'],[U_,'Giant fire arrow splits into explosive arrows']]},
+ {id:'toxicboomerang',name:'Toxic Boomerang',tier:'Elite',lv:18,st:'own',alias:'Toxic Boomerang',sk:[[S_,'Toxic Boomerang DMG +100%'],[S_,'Toxic Boomerang Bounces +12'],[S_,'Toxic Boomerang Speed +80%'],[S_,'Toxic Boomerang DMG +100%, Speed +100%'],[S_,'Explosion leaves poison mist for DoT'],[U_,'Explosion creates a cyclone for rapid DoT']]},
+ {id:'dragonsoul',name:'Dragon Soul',tier:'Elite',lv:18,st:'own',alias:'Dragon Soul',sk:[[S_,'Dragon Soul Crit Rate +25%'],[S_,'Dragon Soul Duration +12s'],[S_,'Dragon Soul Crit DMG +120%'],[R_,'Dragon Soul Speed +20%'],[U_,'Hit has a chance to trigger AoE explosion'],[U_,'Summon mass Dragon Souls for massive AoE DMG']]},
+ {id:'thunderwhip',name:'Thunder Whip',tier:'Epic',lv:12,st:'own',alias:'Thunder Whip',sk:[[R_,'Thunder Whip DMG +50%'],[S_,'Thunder Whip Chain DMG +100%'],[S_,'Thunder Whip Crit Rate +40%'],[S_,'Thunder Whip Chain falloff halved'],[S_,'Shock: Target takes +20% Vuln. for 5s'],[U_,'Thunder Whip Chain +12, Chain DMG +500%']]},
+ {id:'trident',name:'Trident',tier:'Epic',lv:13,st:'own',alias:'Trident Water Pillar',sk:[[S_,'Trident Water Pillar DMG +100%'],[S_,'Trident Water Pillar Duration +2s'],[S_,'Trident Water Pillar Crit Rate +25%'],[S_,'Trident Water Pillar Crit DMG +120%'],[U_,'Trident Water Pillar Count +2'],[U_,'Trident Water Pillar launches a massive version']]},
+ {id:'deadlythorns',name:'Deadly Thorns',tier:'Epic',lv:12,st:'own',alias:'Deadly Thorns',sk:[[R_,'Deadly Thorns +2'],[S_,'Deadly Thorns CD -40%'],[S_,'Deadly Thorns DMG +100%'],[S_,'Attack Pattern: 360° Spin'],[U_,'Summon mass Thorns for slam attacks']]},
+ {id:'satansgauntlets',name:"Satan's Gauntlets",tier:'Legendary',lv:5,st:'own',alias:'Punch Attack',sk:[[S_,"Satan's Gauntlets DMG +100%"],[S_,'Punch Attack Crit Rate +40%'],[S_,"Satan's Gauntlets Size +40%"],[S_,'Create a magma shockwave after a punch attack, dealing AoE DMG nearby'],[U_,'Giant Gauntlets: Create a Ground Shockwave for DoT']]},
+ {id:'pandorasbox',name:"Pandora's Box",tier:'Legendary',lv:4,st:'own',alias:'Orange / Purple Skill Chance',sk:[[R_,'Orange Skill Chance +5%'],[S_,"Pandora's Box Skill DMG +100%"],[S_,'Orange Skill Chance +10%'],[S_,"Pandora's Box CD -50%"],[S_,'Purple Skill Chance +20%',5],[U_,'Orange Skill Chance +20%',6]]},
+ {id:'phantomblade',name:'Phantom Blade',tier:'Epic',lv:1,st:'lock',alias:'Phantom Blade',sk:[[R_,'Phantom Blade DMG +50%'],[R_,'Phantom Blade Crit Rate +30%',2],[R_,'Phantom Blade extra slash +3',3],[S_,'Phantom Blade Crit DMG +120%',4],[U_,'Swings 3 times with 3 Fissure Slashes',5],[U_,'DMG +20% per hit (Max 12 stacks)',6]]},
+ {id:'heartofelements',name:'Heart of Elements',tier:'Mythic',lv:1,st:'own',alias:'Heart of Elements',sk:[[S_,'Heart of Elements Crit Rate +50%'],[S_,'After casting a skill, additionally applies a stack of Frost to all…',3],[U_,'After casting a skill, immediately casts two other skills',5],[U_,'Heart of Elements DMG +500%',7]]},
+ {id:'melodyofnirvana',name:'Melody of Nirvana',tier:'Mythic',lv:1,st:'lock',alias:'Melody of Nirvana',sk:[[S_,'Chord Explosion deals 80% DMG to enemies in range'],[S_,'Chords generated +4',3],[U_,'Every 9 chords generated summons a giant Rest symbol…',5],[U_,'Passionate Performance continuously plays a massive amount of…',7]]},
+ {id:'eyeofevildragon',name:'Eye of the Evil Dragon',tier:'Mythic',lv:1,st:'lock',alias:'Evil Dragon',sk:[[S_,'Evil Dragon releases a phantom, launching another dragon'],[S_,"Evil Dragon's Wrath: 50% chance to deal double DMG",3],[U_,'After reaching the bottom, the Evil Dragon turns back and continues dealing damage',5],[U_,'Evil Dragon Breath DMG +500%',7]]},
+ {id:'ifritsscepter',name:"Ifrit's Scepter",tier:'Mythic',lv:1,st:'lock',alias:"Ifrit's Scepter",sk:[[S_,'All effects trigger 1 extra time'],[S_,'Flames deal 1.5× DMG',3],[U_,'Flame range increased by 100%',5],[U_,'Summons a crimson-black vortex, dealing massive damage to all enemies on screen',7]]},
+ {id:'blazingmeteor',name:'Blazing Meteor',tier:'Mythic',lv:1,st:'lock',alias:'Blazing Meteor',sk:[[S_,'Blazing Meteor Crit Rate +30%'],[S_,'Blazing Meteor Size +30%',3],[U_,'On explosion, applies Searing Mark to enemies in range. The mark explodes after…',5],[U_,'On explosion, has a chance to slow Dragons for 3s, and creates a Flame Jet',7]]},
+ {id:'arcanecannon',name:'Arcane Cannon',tier:'Mythic',lv:1,st:'lock',alias:'Arcane Cannon',sk:[[S_,'Arcane Cannon +2'],[S_,'Arcane Cannon Crit DMG +100%',3],[S_,'Arcane Cannon projectile size +40%',5],[U_,'Arcane Cannon has a chance to reset CD for 1s when fired',7]]},
+ {id:'abyssalstone',name:'Abyssal Stone',tier:'Mythic',lv:1,st:'lock',alias:'Water Orb',sk:[[S_,'Water Orbs +3'],[S_,'Water Orb Blast Radius +30%',3],[S_,'Tentacles emerge within the Water Orb blast area, strike twice, then disappear',5],[U_,"Kraken's Shadow appears, unleashing a massive wave",7]]},
+ {id:'candybomb',name:'Candy Bomb',tier:'Mythic',lv:1,st:'lock',alias:'Candy Bomb',sk:[[R_,'Candy Bombs +5'],[S_,"The first candy deals bonus DMG equal to 5% of the target's HP",3],[S_,'Candy Bomb Blast Area +30%',5],[U_,"Candy Bomb's Percentage-Based DMG increases to 10%",7]]},
+ {id:'xmasstocking',name:'Xmas Stocking',tier:'Mythic',lv:1,st:'lock',alias:'Stocking',sk:[[S_,'Stocking DMG becomes AoE DMG'],[S_,"Xmas Stockings leave a mark that increases the target's DMG taken by 150% for 4s",3],[U_,'Stocking Execute Threshold +5%',5],[U_,'Summons a storm of Xmas Stockings, dealing screen-wide DMG',7]]}
+];
+const WM={},SK={};
+const LKEY='pk-wlock-v1';
+let LOCK={};try{LOCK=JSON.parse(localStorage.getItem(LKEY))||{}}catch(_){LOCK={}}
+W.forEach(w=>{const base=w.st==='lock'; w.base=base; w.st=(w.id in LOCK?LOCK[w.id]:base)?'lock':'ok'; delete w.note});
+function setLock(id){const w=WM[id]; w.st=w.st==='lock'?'ok':'lock'; LOCK[id]=w.st==='lock'; try{localStorage.setItem(LKEY,JSON.stringify(LOCK))}catch(_){}}
+function deriveEq(s){const a=[];[...s.wc,...s.wb].forEach(id=>{if(WM[id]&&WM[id].st!=='lock'&&!a.includes(id))a.push(id)});s.equip=a}
+W.forEach(w=>{WM[w.id]=w;w.sk.forEach((s,i)=>{SK[w.id+':'+i]={w,i,r:s[0],t:s[1],u:s[2]}})});
+
+const TIERS=['Mythic','Legendary','Epic','Elite','Rare'];
+const WT=TIERS.flatMap(t=>W.filter(w=>w.tier===t));
+const CFG={w:{pct:100,stack:80,ult:70,debuff:55,dmg:60,crit:35,count:45,cd:30,size:20,util:15},rar:{R:0,SR:10,UR:25},aoe:20,comp:15,step:30,types:{}};
+const CATN={pct:'% HP',stack:'stack DMG',ult:'ultimate',debuff:'debuff',dmg:'DMG%',crit:'crit',count:'jumlah',cd:'CD/tick',size:'size/durasi',util:'utilitas'};
+const SL=[['w.pct','% HP target (game changer)',0,150],['w.stack','DMG naik per hit (stack)',0,150],['w.ult','Ultimate UR (summon, giant, selalu crit)',0,150],['w.debuff','Debuff (DMG taken, Vuln)',0,150],['w.dmg','DMG %',0,150],['w.crit','Crit Rate / Crit DMG',0,150],['w.count','Jumlah (+projektil, +bounce)',0,150],['w.cd','CD / Tick Rate',0,150],['w.size','Size / Range / Durasi',0,150],['w.util','Utilitas lain',0,150],['rar.R','Bonus rarity R',0,60],['rar.SR','Bonus rarity SR',0,60],['rar.UR','Bonus rarity UR',0,60],['aoe','Bonus skill AoE',0,80],['step','Jarak skor antar posisi weapon',0,80],['comp','Compound per skill terpilih (bot)',0,60]];
+// t = tipe serangan dasar (dugaan), p = plus, c = minus
+const AN={
+ valor:{t:'Single',p:"Serangan dasar cepat (CD 0.8), Frost Bolt menembus (Pierce). UR: reset CD dan slow.",c:"Angka Attack kecil (4265) dan bukan AoE."},
+ dantessword:{t:'AoE',p:"Kena semua bagian dragon di jalurnya. UR: DMG +500%, Red Mode selalu crit, Sword Blade +4.",c:"UR DMG +500% membuat CD +50%. Skill 'Base DMG +50%' bernilai rendah."},
+ galesword:{t:'AoE',p:"AoE. Sword Thrust 500% AoE DMG. UR: 10 pedang selalu crit. Hurricane Sword +4 menambah jumlah pedang.",c:"CD 10 (lambat). Terkuat di center."},
+ illusionorb:{t:'AoE',p:"Orb banyak, DMG +220%. UR: Orb Swarm dan barrage besar.",c:"CD 15 (paling lambat). Dua skill pertama kecil (R)."},
+ dragonslayer:{t:'Single',p:"Mark menempel sampai target mati (DMG +50%). Grievous Wounds: musuh terima DMG +25% (menguatkan semua weapon). UR: AoE HP leech.",c:"Mark ke satu target. AoE baru muncul di UR."},
+ galespell:{t:'DoT',p:"Tornado area dengan Tick Rate, Size, Duration. UR: selalu crit dan Gale Vortex.",c:"CD 13.5. Tidak ada skill % HP."},
+ arcaneprism:{t:'AoE',p:"Beam banyak (+4 beam), DMG +200%. UR: prism tambahan dan Frost Beams slow 15%.",c:"CD 10."},
+ meteor:{t:'AoE',pct:1,p:"DMG berdasarkan persen HP saat ini (4% lalu 6%), bukan angka tetap. DMG +20% dan +30% per hit di target yang sama (maks 6 dan 15 stack). UR: Cataclysm AoE besar.",c:"CD 7, jadi skill CD -25% membantu. Stack butuh target yang sama."},
+ magicstone:{t:'AoE',p:"Beam dengan Duration. DMG +200%. UR: Magic Array AoE besar.",c:"DMG sangat bergantung pada durasi dan tick."},
+ blazingaxe:{t:'AoE',p:"Crit Rate +50%, slash melingkar, fire bolt 200% DMG. UR: dua baris kapak.",c:"CD 5.5."},
+ thorshammer:{t:'AoE',p:"Hammer +2 dan +4, 11 arcs dengan Shock. UR: Lightning Rings.",c:"Skill awal kecil (R dan Size)."},
+ stormstaff:{t:'Chain',p:"Chain Lightning memantul (termasuk di tepi map), Crit DMG +120%. UR: DMG naik saat bergerak.",c:"Chain, bukan AoE penuh."},
+ flamering:{t:'AoE',p:"Ring mengorbit, peluang 5x DMG. UR: ring raksasa 2x DMG dan ring banyak.",c:"Banyak skill hanya Range dan Size."},
+ explosivearrow:{t:'AoE',p:"Ledakan dan pantul, Crit Rate +50%, DMG +160%. CD 2.5 (cepat).",c:"Satu UR saja."},
+ toxicboomerang:{t:'DoT',p:"Pantul +12, racun DoT. UR: cyclone untuk DoT cepat.",c:"DMG utama lewat DoT (lambat)."},
+ dragonsoul:{t:'AoE',p:"Peluang ledakan AoE. UR: summon banyak Dragon Soul.",c:"Banyak skill SR non-DMG (Duration, Crit Rate)."},
+ thunderwhip:{t:'Chain',p:"Angka Attack tertinggi (136480). Chain +12 dan DMG +500% di UR. Shock: musuh terima Vuln +20% selama 5s.",c:"Chain dan bukan AoE area."},
+ trident:{t:'AoE',p:"Water Pillar: DMG +100%, Count +2. UR: Pillar versi besar.",c:"CD 10 (lambat)."},
+ deadlythorns:{t:'AoE',p:"Putaran 360 derajat, CD -40%. UR: slam banyak duri.",c:"Hanya 5 skill."},
+ satansgauntlets:{t:'AoE',p:"Shockwave magma, UR ground shockwave DoT, Size +40%.",c:"Dinilai lebih lemah dari Arcane Prism."},
+ pandorasbox:{t:'Support',p:"Menaikkan peluang skill Orange dan Purple (dugaan: kartu rarity tinggi lebih sering muncul).",c:"Tidak menambah DMG langsung. Dinilai di bawah Dragon Slayer."},
+ phantomblade:{t:'AoE',p:"Slash tambahan dan Fissure Slash. UR: DMG +20% per hit (maks 12 stack).",c:"Syarat buka: karakter Lv.380."},
+ heartofelements:{t:'Support',p:"Setelah cast skill, langsung cast 2 skill lain. DMG +500% di Lv.7.",c:"Bergantung pada weapon lain."},
+ melodyofnirvana:{t:'AoE',p:"Ledakan chord AoE dan chord +4. Lv.7: pertunjukan masif.",c:"Teks Lv.5 dan Lv.7 terpotong di sumber data."},
+ eyeofevildragon:{t:'AoE',p:"Naga phantom, balik lagi setelah sampai bawah (kena dua kali). Breath DMG +500%.",c:"Weapon Mythic, belum ada data pembanding."},
+ ifritsscepter:{t:'Support',p:"Semua efek trigger 1 kali lagi (pengali). Lv.7: vortex ke semua musuh di layar.",c:"Weapon Mythic, belum ada data pembanding."},
+ blazingmeteor:{t:'AoE',p:"Searing Mark meledak, slow dragon 3s, Flame Jet.",c:"Berbeda dari Meteor biasa (Epic)."},
+ arcanecannon:{t:'Single',p:"Proyektil besar, Crit DMG +100%. Lv.7: kemungkinan reset CD.",c:"Weapon Mythic, belum ada data pembanding."},
+ abyssalstone:{t:'AoE',p:"Water Orb meledak, tentakel menyerang dua kali, Kraken Shadow gelombang besar.",c:"Weapon Mythic, belum ada data pembanding."},
+ candybomb:{t:'AoE',pct:1,p:"Bom permen: bonus DMG sebesar persen HP target (5% lalu 10%). Blast Area +30%.",c:"Weapon Mythic, belum ada data pembanding."},
+ xmasstocking:{t:'AoE',p:"Tanda: target terima DMG +150% selama 4s. Execute Threshold. Lv.7: badai stocking ke seluruh layar.",c:"Weapon Mythic, belum ada data pembanding."}
+};
+let pend=null, clrPend=null, clrW=null;
+function mergeCfg(c){const o=clone(CFG);if(c&&typeof c==='object'){for(const k of ['w','rar'])if(c[k])Object.assign(o[k],c[k]);for(const k of ['aoe','comp','step'])if(typeof c[k]==='number')o[k]=c[k];if(c.types&&typeof c.types==='object')o.types=c.types}return o}
+function typeOf(w){return (st.cfg.types&&st.cfg.types[w.id])||AN[w.id].t}
+function typeB(w,click){const t=typeOf(w);return `<span class="typ ${t}"${click?` data-act="type" data-w="${w.id}" title="klik untuk ganti tipe"`:''}>${t}</span>`+(AN[w.id].pct?'<span class="pct">% HP</span>':'')}
+function cat(s){
+  const t=s[1], t2=t.replace(/crit (dmg|rate)/ig,'');
+  if(/current hp|target's hp|percentage-based|extra hp dmg/i.test(t))return 'pct';
+  if(/per hit on same target|stacks\)/i.test(t))return 'stack';
+  if(/dmg taken|vuln|searing/i.test(t))return 'debuff';
+  if(s[0]==='UR'&&/summon|giant|massive|mass |barrage|vortex|cataclysm|always|splits|storm|screen|10 swords/i.test(t))return 'ult';
+  if(/dmg/i.test(t2)&&/\d/.test(t2))return 'dmg';
+  if(/crit/i.test(t))return 'crit';
+  if(/\bCD\b|tick (rate|interval)/i.test(t))return 'cd';
+  if(/\+\d+\s*$/.test(t)||/count|bounces|extra slash/i.test(t))return 'count';
+  if(/size|range|radius|area|duration|speed/i.test(t))return 'size';
+  return 'util';
+}
+const AOE=/aoe|shockwave|explo|cyclone|vortex|storm|barrage|screen|arcs|rings|swarm|wave|mass /i;
+function sScore(s){return st.cfg.w[cat(s)]+st.cfg.rar[s[0]]+(AOE.test(s[1])?st.cfg.aoe:0)}
+function gp(p){return p.split('.').reduce((o,k)=>o[k],st.cfg)}
+function setPath(p,v){const a=p.split('.'),l=a.pop();a.reduce((o,k)=>o[k],st.cfg)[l]=v}
+function build(p){
+  const wl=p==='sc'?st.wc:st.wb, n=wl.length, rows=[];
+  W.filter(w=>w.st!=='lock'&&wl.includes(w.id)).forEach(w=>{
+    const base=(n-wl.indexOf(w.id))*st.cfg.step;
+    w.sk.forEach((s,i)=>rows.push({id:w.id+':'+i,v:base+sScore(s),i}));
+  });
+  rows.sort((a,b)=>b.v-a.v);
+  st[p]=rows.map(r=>r.id);
+}
+
+// ---------- state ----------
+let st={}, act=0, tab='weapon', sp='sc', drag=null, confirmReset=false;
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function save(){saveSlots()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- render ----------
+function tags(w,click){
+  return `<span class="tier ${w.tier}">${w.tier}</span>`+typeB(w,click)+
+    (w.st==='lock'?'<span class="tag lock">terkunci</span>':'')+
+    `<small>Lv.${w.lv}</small>`;
+}
+function wItem(w,i,list){
+  return `<div class="item" draggable="true" data-id="${w.id}" data-src="${list||'pool'}">
+    ${list?`<div class="rank">${i+1}</div>`:''}
+    <img src="icons/${w.id}.png" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'" draggable="false">
+    <div class="t"><b>${esc(w.name)}</b>${tags(w)}<br><small>kartu skill: ${esc(w.alias)}</small></div>
+    <div class="mini">${list
+      ?`<button data-act="up" data-i="${i}" data-l="${list}" title="naik" aria-label="Naikkan ${esc(w.name)}">▲</button><button data-act="dn" data-i="${i}" data-l="${list}" title="turun" aria-label="Turunkan ${esc(w.name)}">▼</button><button data-act="rm" data-i="${i}" data-l="${list}" title="hapus" aria-label="Hapus ${esc(w.name)} dari urutan">×</button>`
+      :`<button data-act="lock" data-id="${w.id}" aria-pressed="${w.st==='lock'}" title="${w.st==='lock'?'Terkunci. Klik untuk set digunakan':'Digunakan. Klik untuk kunci'}" aria-label="${esc(w.name)}: ${w.st==='lock'?'terkunci, klik untuk set digunakan':'digunakan, klik untuk kunci'}">${w.st==='lock'?'🔒':'✅'}</button>${['wc','wb'].map(l=>{const on=st[l].includes(w.id),nm=l==='wc'?'Center':'Bottom';return `<button data-act="addw" data-l="${l}" data-id="${w.id}" class="${on?'on':''}" aria-pressed="${on}" title="${on?'Ada di '+nm+'. Klik untuk hapus':'Tambah ke '+nm}" aria-label="${esc(w.name)}: ${on?'hapus dari '+nm:'tambah ke '+nm}">${l==='wc'?'C':'B'}</button>`}).join('')}`}</div>
+  </div>`;
+}
+function renderWeapons(){
+  for(const l of ['wc','wb'])
+    document.querySelector(`[data-list="${l}"]`).innerHTML=st[l].map((id,i)=>wItem(WM[id],i,l)).join('');
+  for(const l of ['wc','wb']){
+    const cb=document.querySelector(`[data-clrw="${l}"]`),nm=l==='wc'?'Center':'Bottom edge';
+    cb.disabled=!st[l].length;
+    cb.textContent=clrW===l?`Yakin? Klik lagi (hapus ${st[l].length} weapon ${nm})`:`Kosongkan ${nm} (${st[l].length})`;
+  }
+  document.getElementById('wpool').innerHTML=TIERS.map(t=>{
+    const ws=W.filter(w=>w.tier===t); if(!ws.length)return '';
+    return `<div class="grp" style="grid-column:1/-1"><span class="tier ${t}">${t}</span><small>${ws.length} weapon · ${ws.filter(w=>w.st==='lock').length} terkunci</small></div>`+
+    ws.map(w=>{
+      const c=st.wc.includes(w.id),b=st.wb.includes(w.id);
+      return wItem(w).replace('<span class="tag lock">terkunci</span>','').replace('class="item"',`class="item${c||b?' in':''}"`).replace('</b>',`${c?'<span class="chk"> ✓C</span>':''}${b?'<span class="chk"> ✓B</span>':''}</b>`).replace(/<br><small>kartu skill:[^<]*<\/small>/,'');
+    }).join('');
+  }).join('');
+}
+function skItem(id,i){
+  const s=SK[id];
+  return `<div class="item sk2" draggable="true" data-id="${id}" data-src="${sp}">
+    <div class="rank">${i+1}</div>
+    <img src="icons/${s.w.id}.png" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'" draggable="false" style="width:40px;height:30px">
+    <div class="t"><b>${esc(s.t)}</b><small>${esc(s.w.name)}${s.u?' · unlock Lv.'+s.u:''}</small></div>
+    <span class="rar ${s.r}">${s.r}</span>
+    <div class="mini"><button data-act="up" data-i="${i}" data-l="${sp}" title="naik" aria-label="Naikkan skill ${i+1}">▲</button><button data-act="dn" data-i="${i}" data-l="${sp}" title="turun" aria-label="Turunkan skill ${i+1}">▼</button><button data-act="rm" data-i="${i}" data-l="${sp}" title="hapus" aria-label="Hapus skill ${i+1} dari urutan">×</button></div>
+  </div>`;
+}
+function renderSkills(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const hide=document.getElementById('hidelock').checked;
+  const list=document.getElementById('sklist');
+  list.dataset.list=sp;
+  list.innerHTML=st[sp].map(skItem).join('');
+  const cb=document.getElementById('clrsk'),nm=sp==='sc'?'Center':'Bottom edge';
+  cb.disabled=!st[sp].length;
+  cb.textContent=clrPend===sp?`Yakin? Klik lagi (hapus ${st[sp].length} skill ${nm})`:`Kosongkan urutan ${nm} (${st[sp].length})`;
+  const open=new Set([...document.querySelectorAll('#catalog details[data-w][open]')].map(d=>d.dataset.w));
+  const openT=new Set([...document.querySelectorAll('#catalog details.tgrp[open]')].map(d=>d.dataset.t));
+  const byT={};
+  WT.filter(w=>!(hide&&w.st==='lock')).forEach(w=>{
+    const rows=w.sk.map((s,i)=>({id:w.id+':'+i,s})).filter(({s})=>!q||(s[1]+' '+w.name+' '+w.alias).toLowerCase().includes(q));
+    if(!rows.length)return;
+    (byT[w.tier]=byT[w.tier]||[]).push(w);
+  });
+  document.getElementById('catalog').innerHTML=TIERS.filter(t=>byT[t]).map(t=>{
+    const ws=byT[t], used=ws.reduce((n,w)=>n+w.sk.filter((x,i)=>st[sp].includes(w.id+':'+i)).length,0);
+    return `<details class="tgrp" data-t="${t}" ${(q||openT.has(t))?'open':''}><summary><span class="tier ${t}">${t}</span><small>${ws.length} weapon${used?` · ${used} skill dipilih`:''}</small></summary><div class="tgb">`+ws.map(w=>{
+    const rows=w.sk.map((s,i)=>({id:w.id+':'+i,s})).filter(({s})=>!q||(s[1]+' '+w.name+' '+w.alias).toLowerCase().includes(q));
+    if(!rows.length)return '';
+    const used=w.sk.filter((s,i)=>st[sp].includes(w.id+':'+i)).length;
+    return `<details data-w="${w.id}" ${(q||open.has(w.id))?'open':''}>
+      <summary><img src="icons/${w.id}.png" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'"><div class="t"><b>${esc(w.name)}</b>${tags(w)}<br><small>${w.sk.length} skill · kartu: ${esc(w.alias)}${used?` · ${used} dipilih`:''}</small></div>
+      <div class="mini"><button data-act="addall" data-w="${w.id}" aria-label="Tambah semua skill ${esc(w.name)} ke urutan">+ semua</button></div></summary>
+      ${rows.map(({id,s})=>`<div class="sk${st[sp].includes(id)?' used':''}" draggable="true" data-id="${id}" data-src="pool">
+        <span class="rar ${s[0]}">${s[0]}</span><div class="x">${esc(s[1])}${s[2]?` <small>· unlock Lv.${s[2]}</small>`:''}</div>
+        <div class="mini"><button data-act="adds" data-id="${id}" title="Tambah ke urutan" aria-label="Tambah ke urutan: ${esc(s[1])}">+</button></div></div>`).join('')}
+    </details>`;
+  }).join('')+'</div></details>';}).join('');
+}
+function renderAnal(){
+  document.getElementById('anal').innerHTML=TIERS.map(t=>{
+    const ws=W.filter(w=>w.tier===t); if(!ws.length)return '';
+    return `<div class="grp"><span class="tier ${t}">${t}</span><small>${ws.length} weapon</small></div>`+ws.map(w=>{
+      const a=AN[w.id], ord=w.sk.map((s,i)=>({s,i,v:sScore(s)})).sort((x,y)=>y.v-x.v||x.i-y.i);
+      return `<div class="an"><h4><img src="icons/${w.id}.png" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'" style="width:40px;height:30px;border-radius:6px;object-fit:cover">${esc(w.name)} ${tags(w,true)}</h4>
+        <div class="pc"><span class="pro">＋ ${esc(a.p)}</span><br><span class="con">－ ${esc(a.c)}</span></div>
+        <ol>${ord.map(({s,i,v})=>`<li><span class="rar ${s[0]}" style="display:inline-block;width:26px">${s[0]}</span> ${esc(s[1])}<span class="cat">${CATN[cat(s)]}</span> <small style="color:var(--mut)">${v}</small></li>`).join('')}</ol>
+        <div class="mini"><button data-act="addbuild" data-w="${w.id}" data-l="sc" aria-label="Tambah skill ${esc(w.name)} ke urutan Center">+ ke urutan Center</button><button data-act="addbuild" data-w="${w.id}" data-l="sb" aria-label="Tambah skill ${esc(w.name)} ke urutan Bottom">+ ke urutan Bottom</button></div></div>`;
+    }).join('');
+  }).join('');
+}
+function renderStrategy(){
+  document.getElementById('sliders').innerHTML=SL.map(([p,l,mn,mx])=>`<div class="sl"><label for="sl-${p}">${l}</label><input id="sl-${p}" type="range" min="${mn}" max="${mx}" value="${gp(p)}" data-p="${p}"><b id="v-${p}">${gp(p)}</b></div>`).join('');
+  document.getElementById('autoc').textContent=pend==='sc'?'Yakin? Klik lagi (menimpa urutan Center)':'Susun otomatis → Center';
+  document.getElementById('autob').textContent=pend==='sb'?'Yakin? Klik lagi (menimpa urutan Bottom)':'Susun otomatis → Bottom';
+  renderAnal();
+}
+function render(){ slots.forEach(deriveEq); renderSlotBar(); renderTier(); renderWeapons(); renderSkills(); renderStrategy(); renderEquip(); text(); save(); }
+
+function text(){ document.getElementById('out').value=slotText(st,act); }
+
+// ---------- list ops ----------
+function put(list,id,idx){
+  const a=st[list], from=a.indexOf(id);
+  if(from>=0){a.splice(from,1);if(from<idx)idx--}
+  a.splice(Math.max(0,Math.min(idx,a.length)),0,id);
+}
+// weapon keluar dari Center/Bottom -> skill-nya ikut keluar dari urutan skill posisi itu
+function dropW(l,id){const sl={wc:'sc',wb:'sb'}[l];if(sl)st[sl]=st[sl].filter(x=>x.split(':')[0]!==id)}
+function swap(list,i,d){const a=st[list],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]}
+
+// ---------- drag and drop ----------
+function clearMarks(){
+  document.querySelectorAll('.ins').forEach(e=>e.classList.remove('ins'));
+  document.querySelectorAll('.insend,.over').forEach(e=>e.classList.remove('insend','over'));
+}
+function indexAt(listEl,y){
+  const items=[...listEl.querySelectorAll(':scope > .item')];
+  for(let i=0;i<items.length;i++){const r=items[i].getBoundingClientRect();if(y<r.top+r.height/2)return i}
+  return items.length;
+}
+document.addEventListener('dragstart',e=>{
+  const el=e.target.closest&&e.target.closest('[draggable="true"]'); if(!el)return;
+  const kind=el.classList.contains('sk')||el.classList.contains('sk2')?'s':'w';
+  drag={id:el.dataset.id,src:el.dataset.src,kind};
+  e.dataTransfer.effectAllowed='copyMove'; e.dataTransfer.setData('text/plain',drag.id);
+  setTimeout(()=>el.classList.add('drag'),0);
+});
+document.addEventListener('dragend',()=>{drag=null;clearMarks();document.querySelectorAll('.drag').forEach(e=>e.classList.remove('drag'))});
+document.addEventListener('dragover',e=>{
+  if(!drag)return;
+  const list=e.target.closest('[data-list]'), pool=e.target.closest('[data-pool]');
+  if(list&&list.dataset.kind===drag.kind){
+    e.preventDefault(); clearMarks(); list.classList.add('over');
+    const idx=indexAt(list,e.clientY), items=list.querySelectorAll(':scope > .item');
+    if(idx<items.length)items[idx].classList.add('ins'); else list.classList.add('insend');
+  }else if(pool&&pool.dataset.pool===drag.kind&&drag.src!=='pool'){
+    e.preventDefault(); clearMarks(); pool.classList.add('over');
+  }
+});
+document.addEventListener('drop',e=>{
+  if(!drag)return;
+  const list=e.target.closest('[data-list]'), pool=e.target.closest('[data-pool]');
+  if(list&&list.dataset.kind===drag.kind){
+    e.preventDefault(); put(list.dataset.list,drag.id,indexAt(list,e.clientY));
+  }else if(pool&&pool.dataset.pool===drag.kind&&drag.src!=='pool'){
+    e.preventDefault(); const a=st[drag.src]; if(a){const i=a.indexOf(drag.id);if(i>=0){a.splice(i,1);dropW(drag.src,drag.id)}}
+  }
+  drag=null; clearMarks(); render();
+});
+
+// ---------- buttons ----------
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b)return;
+  e.preventDefault(); e.stopPropagation();
+  const a=b.dataset.act;
+  if(a==='up')swap(b.dataset.l,+b.dataset.i,-1);
+  else if(a==='dn')swap(b.dataset.l,+b.dataset.i,1);
+  else if(a==='rm'){const [id]=st[b.dataset.l].splice(+b.dataset.i,1);dropW(b.dataset.l,id)}
+  else if(a==='lock'){setLock(b.dataset.id)}
+  else if(a==='addw'){ const L=st[b.dataset.l],k=L.indexOf(b.dataset.id); if(k>=0){L.splice(k,1);dropW(b.dataset.l,b.dataset.id)} else L.push(b.dataset.id) }
+  else if(a==='adds'){ if(!st[sp].includes(b.dataset.id))st[sp].push(b.dataset.id) }
+  else if(a==='addall'){ const w=WM[b.dataset.w]; w.sk.forEach((s,i)=>{const id=w.id+':'+i;if(!st[sp].includes(id))st[sp].push(id)}) }
+  else if(a==='type'){const w=WM[b.dataset.w],T=['AoE','Single','Chain','DoT','Support'];st.cfg.types[w.id]=T[(T.indexOf(typeOf(w))+1)%T.length]}
+  else if(a==='addbuild'){const w=WM[b.dataset.w],l=b.dataset.l;w.sk.map((s,i)=>({id:w.id+':'+i,v:sScore(s),i})).sort((x,y)=>y.v-x.v||x.i-y.i).forEach(r=>{if(!st[l].includes(r.id))st[l].push(r.id)})}
+  else if(a==='autobuild'){const l=b.dataset.l;
+    if(st[l].length&&pend!==l){pend=l;setTimeout(()=>{if(pend===l){pend=null;renderStrategy()}},3000)}
+    else{pend=null;build(l)}}
+  render();
+},true);
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  tab=b.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===tab));
+}));
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{
+  sp=b.dataset.p;
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  renderSkills();
+}));
+document.getElementById('clrsk').addEventListener('click',()=>{
+  const l=sp,nm=l==='sc'?'Center':'Bottom edge',m=document.getElementById('clrmsg');
+  if(!st[l].length)return;
+  if(clrPend!==l){clrPend=l;m.textContent='Klik sekali lagi untuk menghapus semua skill di urutan '+nm+'. Urutan weapon tidak ikut terhapus.';
+    setTimeout(()=>{if(clrPend===l){clrPend=null;m.textContent='';renderSkills()}},3000);renderSkills();return}
+  clrPend=null;const n=st[l].length;st[l]=[];render();
+  document.getElementById('clrmsg').textContent='Urutan skill '+nm+' dikosongkan ('+n+' dihapus). Mulai tambah dari awal.';
+});
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{clrPend=null;document.getElementById('clrmsg').textContent='';renderSkills()}));
+document.querySelectorAll('[data-clrw]').forEach(b=>b.addEventListener('click',()=>{
+  const l=b.dataset.clrw,nm=l==='wc'?'Center':'Bottom edge',m=document.getElementById('clrwmsg');
+  if(!st[l].length)return;
+  if(clrW!==l){clrW=l;m.textContent='Klik sekali lagi untuk menghapus semua weapon di urutan '+nm+'. Skill weapon itu di urutan skill '+nm+' ikut terhapus.';
+    setTimeout(()=>{if(clrW===l){clrW=null;m.textContent='';renderWeapons()}},3000);renderWeapons();return}
+  clrW=null;const n=st[l].length;st[l].forEach(id=>dropW(l,id));st[l]=[];render();
+  document.getElementById('clrwmsg').textContent='Urutan weapon '+nm+' dikosongkan ('+n+' dihapus). Mulai tambah dari awal.';
+}));
+document.getElementById('q').addEventListener('input',renderSkills);
+document.getElementById('hidelock').addEventListener('change',renderSkills);
+document.getElementById('reset').addEventListener('click',()=>{
+  const r=document.getElementById('reset');
+  if(!confirmReset){confirmReset=true;r.textContent='Yakin? Klik lagi';setTimeout(()=>{confirmReset=false;r.textContent='Reset slot'},3000);return}
+  confirmReset=false;r.textContent='Reset slot';slots[act]=clone(DSL[act]);st=slots[act];render();
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('out'),b=document.getElementById('copy');
+  document.getElementById('exp').open=true; t.select();
+  try{await navigator.clipboard.writeText(t.value);b.textContent='Tersalin ✓'}catch(e){b.textContent='Pilih teks lalu salin'}
+  setTimeout(()=>b.textContent='Salin slot',2000);
+});
+document.getElementById('sliders').addEventListener('input',e=>{
+  const p=e.target.dataset&&e.target.dataset.p; if(!p)return;
+  const v=+e.target.value; setPath(p,v);
+  document.getElementById('v-'+p).textContent=v; renderAnal(); text(); save();
+});
+
+// ---------- build slots ----------
+const SKEY='pk-slots-v1';
+const SHOWN=3;   // slots shown in the UI; the stored array keeps all 5 so Slot 4 and 5 are not lost
+const ORD_C=['heartofelements','meteor','galesword','illusionorb','arcaneprism','dragonslayer','galespell','dantessword'];
+const ORD_B=['heartofelements','meteor','dantessword','illusionorb','arcaneprism','galespell','dragonslayer','galesword'];
+const EQ_NOW=['heartofelements','dantessword','galesword','illusionorb','dragonslayer','galespell','arcaneprism','meteor'];
+function mkSlot(name,note,equip,wc,wb){
+  const keep=st; st={equip:equip.slice(),wc:wc.slice(),wb:wb.slice(),sc:[],sb:[],cfg:clone(CFG)}; build('sc'); build('sb');
+  const r={name,note,equip:equip.slice(),wc:st.wc,wb:st.wb,sc:st.sc,sb:st.sb,cfg:clone(st.cfg)}; st=keep; return r;
+}
+function defSlots(){return [
+ mkSlot('Slot 1 · Contoh: setelan awal','Contoh setelan yang dipakai penulis (Meteor prioritas 2). Ubah sesukanya. Tombol Reset slot mengembalikan isi ini.',EQ_NOW,ORD_C,ORD_B),
+ mkSlot('Slot 2 · Contoh: Rare + Elite','7 dari 8 weapon bertipe Rare atau Elite (Sword of Valor, Magic Stone, Blazing Axe, Toxic Boomerang, Explosive Arrow, Thor\'s Hammer, Dragon Soul) ditambah Meteor karena DMG % HP. Magic Stone dan Toxic Boomerang S-tier menurut riset.',
+   ['valor','magicstone','toxicboomerang','blazingaxe','explosivearrow','thorshammer','dragonsoul','meteor'],
+   ['magicstone','toxicboomerang','meteor','blazingaxe','explosivearrow','thorshammer','dragonsoul','valor'],
+   ['magicstone','toxicboomerang','meteor','blazingaxe','explosivearrow','thorshammer','dragonsoul','valor']),
+ mkSlot('Slot 3 · Saran: Center + Ujung','Disusun dari aturan posisi, tier list, dan 264 battle bot (persen menang per weapon). Center: Heart of Elements, Gale Sword (kunci stage bulat), Magic Stone, Meteor, Toxic Boomerang. Ujung: Heart of Elements, Dante\'s Sword (wajib di stage vertikal), Meteor, Magic Stone, Toxic Boomerang. Heart of Elements (Mythic) harus sudah terbuka; kalau belum, tambahkan Dragon Slayer.',
+   ['valor','heartofelements','meteor','magicstone','toxicboomerang','dantessword','galesword','arcaneprism'],
+   ['heartofelements','galesword','magicstone','meteor','toxicboomerang','arcaneprism','dantessword','valor'],
+   ['heartofelements','dantessword','meteor','magicstone','toxicboomerang','arcaneprism','galesword','valor']),
+ mkSlot('Slot 4 · Tier list murni','Mengikuti tier list: S Magic Stone dan Toxic Boomerang, A Blazing Axe, Explosive Arrow, Gale Sword. Meteor tetap ikut. Trident dibuang karena hanya kuat di stage vertikal, Stormstaff karena C-tier.',
+   ['valor','magicstone','toxicboomerang','blazingaxe','explosivearrow','galesword','thorshammer','meteor'],
+   ['heartofelements','magicstone','toxicboomerang','meteor','galesword','blazingaxe','explosivearrow','thorshammer'],
+   ['heartofelements','magicstone','toxicboomerang','meteor','blazingaxe','explosivearrow','galesword','thorshammer']),
+ {name:'Slot 5 · Kosong',note:'Slot kosong untuk percobaan. Isi lewat Salin dari slot…, atau susun sendiri (equip harus 8 weapon).',equip:[],wc:[],wb:[],sc:[],sb:[],cfg:clone(CFG)}
+]}
+function sanitizeSlots(j){
+  if(!(Array.isArray(j)&&j.length===5))return null;
+  const arr=a=>Array.isArray(a)?a:null;
+  return j.map((x,i)=>{
+    x=(x&&typeof x==='object')?x:{}; const d=DSL[i];
+    return {name:String(x.name||d.name).slice(0,60),note:String(x.note||'').slice(0,500),equip:(arr(x.equip)||d.equip).filter(id=>WM[id]),
+      wc:(arr(x.wc)||d.wc).filter(id=>WM[id]),wb:(arr(x.wb)||d.wb).filter(id=>WM[id]),
+      sc:(arr(x.sc)||d.sc).filter(id=>SK[id]),sb:(arr(x.sb)||d.sb).filter(id=>SK[id]),cfg:mergeCfg(x.cfg||d.cfg)};});
+}
+function loadSlots(){
+  try{const r=sanitizeSlots(JSON.parse(localStorage.getItem(SKEY))); if(r)return r}catch(e){}
+  return clone(DSL);
+}
+const DSL=defSlots();
+let slots=loadSlots();
+function saveSlots(){try{localStorage.setItem(SKEY,JSON.stringify(slots))}catch(e){}}
+function slotText(s,i){
+  const w=l=>s[l].map((id,k)=>`${k+1}. ${WM[id].name}`).join('\n')||'(kosong)';
+  const sk=l=>s[l].filter(id=>s.equip.includes(SK[id].w.id)).map((id,k)=>`${k+1}. [${SK[id].r}] ${SK[id].w.name}: ${SK[id].t}`).join('\n')||'(kosong)';
+  return `BUILD SLOT ${i+1}: ${s.name}\nCatatan: ${s.note}\n\nEQUIP (${s.equip.length} weapon)\n${s.equip.map((id,k)=>`${k+1}. ${WM[id].name} (${WM[id].tier})`).join('\n')}\n\nWEAPON (kartu baru) - CENTER\n${w('wc')}\n\nWEAPON (kartu baru) - BOTTOM\n${w('wb')}\n\nSKILL (hanya weapon yang di-equip) - CENTER\n${sk('sc')}\n\nSKILL (hanya weapon yang di-equip) - BOTTOM\n${sk('sb')}\n\nSTRATEGI (bobot, tipe weapon)\n${JSON.stringify(s.cfg)}\n`;
+}
+const shortName=n=>String(n).replace(/^Slot \d+( · )?/,'');
+let cpSel='', cpPend=false;
+function renderSlotBar(){
+  if(typeof bfPend!=='undefined')bfPend=false;
+  document.getElementById('slotbar').innerHTML=slots.slice(0,SHOWN).map((x,i)=>`<button class="slotb" role="tab" aria-selected="${i===act}" data-slot="${i}"><b>Slot ${i+1}${x.equip.length===8?'':' <span class="warn" title="equip harus 8">!</span>'}</b><small>${esc(shortName(x.name)||'(tanpa nama)')}</small></button>`).join('');
+  renderCopy();
+}
+function renderCopy(){
+  const sel=document.getElementById('cpsrc'), btn=document.getElementById('cpbtn');
+  if(String(act)===cpSel)cpSel='';
+  sel.innerHTML='<option value="">Salin dari slot…</option>'+slots.slice(0,SHOWN).map((x,i)=>i===act?'':`<option value="${i}"${String(i)===cpSel?' selected':''}>Slot ${i+1} · ${esc(shortName(x.name)||'(tanpa nama)')}</option>`).join('');
+  btn.disabled=cpSel==='';
+  btn.textContent=cpSel===''?'Salin ke slot ini':(cpPend?`Yakin? Klik lagi (timpa isi Slot ${act+1})`:`Salin ke Slot ${act+1}`);
+}
+document.getElementById('cpsrc').addEventListener('change',e=>{cpSel=e.target.value;cpPend=false;document.getElementById('cpmsg').textContent='';renderCopy()});
+document.getElementById('cpbtn').addEventListener('click',()=>{
+  if(cpSel==='')return;
+  const m=document.getElementById('cpmsg'), from=+cpSel;
+  if(!cpPend){cpPend=true;m.textContent='Klik sekali lagi untuk menimpa urutan weapon, urutan skill, dan bobot Slot '+(act+1)+' dengan isi Slot '+(from+1)+'. Nama dan catatan tidak ikut.';
+    setTimeout(()=>{if(cpPend){cpPend=false;m.textContent='';renderCopy()}},3000);renderCopy();return}
+  cpPend=false;
+  const s=clone(slots[from]);
+  for(const k of ['wc','wb','sc','sb','cfg'])st[k]=s[k];
+  cpSel='';render();
+  document.getElementById('cpmsg').textContent='Isi Slot '+(from+1)+' disalin ke Slot '+(act+1)+'.';
+});
+function renderEquip(){
+  const n=st.equip.length, c=document.getElementById('ecnt');
+  c.textContent=`Equip: ${n}/8${n===8?'':' (harus 8)'} · dihitung dari weapon tidak terkunci di Center dan Bottom`; c.className='cnt'+(n===8?'':' bad');
+  const nm=document.getElementById('sname'), nt=document.getElementById('snote');
+  if(document.activeElement!==nm)nm.value=shortName(st.name); if(document.activeElement!==nt)nt.value=st.note;
+  const top=l=>st[l].slice(0,5).map(id=>WM[id].name).join(', ')||'(kosong)';
+  const re=st.equip.filter(id=>['Rare','Elite'].includes(WM[id].tier)).length;
+  document.getElementById('sum').innerHTML=`<div><b>Rare/Elite di equip:</b> ${re}</div><div><b>Weapon Center</b> (5 teratas): ${esc(top('wc'))}</div><div><b>Weapon Bottom</b> (5 teratas): ${esc(top('wb'))}</div><div><b>Skill:</b> ${st.sc.length} di Center, ${st.sb.length} di Bottom</div>`;
+}
+document.addEventListener('input',e=>{
+  const t=e.target; if(!t.dataset||!t.dataset.sin)return;
+  st[t.dataset.sin]=t.dataset.sin==='name'?(t.value.trim()?`Slot ${act+1} · ${t.value}`:`Slot ${act+1}`):t.value;
+  renderSlotBar(); text(); save();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-slot]'); if(!b)return;
+  act=+b.dataset.slot; st=slots[act]; confirmReset=false; clrPend=null; clrW=null; pend=null; cpPend=false; cpSel='';
+  document.getElementById('cpmsg').textContent='';
+  document.getElementById('clrmsg').textContent=''; document.getElementById('clrwmsg').textContent='';
+  try{localStorage.setItem('pk-slot-act',act)}catch(_){}
+  render();
+});
+const TL=[
+ ['S','S','Terkuat',[['magicstone','Dinilai sangat kuat (Game Hydro)'],['toxicboomerang','Bagus di stage bulat dan vertikal']],'S'],
+ ['A','A','Sangat bagus',[['blazingaxe','Bagus di kedua tipe stage'],['galesword','Sangat bagus di stage bulat, tidak berguna di vertikal'],['explosivearrow','Sangat bagus'],['trident','Hanya bagus di stage vertikal']],'A'],
+ ['B','B','Lumayan',[['thorshammer','Lumayan'],['dragonsoul','B-tier menurut Clashiverse'],['flamering','B-tier menurut Clashiverse']],'Bt'],
+ ['C','C','Lemah',[['stormstaff','Dinilai tidak berguna']],'Ct']
+];
+function renderTier(){
+  const el=document.getElementById('tierbody'); if(!el)return;
+  const used=new Set();
+  const card=(id,note)=>{const w=WM[id]; used.add(id);
+    const c=st.wc.includes(id),b=st.wb.includes(id);
+    return `<div class="tli"><img src="icons/${id}.png" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'"><div><b>${w.st==='lock'?'🔒':'✅'} ${esc(w.name)}${c?' <span class="chk" style="color:var(--ok)">✓C</span>':''}${b?' <span class="chk" style="color:var(--ok)">✓B</span>':''}</b><small><span class="tier ${w.tier}">${w.tier}</span>${esc(note)}</small></div></div>`};
+  let h=TL.map(([k,l,d,ws,cl])=>`<div class="tlh"><span class="big ${cl}">${l}</span>${d}<small>${ws.length} weapon</small></div>`+ws.map(([id,n])=>card(id,n)).join('')).join('');
+  const rest=W.filter(w=>!used.has(w.id)&&w.tier!=='Mythic'), myth=W.filter(w=>w.tier==='Mythic');
+  h+=`<div class="tlh"><span class="big Nt">?</span>Tidak dibahas sumber<small>${rest.length} weapon, belum ada peringkat</small></div>`+rest.map(w=>card(w.id,w.id==='meteor'?'DMG persen HP, prioritas dari analisis penulis':'Belum ada data')).join('');
+  h+=`<div class="tlh"><span class="big Nt">M</span>Mythic<small>${myth.length} weapon, tidak diberi peringkat oleh sumber</small></div>`+myth.map(w=>card(w.id,'Belum ada data yang bisa dipercaya')).join('');
+  el.innerHTML=h;
+}
+const VIEWS={dasar:'Dasar game',build:'My Build',guide:'Guide',tier:'Weapon Tier List'};
+function showView(v,top){
+  if(!VIEWS[v])v='dasar';
+  document.querySelectorAll('[data-view]').forEach(x=>{if(!x.closest('.side'))return;if(x.dataset.view===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  const cr=document.getElementById('crumb');
+  cr.hidden=false; cr.innerHTML='<a href="../">Wiki</a> › Princess Knight › '+VIEWS[v];
+  document.title=VIEWS[v]+' · Princess Knight · Wiki';
+  try{localStorage.setItem('pk-view',v)}catch(_){}
+  if(top)window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.view;
+  if(location.hash!=='#'+v)history.pushState(null,'','#'+v);
+  showView(v,true);
+}));
+window.addEventListener('popstate',()=>showView(location.hash.slice(1),false));
+window.addEventListener('hashchange',()=>showView(location.hash.slice(1),true));
+// wiki table
+function renderWiki(){
+  const q=(document.getElementById('wq').value||'').trim().toLowerCase();
+  document.getElementById('wikirows').innerHTML=WT.filter(w=>!q||(w.name+' '+w.tier+' '+AN[w.id].t+' '+w.alias).toLowerCase().includes(q)).map(w=>
+    `<tr><td><img src="icons/${w.id}.png" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><b>${esc(w.name)}</b></td><td><span class="tier ${w.tier}">${w.tier}</span></td><td>${w.lv}</td><td>${esc(w.alias)}</td><td><span class="typ ${AN[w.id].t}">${AN[w.id].t}</span></td><td>${w.sk.length}</td></tr>`).join('')||'<tr><td colspan="6">Tidak ada weapon yang cocok.</td></tr>';
+}
+document.getElementById('wq').addEventListener('input',renderWiki);
+// clipboard helpers
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>false);
+  return Promise.resolve((()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok})());
+}
+function flash(b,txt,back){b.textContent=txt;setTimeout(()=>b.textContent=back,2000)}
+// satu build = satu file
+const nk=t=>String(t).toLowerCase().replace(/[^a-z0-9%+]+/g,'');
+const skName=id=>`[${SK[id].r}] ${SK[id].w.name}: ${SK[id].t}`;
+function buildObj(s){return {app:'pk-build',v:1,name:shortName(s.name),note:s.note,
+  weapon:{center:s.wc.map(id=>WM[id].name),bottom:s.wb.map(id=>WM[id].name)},
+  skill:{center:s.sc.map(skName),bottom:s.sb.map(skName)},cfg:s.cfg}}
+const buildJSON=s=>JSON.stringify(buildObj(s),null,1);
+const fileName=s=>'pk-build-'+(nk(shortName(s.name)).replace(/[%+]/g,'')||'slot').slice(0,40)+'.json';
+function fromBuild(j){
+  if(!j||j.app!=='pk-build'||typeof j.weapon!=='object'||typeof j.skill!=='object')return null;
+  const wn={},sn={};W.forEach(w=>wn[nk(w.name)]=w.id);for(const id in SK)sn[nk(SK[id].w.name+':'+SK[id].t)]=id;
+  let miss=0;
+  const map=(a,m,strip)=>{const o=[];(Array.isArray(a)?a:[]).slice(0,200).forEach(x=>{const k=nk(strip?String(x).replace(/^\s*\[[A-Za-z]+\]\s*/,''):x),id=m[k];if(id&&!o.includes(id))o.push(id);else if(!id)miss++});return o};
+  const x={name:String(j.name||'Build impor').slice(0,60),note:String(j.note||'').slice(0,500),
+    wc:map(j.weapon.center,wn),wb:map(j.weapon.bottom,wn),sc:map(j.skill.center,sn,1),sb:map(j.skill.bottom,sn,1),cfg:mergeCfg(j.cfg)};
+  if(!x.wc.length&&!x.wb.length)return null;
+  return {x,miss};
+}
+let bfPend=false;
+function bfMsg(t){document.getElementById('bfmsg').textContent=t}
+document.getElementById('bfcopy').addEventListener('click',()=>{const t=buildJSON(st);document.getElementById('bf').value=t;bfPend=false;
+  copyText(t).then(ok=>bfMsg(ok?'Build Slot '+(act+1)+' disalin ke clipboard dan tampil di kotak.':'Build tampil di kotak. Salin manual.'))});
+document.getElementById('bfdl').addEventListener('click',()=>{const t=buildJSON(st),u=URL.createObjectURL(new Blob([t],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=fileName(st);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);bfMsg('File '+a.download+' diunduh.')});
+document.getElementById('bfpaste').addEventListener('click',()=>{
+  const raw=document.getElementById('bf').value.trim();
+  if(!raw){bfMsg('Kotak kosong. Tempel teks build dulu.');return}
+  if(raw.length>200000){bfMsg('Teks terlalu besar.');return}
+  let j;try{j=JSON.parse(raw)}catch(_){bfMsg('Bukan JSON yang valid.');return}
+  const r=fromBuild(j);
+  if(!r){bfMsg('Bukan file build halaman ini, atau tidak ada weapon yang dikenali. Tidak ada yang diubah.');return}
+  if(!bfPend){bfPend=true;bfMsg('Klik Tempel sekali lagi untuk menimpa Slot '+(act+1)+' dengan build "'+r.x.name+'".');setTimeout(()=>{if(bfPend){bfPend=false;bfMsg('')}},4000);return}
+  bfPend=false;
+  slots[act]=Object.assign({equip:[]},r.x);st=slots[act];render();
+  bfMsg('Build "'+r.x.name+'" dipasang di Slot '+(act+1)+'.'+(r.miss?' '+r.miss+' nama tidak dikenali dan dilewati.':''));
+});
+// backup / restore
+let bkPend=null;
+function bkMsg(t){document.getElementById('bkmsg').textContent=t}
+document.getElementById('bkexp').addEventListener('click',()=>{
+  const t=JSON.stringify({app:'pk-weapon-priority',v:1,act,lock:LOCK,slots},null,1);
+  document.getElementById('bk').value=t; bkPend=null;
+  copyText(t).then(ok=>bkMsg(ok?'Cadangan disalin ke clipboard dan tampil di kotak.':'Cadangan tampil di kotak. Salin manual.'));
+});
+document.getElementById('bkimp').addEventListener('click',()=>{
+  const raw=document.getElementById('bk').value.trim();
+  if(!raw){bkMsg('Kotak kosong. Tempel teks cadangan dulu.');return}
+  if(raw.length>600000){bkMsg('Teks terlalu besar.');return}
+  let j; try{j=JSON.parse(raw)}catch(_){bkMsg('Bukan JSON yang valid.');return}
+  const r=j&&j.app==='pk-weapon-priority'?sanitizeSlots(j.slots):null;
+  if(!r){bkMsg('Bukan cadangan halaman ini, atau isinya rusak. Tidak ada yang diubah.');return}
+  if(bkPend!=='imp'){bkPend='imp';bkMsg('Klik Impor sekali lagi untuk menimpa semua slot dan status kunci.');setTimeout(()=>{if(bkPend==='imp'){bkPend=null;bkMsg('')}},4000);return}
+  bkPend=null;
+  const lk={};if(j.lock&&typeof j.lock==='object')for(const id in j.lock)if(WM[id]&&typeof j.lock[id]==='boolean')lk[id]=j.lock[id];
+  LOCK=lk; try{localStorage.setItem(LKEY,JSON.stringify(LOCK))}catch(_){}
+  W.forEach(w=>{w.st=(w.id in LOCK?LOCK[w.id]:w.base)?'lock':'ok'});
+  slots=r; act=Math.min(SHOWN-1,Math.max(0,+j.act||0)); st=slots[act]; render(); bkMsg('Impor selesai. Semua slot diganti.');
+});
+document.getElementById('bkwipe').addEventListener('click',()=>{
+  if(bkPend!=='wipe'){bkPend='wipe';bkMsg('Klik sekali lagi untuk menghapus semua slot dan status kunci di browser ini. Tidak bisa dibatalkan, ekspor dulu kalau perlu.');setTimeout(()=>{if(bkPend==='wipe'){bkPend=null;bkMsg('')}},4000);return}
+  try{['pk-slots-v1','pk-slot-act','pk-wlock-v1','pk-view'].forEach(k=>localStorage.removeItem(k))}catch(_){}
+  location.reload();
+});
+act=Math.min(SHOWN-1,Math.max(0,+(function(){try{return localStorage.getItem('pk-slot-act')}catch(_){return 0}})()||0));
+st=slots[act];
+render();
+renderWiki();
+showView(location.hash.slice(1)||(function(){try{return localStorage.getItem('pk-view')}catch(_){return ''}})()||'dasar',false);
+</script>
+</body>
+</html>

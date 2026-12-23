@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Napas Terakhir</title>
+<meta name="claude:search" content="Napas Terakhir (Last Breath) adalah game arcade menyelam satu layar yang dimainkan dengan empat tombol arah. Pemain mengambil koin, permata, dan peti harta di laut dalam, lalu harus kembali ke kapal sebelum oksigen habis. Uangnya dipakai di toko untuk tabung, sirip, senter, magnet, dan skin, supaya bisa menjelajah kapal karam dan palung gelap. Ada tantangan skor untuk teman. Bahasa Indonesia dan Inggris. Genre: arcade kasual, risiko lawan hadiah, semua umur.">
+<meta name="description" content="Menyelam cari harta, lalu naik sebelum napas habis. Tiga zona laut, toko alat, dan tantangan skor buat teman. Bahasa Indonesia dan Inggris.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Napas Terakhir · Last Breath">
+<meta property="og:description" content="Menyelam cari harta, lalu naik sebelum napas habis. Tiga zona laut, toko alat, dan tantangan skor buat teman. Bahasa Indonesia dan Inggris.">
+<meta property="og:url" content="https://guhkun13.github.io/napas-terakhir/">
+<meta property="og:image" content="https://guhkun13.github.io/napas-terakhir/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&amp;family=Baloo+2:wght@600;700;800&amp;display=swap">
+<style>
+:root{color-scheme:light;--ink:#04203a;--foam:#e6fffb;--gold:#ffd34d;--coral:#ff6b4a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#0a6f94}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#root{position:relative;height:100%;overflow:hidden;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font-family:inherit;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#hud{position:absolute;top:0;left:50%;width:min(100%,480px);transform:translateX(-50%);padding:calc(10px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
+.row{display:flex;gap:8px;align-items:center}
+.ib{pointer-events:auto;width:48px;height:48px;flex:none;border-radius:16px;background:var(--foam);display:grid;place-items:center;padding:0}
+.pill{height:48px;border-radius:16px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;line-height:1.1;font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill small{font-size:12px;font-weight:700}
+#carry{flex:1;min-width:0;background:var(--ink);color:var(--foam)}
+#carry b{color:var(--gold);font-weight:800}
+#score{background:var(--gold);text-align:right}
+#oxy{margin-top:8px;background:var(--ink);color:var(--foam);border-radius:18px;padding:5px 14px 11px}
+#oxy .t{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:700;line-height:1.4}
+#o2t{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+#bar{height:14px;border-radius:7px;background:#24506e;overflow:hidden}
+#fill{height:100%;width:100%;border-radius:7px;background:#22c3bd;transform-origin:0 0}
+#depth{position:absolute;right:12px;top:100%;margin-top:8px;text-align:right;background:rgba(4,32,58,.72);color:#fff;border-radius:16px;padding:6px 12px 4px;line-height:1}
+#dm{font:400 30px/1 'Chewy','Baloo 2',system-ui,sans-serif}
+#eta{font-size:15px;line-height:1.4;font-weight:700}
+#warn{position:absolute;left:12px;top:100%;margin-top:8px;background:var(--coral);color:var(--ink);border-radius:16px;padding:9px 14px;font-weight:800;font-size:18px;line-height:1.25}
+.danger #o2t{color:#ff9b82}
+.danger #fill{background:var(--coral)}
+.danger #depth{background:var(--coral);color:var(--ink)}
+#toast{position:absolute;left:50%;top:max(24%,200px);transform:translateX(-50%);background:var(--gold);border-radius:20px;padding:8px 20px;text-align:center;font-weight:700;font-size:16px;line-height:1.3;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+#toast.on{opacity:1}
+#toast b{display:block;font:400 32px/1.1 'Chewy','Baloo 2',system-ui,sans-serif}
+#pad{--s:clamp(174px,28vh,222px);position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);touch-action:none;display:none}
+.touch #pad{display:block}
+.menu #pad{visibility:hidden}
+#pad button{position:absolute;width:37%;height:37%;border-radius:22px;background:rgba(230,255,251,.82);display:grid;place-items:center;padding:0;pointer-events:none}
+#pad button.on{background:var(--gold)}
+#pad svg{width:46%;height:46%}
+#pad [data-d=up]{left:31.5%;top:0}#pad [data-d=down]{left:31.5%;bottom:0}
+#pad [data-d=left]{left:0;top:31.5%}#pad [data-d=right]{right:0;top:31.5%}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,32,58,.42);overflow:auto}
+.card{width:min(100%,360px);margin:auto;background:var(--foam);border-radius:28px;padding:22px 20px 20px;text-align:center}
+.card h1,.card h2{margin:0 0 8px;font:400 46px/1 'Chewy','Baloo 2',system-ui,sans-serif}
+.card h2{font-size:38px}
+.card p{margin:0 0 14px;font-size:18px;line-height:1.35;font-weight:600;text-wrap:balance}
+.big{width:100%;min-height:64px;border-radius:22px;background:var(--coral);font-size:24px;font-weight:800;line-height:1.1}
+.sec{width:100%;min-height:52px;margin-top:10px;border-radius:18px;background:#bfeeea;font-size:18px;font-weight:800}
+.nums{display:flex;gap:10px;margin:0 0 14px}
+.nums div{flex:1;border-radius:18px;padding:8px 6px;background:var(--gold);font-size:15px;font-weight:700;line-height:1.2}
+.nums div+div{background:#bfeeea}
+.nums b{display:block;font:400 34px/1.1 'Chewy','Baloo 2',system-ui,sans-serif}
+.ov{touch-action:pan-y}
+.lang{display:inline-flex;background:#bfeeea;border-radius:14px;padding:3px;margin-bottom:10px}.lang button{min-width:52px;min-height:44px;border-radius:11px;background:none;font-size:15px;font-weight:800}.lang button[aria-pressed=true]{background:var(--ink);color:var(--foam)}
+.two{display:flex;gap:10px}.two .sec{flex:1}
+.cash{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--gold);border-radius:14px;padding:4px 14px;font-size:19px;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums}
+.cash::before{content:"";width:16px;height:16px;border-radius:50%;background:#ffd34d;box-shadow:inset 0 0 0 4px #f0a92a}
+#over .cash,#start .cash{margin-bottom:12px}
+#shop .card{width:min(100%,430px);padding:16px 14px;text-align:left}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sh h2{margin:0}
+#shop h3{margin:14px 4px 6px;font-size:18px;line-height:1.2}
+.it{display:flex;align-items:center;gap:10px;background:#cdf3ee;border-radius:18px;padding:8px 8px 8px 12px;margin-bottom:8px}
+.it>div{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.25}
+.it b{display:block;font-size:17px;font-weight:800}
+.pip{display:flex;gap:4px;margin-top:5px}.pip i{width:18px;height:7px;border-radius:4px;background:#8fc9c6}.pip i.on{background:#ff6b4a}
+.it button{flex:none;width:92px;min-height:48px;border-radius:14px;background:var(--gold);font-size:16px;font-weight:800;line-height:1.1}
+.it button:disabled{background:#a9d8d4;color:#28495c;cursor:default}
+.it button.use{background:var(--ink);color:var(--foam)}
+#code{width:100%;min-height:52px;border:3px solid #8fc9c6;border-radius:16px;background:#fff;color:var(--ink);font:700 17px/1 'Baloo 2',system-ui,sans-serif;text-align:center;margin-bottom:10px;-webkit-user-select:text;user-select:text}
+#code:focus{outline:none;border-color:var(--ink)}
+#mine{background:var(--gold);border-radius:18px;padding:12px;margin-bottom:14px;font-weight:700;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+#mine .sec{background:var(--ink);color:var(--foam)}
+#start{align-items:flex-end;background:none;padding-bottom:max(28px,7vh)}
+#start .card{margin:auto auto 0}
+@media (max-height:480px) and (orientation:landscape){
+  #pad{left:auto;right:calc(14px + env(safe-area-inset-right));margin:0}
+  .card{padding:14px 18px}.card h1,.card h2{font-size:32px}.card p{margin-bottom:8px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+<script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(asal){if(ev)q.set('r',asal);else q.set('q','?ref='+asal)}else if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+const asal={fb:'facebook',ig:'instagram',th:'threads',x:'x',wa:'whatsapp'}[new URLSearchParams(location.search).get('ref')],sudah={};
+window.gmulai=m=>{for(const k of['main',m])if(k&&!sudah[k]){sudah[k]=1;gcount(location.pathname.split('/')[1]+'/mulai-'+k,true)}};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head>
+<body class="menu">
+<div id="root">
+  <canvas id="cv" role="img" aria-label="Laut tempat penyelam mencari harta" data-aria="Sea where a diver looks for treasure"></canvas>
+  <div id="hud" hidden>
+    <div class="row">
+      <button class="ib" id="bPause" aria-label="Jeda" data-aria="Pause"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="2" width="5" height="16" rx="2" fill="#04203a"/><rect x="12" y="2" width="5" height="16" rx="2" fill="#04203a"/></svg></button>
+      <button class="ib" id="bMute" aria-label="Matikan suara" data-aria="Mute" aria-pressed="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#04203a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="#04203a"/><path id="mOn" d="M15.500 9q2.500 3 0 6M18.500 6.500q5 5.500 0 11"/><path id="mOff" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+      <div class="pill" id="carry"><small data-en="Carrying">Dibawa</small><span><span id="ct">0</span> <b id="cm"></b></span></div>
+      <div class="pill" id="score"><small data-en="Score">Skor</small><span id="st">0</span></div>
+    </div>
+    <div id="oxy">
+      <div class="t"><span data-en="Oxygen">Oksigen</span><span id="dv">Selam ke-1</span><span id="o2t">25 detik</span></div>
+      <div id="bar"><div id="fill"></div></div>
+    </div>
+    <div id="depth"><div id="dm">0 m</div><div id="eta">naik: 0 detik</div></div>
+    <div id="warn" hidden>Naik sekarang!</div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="pad" aria-label="Tombol arah" data-aria="Arrow buttons" role="group">
+    <button data-d="up" tabindex="-1" aria-label="Atas" data-aria="Up"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3L18 16H2z" fill="#04203a"/></svg></button>
+    <button data-d="left" tabindex="-1" aria-label="Kiri" data-aria="Left"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10L16 2V18z" fill="#04203a"/></svg></button>
+    <button data-d="right" tabindex="-1" aria-label="Kanan" data-aria="Right"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17 10L4 2V18z" fill="#04203a"/></svg></button>
+    <button data-d="down" tabindex="-1" aria-label="Bawah" data-aria="Down"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17L2 4H18z" fill="#04203a"/></svg></button>
+  </div>
+  <div class="ov" id="start"><div class="card">
+    <div class="lang" role="group" aria-label="Bahasa / Language"><button data-lang="id" lang="id" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" lang="en" aria-label="English">EN</button></div>
+    <h1 data-en="Last Breath">Napas Terakhir</h1>
+    <div class="cash" data-cash>0</div>
+    <p data-en="Hold the arrows to swim, grab treasure, and get back up before you run out of air!">Tahan tombol arah buat berenang, ambil harta, lalu naik sebelum napas habis!</p>
+    <button class="big" id="bStart" data-en="Start diving">Mulai selam</button>
+    <div class="two"><button class="sec" id="bShop1">Toko</button><button class="sec" id="bChal1" data-en="Challenge">Tantangan</button></div>
+  </div></div>
+  <div class="ov" id="paused" hidden><div class="card">
+    <h2 data-en="Paused" data-en="Paused">Jeda dulu</h2>
+    <button class="big" id="bResume" data-en="Resume">Lanjut</button>
+    <button class="sec" id="bRestart" data-en="Start over">Ulang dari awal</button>
+    <button class="sec" id="bQuit" data-en="Finish, keep my score">Selesai, simpan skor</button>
+  </div></div>
+  <div class="ov" id="over" hidden><div class="card">
+    <h2 id="ovT">Napas habis!</h2>
+    <p id="ovR"></p>
+    <div class="nums"><div><span data-en="Score">Skor</span><b id="ovS">0</b></div><div><span id="ovBL">Terbaik</span><b id="ovB">0</b></div></div>
+    <div class="cash" data-cash>0</div>
+    <button class="big" id="bAgain" data-en="Play again">Main lagi</button>
+    <div class="two"><button class="sec" id="bShop2">Toko</button><button class="sec" id="bChal2" data-en="Challenge a friend">Tantang teman</button></div>
+    <button class="sec" id="bNormal" hidden data-en="Back to normal game">Balik ke main biasa</button>
+  </div></div>
+  <div class="ov" id="shop" hidden><div class="card">
+    <div class="sh"><h2 data-en="Shop">Toko</h2><div class="cash" data-cash>0</div></div>
+    <div id="list"></div>
+    <button class="big" id="bShopX" data-en="Close shop">Tutup toko</button>
+  </div></div>
+  <div class="ov" id="chal" hidden><div class="card">
+    <h2 data-en="Challenge">Tantangan</h2>
+    <div id="mine" hidden><span id="mineT"></span><button class="sec" id="bCopy" data-en="Copy challenge">Salin tantangan</button></div>
+    <p id="chT" data-en="Got a code from a friend? Same sea, same gear. Just beat the score.">Punya kode dari teman? Lautnya sama, alatnya sama. Tinggal adu skor.</p>
+    <input id="code" aria-label="Kode tantangan" data-aria="Challenge code" placeholder="Tempel kode di sini" data-ph="Paste the code here" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="big" id="bChalGo" data-en="Accept challenge">Terima tantangan</button>
+    <button class="sec" id="bChalX" data-en="Back">Kembali</button>
+  </div></div>
+</div>
+<script>
+'use strict';
+/* ================= TUNING ================= */
+const CFG = {
+  O2: 25,             // detik, isi tabung awal
+  O2_SHRINK: 0,       // detik tabung menyusut tiap selam (0 = mati)
+  O2_SHRINK_FROM: 3,  // mulai menyusut setelah selam ke-3
+  O2_MIN: 20,
+  VY: 7.2,            // kecepatan vertikal, meter/detik
+  VX: 8.2,            // kecepatan horizontal, meter/detik
+  ACCEL: 7,           // makin besar makin responsif (inersia air)
+  FLOOR: 180,         // meter
+  WRECK: 86, TRENCH: 100, // mulai zona palung; mahkota ada di kapal karam
+  WARN_MARGIN: 3,     // detik sisa di atas estimasi naik
+  COMBO: 0.2, COMBO_MAX: 3,
+  VAL: { coin: 10, gem: 60, chest: 250, crown: 1000, pearl: 600, trident: 4000 },
+  COIN_GROUPS: 3, GEMS: 6, CHESTS: 3,
+  JELLY_BASE: 5, JELLY_PER_DIVE: 2, JELLY_MAX: 20, JELLY_TOP: 15,
+  JELLY_COST: 4, ANGLER_COST: 6, ANGLERS: 4, PEARLS: 6, INVULN: 1.6,
+  AIR_BONUS: 4, AIR_CHANCE: [0.75, 0.5],
+};
+// Toko: harga tiap level, dan efek per level
+const UP = [
+  { n: ['Tabung', 'Air tank'], d: ['Napas +4 detik', '+4 seconds of air'], cost: [250, 700, 1800, 4000, 8000], step: 4 },
+  { n: ['Sirip', 'Fins'], d: ['Berenang 8% lebih cepat', 'Swim 8% faster'], cost: [300, 900, 2200, 4500, 9000], step: 0.08 },
+  { n: ['Senter', 'Lamp'], d: ['Melihat lebih jauh di palung', 'See further in the trench'], cost: [500, 1500, 3500], step: 48 },
+  { n: ['Magnet', 'Magnet'], d: ['Harta ketarik dari lebih jauh', 'Pulls treasure from further away'], cost: [350, 1200, 3000], step: 14 },
+];
+const SKIN = [
+  { n: ['Penyelam merah', 'Red diver'], d: ['Setelan pertama', 'Your first suit'], cost: 0, c: ['#ff6b4a', '#16243f', '#0c1730', '#ffcf33'] },
+  { n: ['Penyelam neon', 'Neon diver'], d: ['Biar gampang dicari', 'Easy to spot'], cost: 1500, c: ['#39f5b0', '#5a2fb0', '#3d1c86', '#ff5fb8'] },
+  { n: ['Kapal selam', 'Submarine'], d: ['Kecil, kuning, gaya', 'Small, yellow, stylish'], cost: 6000, sub: true },
+];
+const SHARE = 'https://guhkun13.github.io/napas-terakhir/'; // alamat game untuk link tantangan
+const M = 22;         // unit dunia per meter
+const WW = 390;       // lebar dunia
+const FLOOR_Y = CFG.FLOOR * M;
+
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+let RG = Math.random; // diganti acak ber-seed saat menata laut
+const rnd = (a, b) => a + RG() * (b - a);
+function seeded(n) { return () => { n = (n + 0x6D2B79F5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const fmt = n => Math.round(n).toLocaleString(lang === 'en' ? 'en-US' : 'id-ID');
+const fmt1 = n => lang === 'en' ? n.toFixed(1) : n.toFixed(1).replace('.', ',');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const store = {
+  get(k) { try { return localStorage.getItem('napas.' + k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('napas.' + k, v); } catch (e) { /* mode privat */ } },
+};
+const P = d => new Path2D(d);
+
+/* ================= BAHASA ================= */
+let lang = store.get('lang');
+if (lang !== 'id' && lang !== 'en') lang = /^(id|ms|jv|su)/i.test(navigator.language || '') ? 'id' : 'en';
+const T = (id, en) => lang === 'en' ? en : id;
+function applyLang() { // teks Indonesia ada di HTML, versi Inggris di data-en / data-aria / data-ph
+  document.documentElement.lang = lang; document.title = T('Napas Terakhir', 'Last Breath');
+  for (const e of document.querySelectorAll('[data-en]')) { e.dataset.id ??= e.textContent; e.textContent = T(e.dataset.id, e.dataset.en); }
+  for (const e of document.querySelectorAll('[data-aria]')) { e.dataset.ariaId ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', T(e.dataset.ariaId, e.dataset.aria)); }
+  const c = $('code'); c.dataset.phId ??= c.placeholder; c.placeholder = T(c.dataset.phId, c.dataset.ph);
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+}
+
+/* ================= SIMPANAN & ALAT ================= */
+const int = (v, lo, hi) => clamp(Math.floor(Number(v)) || 0, lo, hi);
+const SV = { cash: 0, up: [0, 0, 0, 0], own: [0], skin: 0, deep: 0 };
+try {
+  const o = JSON.parse(store.get('save')) || {};
+  SV.cash = int(o.cash, 0, 1e9); SV.deep = int(o.deep, 0, CFG.FLOOR);
+  SV.up = UP.map((u, i) => int((o.up || [])[i], 0, u.cost.length));
+  SV.own = SKIN.map((_, i) => i).filter(i => !i || (o.own || []).includes(i));
+  SV.skin = SV.own.includes(o.skin) ? o.skin : 0;
+} catch (e) { /* mulai dari nol */ }
+const save = () => store.set('save', JSON.stringify(SV));
+
+/* ================= STATE ================= */
+const S = {
+  mode: 'start', t: 0, score: 0, best: Number(store.get('best')) || 0,
+  carried: 0, count: 0, dive: 1, o2: CFG.O2, o2max: CFG.O2, inDive: false,
+  inv: 0, shake: 0, warn: false, reason: '', overT: 0, beat: 0,
+  d: { x: WW / 2, y: 0, vx: 0, vy: 0, a: Math.PI, kick: 0 },
+  items: [], jelly: [], parts: [], floats: [], fish: [], cam: -200, bub: 0,
+  seed: 1, gear: SV.up.slice(), ch: null, vy: CFG.VY, face: 1, zone: 0, deep: 0, deepSaid: false, bestSaid: false,
+};
+const mult = () => S.count ? Math.min(CFG.COMBO_MAX, 1 + CFG.COMBO * (S.count - 1)) : 1;
+const depth = () => Math.max(0, S.d.y / M);
+// waktu naik untuk model gerak ini, termasuk membalik arah
+function eta() {
+  if (S.d.y <= 1) return 0;
+  const V = S.vy * M;
+  return Math.max(0, (S.d.y + (V + S.d.vy) / CFG.ACCEL) / V);
+}
+
+/* ================= SPAWN ================= */
+function add(type, x, y, extra) {
+  S.items.push(Object.assign({ type, x, y, ph: rnd(0, 6), born: S.t }, extra));
+}
+function place(type, d0, d1) {
+  for (let k = 0; k < 30; k++) {
+    const x = rnd(50, WW - 50), y = rnd(d0, d1) * M;
+    if (S.items.every(i => Math.hypot(i.x - x, i.y - y) > 62)) { add(type, x, y); return; }
+  }
+}
+function spawn() {
+  RG = seeded(S.seed * 131 + S.dive * 7919);
+  S.items = [];
+  for (let n = 0; n < CFG.COIN_GROUPS; n++) {
+    const x = rnd(80, WW - 80), y = rnd(6 + n * 7, 11 + n * 7) * M, vert = RG() < 0.5;
+    for (let i = -1; i <= 1; i++) add('coin', x + (vert ? 0 : i * 30), y + (vert ? i * 32 : Math.abs(i) * 14));
+  }
+  for (let n = 0; n < CFG.GEMS; n++) { const b = 28 + n * 4.8; place('gem', b, b + 4); }
+  let side = RG() < 0.5 ? 0 : 1;
+  for (let n = 0; n < CFG.CHESTS; n++) {
+    const b = 60 + n * 7; side = 1 - side;
+    add('chest', side ? WW - 58 : 58, rnd(b, b + 3.5) * M, { side });
+  }
+  add('crown', rnd(120, WW - 120), CFG.WRECK * M);
+  for (let n = 0; n < CFG.PEARLS; n++) { const b = CFG.TRENCH + 5 + n * 11; place('pearl', b, b + 9); }
+  add('trident', rnd(110, WW - 110), FLOOR_Y - 14);
+  place('air', 104, 125); place('air', 135, 160);
+  if (RG() < CFG.AIR_CHANCE[0]) place('air', 30, 54);
+  if (RG() < CFG.AIR_CHANCE[1]) place('air', 56, 80);
+  const n = Math.min(CFG.JELLY_MAX, CFG.JELLY_BASE + CFG.JELLY_PER_DIVE * (S.dive - 1));
+  const span = (80 - CFG.JELLY_TOP) / n;
+  S.jelly = [];
+  for (let i = 0; i < n; i++) {
+    S.jelly.push({
+      cx: rnd(70, WW - 70), y0: (CFG.JELLY_TOP + 2 + span * (i + RG())) * M,
+      ax: rnd(30, 90), sp: rnd(0.4, 0.8) * (1 + Math.min(0.6, S.dive * 0.05)),
+      ph: rnd(0, 6.28), s: rnd(0.62, 0.85), x: 0, y: 0,
+    });
+  }
+  const an = Math.min(9, CFG.ANGLERS + Math.floor(S.dive / 2)), as = 68 / an;
+  for (let i = 0; i < an; i++) S.jelly.push({ an: true, cx: WW / 2, y0: (CFG.TRENCH + 5 + as * (i + RG())) * M, ax: rnd(110, 150), sp: rnd(0.6, 1), ph: rnd(0, 6.28), s: 0.8, x: 0, y: 0 });
+  for (const j of S.jelly) j.t0 = S.t;
+  RG = Math.random;
+  moveJelly();
+}
+function moveJelly() {
+  for (const j of S.jelly) {
+    const t = S.t - (j.t0 || 0);
+    j.x = clamp(j.cx + Math.sin(t * j.sp + j.ph) * j.ax, 30, WW - 30); j.dir = Math.cos(t * j.sp + j.ph) < 0 ? -1 : 1;
+    j.y = Math.max(CFG.JELLY_TOP * M, j.y0 + Math.sin(t * j.sp * 1.7 + j.ph) * 22);
+  }
+}
+for (let i = 0; i < 12; i++) {
+  S.fish.push({ x: rnd(0, WW), y: rnd(5, 70) * M, v: rnd(14, 34) * (Math.random() < 0.5 ? -1 : 1), s: rnd(0.35, 0.65), c: i % 2 });
+}
+
+/* ================= AUDIO ================= */
+let AC = null, master = null, muted = store.get('mute') === '1';
+function audioInit() { // hanya dipanggil dari gestur pengguna
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return;
+  try {
+    AC = new C(); master = AC.createGain(); master.gain.value = muted ? 0 : 0.5; master.connect(AC.destination);
+  } catch (e) { AC = null; }
+}
+function tone(f0, f1, dur, vol, type, delay) {
+  if (!AC || muted) return;
+  const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), a = AC.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  a.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(a); a.connect(master); o.start(t); o.stop(t + dur + 0.02);
+}
+const sfx = {
+  pick(type) {
+    const b = 520 * Math.pow(1.06, Math.min(12, S.count));
+    tone(b, b * 1.5, 0.12, 0.25, 'triangle');
+    if (type === 'chest' || type === 'crown' || type === 'trident') { tone(b, b * 2, 0.2, 0.25, 'triangle', 0.09); tone(b * 1.5, b * 2.5, 0.25, 0.2, 'triangle', 0.18); }
+  },
+  air() { tone(300, 900, 0.25, 0.25); },
+  sting() { tone(420, 70, 0.3, 0.3, 'sawtooth'); },
+  bank() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.2, 0.22, 'triangle', i * 0.07)); },
+  buy() { [440, 660, 990].forEach((f, i) => tone(f, f * 1.02, 0.14, 0.25, 'triangle', i * 0.06)); },
+  splash() { tone(700, 180, 0.2, 0.15); },
+  beat() { tone(95, 50, 0.13, 0.9, 'triangle'); tone(80, 45, 0.15, 0.7, 'triangle', 0.17); },
+  over() { tone(300, 60, 0.9, 0.35, 'triangle'); },
+};
+function setMute(m) {
+  muted = m; store.set('mute', m ? '1' : '0');
+  if (master) master.gain.value = m ? 0 : 0.5;
+  $('mOn').style.display = m ? 'none' : ''; $('mOff').style.display = m ? '' : 'none';
+  $('bMute').setAttribute('aria-pressed', String(m));
+}
+
+/* ================= INPUT ================= */
+const keys = new Set();        // kode tombol keyboard yang ditahan
+const pads = new Map();        // pointerId -> arah
+const KEY = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+function held(d) {
+  for (const c of keys) if (KEY[c] === d) return true;
+  for (const v of pads.values()) if (v === d) return true;
+  return false;
+}
+function clearInput() { keys.clear(); pads.clear(); paintPad(); }
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.id === 'code') { if (e.key === 'Enter') { e.preventDefault(); acceptCode(); } return; }
+  if (KEY[e.code]) { keys.add(e.code); e.preventDefault(); return; }
+  if (e.repeat) return;
+  if (e.code === 'KeyP' || e.code === 'Escape') { if (S.mode === 'menu') back(); else togglePause(); e.preventDefault(); return; }
+  if (e.code === 'KeyM') { setMute(!muted); return; }
+  if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
+    const f = document.activeElement;
+    if (f && f.tagName === 'BUTTON' && !['bStart', 'bAgain', 'bResume'].includes(f.id)) return; // biarkan tombol bekerja
+    e.preventDefault();
+    if (S.mode === 'pause') togglePause();
+    else if (S.mode === 'start' || (S.mode === 'over' && S.overT > 0.35)) start();
+  }
+});
+addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('blur', clearInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInput(); if (S.mode === 'play') togglePause(); } });
+
+const pad = $('pad');
+function padDir(e) {
+  const r = pad.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+  if (Math.hypot(x, y) < r.width * 0.07) return pads.get(e.pointerId) || null;
+  return Math.abs(x) > Math.abs(y) ? (x < 0 ? 'left' : 'right') : (y < 0 ? 'up' : 'down');
+}
+function paintPad() { for (const b of pad.children) b.classList.toggle('on', held(b.dataset.d)); }
+pad.addEventListener('pointerdown', e => {
+  e.preventDefault(); audioInit();
+  try { pad.setPointerCapture(e.pointerId); } catch (err) { /* pointer sudah lepas */ }
+  pads.set(e.pointerId, padDir(e)); paintPad();
+});
+pad.addEventListener('pointermove', e => { if (pads.has(e.pointerId)) { pads.set(e.pointerId, padDir(e)); paintPad(); } });
+for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  pad.addEventListener(n, e => { pads.delete(e.pointerId); paintPad(); });
+}
+$('root').addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' && !document.body.classList.contains('touch')) { document.body.classList.add('touch'); resize(); }
+}, true);
+
+/* ================= FLOW ================= */
+function show(id) { cashUI(); for (const o of ['start', 'paused', 'over', 'shop', 'chal']) $(o).hidden = o !== id; $('hud').hidden = id === 'start' || (S.mode === 'menu' && backTo === 'start'); document.body.classList.toggle('menu', !!id); }
+let backTo = 'start';
+function cashUI() {
+  for (const c of document.querySelectorAll('[data-cash]')) c.textContent = fmt(SV.cash);
+  const can = UP.some((u, i) => SV.up[i] < u.cost.length && u.cost[SV.up[i]] <= SV.cash);
+  for (const b of ['bShop1', 'bShop2']) { $(b).textContent = can ? T('Toko: bisa beli!', 'Shop: buy now!') : T('Toko', 'Shop'); $(b).style.background = can ? 'var(--gold)' : ''; }
+}
+function openMenu(id) { backTo = S.mode; S.mode = 'menu'; show(id); }
+function back() { S.mode = backTo; show(backTo); }
+function openShop() { openMenu('shop'); shopUI(); $('shop').scrollTop = 0; }
+function shopUI() {
+  cashUI();
+  $('list').innerHTML = UP.map((u, i) => {
+    const l = SV.up[i], c = u.cost[l], max = c === undefined;
+    return `<div class="it"><div><b>${T(...u.n)}</b>${T(...u.d)}<span class="pip" role="img" aria-label="Level ${l}/${u.cost.length}">${u.cost.map((_, k) => `<i class="${k < l ? 'on' : ''}"></i>`).join('')}</span></div><button data-up="${i}" aria-label="${max ? T(...u.n) + T(' sudah penuh', ' is maxed') : T('Beli ', 'Buy ') + T(...u.n) + ' ' + fmt(c)}" ${max || c > SV.cash ? 'disabled' : ''}>${max ? T('Penuh', 'Max') : fmt(c)}</button></div>`;
+  }).join('') + '<h3>' + T('Gaya', 'Style') + '</h3>' + SKIN.map((k, i) => {
+    const own = SV.own.includes(i), on = SV.skin === i;
+    return `<div class="it"><div><b>${T(...k.n)}</b>${T(...k.d)}</div><button data-skin="${i}" class="${own && !on ? 'use' : ''}" aria-label="${on ? T(...k.n) + T(' sedang dipakai', ' in use') : own ? T('Pakai ', 'Use ') + T(...k.n) : T('Beli ', 'Buy ') + T(...k.n) + ' ' + fmt(k.cost)}" ${on || (!own && k.cost > SV.cash) ? 'disabled' : ''}>${on ? T('Dipakai', 'In use') : own ? T('Pakai', 'Use') : fmt(k.cost)}</button></div>`;
+  }).join('');
+}
+function buy(b) {
+  if (!b || b.disabled) return;
+  audioInit();
+  if (b.dataset.up !== undefined) {
+    const i = +b.dataset.up, c = UP[i].cost[SV.up[i]];
+    if (c === undefined || c > SV.cash) return;
+    SV.cash -= c; SV.up[i]++;
+  } else {
+    const i = +b.dataset.skin;
+    if (!SV.own.includes(i)) { if (SKIN[i].cost > SV.cash) return; SV.cash -= SKIN[i].cost; SV.own.push(i); }
+    SV.skin = i;
+  }
+  save(); sfx.buy(); shopUI();
+}
+// Kode tantangan: seed-alat-skor, contoh k3f9a-2100-2s0
+const makeCode = () => S.seed.toString(36) + '-' + S.gear.join('') + '-' + S.score.toString(36);
+function readCode(t) {
+  const m = /([0-9a-z]{1,6})-([0-5]{4})-([0-9a-z]{1,6})(?![0-9a-z-])/i.exec(String(t).trim().replace(/^.*tantang-/is, ''));
+  if (!m) return null;
+  return { seed: parseInt(m[1], 36), gear: UP.map((u, i) => int(m[2][i], 0, u.cost.length)), score: parseInt(m[3], 36) };
+}
+function openChal(mine) {
+  openMenu('chal'); $('mine').hidden = !mine; $('chT').textContent = T($('chT').dataset.id, $('chT').dataset.en); $('code').value = '';
+  if (mine) { $('mineT').textContent = T('Skormu ', 'Your score: ') + fmt(S.score) + T('. Kode: ', '. Code: ') + makeCode(); $('bCopy').textContent = T('Salin tantangan', 'Copy challenge'); }
+}
+function acceptCode() {
+  const c = readCode($('code').value);
+  if (!c) { $('chT').textContent = T('Kodenya belum pas. Contoh: ', 'That code looks off. Example: ') + 'k3f9a-2100-2s0'; $('code').focus(); return; }
+  S.ch = c; start();
+}
+function copyChal() {
+  const c = makeCode(), t = T('Kalahkan skorku ' + fmt(S.score) + ' di Napas Terakhir! ', 'Beat my score of ' + fmt(S.score) + ' in Last Breath! ') + SHARE + '#tantang-' + c + T(' (kode: ', ' (code: ') + c + ')';
+  const bad = () => { $('mineT').textContent = t; $('bCopy').textContent = T('Salin manual teks di atas', 'Copy the text above'); };
+  try { navigator.clipboard.writeText(t).then(() => { $('bCopy').textContent = T('Tersalin!', 'Copied!'); }, bad); } catch (e) { bad(); }
+}
+function fromHash() {
+  if (!/^#tantang-/.test(location.hash) || S.mode === 'play' || S.mode === 'pause') return;
+  const c = readCode(location.hash); if (!c) return;
+  if (S.mode !== 'menu') openChal(false);
+  $('code').value = location.hash.slice(9); $('chT').textContent = T('Ada tantangan! Kalahkan skor ' + fmt(c.score) + '. Lautnya sama, alatnya sama.', 'You have a challenge! Beat ' + fmt(c.score) + '. Same sea, same gear.');
+}
+function start() {
+  if (window.gmulai) gmulai(S.ch ? 'tantangan' : 'biasa');
+  audioInit(); clearInput();
+  S.seed = S.ch ? S.ch.seed : 1 + Math.floor(Math.random() * 6e7);
+  S.gear = (S.ch ? S.ch.gear : SV.up).slice();
+  S.o2max = CFG.O2 + UP[0].step * S.gear[0]; S.vy = CFG.VY * (1 + UP[1].step * S.gear[1]);
+  Object.assign(S, {
+    t: 0, zone: 0, deep: 0, deepSaid: false, bestSaid: false, mode: 'play', score: 0, carried: 0, count: 0, dive: 1, o2: S.o2max,
+    inDive: false, inv: 0, shake: 0, warn: false, overT: 0, beat: 0, parts: [], floats: [],
+  });
+  Object.assign(S.d, { x: WW / 2, y: 0, vx: 0, vy: 0, a: Math.PI });
+  spawn(); show(null); resize(); S.cam = camTarget(); hideToast();
+  if (document.activeElement) document.activeElement.blur();
+  sfx.splash(); hud();
+}
+function togglePause() {
+  if (S.mode === 'play') { S.mode = 'pause'; clearInput(); show('paused'); $('bResume').focus({ preventScroll: true }); }
+  else if (S.mode === 'pause') { S.mode = 'play'; audioInit(); show(null); document.activeElement.blur(); }
+}
+function gameOver(stung, quit) {
+  S.mode = 'over'; S.overT = 0; if (!quit) S.o2 = 0; S.warn = false;
+  const lost = Math.round(S.carried * mult()), m = Math.max(1, Math.round(depth()));
+  S.reason = quit ? T('Pulang dengan selamat.', 'Home safe and sound.') : stung
+    ? T('Kena ', 'Hit by ') + stung + T(' pas napas udah tipis, di ', ' while low on air, at ') + m + ' m.'
+    : T('Oksigen habis di kedalaman ', 'Out of air at ') + m + ' m.';
+  const rec = S.score > S.best;
+  if (rec) { S.best = S.score; store.set('best', S.best); }
+  let vs = '';
+  if (S.ch) vs = S.score > S.ch.score ? T(' Tantangan ' + fmt(S.ch.score) + ' kamu kalahkan!', ' You beat the ' + fmt(S.ch.score) + ' challenge!') : S.score === S.ch.score ? T(' Skornya seri sama temanmu!', ' You tied with your friend!') : T(' Kurang ' + fmt(S.ch.score - S.score) + ' lagi buat ngalahin temanmu.', ' ' + fmt(S.ch.score - S.score) + ' short of your friend.');
+  $('ovT').textContent = quit ? T('Cukup dulu!', 'Good run!') : T('Napas habis!', 'Out of air!'); $('bNormal').hidden = !S.ch;
+  $('ovR').textContent = S.reason + vs + (lost ? T(' Harta senilai ' + fmt(lost) + ' tenggelam lagi.', ' Treasure worth ' + fmt(lost) + ' sank again.') : '');
+  $('ovS').textContent = fmt(S.score); $('ovB').textContent = fmt(S.best);
+  $('ovBL').textContent = rec ? T('Rekor baru!', 'New record!') : T('Terbaik', 'Best');
+  S.carried = 0; S.count = 0;
+  hideToast(); hud(); show('over'); if (!quit) sfx.over(); $('bAgain').focus({ preventScroll: true });
+}
+function surface() {
+  const got = Math.round(S.carried * mult());
+  S.inDive = false; S.score += got; S.dive++; SV.cash += got; S.zone = 0;
+  const dm = Math.floor(S.deep), rec = dm > SV.deep; S.deep = 0; S.deepSaid = false; if (rec) SV.deep = dm;
+  save();
+  const full = CFG.O2 + UP[0].step * S.gear[0];
+  S.o2max = Math.max(CFG.O2_MIN, full - CFG.O2_SHRINK * Math.max(0, S.dive - CFG.O2_SHRINK_FROM));
+  if (got) {
+    toast('+' + fmt(got), S.count > 1 ? S.count + T(' harta, dikali ', ' treasures, times ') + fmt1(mult()) : T('Aman di kapal!', 'Safe on the boat!'));
+    sfx.bank(); burst(S.d.x, 4, '#ffd34d', 22);
+  } else { toast(T('Napas penuh', 'Full of air'), T('Ayo selam lagi!', 'Dive again!')); sfx.splash(); }
+  if (rec && dm >= 10) floatText(S.d.x, 70, T('Rekor ', 'Record ') + dm + ' m!', '#ffd34d');
+  if (!S.bestSaid && S.best && S.score > S.best) { S.bestSaid = true; floatText(S.d.x, 104, T('Skor terbaik lewat!', 'New best score!'), '#ffffff'); }
+  S.carried = 0; S.count = 0; spawn();
+}
+let toastT = 0;
+function toast(big, small) {
+  const t = $('toast'); t.textContent = '';
+  const b = document.createElement('b'); b.textContent = big; t.append(b, small);
+  t.classList.add('on'); toastT = 1.6;
+}
+function hideToast() { $('toast').classList.remove('on'); toastT = 0; }
+
+/* ================= UPDATE ================= */
+function burst(x, y, c, n) {
+  if (RM.matches) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++) {
+    const a = rnd(0, 6.28), v = rnd(40, 170);
+    S.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.35, 0.8), t: 0, r: rnd(2, 5), c });
+  }
+}
+function floatText(x, y, s, c) { S.floats.push({ x, y, s, c, t: 0 }); }
+
+function update(dt) {
+  S.t += dt;
+  const d = S.d;
+  moveJelly();
+  for (const f of S.fish) { f.x += f.v * dt; if (f.x < -40) f.x = WW + 40; if (f.x > WW + 40) f.x = -40; }
+  for (const p of S.parts) {
+    p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.bub) p.x += Math.sin(p.t * 6) * 12 * dt; else { p.vx *= 1 - 2.5 * dt; p.vy *= 1 - 2.5 * dt; }
+  }
+  S.parts = S.parts.filter(p => p.t < p.life && !(p.bub && p.y < 0));
+  for (const f of S.floats) { f.t += dt; f.y -= 34 * dt; }
+  S.floats = S.floats.filter(f => f.t < 1);
+  S.shake = Math.max(0, S.shake - dt * 2.5);
+  if (toastT > 0 && (toastT -= dt) <= 0) hideToast();
+
+  if (S.mode === 'over') {
+    S.overT += dt; d.y = Math.min(FLOOR_Y, d.y + 14 * dt); d.vx = d.vy = 0;
+    S.cam += (camTarget() - S.cam) * Math.min(1, dt * 5); return;
+  }
+  if (S.mode !== 'play') { S.cam = camTarget(); return; }
+
+  // gerak
+  const ix = (held('right') ? 1 : 0) - (held('left') ? 1 : 0);
+  const iy = (held('down') ? 1 : 0) - (held('up') ? 1 : 0);
+  const k = 1 - Math.exp(-CFG.ACCEL * dt);
+  d.vx += (ix * CFG.VX * (S.vy / CFG.VY) * M - d.vx) * k;
+  d.vy += (iy * S.vy * M - d.vy) * k;
+  if (Math.abs(d.vx) > 20) S.face = d.vx < 0 ? -1 : 1;
+  d.x += d.vx * dt; d.y += d.vy * dt;
+  if (d.x < 26) { d.x = 26; d.vx = 0; }
+  if (d.x > WW - 26) { d.x = WW - 26; d.vx = 0; }
+  if (d.y > FLOOR_Y) { d.y = FLOOR_Y; d.vy = 0; }
+  if (d.y < 0) { d.y = 0; d.vy = 0; }
+  const sp = Math.hypot(d.vx, d.vy);
+  let want = d.a;
+  if (d.y < 4 && iy <= 0) want = Math.PI; else if (ix || iy) want = Math.atan2(iy, ix) - Math.PI / 2;
+  let da = (want - d.a) % (Math.PI * 2);
+  if (da > Math.PI) da -= Math.PI * 2;
+  if (da < -Math.PI) da += Math.PI * 2;
+  d.a += da * Math.min(1, dt * 9);
+  d.kick += dt * (3 + sp * 0.07);
+  S.bub -= dt;
+  if (d.y > 20 && S.bub <= 0) {
+    S.bub = RM.matches ? 0.9 : rnd(0.15, 0.4);
+    S.parts.push({ x: d.x + rnd(-5, 5), y: d.y, vx: 0, vy: -rnd(40, 70), life: 2, t: 0, r: rnd(2, 5), bub: true });
+  }
+
+  // permukaan & oksigen
+  if (d.y > 2 * M && !S.inDive) { S.inDive = true; sfx.splash(); }
+  if (d.y <= 1) { if (S.inDive) surface(); S.o2 = S.o2max; }
+  else S.o2 -= dt;
+  S.inv = Math.max(0, S.inv - dt);
+  let stung = '';
+  S.deep = Math.max(S.deep, depth());
+  const z = depth() > CFG.TRENCH ? 2 : depth() > 58 ? 1 : 0;
+  if (z > S.zone) { S.zone = z; toast(['', T('Kapal Karam', 'Shipwreck'), T('Palung Gelap', 'Dark Trench')][z], ['', T('Peti dan mahkota ada di sini', 'Chests and a crown lie here'), T('Awas ikan lentera', 'Watch out for anglerfish')][z]); }
+  if (!S.deepSaid && SV.deep >= 10 && S.deep > SV.deep + 1) { S.deepSaid = true; floatText(d.x, d.y - 40, T('Lewat rekor! Pulang dulu ya', 'Past your record! Get home'), '#ffd34d'); }
+
+  // ambil barang
+  for (const it of S.items) {
+    if (Math.hypot(it.x - d.x, it.y - d.y) > (it.type === 'coin' ? 32 : 40)) {
+      const q = Math.hypot(it.x - d.x, it.y - d.y), reach = S.gear[3] ? 40 + UP[3].step * S.gear[3] * 1.6 : 0;
+      if (q < reach && it.type !== 'chest') { it.x += (d.x - it.x) / q * 260 * dt; it.y += (d.y - it.y) / q * 260 * dt; }
+      continue;
+    }
+    it.got = true;
+    if (it.type === 'air') {
+      S.o2 = Math.min(S.o2max, S.o2 + CFG.AIR_BONUS);
+      floatText(it.x, it.y - 20, '+' + CFG.AIR_BONUS + T(' detik', ' sec'), '#d8fffa'); burst(it.x, it.y, '#d8fffa', 12); sfx.air();
+    } else {
+      S.carried += CFG.VAL[it.type]; S.count++;
+      floatText(it.x, it.y - 20, '+' + fmt(CFG.VAL[it.type]), '#ffd34d');
+      burst(it.x, it.y, it.type === 'gem' ? '#bff4ff' : '#ffd34d', it.type === 'coin' ? 7 : 16); sfx.pick(it.type);
+      if (it.type === 'chest' || it.type === 'crown' || it.type === 'trident') S.shake = 0.5;
+    }
+  }
+  S.items = S.items.filter(i => !i.got);
+
+  // ubur-ubur
+  if (S.inv <= 0) for (const j of S.jelly) {
+    if (Math.hypot(j.x - d.x, j.y + 8 * j.s - d.y) < 30 * j.s + 14) {
+      const cost = j.an ? CFG.ANGLER_COST : CFG.JELLY_COST;
+      S.o2 -= cost; S.inv = CFG.INVULN; S.shake = 1; stung = j.an ? T('ikan lentera', 'an anglerfish') : T('ubur-ubur', 'a jellyfish');
+      const a = Math.atan2(d.y - j.y, d.x - j.x); d.vx = Math.cos(a) * 170; d.vy = Math.sin(a) * 170;
+      floatText(d.x, d.y - 26, '-' + cost + T(' detik', ' sec'), '#ff9b82'); burst(d.x, d.y, '#ff9ac4', 14); sfx.sting();
+      break;
+    }
+  }
+  if (S.o2 <= 0) { gameOver(stung); return; }
+
+  // peringatan
+  S.warn = d.y > 1 && S.o2 < eta() + CFG.WARN_MARGIN;
+  if (S.warn) {
+    S.beat -= dt;
+    if (S.beat <= 0) { sfx.beat(); S.beat = clamp(0.45 + (S.o2 - eta()) * 0.15, 0.4, 0.95); }
+  } else S.beat = 0;
+  S.cam += (camTarget() - S.cam) * Math.min(1, dt * 6);
+  hud();
+}
+const shown = {};
+function put(id, v) { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } }
+function hud() {
+  const e = eta();
+  put('st', fmt(S.score));
+  put('ct', fmt(S.carried));
+  put('cm', S.count ? 'x' + (S.count > 1 ? fmt1(mult()) : '1') : '');
+  put('dv', S.ch ? 'Target ' + fmt(S.ch.score) : T('Selam ke-', 'Dive ') + S.dive);
+  put('o2t', (S.o2 >= 10 || S.o2 <= 0 ? Math.ceil(S.o2) : fmt1(S.o2)) + T(' detik', ' sec'));
+  put('dm', Math.round(depth()) + ' m');
+  put('eta', T('naik: ', 'to surface: ') + Math.ceil(e) + T(' detik', ' s'));
+  $('fill').style.transform = 'scaleX(' + clamp(S.o2 / S.o2max, 0, 1).toFixed(3) + ')';
+  $('hud').classList.toggle('danger', S.warn);
+  $('warn').hidden = !S.warn;
+  put('warn', S.o2 < e ? T('Telat! Cari gelembung!', 'Too late! Find a bubble!') : T('Naik sekarang!', 'Go up now!'));
+}
+
+/* ================= RENDER ================= */
+const cv = $('cv'), g = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, sc = 1, ox = 0, topIn = 0, botIn = 0;
+function resize() {
+  const r = $('root'); W = r.clientWidth; H = r.clientHeight;
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(W * DPR), h = Math.round(H * DPR);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  sc = Math.max(0.75, Math.min(Math.min(480, W) / WW, H / 560));
+  ox = (W - WW * sc) / 2;
+  topIn = $('hud').hidden ? 20 : $('hud').offsetHeight;
+  const side = H <= 480 && W > H;
+  botIn = document.body.classList.contains('touch') && !side ? pad.offsetHeight + 20 : 20;
+}
+function camTarget() { // unit dunia di tepi atas layar
+  const top = topIn / sc, zone = (H - topIn - botIn) / sc;
+  if (S.mode === 'start') return -Math.max(110, H / sc * 0.27);
+  const look = clamp(S.d.vy / (CFG.VY * M), -1, 1) * zone * 0.1;
+  const y = S.d.y - top - zone * 0.48 + look;
+  return clamp(y, -(top + 80), FLOOR_Y + 60 - (H - botIn) / sc);
+}
+const SH = { // bentuk dari mockup
+  finA: P('M-14-46L-22-92-40-118-10-112-6-92 0-48z'), finB: P('M10-46L16-92 8-122 34-108 28-90 20-44z'),
+  legA: P('M-15-44L-20-84-7-88 0-44z'), legB: P('M6-44L14-88 28-84 20-42z'),
+  bodyD: P('M6-54h2a14 18 0 0 1 14 18V-6a18 18 0 0 1-14 18H6z'), arms: P('M-18 2Q-36 26-24 54M18 2Q38 24 28 54'),
+  hair: P('M-21 26a21 21 0 0 1 42 0q-20-12-42 0z'),
+  jt: P('M-18 6q-8 22 2 40M-6 8q-6 26 2 50M7 8q8 22-1 48M18 6q8 20 0 38'),
+  jb: P('M-30 8a30 32 0 0 1 60 0q-8 8-15 0-7 8-15 0-8 8-15 0-7 8-15 0z'), jh: P('M-20-4a20 20 0 0 1 14-14'),
+  ch1: P('M-44-14Q-44-46 0-46T44-14z'), ch2: P('M-44-14Q-44-46-22-45V-14z'),
+  ch3: P('M-38-14q10-16 20-8 8-14 18-4 12-10 20 4 12-6 18 8z'), ch4: P('M-44-10H44M-26-14V28M26-14V28'),
+  fT: P('M22 0L42-14V14z'), fB: P('M-26 4Q0 22 26 4Q14 16 0 16T-26 4z'), fF: P('M-2-15q8-12 16-9l-4 11z'),
+  weed: P('M40 844q-14-50 6-86t-4-66M62 844q12-44-4-74t8-54'), coral: P('M336 800v-54m0 24l-20-22m20 8l20-26'),
+  crown: P('M-26 14L-30-14-14-2 0-22 14-2 30-14 26 14z'),
+  boat: P('M-78-14H84Q74 18 50 20H-52Q-72 16-78-14z'), tri: P('M0 44V-34M-20-34V-14Q-20 2 0 2Q20 2 20-14V-34M-26-28l6-10 6 10M-6-32l6-12 6 12M14-28l6-10 6 10'), lure: P('M6-22Q14-48 38-34'), boatS: P('M-74-4H81L78 4H-71z'),
+};
+function rr(x, y, w, h, r, c) { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); }
+function ci(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }
+function at(x, y, s, fn) { g.save(); g.translate(x, y); g.scale(s, Math.abs(s)); fn(); g.restore(); }
+function fillP(p, c) { g.fillStyle = c; g.fill(p); }
+function strokeP(p, c, w) { g.strokeStyle = c; g.lineWidth = w; g.stroke(p); }
+function glow(r, alpha) { g.globalAlpha = alpha; ci(0, 0, r, '#ffd34d'); g.globalAlpha = 1; }
+
+const draw = {
+  coin() { ci(0, 2, 11, '#c97a10'); ci(0, 0, 11, '#ffd34d'); ci(0, 0, 6, '#f0a92a'); },
+  gem() {
+    const poly = (c, ...p) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fill(); };
+    poly('#5fd6ee', -18, -5, -10, -15, 10, -15, 18, -5, 0, 18);
+    poly('#ffffff', -18, -5, -10, -15, -6, -5); poly('#bff4ff', -10, -15, 10, -15, 6, -5, -6, -5);
+    poly('#8fe8f8', -6, -5, 6, -5, 0, 18); poly('#2fb3d4', 6, -5, 18, -5, 0, 18);
+  },
+  chest() {
+    glow(92, 0.13); glow(62, 0.2);
+    fillP(SH.ch1, '#9c4f22'); fillP(SH.ch2, '#c46a30'); fillP(SH.ch3, '#ffd34d');
+    rr(-44, -14, 88, 42, 6, '#9c4f22'); rr(-44, -14, 58, 42, 6, '#c46a30');
+    strokeP(SH.ch4, '#ffb52e', 5); rr(-9, -16, 18, 20, 4, '#ffd34d'); ci(0, -7, 3, '#5a2a10');
+  },
+  crown() {
+    glow(62, 0.14); glow(42, 0.22);
+    fillP(SH.crown, '#ffd34d'); rr(-27, 10, 54, 9, 4, '#f0a92a');
+    ci(-30, -15, 5, '#ff6b4a'); ci(0, -23, 6, '#ff6b4a'); ci(30, -15, 5, '#ff6b4a'); ci(0, 4, 5, '#22c3bd');
+  },
+  pearl() {
+    g.fillStyle = '#ff9ac4'; g.beginPath(); g.arc(0, 2, 20, Math.PI, 0); g.fill();
+    g.fillStyle = '#ffd0e3'; g.beginPath(); g.ellipse(0, 6, 21, 10, 0, 0, 6.2832); g.fill();
+    ci(0, 0, 9, '#2b2350'); ci(-3, -3, 3, '#b9a8ff');
+  },
+  trident() {
+    glow(70, 0.16); glow(46, 0.24);
+    strokeP(SH.tri, '#c97a10', 10); strokeP(SH.tri, '#ffd34d', 6); ci(0, 0, 6, '#ff6b4a');
+  },
+  angler() {
+    g.fillStyle = '#3d2a5c'; g.beginPath(); g.moveTo(-26, 0); g.lineTo(-48, -16); g.lineTo(-42, 0); g.lineTo(-48, 16); g.fill();
+    g.beginPath(); g.ellipse(0, 0, 32, 24, 0, 0, 6.2832); g.fill();
+    strokeP(SH.lure, '#7a5aa8', 3);
+    g.fillStyle = '#12091f'; g.beginPath(); g.moveTo(32, 2); g.quadraticCurveTo(12, 0, 6, 10); g.quadraticCurveTo(16, 20, 28, 12); g.fill();
+    g.fillStyle = '#fff'; for (const x of [12, 19, 26]) { g.beginPath(); g.moveTo(x - 3, 4); g.lineTo(x + 3, 4); g.lineTo(x, 11); g.fill(); }
+    ci(12, -9, 6, '#ffe08a'); ci(14, -9, 2.6, '#12091f');
+  },
+  sub() {
+    g.fillStyle = '#c97a10'; g.beginPath(); g.ellipse(-38, 0, 4, 4 + 12 * Math.abs(Math.sin(S.d.kick)), 0, 0, 6.2832); g.fill();
+    g.strokeStyle = '#04203a'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(4, -24); g.lineTo(4, -38); g.lineTo(12, -38); g.stroke();
+    rr(-12, -30, 24, 18, 6, '#ff6b4a');
+    g.fillStyle = '#ffd34d'; g.beginPath(); g.ellipse(0, 0, 36, 19, 0, 0, 6.2832); g.fill();
+    g.fillStyle = '#f0a92a'; g.beginPath(); g.ellipse(0, 0, 36, 19, 0, 0.25, Math.PI - 0.25); g.fill();
+    for (const x of [-15, 3, 21]) { ci(x, -2, 7, '#04203a'); ci(x, -2, 4.8, '#bff4ff'); }
+  },
+  wreck() {
+    g.fillStyle = '#04182f'; g.fillRect(-40, -150, 9, 110); g.fillRect(60, -110, 8, 80); g.fillRect(-78, -118, 84, 6);
+    g.fillStyle = '#0d3a5c'; g.beginPath(); g.moveTo(-78, -112); g.quadraticCurveTo(-30, -92, 4, -112); g.lineTo(-4, -62); g.lineTo(-22, -74); g.lineTo(-40, -58); g.lineTo(-70, -72); g.fill();
+    g.fillStyle = '#5a3218'; g.beginPath(); g.moveTo(-165, -48); g.lineTo(-120, -30); g.lineTo(110, -30); g.lineTo(170, -62); g.quadraticCurveTo(150, 46, 96, 56); g.lineTo(-104, 56); g.quadraticCurveTo(-150, 30, -165, -48); g.fill();
+    g.strokeStyle = '#3f210e'; g.lineWidth = 4; g.beginPath(); g.moveTo(-150, -8); g.lineTo(156, -8); g.moveTo(-138, 20); g.lineTo(142, 20); g.stroke();
+    for (const x of [-90, -30, 30, 90]) { ci(x, 6, 11, '#2a1408'); }
+    g.fillStyle = '#04182f'; g.beginPath(); g.moveTo(44, 24); g.lineTo(74, 14); g.lineTo(92, 34); g.lineTo(70, 52); g.lineTo(50, 44); g.fill();
+  },
+  air() {
+    g.globalAlpha = 0.28; ci(0, 0, 20, '#d8fffa'); g.globalAlpha = 1;
+    g.strokeStyle = '#d8fffa'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 20, 0, 6.2832); g.stroke();
+    label('+4', 0, 1, 17, '#ffffff');
+  },
+  jelly() { strokeP(SH.jt, '#ff9ac4', 4); fillP(SH.jb, '#ff6fa8'); strokeP(SH.jh, '#ffd0e3', 5); },
+  fish(c) {
+    const a = c ? '#ff8a6a' : '#ffb52e', b = c ? '#d9553a' : '#e07a14';
+    fillP(SH.fT, b); g.fillStyle = a; g.beginPath(); g.ellipse(0, 0, 27, 16, 0, 0, 6.2832); g.fill();
+    fillP(SH.fB, b); fillP(SH.fF, b); ci(-14, -3, 4.5, '#fff'); ci(-15, -3, 2.2, '#04203a');
+  },
+  diver() {
+    const [A, B, C, F] = SKIN[SV.skin].c;
+    const w = Math.sin(S.d.kick) * 0.16;
+    const leg = (fin, l, r) => { g.save(); g.translate(0, -44); g.rotate(r); g.translate(0, 44); fillP(fin, F); fillP(l, B); g.restore(); };
+    leg(SH.finA, SH.legA, w); leg(SH.finB, SH.legB, -w);
+    rr(-22, -54, 44, 66, 18, B); fillP(SH.bodyD, C);
+    g.fillStyle = A; g.fillRect(-22, -25.5, 44, 7);
+    strokeP(SH.arms, B, 13); ci(-23, 57, 8, '#f0b98a'); ci(27, 57, 8, '#f0b98a');
+    ci(0, 28, 21, '#f0b98a'); fillP(SH.hair, A); rr(-17, 25, 34, 17, 8, A); rr(-13, 28, 26, 11, 5, '#bff4ff');
+  },
+  boat() {
+    g.fillStyle = '#9c4f22'; g.fillRect(34, -72, 5, 60);
+    g.fillStyle = '#ffd34d'; g.beginPath(); g.moveTo(39, -72); g.lineTo(68, -62); g.lineTo(39, -52); g.fill();
+    rr(-44, -46, 52, 34, 8, '#ffffff'); rr(-36, -39, 14, 14, 4, '#0a6f94'); rr(-16, -39, 14, 14, 4, '#0a6f94');
+    rr(-50, -53, 64, 9, 4, '#04203a'); fillP(SH.boat, '#ff6b4a'); fillP(SH.boatS, '#e6fffb');
+  },
+};
+function label(s, x, y, px, c) {
+  g.font = '800 ' + px + "px 'Baloo 2',system-ui,sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.strokeStyle = '#04203a'; g.lineWidth = 5; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y);
+}
+function walls(y0, y1, l, r, amp, seed, c, from) { // tebing di kedua sisi, mulai kedalaman `from`
+  const e = (y, k) => clamp((y - from * M) / (12 * M), 0, 1) * amp *
+    (0.55 + 0.3 * Math.sin(y * 0.009 + seed + k) + 0.25 * Math.sin(y * 0.023 + seed * 2 + k * 3));
+  const a = Math.max(from * M, Math.floor(y0 / 30) * 30); if (a > y1 + 30) return;
+  // di layar lebar, sisi laut menutup perlahan seiring kedalaman
+  const edge = (y, k) => { const f = clamp((y - from * M) / (12 * M), 0, 1); return k ? r + (WW - e(y, 2) - r) * f : l + (e(y, 0) - l) * f; };
+  g.fillStyle = c;
+  for (const k of [0, 1]) {
+    g.beginPath(); g.moveTo(k ? r : l, a);
+    for (let y = a; y <= y1 + 60; y += 30) g.lineTo(edge(y, k), y);
+    g.lineTo(k ? r : l, y1 + 60); g.closePath(); g.fill();
+  }
+}
+function render() {
+  const cam = S.cam, vh = H / sc, L = -ox / sc - 10, R = WW - L, y0 = cam, y1 = cam + vh;
+  const calm = RM.matches;
+  let sx = 0, sy = 0;
+  if (S.shake > 0 && !calm) { sx = Math.sin(S.t * 71) * S.shake * 5; sy = Math.cos(S.t * 59) * S.shake * 5; }
+  g.setTransform(DPR * sc, 0, 0, DPR * sc, (ox + sx) * DPR, (sy - cam * sc) * DPR);
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.globalAlpha = 1;
+  // langit + laut
+  if (y0 < 10) {
+    const s = g.createLinearGradient(0, Math.min(-1, y0), 0, 0); s.addColorStop(0, '#8fe6ee'); s.addColorStop(1, '#e6fffb');
+    g.fillStyle = s; g.fillRect(L, y0 - 10, R - L, 22 - y0);
+  }
+  if (y0 < 40) at(WW / 2 - 112, 2 + (calm ? 0 : Math.sin(S.t * 1.6) * 2), 0.95, draw.boat);
+  const sea = g.createLinearGradient(0, 0, 0, FLOOR_Y);
+  sea.addColorStop(0, '#22c3bd'); sea.addColorStop(0.22, '#0a6f94'); sea.addColorStop(0.5, '#062447'); sea.addColorStop(1, '#020b1e');
+  g.fillStyle = sea;
+  if (y0 < 10) {
+    g.beginPath(); g.moveTo(L, y1 + 20);
+    for (let x = L; x <= R + 12; x += 12) g.lineTo(x, Math.sin(x * 0.045 + (calm ? 0 : S.t * 1.6)) * 3);
+    g.lineTo(R + 12, y1 + 20); g.fill();
+  } else g.fillRect(L, y0 - 10, R - L, vh + 20);
+  if (y0 < 900) { // sinar matahari
+    g.fillStyle = '#b8fff0'; g.globalAlpha = 0.13 * clamp(1 - y0 / 900, 0, 1);
+    for (let b = Math.floor(L / 390) * 390; b < R; b += 390) {
+      g.beginPath(); g.moveTo(b + 60, 5); g.lineTo(b - 60, 760); g.lineTo(b + 30, 800); g.lineTo(b + 130, 5);
+      g.moveTo(b + 190, 5); g.lineTo(b + 140, 860); g.lineTo(b + 250, 800); g.lineTo(b + 250, 5); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  walls(y0, y1, L, R, 62, 1, '#0a527a', 12);
+  for (const f of S.fish) if (f.y > y0 - 30 && f.y < y1 + 30) { g.globalAlpha = 0.8; at(f.x, f.y, f.v > 0 ? -f.s : f.s, () => draw.fish(f.c)); g.globalAlpha = 1; }
+  walls(y0, y1, L, R, 30, 4, '#073459', 20);
+  const wy = CFG.WRECK * M + 45;
+  if (wy > y0 - 120 && wy < y1 + 220) at(WW / 2, wy, 1, draw.wreck);
+  // tanda kedalaman
+  for (let m = 10; m < CFG.FLOOR; m += 10) {
+    const y = m * M; if (y < y0 - 20 || y > y1 + 20) continue;
+    g.globalAlpha = 0.65; g.fillStyle = '#e6fffb'; g.fillRect(0, y - 1, 14, 3);
+    g.font = "700 14px 'Baloo 2',system-ui,sans-serif"; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(m + ' m', 19, y + 1); g.globalAlpha = 1;
+  }
+  // garis rekor
+  if (SV.deep >= 10) {
+    const y = SV.deep * M;
+    if (y > y0 - 20 && y < y1 + 20) {
+      g.strokeStyle = '#ffd34d'; g.lineWidth = 3; g.setLineDash([10, 9]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]);
+      label(T('Rekormu ', 'Your best ') + SV.deep + ' m', WW - 72, y - 15, 16, '#ffd34d');
+    }
+  }
+  // dasar laut
+  if (y1 > FLOOR_Y - 160) {
+    const b = FLOOR_Y + 30;
+    for (const [x, c] of [[-20, 0], [310, 0], [24, 1], [-330, 0], [660, 0], [-250, 1], [420, 1]]) {
+      if (c) at(x - 336, b - 796, 1, () => strokeP(SH.coral, '#ff6b4a', 11));
+      else at(x, b - 838, 1, () => strokeP(SH.weed, '#17a68c', 9));
+    }
+    g.fillStyle = '#0b3f5f'; g.beginPath(); g.moveTo(L, y1 + 20);
+    for (let x = L; x <= R + 20; x += 20) g.lineTo(x, b - 8 + Math.sin(x * 0.017) * 9);
+    g.lineTo(R + 20, y1 + 20); g.fill();
+  }
+  // barang
+  const bob = calm ? 0 : 3;
+  for (const it of S.items) {
+    if (it.y < y0 - 90 || it.y > y1 + 90) continue;
+    const pop = clamp((S.t - it.born) * 4, 0.01, 1);
+    if (it.type === 'chest') { // peti duduk di tonjolan batu
+      const s = it.side ? 1 : -1, e = it.side ? R : L;
+      g.fillStyle = '#073459'; g.beginPath(); g.moveTo(e, it.y + 14); g.lineTo(it.x - s * 38, it.y + 14);
+      g.quadraticCurveTo(it.x - s * 30, it.y + 40, it.x + s * 30, it.y + 52); g.lineTo(e, it.y + 66); g.fill();
+      at(it.x, it.y, 0.52 * pop, draw.chest);
+    } else at(it.x, it.y + (it.type === 'crown' ? 0 : Math.sin(S.t * 2 + it.ph) * bob), pop, draw[it.type]);
+  }
+  for (const j of S.jelly) if (j.y > y0 - 90 && j.y < y1 + 90) at(j.x, j.y, j.s * (calm ? 1 : 1 + Math.sin(S.t * 4 + j.ph) * 0.04), j.an ? () => { g.scale(j.dir, 1); draw.angler(); } : draw.jelly);
+  // penyelam, dengan cahaya senter supaya tetap kelihatan di laut gelap
+  const d = S.d, lamp = clamp((d.y / M - 25) / 35, 0, 1);
+  if (lamp > 0) {
+    const h = g.createRadialGradient(d.x, d.y, 8, d.x, d.y, 80);
+    h.addColorStop(0, 'rgba(120,225,235,' + (0.55 * lamp).toFixed(3) + ')'); h.addColorStop(1, 'rgba(120,225,235,0)');
+    g.fillStyle = h; g.fillRect(d.x - 80, d.y - 80, 160, 160);
+  }
+  const dark = clamp((d.y / M - 84) / 22, 0, 1);
+  if (dark > 0) { // palung gelap: hanya sekitar senter yang terlihat
+    const rad = 95 + UP[2].step * S.gear[2], h = g.createRadialGradient(d.x, d.y, rad * 0.45, d.x, d.y, rad * 1.5);
+    h.addColorStop(0, 'rgba(1,8,22,0)'); h.addColorStop(1, 'rgba(1,8,22,' + (0.9 * dark).toFixed(3) + ')');
+    g.fillStyle = h; g.fillRect(L - 20, y0 - 20, R - L + 40, vh + 40);
+    for (const j of S.jelly) if (j.an && j.y > y0 - 40 && j.y < y1 + 40) at(j.x + 38 * j.s * j.dir, j.y - 34 * j.s, 1, () => { g.globalAlpha = 0.25; ci(0, 0, 13, '#9dffe0'); g.globalAlpha = 1; ci(0, 0, 5, '#d8fff2'); });
+    for (const it of S.items) if (it.y > CFG.TRENCH * M && it.y > y0 && it.y < y1) { g.globalAlpha = 0.35 + 0.3 * Math.sin(S.t * 3 + it.ph); ci(it.x, it.y, 3, it.type === 'air' ? '#d8fffa' : '#ffd34d'); g.globalAlpha = 1; }
+  }
+  g.save(); g.globalAlpha = S.inv > 0 && (calm || Math.floor(S.t * 9) % 2) ? 0.4 : 1;
+  g.translate(d.x, d.y + (d.y < 4 ? 10 + Math.sin(S.t * 1.6) * bob * 0.7 : 0)); 
+  if (SKIN[SV.skin].sub) { g.scale(S.face, 1); g.rotate(clamp(d.vy / 400, -0.45, 0.45)); g.scale(0.72, 0.72); draw.sub(); }
+  else { g.rotate(d.a); g.scale(0.42, 0.42); g.translate(0, 20); draw.diver(); }
+  g.restore();
+  for (const p of S.parts) {
+    const a = clamp(1 - p.t / p.life, 0, 1);
+    if (p.bub) { g.globalAlpha = Math.min(1, a * 2); g.strokeStyle = '#d8fffa'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.2832); g.stroke(); }
+    else { g.globalAlpha = a; ci(p.x, p.y, p.r, p.c); }
+  }
+  for (const f of S.floats) { g.globalAlpha = clamp((1 - f.t) * 2.5, 0, 1); const m = Math.max(45, f.s.length * 5.6); label(f.s, clamp(f.x, m, WW - m), f.y, 21, f.c); }
+  g.globalAlpha = 1;
+  // vignette bahaya
+  if (S.warn) {
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const urgent = clamp(1 - (S.o2 - eta()) / CFG.WARN_MARGIN, 0, 1), pul = calm ? 0.5 : 0.5 + 0.5 * Math.sin(S.t * 8);
+    const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.hypot(W, H) * 0.56);
+    v.addColorStop(0, 'rgba(255,107,74,0)'); v.addColorStop(1, 'rgba(255,107,74,' + (0.35 + urgent * 0.3 + pul * 0.15).toFixed(3) + ')');
+    g.fillStyle = v; g.fillRect(0, 0, W, H);
+  }
+}
+
+/* ================= LOOP ================= */
+const game = window.__game = { state: S, SV, UP, SKIN, makeCode, readCode, CFG, M, manual: false, eta, mult, held, start, render, update, step(dt) { update(dt); render(); } };
+let last = 0;
+function loop(now) {
+  const dt = clamp((now - last) / 1000 || 0, 0, 0.05); last = now;
+  if (!game.manual) { if (S.mode !== 'pause') update(dt); render(); }
+  requestAnimationFrame(loop);
+}
+$('bShop1').onclick = $('bShop2').onclick = openShop; $('bShopX').onclick = $('bChalX').onclick = back;
+$('list').onclick = e => buy(e.target.closest('button'));
+$('bChal1').onclick = () => openChal(false); $('bChal2').onclick = () => openChal(true);
+$('bChalGo').onclick = acceptCode; $('bCopy').onclick = copyChal;
+$('bQuit').onclick = () => gameOver('', true); $('bNormal').onclick = () => { S.ch = null; start(); };
+for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); applyLang(); cashUI(); hud(); };
+addEventListener('hashchange', fromHash);
+$('bStart').onclick = start; $('bAgain').onclick = start; $('bRestart').onclick = start;
+$('bResume').onclick = togglePause; $('bPause').onclick = togglePause;
+$('bMute').onclick = () => { audioInit(); setMute(!muted); $('bMute').blur(); };
+addEventListener('resize', resize);
+if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
+applyLang(); setMute(muted); spawn(); hud(); resize(); S.cam = camTarget(); cashUI(); $('bStart').focus({ preventScroll: true }); fromHash();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

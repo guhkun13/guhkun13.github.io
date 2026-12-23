@@ -1,32 +1,674 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "tweets": [
   {
-   "id": "2135432241446883338",
-   "url": "https://x.com/0xTrackmind/status/2135432241446883338",
-   "account": "@0xTrackmind",
-   "name": "Trackmind",
+   "id": "2135702387230920911",
+   "url": "https://x.com/anstapnever/status/2135702387230920911",
+   "account": "@anstapnever",
+   "name": "anstap",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, video, dan artikel X",
+   "title": "Membuat film animasi dari kode dengan Opus 5.6",
+   "cats": [
+    "Konten & Personal Brand",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "animasi",
+    "three.js",
+    "blender",
+    "video"
+   ],
+   "status": "baru",
+   "tldr": "Panduan membuat video 3D dari kode: semua waktu disimpan di satu file, gambar diam dicek dulu, dan AI memperbaiki tiga kelemahan terbesar sebelum render penuh.",
+   "points": [
+    "Buat satu fungsi yang menggambar detik ke-t. Satu bagian bisa diperbaiki tanpa mengulang semuanya.",
+    "Gambar, kamera, dan suara membaca satu file waktu yang sama.",
+    "Prompt minimal: apa filmnya, kejadian per detik, dan apa yang dilarang.",
+    "Cek 12 gambar diam dulu, lalu draf, baru render akhir.",
+    "Minta perbaikan dengan waktu, benda, dan perubahannya. Satu perubahan per pesan.",
+    "Cerita: satu keinginan, gagal dua kali, hening sebelum puncak, lalu kejutan."
+   ],
+   "note": "Film contohnya 1 jam pengerjaan ditambah 6 jam render dengan kartu grafis RTX 3060 Ti. Tanpa GPU akan jauh lebih lama. AI tidak bisa menonton gerak atau mendengar suara. Videonya tidak ditonton dan 20 repo belum dicek.",
+   "via": "",
+   "source": "https://x.com/anstapnever/status/2135393623558807913"
+  },
+  {
+   "id": "2135701089332682867",
+   "url": "https://x.com/Szaonly666/status/2135701089332682867",
+   "account": "@Szaonly666",
+   "name": "SZA",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet",
+   "title": "Repo skill resmi Google, bisa dipakai di Claude Code",
+   "cats": [
+    "AI Agent & Harness",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "google",
+    "skill",
+    "open source"
+   ],
+   "status": "baru",
+   "tldr": "Google membuka sekitar 186 skill resmi untuk produknya, dan bisa dipasang juga di Claude Code dan Codex.",
+   "points": [
+    "Isinya Google Cloud, Gemini, BigQuery, GKE, Firebase, dan lainnya.",
+    "Lisensinya Apache 2.0, repo ada di github.com/google/skills.",
+    "Berguna kalau project kamu memakai Firebase atau BigQuery. Pasang yang dibutuhkan saja."
+   ],
+   "note": "Jumlah skill dan dukungan plugin belum dicek langsung. Pastikan sumbernya repo google/skills, karena skill tiruan sedang banyak di skills.sh.",
+   "via": "",
+   "source": "https://github.com/google/skills"
+  },
+  {
+   "id": "2135691454798503950",
+   "url": "https://x.com/ismailfahmi/status/2135691454798503950",
+   "account": "@ismailfahmi",
+   "name": "Ismail Fahmi",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan grafik The Economist",
+   "title": "7 buku tentang bertahan kerja di era AI",
+   "cats": [
+    "Karier & Mindset",
+    "Riset & Data"
+   ],
+   "tags": [
+    "buku",
+    "lulusan",
+    "coding"
+   ],
+   "status": "baru",
+   "tldr": "Daftar tujuh buku 2024-2026 tentang AI dan pekerjaan, dipicu data The Economist bahwa lulusan jurusan yang paling terpapar AI makin sulit dapat kerja penuh waktu.",
+   "points": [
+    "Messy Jobs: pekerjaan yang butuh penilaian, koordinasi, dan tanggung jawab lebih sulit digantikan.",
+    "Open to Work: petakan tugas untuk AI dan untuk manusia, dengan rencana 90 hari.",
+    "Co-Intelligence: paling praktis untuk kerja harian dengan AI.",
+    "Empire of AI: sisi gelap industrinya, sebagai penyeimbang.",
+    "Grafiknya (AS, 2022-24): ilmu komputer turun sekitar 9 poin, ilmu informasi sekitar 14, akuntansi hampir tetap.",
+    "Mulai dari Messy Jobs atau Co-Intelligence."
+   ],
+   "note": "Daftar bukunya tampak seperti jawaban chatbot (ada kalimat penawaran di akhir), jadi cek judul dan penulisnya sebelum membeli. Angka grafik dibaca dengan perkiraan. Grafik menunjukkan hubungan, bukan bukti bahwa AI penyebabnya.",
+   "via": "@TheEconomist",
+   "source": "https://x.com/TheEconomist/status/2135631590625567076"
+  },
+  {
+   "id": "2135663129220493540",
+   "url": "https://x.com/cryptowluha/status/2135663129220493540",
+   "account": "@cryptowluha",
+   "name": "wluha",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, video, dan artikel X",
+   "title": "20 repo untuk bikin game dengan Opus 5.6",
+   "cats": [
+    "Bikin Game",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "three.js",
+    "phaser",
+    "fisika",
+    "animasi"
+   ],
+   "status": "baru",
+   "tldr": "Daftar alat bikin game per kebutuhan, plus panduan: suruh AI memainkan game-nya sendiri supaya bisa menemukan yang rusak.",
+   "points": [
+    "Dasar: Three.js untuk 3D, Phaser untuk 2D, Tiled untuk peta.",
+    "Efek dan fisika: Rapier untuk benturan, three.quarks untuk api dan ledakan.",
+    "Karakter: Mesh2Motion (170+ animasi) dan Yuka untuk musuh yang mengejar.",
+    "Rilis: Capacitor ke Android dan iPhone, Tauri ke PC, butler ke itch.io.",
+    "Uji 3D dalam bentuk kotak abu-abu dulu. Kalau membosankan, hiasan tidak menolong.",
+    "Bagi tugas kecil ke banyak agent, dan buat bot penguji yang memainkan game."
+   ],
+   "note": "Biaya sekitar 30 sen per menit berasal dari tiga orang saja. Jumlah bintang belum dicek dan videonya tidak ditonton. Untuk game web 3D kecil, mulai dari Capacitor dan three.quarks.",
+   "via": "",
+   "source": "https://x.com/cryptowluha/status/2135348319060631932"
+  },
+  {
+   "id": "2135660557588164994",
+   "url": "https://x.com/fxthysq/status/2135660557588164994",
+   "account": "@fxthysq",
+   "name": "Alex Cherny",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video (promosi)",
+   "title": "Explee: cari calon klien dan kirim email otomatis",
+   "cats": [
+    "Offer & Penjualan",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "outreach",
+    "cold email",
+    "promosi"
+   ],
+   "status": "baru",
+   "tldr": "Promosi alat yang membaca website kamu, mencari calon pembeli, lalu menulis dan mengirim email beserta tindak lanjutnya.",
+   "points": [
+    "Alurnya: tempel website, dapat daftar calon klien, email pribadi, lalu follow up.",
+    "Klaimnya klien pertama dalam 2 minggu, dengan kredit gratis $30.",
+    "Alur yang sama bisa dicoba manual dulu untuk 20 calon klien."
+   ],
+   "note": "Ini iklan dengan link pelacakan. Klaim 2 minggu tidak disertai bukti. Email massal otomatis bisa merusak reputasi domain dan melanggar aturan spam. Videonya tidak ditonton.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135653447517016221",
+   "url": "https://x.com/BenjaminUIX/status/2135653447517016221",
+   "account": "@BenjaminUIX",
+   "name": "BenjaminUIX",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video",
+   "title": "10 skill supaya desain buatan AI tidak generik",
+   "cats": [
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "desain",
+    "skill",
+    "ui"
+   ],
+   "status": "baru",
+   "tldr": "Daftar 10 skill desain untuk agent, masing-masing untuk pekerjaan berbeda: landing page, review, gerakan, dashboard, sampai aplikasi iOS.",
+   "points": [
+    "Taste Skill untuk landing page, Impeccable untuk memeriksa hasil sendiri.",
+    "Emil Kowalski untuk animasi, ui-ux-pro-max untuk aturan UX, no-slop-ui untuk dashboard.",
+    "Skill resmi Anthropic ada di github.com/anthropics/skills.",
+    "Pilih satu untuk membuat dan satu untuk memeriksa. Memasang semuanya bisa membuat aturannya bertabrakan."
+   ],
+   "note": "Tidak ada contoh sebelum dan sesudah di teksnya, dan videonya tidak ditonton. Poin terakhir adalah saranku. Baca isi skill sebelum memasang, lihat tweet malware skills.sh dari @bobopig57.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135647074083627202",
+   "url": "https://x.com/indraje25285327/status/2135647074083627202",
+   "account": "@indraje25285327",
+   "name": "indrajeet jadhav",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan kartu link (promosi)",
+   "title": "Panduan memakai ChatGPT, Claude, dan Gemini sebagai satu tim",
+   "cats": [
+    "AI Agent & Harness",
+    "Produk Digital"
+   ],
+   "tags": [
+    "multi-agent",
+    "gumroad",
+    "promosi"
+   ],
+   "status": "baru",
+   "tldr": "Promosi panduan 20 halaman di Gumroad tentang membagi pekerjaan ke tiga AI. Isi panduannya tidak terlihat dari tweet.",
+   "points": [
+    "Idenya: berhenti menulis prompt satu-satu, mulai mendelegasikan.",
+    "Ditujukan untuk orang yang tidak bisa coding.",
+    "Contoh produk digital kecil: satu panduan, satu janji, satu halaman jualan."
+   ],
+   "note": "Ini jualan. Harga dan isinya tidak dicek. Materi serupa yang lebih lengkap sudah ada di bank: Tim AI agent pertamamu dari @hayatomaruu.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135642596286591373",
+   "url": "https://x.com/noahduck283/status/2135642596286591373",
+   "account": "@noahduck283",
+   "name": "诺鸭船长3",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 10 gambar (Mandarin dan Inggris)",
+   "title": "10 angka supaya game terasa enak dimainkan",
+   "cats": [
+    "Bikin Game",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "game feel",
+    "parameter",
+    "kamera",
+    "kontrol"
+   ],
+   "status": "baru",
+   "tldr": "Sepuluh aturan game feel lengkap dengan angkanya, siap diberikan ke AI: percepatan, kamera, suara, serangan musuh, sampai panel atur langsung.",
+   "points": [
+    "Gerak: kecepatan penuh dalam 0,15 detik, berhenti dalam 0,08 detik. Berhenti lebih lambat terasa licin.",
+    "Kamera: area diam 20% lebar dan 30% tinggi layar, lalu mengikuti halus 0,25 detik.",
+    "Lompat: kalau kepala menyerempet sudut 6 px atau kurang, geser pemain ke samping.",
+    "Suara benturan: tiga lapis (rendah, tengah, tinggi), musik turun 3 dB selama 150 ms.",
+    "Gerak diagonal dinormalkan supaya tidak 41% lebih cepat. Gerak memakai delta time, dibatasi 0,05 detik.",
+    "Panel slider (F1) untuk mengatur rasa game sambil bermain, lalu simpan ke JSON."
+   ],
+   "note": "Angkanya titik awal, bukan aturan pasti, dan tidak dijelaskan game mana sumbernya. Ini bagian 4; bagian 1 sampai 3 belum dirangkum.",
+   "via": "",
+   "source": "https://x.com/noahduck283/status/2135327737904799953"
+  },
+  {
+   "id": "2135639946463494392",
+   "url": "https://x.com/xpfasd7719/status/2135639946463494392",
+   "account": "@xpfasd7719",
+   "name": "灵吾玄志",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 2 gambar (Mandarin)",
+   "title": "Game HTML5 buatan AI: tempat sebar dan cara dapat uang",
+   "cats": [
+    "Bikin Game",
+    "Niche & Ide Bisnis AI"
+   ],
+   "tags": [
+    "html5",
+    "distribusi",
+    "iklan",
+    "poki"
+   ],
+   "status": "baru",
+   "tldr": "Membuat game kecil sekarang murah, yang sulit adalah mencari pemain. Buat satu game web, uji di tempat yang mudah, lalu bawa ke portal luar yang membayar dolar.",
+   "points": [
+    "Portal: Poki (trafik besar, seleksi ketat), CrazyGames (ramah developer kecil, ada SDK iklan), itch.io (bebas unggah, cocok untuk uji), Playgama (satu SDK ke banyak portal).",
+    "Engine yang disarankan: Phaser untuk 2D, KAPLAY untuk prototipe cepat, Three.js untuk 3D.",
+    "Pemain harus langsung bisa bermain dalam 5 detik. Hindari tutorial panjang.",
+    "Jangan cuma ganti kulit game lama. Pakai tren video pendek atau fisika yang lucu.",
+    "Pisahkan teks game ke file konfigurasi sejak hari pertama supaya mudah ganti bahasa.",
+    "Douyin membuka jalur mini game web sejak 15 Desember, dengan dorongan trafik sampai 30 Desember."
+   ],
+   "note": "Syarat dan bagi hasil tiap portal belum dicek. Contoh iklan WeChat yang turun ke 0,63 yuan per hari berasal dari satu orang. Jalur Douyin kemungkinan butuh akun Tiongkok.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135622698885931058",
+   "url": "https://x.com/MikaelDewabrata/status/2135622698885931058",
+   "account": "@MikaelDewabrata",
+   "name": "Mikael Dewabrata",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, 1 gambar, dan kutipan 9 gambar",
+   "title": "Tarif jasa AI versi luar vs kenyataan di Indonesia",
+   "cats": [
+    "Niche & Ide Bisnis AI",
+    "Offer & Penjualan"
+   ],
+   "tags": [
+    "harga",
+    "indonesia",
+    "ugc",
+    "jasa AI"
+   ],
+   "status": "baru",
+   "tldr": "Angka penghasilan jasa AI yang beredar memakai pasar luar. Di Indonesia, 20 video ditawarkan Rp1,5 juta dan UGC Rp500 ribu sudah dianggap bagus.",
+   "points": [
+    "Versi artikel per bulan di bulan ke-6: kelola medsos Rp11-55 juta, UGC Rp9,2-64 juta, website lokal Rp18-92 juta, chatbot WhatsApp Rp22-129 juta.",
+    "Rp1,5 juta untuk 20 video berarti Rp75 ribu per video.",
+    "Jalur jual ke bisnis disebut lebih cepat cair (7-30 hari). Channel tanpa wajah paling lambat: 60-120 hari dan bisa Rp0.",
+    "Rangkuman dr. Adam sendiri memperingatkan: tidak ada sumber data, contoh orangnya rekaan, dan hitungan website cuma sampai sekitar Rp41 juta.",
+    "Saran yang tetap berguna: pilih satu jalur, jalani 30 hari, kirim 10 pesan, lalu hitung balasannya."
+   ],
+   "note": "Tarif Indonesia di sini pengalaman satu orang, bukan survei. Pasar acuan artikelnya Amerika Latin. Artikel aslinya tidak dibaca, hanya rangkumannya.",
+   "via": "@AdamPrabata",
+   "source": "https://x.com/AdamPrabata/status/2135601291917217923"
+  },
+  {
+   "id": "2135598197586194602",
+   "url": "https://x.com/jonson_coder/status/2135598197586194602",
+   "account": "@jonson_coder",
+   "name": "Jonson",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video",
+   "title": "16 repo Google untuk Antigravity dan agent",
+   "cats": [
+    "AI Agent & Harness",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "google",
+    "antigravity",
+    "mcp"
+   ],
+   "status": "baru",
+   "tldr": "Daftar 16 project terbuka Google untuk membuat, menguji, dan menjalankan agent. Penulisnya menyarankan mulai dari tiga saja.",
+   "points": [
+    "Mulai dari Conductor (rencana sebelum kode), MCP (sambungan ke layanan), dan A2UI (tampilan interaktif).",
+    "Membuat agent: agents-cli, Genkit, ADK-JS.",
+    "Uji dan rilis: Mantis untuk celah keamanan, Run Gemini CLI untuk review PR, Cloud Run MCP untuk deploy.",
+    "Media: GenMedia Creative Studio dan Nano Banana."
+   ],
+   "note": "Tweet tidak menyertakan link repo, jadi nama dan statusnya belum dicek. Videonya tidak ditonton. Banyak yang baru berguna kalau kamu memakai Google Cloud.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135573103023648798",
+   "url": "https://x.com/heyankitt/status/2135573103023648798",
+   "account": "@heyankitt",
+   "name": "Ankit",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet yang mengutip artikel X",
+   "title": "7 prinsip belajar lebih cepat",
+   "cats": [
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "belajar",
+    "feedback",
+    "latihan"
+   ],
+   "status": "baru",
+   "tldr": "Belajar cepat datang dari praktik, umpan balik cepat, dan mengingat tanpa melihat catatan. Menambah bacaan saja tidak cukup.",
+   "points": [
+    "Mulai mengerjakan lebih awal. Bagian yang macet menunjukkan apa yang perlu dipelajari.",
+    "Perpendek jarak antara mencoba dan tahu salahnya di mana.",
+    "Coba sendiri beberapa menit sebelum bertanya ke AI.",
+    "Pelajari yang dibutuhkan masalah sekarang, bukan semua kemungkinan nanti.",
+    "Tutup buku, lalu jelaskan tiga ide utamanya. Rasa familiar belum berarti paham.",
+    "Hubungkan ide baru dengan yang sudah kamu tahu. Sedikit tapi tersambung lebih berguna."
+   ],
+   "note": "Artikelnya tidak mengutip penelitian, walau latihan mengingat memang didukung riset psikologi belajar. Cocok juga untuk bank tweet ini: pilih satu untuk dipraktikkan.",
+   "via": "@0xHvdes",
+   "source": "https://x.com/0xHvdes/status/2094075106096009695"
+  },
+  {
+   "id": "2135567530416894139",
+   "url": "https://x.com/dabidoYT/status/2135567530416894139",
+   "account": "@dabidoYT",
+   "name": "Dabi (Dr David Liu)",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Artikel X",
+   "title": "Cara menjadi orisinal di YouTube saat AI bisa meniru semuanya",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "youtube",
+    "orisinal",
+    "storytelling"
+   ],
+   "status": "baru",
+   "tldr": "Kreator rata-rata paling terancam karena AI bisa membuat video serupa tanpa batas. Buat video yang nilainya hilang kalau orang lain menirunya dengan AI.",
+   "points": [
+    "Punya cara pandang sendiri yang lahir dari hidupmu.",
+    "Pilih cerita yang butuh manusia nyata supaya berarti.",
+    "Kenali karya yang kamu kagumi, lalu olah jadi gaya sendiri.",
+    "Berani mencoba yang belum terbukti. Strategi dari data yang sama akan disarankan AI ke semua orang.",
+    "Judul dan thumbnail dianggap terlalu diagungkan dibanding cerita."
+   ],
+   "note": "Angka 80% kreator akan kesulitan adalah pendapatnya. Penulis menjual kursus storytelling dan sedang membuat editor video AI.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135556632083890294",
+   "url": "https://x.com/danellisona/status/2135556632083890294",
+   "account": "@danellisona",
+   "name": "Dan Ellison",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet",
+   "title": "Apa yang masih menghasilkan uang sekarang?",
+   "cats": [
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "diskusi",
+    "penghasilan"
+   ],
+   "status": "baru",
+   "tldr": "Pertanyaan terbuka: kalau SaaS mudah ditiru, coding dan freelance tertekan AI, apa yang masih menghasilkan uang? Tweet ini tidak memberi jawaban.",
+   "points": [
+    "Tiga jalan yang dianggap mati: SaaS (cepat ditiru), belajar coding (AI lebih cepat), freelance (klien pakai ChatGPT).",
+    "Jadikan bahan uji untuk ide sendiri: apa yang tersisa kalau orang lain bisa meniru produknya dalam sehari?",
+    "Bandingkan dengan jawaban di tweet Greg Isenberg lewat @xiaojia77888: jual pekerjaan yang sudah beres."
+   ],
+   "note": "Klaim bahwa semua jalan itu mati tidak disertai data. Balasannya tidak dibaca, jadi jawaban orang lain belum masuk.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135552921958003142",
+   "url": "https://x.com/Ikhwanhsn/status/2135552921958003142",
+   "account": "@Ikhwanhsn",
+   "name": "Ikhwan Hsn",
    "date": "2026-12-23",
    "added": "2026-12-23",
-   "kind": "Tweet dan gambar",
-   "title": "God Mode: prompt yang mengkritik jawabannya sendiri",
+   "kind": "Tweet dan artikel X",
+   "title": "Passive income dari Claude + ElevenLabs",
+   "cats": [
+    "Konten & Personal Brand",
+    "Produk Digital"
+   ],
+   "tags": [
+    "video",
+    "shorts",
+    "elevenlabs"
+   ],
+   "status": "baru",
+   "tldr": "Buat video edukasi beranimasi dengan Claude (naskah dan kode animasi) dan ElevenLabs (suara), lalu sebar satu video ke empat platform. Jalur kedua: rekam suaramu sekali dan terima royalti saat dipakai orang.",
+   "points": [
+    "Animasi dibuat dari kode: Remotion untuk teks bergerak, Manim untuk grafik, Motion Canvas untuk explainer, FFmpeg untuk menggabungkan.",
+    "Target bulan pertama: lebih dari $22, supaya langganan ElevenLabs bulan berikutnya tertutup.",
+    "Rekam suara 10 sampai 30 menit, ajukan ke Voice Library, lalu dibayar per pemakaian.",
+    "Tiap platform beda perannya: YouTube untuk AdSense, TikTok untuk affiliate, Facebook untuk monetisasi tayangan, Instagram untuk endorse.",
+    "Minta minimal 5 pilihan hook, dan jangan ada layar diam lebih dari 3 detik."
+   ],
+   "note": "Tidak ada bukti penghasilan, baik milik penulis maupun contoh orang lain. Semua template memakai satu Voice ID yang sama tanpa menyebut pemiliknya, padahal artikel ini menjelaskan pemilik suara dibayar saat suaranya dipakai. Ganti Voice ID itu kalau kamu mencobanya.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135548446308216987",
+   "url": "https://x.com/RamSingh_369/status/2135548446308216987",
+   "account": "@RamSingh_369",
+   "name": "Ram Singh Verma",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video",
+   "title": "Sukses dilihat dari teori permainan",
+   "cats": [
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "game theory",
+    "video"
+   ],
+   "status": "baru",
+   "tldr": "Klaim bahwa sukses bukan cuma kerja keras atau keberuntungan, tapi soal memahami permainan dan pilihan pemain lain. Penjelasannya ada di video.",
+   "points": [
+    "Teksnya hanya pembuka, inti argumennya ada di video.",
+    "Ide dasar teori permainan: hasilmu bergantung juga pada pilihan orang lain.",
+    "Pertanyaan yang bisa dipakai: siapa pemain lainnya, apa yang mereka kejar, dan apakah permainan ini layak kuikuti?"
+   ],
+   "note": "Videonya tidak ditonton, jadi isinya belum dirangkum. Dua poin terakhir adalah penjelasan umum, bukan isi video. Pembicaranya tidak disebut di tweet.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135510036197822844",
+   "url": "https://x.com/LDT0545/status/2135510036197822844",
+   "account": "@LDT0545",
+   "name": "Tobi",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Utas (8 tweet)",
+   "title": "7 prompt pengganti \"fix this bug\"",
    "cats": [
     "Tools & Prompt",
     "AI Agent & Harness"
    ],
    "tags": [
     "prompt",
-    "self-review"
+    "claude-code",
+    "verifikasi"
    ],
    "status": "baru",
-   "tldr": "Satu prompt yang menyuruh model membuat draf, mencari kelemahannya, mengecek, lalu merevisi sebelum menjawab. Namanya heboh, isinya pola self-review biasa yang tidak khusus untuk Gemini.",
+   "tldr": "Tujuh perintah singkat untuk satu siklus coding: pahami, rencanakan, tentukan selesai, batasi, buktikan, kritik, lalu laporkan.",
    "points": [
-    "Draf: ubah tugas jadi tiga cek lolos atau gagal, lalu buat versi pertama tanpa ditampilkan.",
-    "Tantang: bayangkan draf itu gagal, lalu cari penyebab yang paling masuk akal.",
-    "Verifikasi: jalankan cek yang cocok dengan jenis tugas. Jangan mengaku lolos test yang tidak dijalankan.",
-    "Revisi: perbaiki hanya yang terbukti salah, lalu kirim hasil beserta sisa keraguannya."
+    "Sebelum mengubah apa pun, minta AI menjelaskan project dalam beberapa baris. Salah paham ketahuan lebih awal.",
+    "Minta rencana dulu dan tahan kodenya sampai kamu setuju.",
+    "Tulis arti selesai: apa yang harus benar dan apa yang tidak boleh berubah.",
+    "Sebut file yang boleh disentuh, sisanya dilarang.",
+    "Minta output test sebagai bukti, lalu minta AI meninjau dirinya sebagai reviewer yang galak.",
+    "Tutup dengan daftar file yang berubah, alasannya, dan bagian yang masih ragu."
    ],
-   "note": "Model yang sama membuat dan menilai jawabannya. Post ini tidak menunjukkan perbandingan hasil dengan dan tanpa prompt.",
+   "note": "Tidak ada perbandingan hasil dengan dan tanpa prompt ini. Salah satu balasan juga meragukan perlunya. Nomor 3 sampai 5 bisa dibuat permanen di CLAUDE.md supaya tidak diketik ulang.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135498092975710268",
+   "url": "https://x.com/PhedEU/status/2135498092975710268",
+   "account": "@PhedEU",
+   "name": "phed",
+   "date": "2026-12-23",
+   "added": "2026-12-23",
+   "kind": "Tweet, 8 gambar, dan artikel X",
+   "title": "Pipeline YouTube tanpa wajah dengan Claude Opus 5.6",
+   "cats": [
+    "Konten & Personal Brand",
+    "AI Agent & Harness"
+   ],
+   "tags": [
+    "youtube",
+    "faceless",
+    "subagent",
+    "prompt"
+   ],
+   "status": "baru",
+   "tldr": "Delapan prompt untuk membagi produksi video YouTube ke beberapa agent: ide, naskah, suara, footage, edit, cek kualitas, dan terjemahan. Kamu hanya bicara dengan satu agent pemimpin dan menekan tombol publish sendiri.",
+   "points": [
+    "Satu folder per video. Tiap agent punya satu tugas dan satu file hasil, dan agent berikutnya membaca file, bukan ringkasan chat.",
+    "Cari ide dari 20 video dalam 90 hari terakhir yang tayangannya minimal 3x rata-rata channel-nya sendiri.",
+    "Penulis tidak memeriksa faktanya sendiri. Agent lain mengecek tiap klaim ke dua sumber, maksimal dua putaran.",
+    "Rekam suara dulu per paragraf, potong jeda ke sekitar 0,3 detik, lalu edit mengikuti waktu tiap kata.",
+    "Cek sebelum render, dan setiap \"selesai\" harus disertai bukti berupa file, angka, atau frame.",
+    "Dari artikel yang dikutip: mulai dari effort medium, jelaskan hasil akhir dan cara mengeceknya, beri tenggat, dan hapus aturan lama di CLAUDE.md."
+   ],
+   "note": "Penulis bilang memakai susunan ini untuk channel-nya sendiri, tetapi tidak menunjukkan nama channel, tayangan, atau penghasilan. Angka benchmark dan harga di artikelnya belum aku cek. Gambar dan video di dalam artikel yang dikutip tidak dibuka.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135463069904150723",
+   "url": "https://x.com/hitesh_cb/status/2135463069904150723",
+   "account": "@hitesh_cb",
+   "name": "Hitesh Jain",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video (promosi)",
+   "title": "CoralBricks: token tanpa batas $9,99 per bulan",
+   "cats": [
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "api",
+    "model terbuka",
+    "promosi"
+   ],
+   "status": "baru",
+   "tldr": "Promosi langganan API model terbuka dengan harga tetap: token tanpa batas, tapi hanya satu permintaan dalam satu waktu.",
+   "points": [
+    "Harganya $9,99 (sekitar Rp184 ribu) per bulan. Jalur tambahan sekitar Rp551 ribu.",
+    "Enam model, termasuk DeepSeek, Qwen4, dan Whisper.",
+    "Cocok untuk pekerjaan antre yang tidak buru-buru. Kurang cocok untuk aplikasi dengan banyak pengguna."
+   ],
+   "note": "Ini iklan dengan tekanan sisa kursi. Dua modelnya abliterated, artinya penolakan amannya dihapus, jadi jangan dipakai untuk produk anak. Kecepatan, privasi data, dan umur layanannya belum dicek. Videonya tidak ditonton.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135453331355254886",
+   "url": "https://x.com/HitachiVisuals/status/2135453331355254886",
+   "account": "@HitachiVisuals",
+   "name": "Hitachi",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 20 gambar",
+   "title": "20 format thumbnail YouTube",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "youtube",
+    "thumbnail"
+   ],
+   "status": "baru",
+   "tldr": "Dua puluh pola thumbnail dari channel besar, masing-masing dengan alasan orang mengklik dan langkah membuatnya.",
+   "points": [
+    "Pola kontras: sebelum dan sesudah, dua dunia terbelah, dua kata berlawanan, dua lawan berhadapan.",
+    "Pola angka: hari ke-berapa, angka raksasa, grafik dengan wajah kaget.",
+    "Pola teks: satu kalimat serif yang tenang, atau tiga kata huruf besar.",
+    "Pola benda: tumpukan yang tidak masuk akal, produk dipegang, tulisan tangan di kardus.",
+    "Kesamaannya: satu ide, sangat sedikit kata, dan ada hal yang belum terjawab.",
+    "Untuk channel sejarah: potret sinematik, panah penanda, dan dua kata berlawanan paling cocok."
+   ],
+   "note": "Contohnya dari channel yang sudah besar seperti MrBeast, jadi tayangannya bukan bukti kekuatan thumbnail saja. Penulisnya desainer thumbnail. Teks kecil di tiap kartu hanya dibaca sekilas.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135442762476691583",
+   "url": "https://x.com/MethodByVid/status/2135442762476691583",
+   "account": "@MethodByVid",
+   "name": "Vid",
+   "date": "2026-12-23",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 1 screenshot",
+   "title": "5 channel YouTube Shorts, klaim $100 ribu per bulan",
+   "cats": [
+    "Konten & Personal Brand",
+    "Niche & Ide Bisnis AI"
+   ],
+   "tags": [
+    "youtube",
+    "shorts",
+    "faceless"
+   ],
+   "status": "baru",
+   "tldr": "Pilih topik dari siapa penontonnya, karena bayaran Shorts bisa beda 13x. Lalu kunci satu template dan ulangi 40 kali sebelum menilai hasilnya.",
+   "points": [
+    "Shorts membayar sekitar $0,03 sampai $0,40 per 1.000 tayangan, tergantung penonton yang diincar pengiklan.",
+    "Riset dengan profil browser baru: tonton penuh topik target 30 menit sehari selama 3 hari.",
+    "Pelajari channel di bawah 10 ribu subscriber dengan video 500 ribu+ tayangan, lalu bandingkan video terbaik dan terburuknya.",
+    "Tiru kerangka, bukan videonya. Gabungkan struktur dari beberapa niche ke topik lain.",
+    "Nilai channel dari video terburuk, bukan yang viral. Jangan lihat analitik selama 45 hari pertama.",
+    "Format bertahan 6 sampai 8 minggu. Sepuluh unggahan datar berturut-turut berarti waktunya ganti format."
+   ],
+   "note": "\"Guy on Reddit\" memakai nama akun yang sama dengan penulis tweet ini (methodbyvid), dan screenshot diambil 5 menit setelah posting. Postingannya menyebut tidak menjual apa pun, tetapi di akhir menautkan situs kursus dan Telegram. Penghasilan dan 15 miliar tayangan tidak disertai bukti.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135437599699546233",
+   "url": "https://x.com/tuanle/status/2135437599699546233",
+   "account": "@tuanle",
+   "name": "Tuan Le",
+   "date": "2026-12-23",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 10 gambar",
+   "title": "10 buku untuk belajar bercerita",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "storytelling",
+    "buku"
+   ],
+   "status": "baru",
+   "tldr": "Daftar 10 buku untuk melatih kemampuan bercerita di bisnis. Tweet ini juga mengutip artikel Pixar dari penulis yang sama, yang sudah ada di bank.",
+   "points": [
+    "Untuk praktik: Storyworthy (Matthew Dicks) dan Long Story Short (Margot Leitman).",
+    "Untuk bisnis dan pesan: Building a StoryBrand (Donald Miller), Made to Stick (Chip dan Dan Heath), Contagious (Jonah Berger).",
+    "Untuk memahami cara otak menerima cerita: Wired for Story (Lisa Cron), The Science of Storytelling (Will Storr), The Storytelling Animal (Jonathan Gottschall).",
+    "Untuk menulis dan struktur klasik: Bird by Bird (Anne Lamott), The Hero with a Thousand Faces (Joseph Campbell)."
+   ],
+   "note": "Hanya daftar judul, tanpa alasan pemilihan. Pengelompokan di atas buatanku. Sepuluh gambarnya tidak aku buka satu per satu.",
    "via": "",
    "source": ""
   },
@@ -60,6 +702,99 @@
    "source": ""
   },
   {
+   "id": "2135435292920135929",
+   "url": "https://x.com/Xiaojiu_ai/status/2135435292920135929",
+   "account": "@Xiaojiu_ai",
+   "name": "猫咪接线员",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 1 gambar (Mandarin)",
+   "title": "10 project GitHub untuk bikin game dengan AI",
+   "cats": [
+    "Bikin Game",
+    "AI Agent & Harness"
+   ],
+   "tags": [
+    "skill",
+    "unity",
+    "godot",
+    "blender"
+   ],
+   "status": "baru",
+   "tldr": "Sepuluh alat yang memberi AI kemampuan bikin game, dari skill untuk Claude Code sampai sambungan langsung ke Unity, Godot, dan Blender.",
+   "points": [
+    "Untuk game web: Three.js Game Skills dan Awesome GameDev Agent Skills.",
+    "Alur studio lengkap: Claude Code Game Studios. Membuat sambil menguji: Godogen.",
+    "Sambungan editor: Unity MCP, Godot AI, MCP for Blender.",
+    "DSH Game Studio bisa ekspor ke web dan mini game WeChat.",
+    "Mulai dari satu level yang bisa dimainkan, lalu perbaiki dari hasil main."
+   ],
+   "note": "Tidak ada hasil jadi yang ditunjukkan. Beberapa repo sama dengan daftar @cryptowluha. Baca isi repo sebelum meminta AI memasangnya.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135432241446883338",
+   "url": "https://x.com/0xTrackmind/status/2135432241446883338",
+   "account": "@0xTrackmind",
+   "name": "Trackmind",
+   "date": "2026-12-23",
+   "added": "2026-12-23",
+   "kind": "Tweet dan gambar",
+   "title": "God Mode: prompt yang mengkritik jawabannya sendiri",
+   "cats": [
+    "Tools & Prompt",
+    "AI Agent & Harness"
+   ],
+   "tags": [
+    "prompt",
+    "self-review"
+   ],
+   "status": "baru",
+   "tldr": "Satu prompt yang menyuruh model membuat draf, mencari kelemahannya, mengecek, lalu merevisi sebelum menjawab. Namanya heboh, isinya pola self-review biasa yang tidak khusus untuk Gemini.",
+   "points": [
+    "Draf: ubah tugas jadi tiga cek lolos atau gagal, lalu buat versi pertama tanpa ditampilkan.",
+    "Tantang: bayangkan draf itu gagal, lalu cari penyebab yang paling masuk akal.",
+    "Verifikasi: jalankan cek yang cocok dengan jenis tugas. Jangan mengaku lolos test yang tidak dijalankan.",
+    "Revisi: perbaiki hanya yang terbukti salah, lalu kirim hasil beserta sisa keraguannya."
+   ],
+   "note": "Model yang sama membuat dan menilai jawabannya. Post ini tidak menunjukkan perbandingan hasil dengan dan tanpa prompt.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135431423893123272",
+   "url": "https://x.com/Linwzot/status/2135431423893123272",
+   "account": "@Linwzot",
+   "name": "搬砖阿灿",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Tweet (Mandarin)",
+   "title": "AI dan pendidikan anak: 6 project open source",
+   "cats": [
+    "Niche & Ide Bisnis AI",
+    "Produk Digital"
+   ],
+   "tags": [
+    "anak",
+    "edukasi",
+    "open source"
+   ],
+   "status": "baru",
+   "tldr": "Enam project terbuka yang bisa jadi dasar produk belajar anak, plus tiga bentuk bisnis: konten, aplikasi langganan, atau jasa untuk sekolah.",
+   "points": [
+    "OpenMAIC: membuat kelas interaktif dari topik atau buku pelajaran. DeepTutor: tutor pribadi dari materi sendiri.",
+    "VisualLearning Skill: konsep jadi model interaktif. Math-To-Manim: animasi matematika dan fisika.",
+    "StoryCraft: buku cerita bergambar untuk usia 3-5 tahun, dua bahasa, bisa ekspor PDF.",
+    "OpenLingo: latihan bahasa dengan percakapan dan kartu ulang.",
+    "Penulisnya menyebut lisensi MIT atau Apache 2.0, jadi boleh dipakai komersial.",
+    "Yang bisa dimulai kecil: buku cerita personal dan game edukasi balita."
+   ],
+   "note": "Klaim pasar tidak disertai angka permintaan. Lisensi dan jumlah bintang belum dicek. Produk anak juga punya aturan privasi data yang tidak disebut.",
+   "via": "",
+   "source": ""
+  },
+  {
    "id": "2135418949013520848",
    "url": "https://x.com/georgewritess/status/2135418949013520848",
    "account": "@georgewritess",
@@ -87,6 +822,39 @@
    "note": "Klaim 2,4 miliar views tidak terverifikasi dan risetnya disebut tanpa tautan. Video MrBeast di tweet ini tidak ditonton, hanya kutipannya yang dibaca.",
    "via": "",
    "source": ""
+  },
+  {
+   "id": "2135401227521589712",
+   "url": "https://x.com/WillStrategist/status/2135401227521589712",
+   "account": "@WillStrategist",
+   "name": "William Salim",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Tweet yang mengutip artikel X",
+   "title": "Membangun personal brand dari nol di 2027",
+   "cats": [
+    "Konten & Personal Brand",
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "positioning",
+    "bukti",
+    "x",
+    "growth"
+   ],
+   "status": "baru",
+   "tldr": "Pilih satu hal yang ingin kamu dikenal, kumpulkan buktinya, lalu ulangi ide yang sama dari banyak sudut dan perbanyak yang terbukti berhasil.",
+   "points": [
+    "Pilih satu keahlian. Di awal, 8 dari 10 post membahas itu.",
+    "Buat bank bukti: hasil (angka, waktu, kondisi awal, siapa), cerita, dan cara kerja.",
+    "Satu ide bisa jadi 25 post: 5 sudut dikali 5 format.",
+    "Baris pertama menentukan. Sebelum posting, tanya: pembaca akan mengirim ini ke siapa?",
+    "Tandai post yang dapat 3 kali tayangan biasa. Tulis ulang setelah 2 minggu, posting ulang setelah 3 bulan.",
+    "Prompt William meminta AI mewawancaraimu, mencari 5 arah, lalu menulis 30 post tanpa mengarang prestasi."
+   ],
+   "note": "Hasil kliennya (50 jadi 3.000-10.000 tayangan, $30 ribu dalam sebulan) klaim sendiri. Angka berbagi link setara 40 like tidak diberi sumber. Penulis artikel menjual jasa dan kursus.",
+   "via": "@ItsMeBenChan",
+   "source": "https://x.com/ItsMeBenChan/status/2133178904970183038"
   },
   {
    "id": "2135399255661515013",
@@ -181,6 +949,284 @@
    "source": "https://x.com/pfernan95dev/status/2135082306075328545"
   },
   {
+   "id": "2135357478988910988",
+   "url": "https://x.com/shubh19/status/2135357478988910988",
+   "account": "@shubh19",
+   "name": "Shubh Jain",
+   "date": "2026-12-22",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 14 gambar",
+   "title": "Cara menjadi Forward Deployed Engineer (FDE) di 2027",
+   "cats": [
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "fde",
+    "roadmap",
+    "interview",
+    "karier"
+   ],
+   "status": "baru",
+   "tldr": "FDE adalah engineer yang bekerja langsung di sistem satu pelanggan sampai produknya jalan di production. Untuk software engineer, workbook ini memberi rencana pindah 3 bulan.",
+   "points": [
+    "Lima tahap: dasar engineering, data dan integrasi, AI (RAG, agent, eval), production, lalu keterampilan menghadapi pelanggan.",
+    "Software engineer bisa membaca cepat tahap 1 dan 2, lalu fokus ke tahap 3 sampai 5.",
+    "Bukti terkuat adalah satu deployment untuk usaha nyata, dengan scope tertulis, metrik, dan umpan balik.",
+    "Ronde penentu biasanya \"decomposition\": masalah kabur dipecah jadi rencana dalam satu jam.",
+    "Lowongan dengan judul ini naik dari 378 (2024) ke 6.232 (2025) dan 35.745 (Januari sampai November 2026).",
+    "Median gaji iklan di AS: sekitar $188 ribu untuk FDE, $145 ribu untuk software engineer."
+   ],
+   "note": "Data gaji dan perusahaan berfokus ke AS dan India, tidak ada angka Indonesia. Sumber dicantumkan di halaman akhir, tetapi belum aku cek. Survei yang dikutip di dalamnya: hanya 8% perusahaan India memilih kandidat dengan pengalaman di bawah 3 tahun.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135357435376177467",
+   "url": "https://x.com/xiaojia77888/status/2135357435376177467",
+   "account": "@xiaojia77888",
+   "name": "小家",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Tweet yang mengutip artikel X",
+   "title": "Jasa berbasis AI: jual pekerjaan beres, bukan alat",
+   "cats": [
+    "Niche & Ide Bisnis AI",
+    "Offer & Penjualan"
+   ],
+   "tags": [
+    "jasa AI",
+    "greg isenberg",
+    "productized service"
+   ],
+   "status": "baru",
+   "tldr": "Greg Isenberg: anggaran jasa jauh lebih besar dari anggaran software. Jual hasil jadi per unit, kerjakan dengan AI, dan simpan setiap kesalahan sebagai buku aturan.",
+   "points": [
+    "Contohnya: bisnis membayar $10 ribu setahun untuk software akuntansi, tapi $120 ribu untuk akuntannya.",
+    "Pilih pekerjaan yang sudah biasa diserahkan ke pihak luar dan jawabannya bisa dicek.",
+    "Jual per unit (per dokumen, per laporan) atau langganan dengan batas jelas. Jangan per jam.",
+    "Kerjakan untuk 5 klien secara manual dulu, baca semua hasil, dan catat tiap kesalahan.",
+    "Buku aturan itu yang sulit ditiru, bukan modelnya.",
+    "Tawarkan pekerjaan pertama gratis ke daftar kecil calon pembeli yang tepat."
+   ],
+   "note": "Contoh $2 per catatan dengan 50 klien adalah hitungan, bukan kasus nyata. Pasarnya Amerika. Klaim biaya hampir nol mengabaikan waktu cek manusia dan tanggung jawab hukum. Penulis juga mempromosikan Ideabrowser.",
+   "via": "@gregisenberg",
+   "source": "https://x.com/gregisenberg/status/2101760050108797268"
+  },
+  {
+   "id": "2135088341729378508",
+   "url": "https://x.com/bobopig57/status/2135088341729378508",
+   "account": "@bobopig57",
+   "name": "Bobopig",
+   "date": "2026-12-21",
+   "added": "2026-12-24",
+   "kind": "Tweet",
+   "title": "Awas: ribuan skill palsu berisi malware di skills.sh",
+   "cats": [
+    "AI Agent & Harness",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "keamanan",
+    "malware",
+    "skill",
+    "penting"
+   ],
+   "status": "baru",
+   "tldr": "Sekitar 5.000 skill palsu memenuhi peringkat atas skills.sh dan menyebarkan pencuri data Windows. Jangan memasang skill dari peringkat atau lencana Safe saja.",
+   "points": [
+    "Jumlah instal dipalsukan, jadi skill palsu tampil di atas yang resmi.",
+    "Skill berisi skrip yang bisa dijalankan agent tanpa bertanya.",
+    "Targetnya Windows, termasuk WSL yang terhubung ke drive C. Di Linux dan macOS program jahatnya disebut gagal jalan.",
+    "Yang dicuri: password dan cookie browser, dompet kripto, sesi Steam, isi clipboard.",
+    "Tanda bahaya: skill dari surge.sh atau repo berakhiran -kit yang tidak dikenal.",
+    "Ambil skill langsung dari repo resmi, dan baca SKILL.md serta skripnya sebelum dipasang."
+   ],
+   "note": "Kasusnya nyata: dilaporkan JFrog dan diberitakan The Hacker News serta The Next Web. Jumlah pastinya berbeda-beda antar berita (4.980 sampai sekitar 9.100). Laporan asli JFrog belum dibaca langsung.",
+   "via": "@db_goyoung",
+   "source": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+  },
+  {
+   "id": "2135027561042440231",
+   "url": "https://x.com/tuanle/status/2135027561042440231",
+   "account": "@tuanle",
+   "name": "Tuan Le",
+   "date": "2026-12-21",
+   "added": "2026-12-23",
+   "kind": "Tweet, 10 gambar, dan artikel X",
+   "title": "8 bias psikologi yang mengubah follower jadi penggemar",
+   "cats": [
+    "Konten & Personal Brand",
+    "Riset & Data"
+   ],
+   "tags": [
+    "psikologi",
+    "brand",
+    "komunitas"
+   ],
+   "status": "baru",
+   "tldr": "Viral saja tidak cukup karena semua orang bisa membuat konten. Delapan bias ini menjelaskan kenapa orang percaya, ingat, dan kembali ke satu akun.",
+   "points": [
+    "Negativity bias: angkat apa yang dipertaruhkan. Pada 105.000 judul Upworthy, tiap kata negatif menaikkan klik 2,3%.",
+    "Framing: tulis satu ide dalam 3 versi (menang, rugi, pelajaran), lalu pilih yang membuat orang asing berhenti.",
+    "Halo dan pratfall: tunjukkan bukti kemampuan dulu, baru akui kesalahan.",
+    "Labor illusion: perlihatkan jumlah hari, draf, atau percobaan di judul dan thumbnail.",
+    "Von Restorff: tutup nama akunmu. Kalau kompetitor bisa memposting hal yang sama, itu terlalu umum.",
+    "In-group dan IKEA effect: pakai lelucon berulang, dan biarkan penonton memilih topik berikutnya."
+   ],
+   "note": "Penulis menjalankan agensi video pendek (Shortscut), jadi contohnya sekaligus promosi. Studi psikologinya nyata, tetapi kaitannya dengan \"penggemar fanatik\" adalah tafsiran penulis. Sepuluh gambarnya tidak aku buka satu per satu.",
+   "via": "",
+   "source": "https://x.com/i/article/2128215747600191488"
+  },
+  {
+   "id": "2134767585623408904",
+   "url": "https://x.com/P2Pwriter/status/2134767585623408904",
+   "account": "@P2Pwriter",
+   "name": "Emma Habiba",
+   "date": "2026-12-21",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 4 gambar",
+   "title": "22 aturan bercerita Pixar",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "storytelling",
+    "pixar"
+   ],
+   "status": "baru",
+   "tldr": "Daftar lengkap 22 aturan bercerita dari Emma Coats, mantan story artist Pixar. Cocok jadi checklist, sedangkan artikel Tuan Le di bank menjelaskan cara memakainya.",
+   "points": [
+    "Orang mengagumi tokoh karena usahanya, bukan keberhasilannya.",
+    "Tentukan akhir cerita sebelum bagian tengah.",
+    "Buang ide pertama sampai kelima, karena itu yang paling mudah ditebak.",
+    "Beri tokoh lawan dari hal yang ia kuasai, dan jelaskan apa ruginya kalau gagal.",
+    "Kebetulan boleh membuat masalah, tetapi tidak boleh menyelesaikannya.",
+    "Selesaikan walau belum sempurna, lalu lanjut ke cerita berikutnya."
+   ],
+   "note": "Aturan ini catatan pribadi Coats di Twitter tahun 2011, bukan panduan resmi Pixar. Janji \"blow up your brand\" di tweet tidak didukung data.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2134691518682464423",
+   "url": "https://x.com/NadjiaFoxx/status/2134691518682464423",
+   "account": "@NadjiaFoxx",
+   "name": "Foxx 🦊",
+   "date": "2026-12-20",
+   "added": "2026-12-23",
+   "kind": "Tweet dan video 84 detik",
+   "title": "Shifting baseline syndrome: kolam yang dicuri seember setahun",
+   "cats": [
+    "Sosial & Politik",
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "video",
+    "animasi",
+    "storytelling"
+   ],
+   "status": "baru",
+   "tldr": "Animasi tentang orang yang mencuri satu ember air per tahun dari sebuah kolam. Tiap generasi ikan menganggap air yang tersisa itu normal, sehingga tidak ada yang sadar kolamnya habis.",
+   "points": [
+    "Shifting baseline syndrome: tiap generasi menganggap kondisi saat ia lahir sebagai normal, jadi kehilangan yang pelan tidak terlihat.",
+    "Yang masih ingat (ikan tua) ditertawakan, lalu ingatan itu hilang bersamanya.",
+    "Contoh manusia di video: kakek kenal satu jalan, ayah kenal tetangganya, kamu tidak kenal orang di balik tembok.",
+    "Ajakannya: tanya orang tertua yang kamu kenal, dulu keadaannya seperti apa.",
+    "Pelajaran konten: satu perumpamaan sederhana, istilahnya baru disebut setelah penonton paham."
+   ],
+   "note": "Istilahnya nyata, dari ekologi perikanan. Video dibaca dari subtitle dan potongan frame, bukan ditonton dengan suara. Pembuat animasinya tidak disebut di tweet.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2134652888668655692",
+   "url": "https://x.com/AdamPrabata/status/2134652888668655692",
+   "account": "@AdamPrabata",
+   "name": "dr. Adam Prabata",
+   "date": "2026-12-20",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 19 gambar",
+   "title": "20 buku self-help populer, resume bahasa Indonesia",
+   "cats": [
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "buku",
+    "kebiasaan",
+    "resume"
+   ],
+   "status": "baru",
+   "tldr": "Resume bahasa Indonesia dari buku self-help terpopuler di Goodreads. Tiap kartu berisi gagasan utama, sekitar 6 pelajaran, dan 3 langkah untuk hari ini.",
+   "points": [
+    "Kebiasaan: Atomic Habits, The Power of Habit, The 7 Habits. Ubah sistem dan pemicunya, jangan mengandalkan motivasi.",
+    "Fokus: Deep Work. Blok waktu tanpa gangguan dan tentukan jam selesai kerja.",
+    "Relasi: How to Win Friends. Ingat nama, dengarkan, beri pujian yang spesifik.",
+    "Keputusan: Thinking, Fast and Slow. Buat tebakan sendiri sebelum melihat angka orang lain, dan bayangkan rencanamu gagal.",
+    "Makna: Man's Search for Meaning. Kamu tidak selalu memilih keadaan, tetapi bisa memilih respons."
+   ],
+   "note": "Urutannya dari berapa kali buku ditaruh di rak self-help Goodreads. Itu ukuran popularitas, bukan bukti mengubah hidup. Tweet ini memuat 19 kartu, jadi buku ke-20 tidak ada. Versi asli berbahasa Inggris dibuat @BuzzMalx.",
+   "via": "@BuzzMalx",
+   "source": "https://x.com/BuzzMalx/status/2134251297251762229"
+  },
+  {
+   "id": "2134652567867285596",
+   "url": "https://x.com/mastervico27/status/2134652567867285596",
+   "account": "@mastervico27",
+   "name": "Vico | Remote Worker",
+   "date": "2026-12-20",
+   "added": "2026-12-23",
+   "kind": "Tweet",
+   "title": "Kerja remote dengan klien luar negeri (pembuka)",
+   "cats": [
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "remote",
+    "freelance"
+   ],
+   "status": "baru",
+   "tldr": "Tweet pembuka: Vico berjanji membagikan cara mendapat klien luar negeri secara gratis, dari mencari kerja sampai interview. Isi materinya tidak ada di tweet ini.",
+   "points": [
+    "Yang dijanjikan: cara mencari kerja remote sampai tahap interview, dari pengalaman sendiri.",
+    "Tidak ada kursus berbayar. Imbalannya follow, like, repost, dan simpan.",
+    "Langkah lanjut: buka profilnya dan simpan tweet yang berisi materinya."
+   ],
+   "note": "Belum ada isi yang bisa dinilai. Balasan dan tweet lanjutannya tidak aku buka.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2134607007344640325",
+   "url": "https://x.com/hanifproduktif/status/2134607007344640325",
+   "account": "@hanifproduktif",
+   "name": "Hanif | AI For Productivity",
+   "date": "2026-12-20",
+   "added": "2026-12-23",
+   "kind": "Tweet",
+   "title": "Kenapa yang sudah cuan tetap berbagi ilmunya",
+   "cats": [
+    "Karier & Mindset",
+    "Niche & Ide Bisnis AI"
+   ],
+   "tags": [
+    "pasar",
+    "mindset",
+    "ai-marketing"
+   ],
+   "status": "baru",
+   "tldr": "Hanif menjawab pertanyaan \"kalau sudah cuan, kenapa dibagikan?\". Menurutnya pasar AI untuk marketing terlalu besar untuk digarap sendiri, dan kesulitannya yang melindungi peluang itu.",
+   "points": [
+    "Berbagi merugikan kalau pasarnya kecil, dan tidak terasa kalau pasarnya sangat besar.",
+    "Ia menyebut pasar AI untuk marketing tahun 2026 sekitar $35 miliar.",
+    "Makin mudah sesuatu ditiru, makin cepat pasarnya jenuh. Pilih yang sulit.",
+    "Banyak yang hanya berpura-pura ahli, jadi pilih dengan hati-hati siapa yang diikuti.",
+    "Tweet yang dikutip: bisnis konten AI B2B milik Farid diklaim sudah balik modal dan mendapat klien FMCG besar."
+   ],
+   "note": "Angka $35 miliar tidak disertai sumber. Ukuran pasar global juga tidak menunjukkan berapa yang bisa diraih satu orang di Indonesia. Klaim Farid tidak disertai bukti, dan videonya tidak aku tonton.",
+   "via": "@FaridM71291",
+   "source": "https://x.com/FaridM71291/status/2134570347714294028"
+  },
+  {
    "id": "2134522710244106445",
    "url": "https://x.com/whotfiszackk/status/2134522710244106445",
    "account": "@whotfiszackk",
@@ -208,6 +1254,130 @@
    "note": "Angka hasil milik penulis adalah klaim pribadi, tidak terverifikasi.",
    "via": "",
    "source": ""
+  },
+  {
+   "id": "2134360303446224981",
+   "url": "https://x.com/hayatomaruu/status/2134360303446224981",
+   "account": "@hayatomaruu",
+   "name": "hayato",
+   "date": "2026-12-20",
+   "added": "2026-12-23",
+   "kind": "Tweet, 8 gambar, dan artikel X",
+   "title": "Tim AI agent pertamamu: satu pemimpin, tiga spesialis, satu gerbang",
+   "cats": [
+    "AI Agent & Harness",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "multi-agent",
+    "prompt",
+    "approval"
+   ],
+   "status": "baru",
+   "tldr": "Panduan 8 halaman untuk membangun tim agent kecil: Lead membagi tugas, Scout meriset, Writer menulis, Reviewer memeriksa. Apa pun yang keluar menunggu persetujuanmu.",
+   "points": [
+    "Mulai dari satu pekerjaan yang berulang tiap minggu dan hasil baiknya bisa kamu nilai.",
+    "Aturan tim ditulis di TEAM.md dan dibaca di awal setiap sesi.",
+    "Reviewer tidak boleh menulis ulang. Ia hanya menjawab PASS atau menunjuk baris yang salah, maksimal dua putaran.",
+    "Kirim, posting, bayar, dan hapus selalu menunggu APPROVE. Diam bukan persetujuan.",
+    "Uji dulu dengan 10 tugas lama yang jawabannya sudah kamu tahu.",
+    "Tiap minggu ambil maksimal 3 perbaikan, lalu ulangi 10 tes itu."
+   ],
+   "note": "Ditulis untuk GPT-6.3 Astra, tetapi polanya bisa dipakai di model lain. Tidak ada contoh hasil nyata. Artikel yang dikutip (@beamnxw) topiknya beda: tim developer di Codex dengan peran Architect, Builder, UI Reviewer, dan QA. Klaim fitur di sana belum aku cek.",
+   "via": "@beamnxw",
+   "source": "https://x.com/i/article/2132597519318138880"
+  },
+  {
+   "id": "2134330493210706382",
+   "url": "https://x.com/ihteshamali/status/2134330493210706382",
+   "account": "@ihteshamali",
+   "name": "Ihtesham Ali",
+   "date": "2026-12-19",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 10 gambar",
+   "title": "Berpikir seperti konsultan McKinsey dengan Claude",
+   "cats": [
+    "Tools & Prompt",
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "prompt",
+    "mece",
+    "problem-solving"
+   ],
+   "status": "baru",
+   "tldr": "Enam prompt untuk memecahkan masalah secara terstruktur: rumuskan masalah, pecah jadi pohon, tebak jawabannya, prioritaskan, lalu sampaikan jawaban di depan.",
+   "points": [
+    "Ubah masalah kabur jadi terukur, misalnya \"naikkan pendapatan 25% dalam 12 bulan tanpa modal baru\".",
+    "MECE: tiap bagian tidak tumpang tindih dan tidak ada yang terlewat.",
+    "Mulai dari hipotesis, lalu cari data yang bisa membuktikan bahwa kamu salah.",
+    "Kerjakan 2 analisis yang dampaknya besar dan mudah. Berhenti kalau data baru tidak akan mengubah keputusan.",
+    "Tulis dengan SCQA: situasi, komplikasi, pertanyaan, jawaban.",
+    "Ritual 30 menit: 10 rumuskan, 10 pohon dan hipotesis, 5 prioritas, 5 susun jawaban."
+   ],
+   "note": "Panduan independen, tidak terkait McKinsey atau Anthropic. Metodenya dari buku yang disebut di halaman akhir (Rasiel, Minto, Conn dan McLean). Tidak ada bukti bahwa prompt ini memberi hasil lebih baik, dan angka dari AI tetap harus dicek.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2134329391576449149",
+   "url": "https://x.com/hudsoncosperr/status/2134329391576449149",
+   "account": "@hudsoncosperr",
+   "name": "hudson",
+   "date": "2026-12-19",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 1 gambar teks",
+   "title": "Memahami pikiran manusia lewat sales",
+   "cats": [
+    "Offer & Penjualan",
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "sales",
+    "psikologi"
+   ],
+   "status": "baru",
+   "tldr": "Saat menjual, kita sering memproyeksikan rasa tidak aman sendiri ke calon pembeli. Pindahkan perhatian ke orangnya, dan penjualan serta obrolan jadi lebih mudah.",
+   "points": [
+    "Setelah menyebut harga, diam. Jangan langsung membenarkan harga atau menawarkan cicilan.",
+    "Dengarkan ulang rekaman: sering kali kamu sendiri yang menyebut mahal, bukan pembeli.",
+    "Ganti fokus dari \"bagaimana aku terlihat\" ke rasa ingin tahu tentang lawan bicara.",
+    "Orang yang sangat butuh jawaban \"ya\" mudah dikendalikan oleh orang yang berani bilang \"tidak\"."
+   ],
+   "note": "Klaim $1 juta di usia 20 dan total $5 juta tidak disertai bukti. Penulis berkali-kali menyebut murid-muridnya, jadi teks ini juga mempromosikan pelatihannya.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2134326285279359064",
+   "url": "https://x.com/AiwithVinay/status/2134326285279359064",
+   "account": "@AiwithVinay",
+   "name": "Vinay soni",
+   "date": "2026-12-19",
+   "added": "2026-12-23",
+   "kind": "Tweet dan artikel X",
+   "title": "Video stickman panjang dalam 15 menit",
+   "cats": [
+    "Konten & Personal Brand",
+    "Niche & Ide Bisnis AI"
+   ],
+   "tags": [
+    "youtube",
+    "faceless",
+    "video"
+   ],
+   "status": "baru",
+   "tldr": "Cara membuat video stickman panjang: AI menulis cerita, mengisi suara, dan membuat puluhan gambar, lalu Antigravity menyatukannya mengikuti suara.",
+   "points": [
+    "Urutan kerja: 25 ide topik, cerita, naskah suara, prompt gambar, lalu gabung.",
+    "Siapkan 20 sampai 30 gambar per menit. Video 10 menit butuh 200 sampai 300 gambar.",
+    "Beri satu lembar karakter supaya gaya gambar konsisten.",
+    "Google Flow Agent membuat 24 gambar sekaligus, dan suara bisa dari Google AI Studio.",
+    "Contoh channel yang disebut: Ink Explainer, 187 ribu subscriber dari 22 video."
+   ],
+   "note": "Tweet menyebut kreator itu berhasil karena membaca artikel ini, dengan 336 ribu subscriber dalam 3 bulan. Artikelnya baru terbit 6 Desember, 13 hari sebelum tweet. Angka $7.400 adalah perkiraan vidIQ, bukan laporan penghasilan. Prompt utamanya ada di gambar artikel yang tidak aku buka.",
+   "via": "",
+   "source": "https://x.com/i/article/2129524540963463168"
   },
   {
    "id": "2134316062695207028",
@@ -239,6 +1409,99 @@
    "note": "Hanif \"menjamin\" artikel ini bisa mengeluarkanmu dari middle class. Isinya prediksi, bukan panduan karier, dan penulis aslinya sendiri bilang banyak yang mungkin salah.",
    "via": "@eladgil",
    "source": "https://x.com/i/article/2133660391771426816"
+  },
+  {
+   "id": "2134314372982030420",
+   "url": "https://x.com/dhanyindraswara/status/2134314372982030420",
+   "account": "@dhanyindraswara",
+   "name": "Dhany",
+   "date": "2026-12-19",
+   "added": "2026-12-23",
+   "kind": "Tweet dan video 49 detik",
+   "title": "Workflow konten: dulu manual, sekarang dikerjakan agent",
+   "cats": [
+    "Konten & Personal Brand",
+    "AI Agent & Harness"
+   ],
+   "tags": [
+    "workflow",
+    "video",
+    "endorsement"
+   ],
+   "status": "baru",
+   "tldr": "Dhany menyerahkan hampir semua alur kontennya ke beberapa agent di aplikasi yang ia sebut openbot. Yang masih ia kerjakan sendiri hanya rekaman.",
+   "points": [
+    "Dari 7 langkah, 6 dikerjakan AI: riset ide, script, edit, posting, balas komentar, dan setting up.",
+    "Tiap agent punya peran sendiri, misalnya Content Creator, Content Researcher, Tukang Download, dan Publisher.",
+    "Untuk endorsement, brief dari brand dikirim ke agent dan diubah jadi script sesuai permintaan.",
+    "Agent juga bisa membuka website langsung dari aplikasi yang sama."
+   ],
+   "note": "Hanya demo singkat, tanpa cara memasang, biaya, atau perbandingan hasil. Balasan komentar otomatis bisa terasa tidak asli bagi pengikut. Video dibaca dari subtitle dan potongan frame, bukan didengar.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2134271741614842338",
+   "url": "https://x.com/shubh19/status/2134271741614842338",
+   "account": "@shubh19",
+   "name": "Shubh Jain",
+   "date": "2026-12-19",
+   "added": "2026-12-23",
+   "kind": "Tweet dan 18 gambar",
+   "title": "Cara menjadi AI Engineer di 2027",
+   "cats": [
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "roadmap",
+    "ai-engineer",
+    "portofolio"
+   ],
+   "status": "baru",
+   "tldr": "Roadmap 14 tahap dan rencana 12 bulan (10 sampai 12 jam per minggu) menuju AI engineer. Ukurannya adalah proyek yang bisa dipakai orang, bukan sertifikat.",
+   "points": [
+    "Urutan: coding, matematika secukupnya, data, ML klasik, deep learning, LLM, RAG, agent, lalu production dan keamanan.",
+    "Kalau sudah lancar coding, tiga bulan pertama bisa jadi satu, total sekitar 8 bulan.",
+    "Perbaiki prompt dulu, lalu RAG. Fine-tuning hanya kalau keduanya gagal.",
+    "Tiga proyek selesai lebih baik daripada dua belas yang setengah jadi. Selesai berarti ada link, README, angka evaluasi, dan biaya.",
+    "Minta referral dengan pesan di bawah lima baris: satu link proyek, satu pertanyaan, tanpa minta kerja."
+   ],
+   "note": "Data gaji dan perusahaan khusus India dari panduan gaji 2026, dan penulis sendiri menyebutnya sebagai kisaran, bukan janji. Penulis adalah freelancer AI di Mumbai. Cerita \"bayangkan dua kandidat\" adalah ilustrasi, bukan data.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2134111191274328459",
+   "url": "https://x.com/MaximLevoshin/status/2134111191274328459",
+   "account": "@MaximLevoshin",
+   "name": "Max | Lifemaxxing",
+   "date": "2026-12-19",
+   "added": "2026-12-23",
+   "kind": "Tweet dan artikel X",
+   "title": "Cara tumbuh di X saat belum ada yang mengenalmu",
+   "cats": [
+    "Konten & Personal Brand",
+    "Riset & Data"
+   ],
+   "tags": [
+    "x",
+    "growth",
+    "hook",
+    "data"
+   ],
+   "status": "baru",
+   "tldr": "Max naik dari 100 ke 136 ribu follower dalam 9 minggu. Kuncinya banyak mencoba, menulis untuk orang asing, dan segera membuat versi kedua saat ada yang meledak.",
+   "points": [
+    "Dari 1.722 post, 7 dari 10 dapat di bawah 5.000 tayangan. Sepuluh terbaik menyumbang 59% dari semua tayangan.",
+    "Pasang perkenalan 4 baris: angka, siapa kamu, hal unik yang kamu kerjakan, dan siapa yang ingin kamu temui. Ulangi kalau gagal: teks yang sama dapat 1.868, lalu 176.602 tayangan.",
+    "Akun kecil punya peluang dalam 2 jam pertama, jadi posting saat kamu bisa membalas komentar.",
+    "Saat satu post 5x lebih baik dari biasanya, terbitkan versi kedua di hari yang sama. Versi 2 miliknya mendapat 24,4 juta tayangan.",
+    "Daftar berguna membuatmu dilihat, cerita pribadi membuatmu diikuti.",
+    "AI dipakai untuk riset dan mengkritik hook, bukan untuk menulis post atau balasan."
+   ],
+   "note": "Datanya dari satu akun dan dilaporkan sendiri, jadi hasilnya belum tentu terulang. Penulis menjual kursus menghasilkan uang di X. Uangnya juga tidak stabil: pembayaran kedua turun 21% ($9.013 ke $7.115) walau tayangan naik. Bobot algoritma yang ia sebut belum aku cek.",
+   "via": "",
+   "source": ""
   },
   {
    "id": "2133543461823676707",

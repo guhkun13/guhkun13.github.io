@@ -13,7 +13,15 @@
 <style>
 html,body{margin:0;height:100%;background:#e9dfcf;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 body{display:grid;place-items:center}canvas{display:block}
-</style></head><body><canvas id="c"></canvas>
+</style><script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(asal){if(ev)q.set('r',asal);else q.set('q','?ref='+asal)}else if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+const asal={fb:'facebook',ig:'instagram',th:'threads',x:'x',wa:'whatsapp'}[new URLSearchParams(location.search).get('ref')],sudah={};
+window.gmulai=m=>{for(const k of['main',m])if(k&&!sudah[k]){sudah[k]=1;gcount(location.pathname.split('/')[1]+'/mulai-'+k,true)}};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head><body><canvas id="c"></canvas>
 <script>
 // ===== Angka yang enak diubah-ubah =====
 const T={gravity:2200,jump:900,buffer:.13,stun:.55,scrollBonus:10,kilat:1.2,kilatBonus:20,wind:1.25,ice:1.2,spear:1.6,door:1.8,current:.72,float:.5,blade:2.4,kilatMax:390,gap:330};
@@ -263,7 +271,7 @@ function build(){
    if('WGC'.includes(k)){zones.push({x:X,w:C,l,m:{W:T.wind,G:T.ice,C:T.current}[k],k});spike(X+C*.6,l);coin(X+C*.2,l);coin(X+C*.32,l)}}
   X+=w}
  gate={x:X+110,l};p={x:120,y:LANE[R-1],vy:0,l:R-1,dir:1,on:true,buf:0,stun:0,inv:0,w:22,h:36,shield:0};cam=p.x-seat();ink=p.x-gap;dark=0;fx=[]}
-function start(n){level=n;item='';build();
+function start(n){window.gmulai&&gmulai(mode==='acak'?'tanpa-henti':fast?'lari-kilat':'petualangan');level=n;item='';build();
  if(mode==='utama'&&save.pick&&save.stock[save.pick]>0){item=save.pick;save.stock[item]--;if(!save.stock[item])save.pick='';store()}
  p.shield=item==='omamori'?1:0;if(item==='segel'){ink-=200;gap+=100}state='main';fit();cam=p.x-seat()}
 function menu(){const back=mode==='utama'&&(state==='main'||state==='kalah'),was=(level-1)/5|0;mode='utama';level=Math.min(LEVELS.length,save.done+1);const f=fast;fast=false;build();fast=f;fit();state='menu';wait=.2;menuW=back?was:(level-1)/5|0;fit()}

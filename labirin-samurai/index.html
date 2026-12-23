@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Labirin Samurai</title>
+<meta name="description" content="Samurai lari sendiri di labirin, satu tap untuk melompat. Hindari rintangan, cari jalan keluar, dan jangan sampai tertelan tinta. 50 level di 10 dunia, bahasa Indonesia, Inggris, dan Jepang.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Labirin Samurai">
+<meta property="og:description" content="Samurai lari sendiri di labirin, satu tap untuk melompat. Hindari rintangan, cari jalan keluar, dan jangan sampai tertelan tinta. 50 level di 10 dunia, bahasa Indonesia, Inggris, dan Jepang.">
+<meta property="og:url" content="https://guhkun13.github.io/labirin-samurai/">
+<meta property="og:image" content="https://guhkun13.github.io/labirin-samurai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Labirin Samurai (Samurai Maze, サムライ迷宮), a one-button endless-runner maze game. A samurai runs by itself; tap or press Space to jump between corridors, dodge obstacles and outrun a wave of ink. Pastel Japanese ink-brush look, 50 levels in 10 worlds, a shop, a speed run and a random endless mode. Indonesian, English and Japanese.">
+<style>
+html,body{margin:0;height:100%;background:#e9dfcf;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+body{display:grid;place-items:center}canvas{display:block}
+</style></head><body><canvas id="c"></canvas>
+<script>
+// ===== Angka yang enak diubah-ubah =====
+const T={gravity:2200,jump:900,buffer:.13,stun:.55,scrollBonus:10,kilat:1.2,kilatBonus:20,wind:1.25,ice:1.2,spear:1.6,door:1.8,current:.72,float:.5,blade:2.4,kilatMax:390,gap:330};
+// Hukuman kena rintangan per dunia: lama berhenti (detik), koin jatuh, tinta melompat maju
+const PUNISH=[[.55,1,0],[.6,2,20],[.65,3,30],[.7,5,40],[.7,6,50],[.7,8,55],[.75,8,60],[.75,9,60],[.75,10,65],[.75,10,70]].map(([stun,coin,surge])=>({stun,coin,surge}));
+// Yang terbuka setelah menamatkan level ini
+// Untuk mencoba: buka halaman dengan #buka di akhir alamat supaya semua level, toko, dan mode terbuka
+const OPEN_ALL=location.hash==='#buka';
+const SHOP_AT=10,ENDLESS_AT=20;
+// ===== Level tetap. Satu huruf = satu bagian labirin (R, r, P = dua bagian) =====
+// U naik, D turun, - koin, J gulungan di udara, S duri, s duri + gulungan, B buntu + koin, b buntu + gulungan
+// Y yokai, T tombak bambu, W zona angin, I es gantung, i duri lalu es gantung, G lantai es
+// F lantai rapuh (biarkan jatuh), f lantai rapuh (lompati), R/r jalan memutar koin/gulungan, P pintu geser
+// K hantu lentera terbang (jangan tap), C arus lambat, X duri beruntun, M bola api rendah, m bola api tinggi
+// N drum taiko (biarkan memantul naik), n drum di bawah es (lompati), A barisan yokai, Z zona gelap, H duri kejutan
+// O zona melayang, E tengu dari belakang, V sabit ayun rendah/tinggi, L tangan tinta lalu cakar di atas
+// ink = kecepatan tinta dibanding lari, gap = jarak tinta terjauh
+const WORLDS=[
+ {name:'Sakura',speed:235,sky:['#bcd9dc','#f6e3d3','#f3cfc8'],sun:'#f0a08a',hills:['#b9cfd6','#c9c6da','#d6dcc4'],fall:'#efb8c0'},
+ {name:'Bambu',speed:265,sky:['#c5dfd2','#eef0d4','#dfe8c4'],sun:'#f3d08a',hills:['#b5d2c4','#a9c9ae','#c6d6a4'],fall:'#9dbf8a'},
+ {name:'Salju',speed:280,sky:['#b4c6de','#dfe6ee','#f0e4ea'],sun:'#fbf3e4',hills:['#c0cfe0','#d3dbe8','#eef1f4'],fall:'#ffffff'},
+ {name:'Kastel',speed:295,sky:['#a99fc4','#e6b9b4','#f4cf9f'],sun:'#e2705a',hills:['#a7a0c0','#b794ae','#cfa79f'],fall:'#f4d58a'},
+ {name:'Laut',speed:308,sky:['#9fc6d8','#dfeae4','#f3e2c8'],sun:'#ee9a80',hills:['#a5c6d6','#8db6cc','#b5d3d4'],fall:'#ffffff'},
+ {name:'Gunung Api',speed:316,sky:['#8d7a9c','#dc9a8c','#f6c792'],sun:'#f7dc9a',hills:['#a18ca6','#bb8d94','#cd9a88'],fall:'#ffd08a'},
+ {name:'Festival Malam',speed:324,sky:['#8f97c4','#c9b3d2','#f2c7b4'],sun:'#fbeebf',hills:['#a3a5cb','#b39fc4','#c9a7bb'],fall:'#ffd98a'},
+ {name:'Hutan Hantu',speed:332,sky:['#8fb0ae','#bccdc0','#d9d6c4'],sun:'#eef3d8',hills:['#9dbab4','#8eaaa2','#a9b99f'],fall:'#d8f3e4'},
+ {name:'Langit',speed:338,sky:['#a9cdf0','#e3eefb','#fdeecb'],sun:'#fbd36b',hills:['#d3e4f6','#e6eefa','#fdf6e6'],fall:'#ffffff'},
+ {name:'Istana Iblis',speed:342,sky:['#93707f','#cf8a88','#eab09a'],sun:'#c9414a',hills:['#a87f90','#b37b84','#c18c88'],fall:'#f2a08c'}];
+// Kecepatan dan tinta naik terus. Susunan dipilih dari tes bot supaya kesulitannya ikut naik
+const LEVELS=[
+ {rows:2,speed:235,ink:0.7,gap:330,map:'-U-DJSUDUSsDUDSsS',hint:{1:'Tap di bawah lubang: naik',3:'Lubang di lantai: turun',4:'Tap: ambil gulungan',5:'Tap: lompati duri'}},
+ {rows:3,speed:250,ink:0.7228,gap:327,map:'USUDUDUSDSsDJUSUsDS'},
+ {rows:3,speed:256,ink:0.7323,gap:326,map:'-BUbSDUDSUSUSDSbSsBS',hint:{1:'止 = jalan buntu',3:'Gulungan di jalan buntu: berani?'}},
+ {rows:3,speed:261,ink:0.7396,gap:325,map:'UBSUDSbDsUUDSbUDUDBS'},
+ {rows:3,speed:269,ink:0.7511,gap:324,map:'SUDUbDBUSUDsBDUDUDbUS'},
+ {rows:3,speed:269,ink:0.7511,gap:324,map:'-YUYBDSsUSDUBYbBUDSJS',hint:{1:'Yokai mendekat: tap lebih awal'}},
+ {rows:3,speed:272,ink:0.7559,gap:323,map:'UYWDUDbWUsSUDSBYDUYWbS',hint:{2:'Zona angin: lari lebih cepat'}},
+ {rows:3,speed:275,ink:0.7604,gap:323,map:'-TUTWDTUDsUBYWTbUDUDYJ',hint:{1:'Tombak keluar-masuk: baca ritmenya'}},
+ {rows:3,speed:278,ink:0.7646,gap:322,map:'YUTBDUDTYbUWTUDUDsUDTb'},
+ {rows:3,speed:283,ink:0.7722,gap:321,map:'UTYbUDWTYsWTDTBTWTUYWbW'},
+ {rows:3,speed:283,ink:0.7722,gap:321,map:'-IUIDSbIUYDUsUDUDDTYITb',hint:{1:'Es gantung: jangan tap!'}},
+ {rows:4,speed:285,ink:0.7758,gap:321,map:'UIrUTDUSDDUIYUDUTbDIRsI',hint:{2:'Jalan memutar: ada gulungan di atas'}},
+ {rows:4,speed:287,ink:0.7791,gap:320,map:'-GUG-iRUbDGrTIRTSUWDYGs',hint:{1:'Lantai es: licin dan cepat',5:'Lompat, lalu jangan tap'}},
+ {rows:4,speed:290,ink:0.7823,gap:320,map:'UiGBDIRTRrGUTUSRGbGRDiWs'},
+ {rows:4,speed:294,ink:0.7885,gap:319,map:'UIGbDUUUDiYDrGUTUTDIWBGs'},
+ {rows:4,speed:294,ink:0.7885,gap:319,map:'UUF-UfDbIUfGTsDURDFUDUbT',hint:{2:'Lantai rapuh: biarkan jatuh',5:'Bawahnya buntu: lompati!'}},
+ {rows:4,speed:296,ink:0.7914,gap:319,map:'UfYUFiUrfDUGDDRUUDTbUfsW'},
+ {rows:4,speed:297,ink:0.7942,gap:318,map:'-PUPDbUDUGPIfUDrUDGTWUDDs',hint:{1:'Pintu bergantian: pilih yang terbuka'}},
+ {rows:4,speed:299,ink:0.7969,gap:318,map:'UUUDDUDPYfIUGFbPYUrfTDPsG'},
+ {rows:4,speed:303,ink:0.8021,gap:317,map:'UfiPDUiUGbFPYUfrDfGPTUDPs'},
+ {rows:4,speed:303,ink:0.8021,gap:317,map:'-KUKUbfUDDGKrifIDUTDKUDis',hint:{1:'Hantu lentera terbang: jangan tap'}},
+ {rows:4,speed:304,ink:0.8047,gap:317,map:'UfGKfYDUKUbFKiDUKUfTrKDTs'},
+ {rows:4,speed:306,ink:0.8071,gap:317,map:'-CUDUKCfGbDBCUYfGPDUUrKFsG',hint:{1:'Arus: lari melambat, tap lebih dekat'}},
+ {rows:4,speed:308,ink:0.8095,gap:316,map:'UCKrGTDUTCUbCDiFUTGKDUPCsi'},
+ {rows:4,speed:311,ink:0.8142,gap:316,map:'UWKfCUbGDUFPKUrYDiCPGTUDUs'},
+ {rows:4,speed:311,ink:0.8142,gap:316,map:'-XUiFUCUBGDXUWbTDKUDUDrXfs',hint:{1:'Duri beruntun: tap berirama'}},
+ {rows:4,speed:312,ink:0.8165,gap:316,map:'UXYfYUbFUXIDXiUrXKDXUDs'},
+ {rows:4,speed:314,ink:0.8187,gap:315,map:'-MUmCXDUDWUbMUrUTDmfFPDUXsP',hint:{1:'Bola api rendah: lompati',3:'Bola api tinggi: jangan tap'}},
+ {rows:4,speed:315,ink:0.8209,gap:315,map:'UMUiTDXfUbmWFPUDMUDUrMDiXKs'},
+ {rows:4,speed:318,ink:0.8251,gap:315,map:'UXUDPfMUbmFPiXWmXUmrKDMWPXs'},
+ {rows:4,speed:318,ink:0.8251,gap:315,map:'-NUN-DbKnGDfWXfXUDGrDYMXsMX',hint:{1:'Drum taiko: biarkan memantul naik',8:'Drum di bawah es: lompati lebih awal'}},
+ {rows:4,speed:319,ink:0.8272,gap:314,map:'UnNbMTMDDTUnWYUMUDrDMTUXDDs'},
+ {rows:4,speed:321,ink:0.8292,gap:314,map:'-AUnGUDAbNAMnDDiSUTXnUDFrAs',hint:{1:'Barisan yokai: tap dua kali'}},
+ {rows:4,speed:322,ink:0.8312,gap:314,map:'NTAbDUUDAUnKFArUfXAMnPXUDDSs'},
+ {rows:4,speed:325,ink:0.8351,gap:313,map:'UAnbNXFNGDPArDUMKNDUfUDAPXsX'},
+ {rows:4,speed:325,ink:0.8351,gap:313,map:'-ZTUZDUbMDXZrGnNnMKUnDUDXTsT',hint:{1:'Zona gelap: pandangan terbatas'}},
+ {rows:4,speed:326,ink:0.837,gap:313,map:'UZnbNfZTZXFrAUDWZUUDDUUDsDUC'},
+ {rows:4,speed:327,ink:0.8389,gap:313,map:'-HnTWUHMTbMDHrUDNIfiTHmAZUZs',hint:{1:'Tanah retak: duri muncul tiba-tiba'}},
+ {rows:4,speed:328,ink:0.8408,gap:313,map:'UXHZbNfHDUHiKFPUDrDUTHDnUXsZ'},
+ {rows:4,speed:331,ink:0.8444,gap:312,map:'UUDDUZHbNAFTPnHArAZUfMnHDPsUD'},
+ {rows:4,speed:331,ink:0.8444,gap:312,map:'-OAUDGUnZCUKTPWDAObDiOWrNHUDs',hint:{1:'Zona melayang: sekali lompat, dua duri'}},
+ {rows:4,speed:332,ink:0.8462,gap:312,map:'UAOnbNDUDUTfOXZFIrAOUiMDDUOUs'},
+ {rows:4,speed:333,ink:0.848,gap:312,map:'-EWnUDOUZGfEObDUDErNAOEKXUisO',hint:{1:'Tengu datang dari belakang: tap saat dekat'}},
+ {rows:4,speed:334,ink:0.8498,gap:311,map:'UEDUObfDUAONfEHFPGrGODnUEUXDs'},
+ {rows:4,speed:337,ink:0.8532,gap:311,map:'UOEbFUNOnXFDUDUPErZUfAnXODPEs'},
+ {rows:4,speed:337,ink:0.8532,gap:311,map:'-VUVAGTbfWXMDVrNGMEUDDUsMDUOn',hint:{1:'Sabit rendah: lompat. Sabit tinggi: diam'}},
+ {rows:4,speed:338,ink:0.8549,gap:311,map:'UViAUDWnTbUDfNfVOMFrHVUDWEUsi'},
+ {rows:4,speed:339,ink:0.8566,gap:311,map:'-LVULbDUUDUDDUDVLrXVNRLXVUVsDU',hint:{1:'Tangan tinta: tap sekali saja'}},
+ {rows:4,speed:340,ink:0.8582,gap:310,map:'UCLVbNnfLUDEFPrVIVDTnUGLisWVfS'},
+ {rows:4,speed:342,ink:0.8615,gap:310,map:'UUDVLbNUDXFPEPrZUfMnMVLVDPLHKs'}];
+const SHOP=[
+ {id:'omamori',k:'守',name:'Omamori',info:'Kebal 1 rintangan',price:30,use:1},
+ {id:'segel',k:'封',name:'Segel tinta',info:'Tinta mulai jauh',price:25,use:1},
+ {id:'lentera',k:'灯',name:'Lentera',info:'Tunjuk 3 cabang',price:40,use:1},
+ {id:'syal',k:'布',name:'Syal nila',info:'Warna syal',price:100},
+ {id:'kabuto',k:'兜',name:'Kabuto',info:'Helm samurai',price:150},
+ {id:'jejak',k:'桜',name:'Jejak sakura',info:'Saat berlari',price:200},
+ {id:'kitsune',k:'狐',name:'Topeng kitsune',info:'Topeng rubah',price:300}];
+// ===== Bahasa: teks Indonesia menjadi kunci, isi [Inggris, Jepang] =====
+const TEXT={
+ "Festival Malam":["Night Festival","夜祭り"],
+ "Hutan Hantu":["Haunted Forest","幽霊の森"],
+ "Langit":["Sky","天空"],
+ "Istana Iblis":["Demon Palace","鬼の宮殿"],
+ "Drum taiko: biarkan memantul naik":["Taiko drum: let it bounce you up","太鼓:そのまま乗って上へ"],
+ "Drum di bawah es: lompati lebih awal":["Drum under icicles: jump over early","つららの下の太鼓:早めに飛び越える"],
+ "Barisan yokai: tap dua kali":["Yokai parade: tap twice","妖怪の行列:2回タップ"],
+ "Zona gelap: pandangan terbatas":["Dark zone: limited sight","暗闇ゾーン:視界が狭い"],
+ "Tanah retak: duri muncul tiba-tiba":["Cracked ground: spikes pop up","ひび割れた床:突然トゲが出る"],
+ "Zona melayang: sekali lompat, dua duri":["Float zone: one jump, two spikes","浮遊ゾーン:1回のジャンプでトゲ2つ"],
+ "Tengu datang dari belakang: tap saat dekat":["Tengu from behind: tap when it's close","後ろから天狗:近づいたらタップ"],
+ "Sabit rendah: lompat. Sabit tinggi: diam":["Low blade: jump. High blade: stay","低い刃:ジャンプ 高い刃:そのまま"],
+ "Tangan tinta: tap sekali saja":["Ink hand: tap only once","墨の手:タップは1回だけ"],
+ "Laut":["Sea","海"],
+ "Gunung Api":["Volcano","火山"],
+ "Hantu lentera terbang: jangan tap":["Flying lantern ghost: don't tap","空飛ぶ提灯お化け:タップしないで"],
+ "Arus: lari melambat, tap lebih dekat":["Current: you slow down, tap later","潮の流れ:遅くなる、近くでタップ"],
+ "Duri beruntun: tap berirama":["Spike row: tap in rhythm","連続トゲ:リズムよくタップ"],
+ "Bola api rendah: lompati":["Low fireball: jump it","低い火の玉:飛び越える"],
+ "Bola api tinggi: jangan tap":["High fireball: don't tap","高い火の玉:タップしないで"],
+ "Sekali pakai":["Single use","使い切り"],
+ "habis setelah 1 level, pilih 1 sebelum main":["gone after 1 level, choose 1 before playing","1面で消費。遊ぶ前に1つ選ぶ"],
+ "Kostum":["Costumes","衣装"],
+ "milik selamanya, hanya mengubah tampilan":["yours forever, looks only","ずっと使える。見た目だけ変わる"],
+ "Punya {0}":["Own {0}","所持 {0}"],
+ "Siap dipakai":["Ready to use","使用予定"],
+ "Tap kartu: pakai":["Tap card to use","カードをタップで使う"],
+ "Toko: mulai Dunia 3":["Shop: from World 3","お店:ワールド3から"],
+ "Lari Kilat: mulai Dunia 3":["Speed Run: from World 3","速駆け:ワールド3から"],
+ "Toko dan Lari Kilat terbuka!":["Shop and Speed Run unlocked!","お店と速駆けが解放!"],
+ "Kena rintangan: koin -{0}":["If hit: -{0} coins","当たるとコイン -{0}"],
+ "Kena rintangan: koin -{0}, tinta melompat maju":["If hit: -{0} coins and the ink leaps forward","当たるとコイン -{0}、墨が迫る"],
+ "Tamatkan dunia sebelumnya":["Clear the previous world","前のワールドをクリアしよう"],
+ "Labirin Samurai":["Samurai Maze","サムライ迷宮"],
+ "Dunia {0}":["World {0}","ワールド{0}"],
+ "Dunia {0}: {1}":["World {0}: {1}","ワールド{0}:{1}"],
+ "Sakura":["Sakura","桜"],
+ "Bambu":["Bamboo","竹林"],
+ "Salju":["Snow","雪"],
+ "Kastel":["Castle","城"],
+ "Tap di bawah lubang: naik":["Tap under a gap: go up","穴の下でタップ:上へ"],
+ "Lubang di lantai: turun":["Gap in the floor: go down","床の穴:下へ"],
+ "Tap: ambil gulungan":["Tap: grab the scroll","タップ:巻物を取る"],
+ "Tap: lompati duri":["Tap: jump the spikes","タップ:トゲを飛び越える"],
+ "止 = jalan buntu":["止 = dead end","止 = 行き止まり"],
+ "Gulungan di jalan buntu: berani?":["A scroll in a dead end: dare you?","行き止まりの巻物、挑戦する?"],
+ "Yokai mendekat: tap lebih awal":["Yokai approaching: tap early","妖怪が来る:早めにタップ"],
+ "Zona angin: lari lebih cepat":["Wind zone: you run faster","風のゾーン:足が速くなる"],
+ "Tombak keluar-masuk: baca ritmenya":["Spears rise and fall: read the rhythm","槍が出入りする:リズムを読もう"],
+ "Es gantung: jangan tap!":["Icicles: don't tap!","つらら:タップしないで!"],
+ "Jalan memutar: ada gulungan di atas":["Side path: a scroll is up there","回り道:上に巻物がある"],
+ "Lantai es: licin dan cepat":["Ice floor: slippery and fast","氷の床:すべって速い"],
+ "Lompat, lalu jangan tap":["Jump, then don't tap","跳んだら、タップしない"],
+ "Lantai rapuh: biarkan jatuh":["Weak floor: let yourself fall","もろい床:そのまま落ちよう"],
+ "Bawahnya buntu: lompati!":["Dead end below: jump over!","下は行き止まり:飛び越えて!"],
+ "Pintu bergantian: pilih yang terbuka":["Doors alternate: pick the open one","扉は交互に開く:開いた方へ"],
+ "Omamori":["Omamori","お守り"],
+ "Kebal 1 rintangan":["Blocks 1 hit","1回だけ無敵"],
+ "Segel tinta":["Ink seal","墨の封印"],
+ "Tinta mulai jauh":["Ink starts farther","墨が遠くから始まる"],
+ "Lentera":["Lantern","灯籠"],
+ "Tunjuk 3 cabang":["Shows 3 forks","分かれ道を3つ案内"],
+ "Syal nila":["Indigo scarf","藍色のマフラー"],
+ "Warna syal":["Scarf color","マフラーの色"],
+ "Kabuto":["Kabuto","兜"],
+ "Helm samurai":["Samurai helmet","侍のかぶと"],
+ "Jejak sakura":["Sakura trail","桜の軌跡"],
+ "Saat berlari":["While running","走ると花びらが舞う"],
+ "Topeng kitsune":["Kitsune mask","狐のお面"],
+ "Topeng rubah":["Fox mask","きつねの面"],
+ "Toko 店":["Shop 店","お店"],
+ "Toko":["Shop","お店"],
+ "Menu":["Menu","メニュー"],
+ "Lari Kilat: nyala":["Speed Run: on","速駆け:オン"],
+ "Lari Kilat: mati":["Speed Run: off","速駆け:オフ"],
+ "Acak endless":["Endless","エンドレス"],
+ "Acak endless (rekor {0})":["Endless (best {0})","エンドレス(最高{0})"],
+ "Acak: tamatkan level 20":["Endless: clear level 20","レベル20クリアで解放"],
+ "Lepas":["Take off","外す"],
+ "Pakai":["Wear","着ける"],
+ "Beli {0}":["Buy {0}","購入 {0}"],
+ "Tidak di mode acak":["Not in Endless","エンドレスでは使えない"],
+ "Acak {0}":["Endless {0}","迷宮 {0}"],
+ "Level {0}":["Level {0}","レベル{0}"],
+ "Kejaran besar":["The Great Chase","大追跡"],
+ "Tamat! Samurai keluar dari labirin":["The End! The samurai is free","完!侍は迷宮を抜け出した"],
+ "Kamu lolos!":["You escaped!","脱出成功!"],
+ "Tertelan tinta":["Swallowed by ink","墨にのまれた"],
+ "Koin +{0}":["Coins +{0}","コイン +{0}"],
+ "Bonus +{0}":["Bonus +{0}","ボーナス +{0}"],
+ "(setengah)":["(half)","(半分)"],
+ "Rekor baru: labirin {0}":["New best: maze {0}","新記録:迷宮{0}"],
+ "Mode acak endless terbuka":["Endless mode unlocked","エンドレスモード解放"],
+ "Tap / Spasi ke menu":["Tap / Space for menu","タップ / スペースでメニューへ"],
+ "Tap / Spasi untuk lanjut":["Tap / Space to continue","タップ / スペースで次へ"],
+ "Tap / Spasi mulai lagi dari labirin 1":["Tap / Space to restart from maze 1","タップ / スペースで迷宮1から"],
+ "Tap / Spasi untuk coba lagi":["Tap / Space to try again","タップ / スペースでもう一度"]};
+const LANGS=[['id','ID'],['en','EN'],['ja','日本語']];
+const M=(k,...a)=>{const i=LANGS.findIndex(l=>l[0]===save.lang);return((i>0&&TEXT[k]?TEXT[k][i-1]:k)).replace(/\{(\d)\}/g,(_,n)=>a[n])};
+function setLang(l){save.lang=l;document.documentElement.lang=l;document.title=M('Labirin Samurai')}
+let COL=300;const SLAB=14,INK='#2b2a33',RED='#d2472f',GOLD='#d9b56d',CREAM='#fff1dc';
+const c=document.getElementById('c'),x=c.getContext('2d');let W=520,H=860,LANE=[190,340,490],offY=0;
+// HP tegak: layar penuh. Laptop: melebar, tetapi jarak pandang ke depan dibuat hampir sama dengan HP
+const AHEAD=480,inMenu=()=>state==='menu'||state==='toko';
+function fit(){if(innerHeight>=innerWidth){W=520;H=Math.round(Math.max(860,Math.min(1130,W*innerHeight/innerWidth)))}else{H=inMenu()?860:760;W=Math.round(Math.max(700,Math.min(1000,H*innerWidth/innerHeight)))}
+ offY=Math.round(Math.max(70,(H-LANE[LANE.length-1]-20)/2+50));const s=Math.min(innerWidth/W,innerHeight/H),d=Math.min(2,window.devicePixelRatio||1);
+ c.width=W*s*d;c.height=H*s*d;c.style.width=W*s+'px';c.style.height=H*s+'px';x.setTransform(s*d,0,0,s*d,0,0)}
+addEventListener('resize',fit);
+// ===== Simpanan =====
+let save={done:0,coins:0,scrolls:{},stock:{},pick:'',own:{},wear:{},kilat:{},best:0,lang:''};
+try{save=Object.assign(save,JSON.parse(localStorage.getItem('labirin-samurai')||'{}'))}catch(e){}
+function store(){try{localStorage.setItem('labirin-samurai',JSON.stringify(save))}catch(e){}}
+setLang(LANGS.some(l=>l[0]===save.lang)?save.lang:{ja:'ja',id:'id',ms:'id'}[(navigator.language||'id').slice(0,2)]||'en');
+let mode='utama',fast=false,level=1,stage=1,cur,world,item='';
+let p,holes,walls,spikes,yokai,ice,zones,frags,doors,pads,blades,dark=0,path,coins,scrolls,got,earned=0,bonus=0,gate,ink,inkV,gap,speed;
+let cam=0,time=0,lt=0,state='menu',wait=0,fx=[],newBest=false,unlock=false,menuW=0,punish,shake=0,flash=0;
+const rnd=n=>{const s=Math.sin(n*127.1)*43758.5;return s-Math.floor(s)};
+// ===== Mode acak: susun peta yang selalu sah =====
+function randomLevel(n){
+ const rows=n<4?3:4,len=Math.min(32,17+n),pool='UUDDSB-'+(n>1?'YT':'')+(n>2?'W':'')+(n>3?'IG':'')+(n>4?'Ri':'')+(n>5?'FfP':'')+(n>6?'KC':'')+(n>7?'XMm':'')+(n>8?'NnA':'')+(n>9?'ZH':'')+(n>10?'OE':'')+(n>11?'VL':'');
+ let l=rows-1,m='-',last='';while(m.length<len){const k=pool[Math.random()*pool.length|0];
+  if(k===last&&k!=='U'&&k!=='D')continue;if('UBIiRPNnL'.includes(k)&&l<1)continue;if('DFf'.includes(k)&&l>rows-2)continue;
+  if('WGC'.includes(k)&&'WGC'.includes(last||'?'))continue;m+=k;last=k;if(k==='U'||k==='N')l--;if(k==='D'||k==='F')l++;if(k==='W')m+='-'}
+ return{rows,ink:Math.min(.80,.69+.01*(n-1)),map:m,speed:Math.min(340,235+8*(n-1)),world:(n-1)%WORLDS.length}}
+function build(){
+ cur=mode==='acak'?randomLevel(stage):LEVELS[level-1];const wi=mode==='acak'?cur.world:(level-1)/5|0;world=WORLDS[wi];punish=PUNISH[mode==='acak'?Math.min(9,(stage-1)/2|0):wi];shake=flash=0;
+ speed=Math.min(T.kilatMax,(cur.speed||world.speed)*(fast?T.kilat:1));inkV=speed*cur.ink;
+ const R=cur.rows,seed=mode==='acak'?Math.random()*999:level*31;LANE=[190,340,490,640].slice(0,Math.max(3,R)).slice(R<3?1:0);fit();
+ holes=[];walls=[];spikes=[];yokai=[];ice=[];zones=[];frags=[];doors=[];pads=[];blades=[];path=[];coins=[];scrolls=[];got=0;lt=0;
+ COL=Math.round(.755*speed+115);gap=cur.gap||T.gap;const v=speed,C=COL;let l=R-1,X=420,i=0;const hw=140*v/225;
+ const coin=(X,f,h=22)=>coins.push({x:X,y:LANE[f]-h}),scroll=(X,f,h=26)=>scrolls.push({x:X,y:LANE[f]-h,i:scrolls.length}),
+  hole=(x,f)=>holes.push({x,w:hw,f}),wall=(x,l)=>walls.push({x,l}),spike=(x,l,ph)=>spikes.push({x,l,ph}),
+  foe=(m,vy,o)=>yokai.push({x:X-120+(m+120)*(v+vy)/v,a:X+10,on:X-120,l,v:vy,...o}); // bertemu samurai di jarak m
+ for(const k of cur.map){const hx=X+40+rnd(i+++seed)*20,E=X+C-30,q={k,x:hx,l,w:hw};let w=C;path.push(q);
+  if(k==='U'||k==='D'||k==='N'){const up=k!=='D';hole(hx,up?l-1:l);wall(E,l);if(k==='N')pads.push({x:hx+24*v/225,w:16*v/225,l});l+=up?-1:1;coin(E-8,l);coin(E+24,l)}
+  else if(k==='B'||k==='b'){hole(hx,l-1);wall(E,l-1);if(k==='b')scroll(E-24,l-1);else coin(E-24,l-1);coin(E-40,l);coin(E-8,l)}
+  else if(k==='F'||k==='f'){q.x=X+60;q.w=.231*v;frags.push({x:q.x,w:q.w,f:l,big:hw,k});if(k==='F'){wall(E,l);l++}else wall(E,l+1);coin(E-8,l);coin(E+24,l)}
+  else if(k==='R'||k==='r'){const h2=X+C+.45*v+40;hole(hx,l-1);hole(h2,l-1);wall(h2+hw+30,l-1);w=h2+hw+60-X;spike(X+C+30,l-1);if(k==='r')scroll(X+C+30+.3*v,l-1);else for(let j=0;j<3;j++)coin(X+C+10+.25*v+j*28,l-1);coin(X+C,l);coin(X+C+32,l)}
+  else if(k==='P'){const h2=X+C+60;hole(hx,l-1);hole(h2,l-1);wall(h2+hw+30,l-1);w=h2+hw+60-X;doors.push({x:X+C,l,ph:0},{x:X+C,l:l-1,ph:1});coin(X+C+40,l-1);coin(X+C+50,l);coin(X+C+82,l)}
+  else if(k==='I'||k==='i'){let a=X+.45*v;if(k==='i'){spike(X+.3*v,l);a=X+.6*v}else coin(X+30,l,70);ice.push({x:a,w:90,l});coin(a+45,l)}
+  else{const sx=X+C*.5;q.x=sx;
+   if(k==='S'||k==='s'){spike(sx,l);coin(sx-30,l,64);coin(sx+30,l,64)}
+   if(k==='s'||k==='J')scroll(sx,l,80);if(k==='-')for(let j=-1;j<2;j++)coin(sx+j*36,l);
+   if(k==='Y'){foe(C*.5,70);coin(sx+40,l);coin(sx+72,l)}
+   if(k==='K'){foe(C*.55,80,{hi:1,kind:'hantu'});for(let j=-1;j<2;j++)coin(sx+j*36,l)}
+   if(k==='M'||k==='m'){foe(C*.55,230,{hi:k==='m',kind:'api',die:1,a:X-20});coin(sx,l);coin(sx+34,l)}
+   if(k==='A')for(let j=0;j<2;j++){foe(.3*v+10+j*.62*v,70,{a:X-10+j*46});coin(X+.6*v+j*30,l)}
+   if(k==='X'){for(let j=0;j<3;j++){const a=X+(.25+j*.44)*v;spike(a,l);coin(a,l,66)}w=1.35*v}
+   if(k==='H'){spikes.push({x:sx,l,pop:.75});coin(sx-30,l,64);coin(sx+30,l,64)}
+   if(k==='L'){spikes.push({x:X+.3*v,l,pop:.75,ink:1});ice.push({x:X+.6*v,w:85,l,pop:.9});coin(X+.3*v,l,66);coin(X+.6*v+40,l)}
+   if(k==='n'){pads.push({x:X+.35*v,w:.06*v,l});ice.push({x:X+.55*v,w:85,l});coin(X+.75*v,l)}
+   if(k==='T'){spike(X+.3*v,l,0);spike(X+.8*v,l,.5);coin(X+.5*v,l);coin(X+.6*v,l)}
+   if(k==='O'){zones.push({x:X,w:C,l,m:1,k});spike(X+.35*v,l);spike(X+.55*v,l);for(let j=0;j<3;j++)coin(X+.35*v+j*32,l,80)}
+   if(k==='Z'){zones.push({x:X-40,w:C,l,m:1,k});spike(X+C*.6,l);coin(X+C*.3,l);coin(X+C*.85,l)}
+   if(k==='E'){yokai.push({x:-1e6,a:X+C+60,on:X-100,l,back:1,kind:'tengu'});coin(X+60,l);coin(X+.5*v,l,60)}
+   if(k==='V'){blades.push({x:X+C*.55,l,ph:rnd(X+l)});coin(X+C*.25,l);coin(X+C*.8,l)}
+   if('WGC'.includes(k)){zones.push({x:X,w:C,l,m:{W:T.wind,G:T.ice,C:T.current}[k],k});spike(X+C*.6,l);coin(X+C*.2,l);coin(X+C*.32,l)}}
+  X+=w}
+ gate={x:X+110,l};p={x:120,y:LANE[R-1],vy:0,l:R-1,dir:1,on:true,buf:0,stun:0,inv:0,w:22,h:36,shield:0};cam=p.x-seat();ink=p.x-gap;dark=0;fx=[]}
+function start(n){level=n;item='';build();
+ if(mode==='utama'&&save.pick&&save.stock[save.pick]>0){item=save.pick;save.stock[item]--;if(!save.stock[item])save.pick='';store()}
+ p.shield=item==='omamori'?1:0;if(item==='segel'){ink-=200;gap+=100}state='main';fit();cam=p.x-seat()}
+function menu(){const back=mode==='utama'&&(state==='main'||state==='kalah'),was=(level-1)/5|0;mode='utama';level=Math.min(LEVELS.length,save.done+1);const f=fast;fast=false;build();fast=f;fit();state='menu';wait=.2;menuW=back?was:(level-1)/5|0;fit()}
+function finish(win){state=win?'menang':'kalah';wait=.5;earned=win?got:Math.floor(got/2);bonus=0;newBest=unlock=false;
+ if(mode==='acak'){if(win&&stage>save.best){save.best=stage;newBest=true}}
+ else if(win){const old=save.scrolls[level]||[0,0,0];save.scrolls[level]=old.map((v,i)=>{const s=scrolls.find(s=>s.i===i);if(!v&&s.take)bonus+=T.scrollBonus;return v||(s.take?1:0)});
+  if(level===save.done+1)unlock=level===SHOP_AT?'Toko dan Lari Kilat terbuka!':level===ENDLESS_AT?'Mode acak endless terbuka':false;
+  if(level===save.done+1)save.done=level; // melompati level tidak mengubah progres asli
+if(fast){save.kilat[level]=1;bonus+=T.kilatBonus}}
+ save.coins+=earned+bonus;store()}
+function go(){ // lanjut setelah menang atau kalah
+ const win=state==='menang';if(mode==='acak'){stage=win?stage+1:1;return start(level)}
+ if(!win)return start(level);if(level===LEVELS.length||(fast&&level>=reach()))return menu();start(level+1)}
+// ===== Tombol =====
+const reach=()=>OPEN_ALL?LEVELS.length:save.done;
+const next=()=>Math.min(LEVELS.length,save.done+1),allDone=()=>save.done>=LEVELS.length,endless=()=>reach()>=ENDLESS_AT,shopOpen=()=>reach()>=SHOP_AT;
+const inside=(b,X,Y)=>X>b.x&&X<b.x+b.w&&Y>b.y&&Y<b.y+b.h;
+const my=()=>(H-860)/2;
+const card=i=>({x:i%2?266:64,y:268+i*76+my(),w:190,h:66});
+const arrow=i=>({x:i?W-54:8,y:400+my(),w:46,h:100});
+function turn(d){menuW=Math.max(0,Math.min(WORLDS.length-1,menuW+d))}
+const btn=i=>({x:80,y:688+i*54+my(),w:360,h:46});
+const langBtn=i=>({x:W/2-158+i*108,y:88+my(),w:100,h:44});
+const shopCard=i=>i<3?{x:12+i*168,y:122+my(),w:160,h:176}:{x:12+(i-3)%2*252,y:374+(i>4?202:0)+my(),w:244,h:194};
+const buyBtn=i=>{const k=shopCard(i);return{x:k.x+10,y:k.y+k.h-48,w:k.w-20,h:40}};
+function shopTap(X,Y){const i=SHOP.findIndex((_,i)=>inside(shopCard(i),X,Y));if(i<0)return;const o=SHOP[i],b=inside(buyBtn(i),X,Y);
+ if(!o.use&&save.own[o.id])save.wear[o.id]=!save.wear[o.id];
+ else if(b){if(save.coins<o.price)return;save.coins-=o.price;if(o.use){save.stock[o.id]=(save.stock[o.id]||0)+1;if(!save.pick)save.pick=o.id}else save.own[o.id]=save.wear[o.id]=true}
+ else if(o.use&&save.stock[o.id]>0)save.pick=save.pick===o.id?'':o.id;store()}
+const seat=()=>Math.max(W*.16,W-AHEAD); // posisi samurai di layar
+function tap(X,Y){if(!inMenu()||X===undefined)return tapUI(X,Y);const w=W;X-=(W-520)/2;W=520;tapUI(X,Y);W=w}
+function tapUI(X,Y){const mouse=X!==undefined;
+ if(mouse&&state!=='menu'&&X>W-90&&Y<52)return menu();
+ if(state==='main'){p.buf=T.buffer;return}if(wait>0)return;
+ if(state==='toko')return mouse?shopTap(X,Y):menu();
+ if(state!=='menu')return go();
+ if(!mouse){if(fast&&next()>save.done)fast=false;return start(next())}
+ for(let i=0;i<5;i++){const n=menuW*5+i;if(inside(card(i),X,Y)&&n<=reach()){if(n>=reach())fast=false;return start(n+1)}}
+ if(inside(arrow(0),X,Y))turn(-1);if(inside(arrow(1),X,Y))turn(1);
+ LANGS.forEach((l,i)=>{if(inside(langBtn(i),X,Y)){setLang(l[0]);store()}});
+ if(inside(btn(0),X,Y)&&shopOpen())state='toko';if(inside(btn(1),X,Y)&&shopOpen())fast=!fast;
+ if(inside(btn(2),X,Y)&&endless()){mode='acak';fast=false;stage=1;start(level)}}
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)tap()}if(e.code==='Escape')menu();if(state==='menu'&&e.code==='ArrowLeft')turn(-1);if(state==='menu'&&e.code==='ArrowRight')turn(1)});
+addEventListener('pointerdown',e=>{e.preventDefault();const b=c.getBoundingClientRect();tap((e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height)});
+// ===== Aturan main =====
+function splat(X,Y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.3,s=50+Math.random()*230;fx.push({x:X,y:Y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:2+Math.random()*5,t:.6,col})}}
+const open=(f,X,m)=>holes.some(h=>h.f===f&&X-m>=h.x&&X+m<=h.x+h.w);
+const bladeAt=b=>{const u=(lt/T.blade+b.ph)%1;return u<.375?0:u<.5?(u-.375)*8:u<.875?1:(1-u)*8}; // 0 rendah, 1 tinggi, di antaranya aman
+const spearOut=s=>s.pop?s.up:s.ph===undefined||(lt/T.spear+s.ph)%1<.5;
+const doorShut=d=>(Math.floor(lt/(T.door/2))+d.ph)%2===0;
+const mult=()=>{const z=zones.find(z=>z.m!==1&&z.l===p.l&&p.x>=z.x&&p.x<z.x+z.w);return z?z.m:1};
+function hit(){if(p.inv)return;p.inv=1.6;splat(p.x,p.y-20,p.shield?GOLD:RED,14);if(p.shield){p.shield=0;return}
+ const q=punish,lost=Math.min(got,q.coin);p.stun=q.stun;p.vy=Math.max(0,p.vy);shake=.12+q.surge*.003;flash=q.coin?.5:0;
+ got-=lost;if(lost){fx.push({x:p.x,y:p.y-62,vx:0,vy:-150,r:0,t:1,col:RED,s:'-'+lost});for(let i=0;i<lost;i++)fx.push({x:p.x,y:p.y-24,vx:(Math.random()-.5)*300,vy:-160-Math.random()*200,r:7,t:.8,col:GOLD})}
+ ink=Math.max(ink,Math.min(ink+q.surge,p.x-70))} // tidak pernah langsung kalah karena satu rintangan
+function step(dt){
+ time+=dt;wait=Math.max(0,wait-dt);for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=600*dt}fx=fx.filter(f=>f.t>0);
+ shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);if(state!=='main')return;lt+=dt;
+ for(const k of ['buf','stun','inv'])p[k]=Math.max(0,p[k]-dt);
+ if(p.buf>0&&p.on&&!p.stun){p.vy=-T.jump;p.on=false;p.buf=0;splat(p.x,p.y,'#8fb5b0',4)}
+ const ox=p.x,oy=p.y;if(!p.stun)p.x+=p.dir*speed*mult()*dt;
+ for(const w of walls)if(w.l===p.l){if(p.dir>0&&ox+11<=w.x+1&&p.x+11>w.x){p.x=w.x-11;p.dir=-1;splat(w.x,p.y-20,INK,7)}
+  else if(p.dir<0&&ox-11>=w.x+15&&p.x-11<w.x+16){p.x=w.x+27;p.dir=1}}
+ for(const d of doors)if(d.l===p.l&&doorShut(d)){if(p.dir>0&&ox+11<=d.x+1&&p.x+11>d.x)p.x=d.x-11;else if(p.dir<0&&ox-11>=d.x+15&&p.x-11<d.x+16)p.x=d.x+27}
+ for(const f of frags)if(!f.gone&&p.on&&p.l===f.f&&p.x>f.x+3&&p.x<f.x+f.w-3){f.gone=1;holes.push({x:f.x,w:f.big,f:f.f});splat(p.x,p.y+8,INK,18)}
+ for(const d of pads){d.hit=Math.max(0,(d.hit||0)-dt);if(p.on&&!p.stun&&d.l===p.l&&p.x>d.x&&p.x<d.x+d.w){p.vy=-T.jump;p.on=false;d.hit=.25;splat(p.x,p.y,GOLD,8)}}
+ if(p.on&&open(p.l,p.x,3)){p.on=false;p.vy=0}
+ if(!p.on){p.vy=Math.min(p.vy+T.gravity*(zones.some(z=>z.k==='O'&&z.l===p.l&&p.x>=z.x&&p.x<z.x+z.w)?T.float:1)*dt,950);p.y+=p.vy*dt;
+  if(p.vy<0){const F=p.l?LANE[p.l-1]:LANE[0]-150;
+   if(p.y-p.h<F+SLAB&&!open(p.l-1,p.x,4)){if(oy-p.h>=F+SLAB-2){p.y=F+SLAB+p.h;p.vy=0}}
+   if(p.y<=F){p.l--;p.dir=1}}
+  if(p.vy>0&&p.y>=LANE[p.l]){if(open(p.l,p.x,3)&&p.l<LANE.length-1){if(p.y>LANE[p.l]+SLAB+4){p.l++;p.dir=1}}
+   else{p.y=LANE[p.l];p.vy=0;p.on=true}}}
+ for(const s of spikes)if(s.pop&&!s.up&&s.l===p.l&&p.x>s.x-s.pop*speed){s.up=lt;splat(s.x,LANE[s.l],INK,6)}
+ for(const s of spikes)if(s.l===p.l&&spearOut(s)&&Math.abs(p.x-s.x)<18&&p.y>LANE[s.l]-18)hit();
+ for(const y of yokai){if(y.back){if(p.x>y.on&&y.l===p.l&&y.x<-1e5)y.x=p.x-340;if(y.x>-1e5&&y.x<y.a)y.x+=(speed*mult()+380)*dt;if(y.x<y.a&&y.l===p.l&&Math.abs(p.x-y.x)<20&&p.y>LANE[y.l]-24)hit();continue}
+  if(p.x>y.on)y.x=Math.max(y.a,y.x-y.v*dt);if(y.die&&y.x<=y.a)continue;if(y.l===p.l&&Math.abs(p.x-y.x)<20&&(y.hi?p.y<LANE[y.l]-56:p.y>LANE[y.l]-24))hit()}
+ for(const i of ice)if(i.pop&&!i.up&&i.l===p.l&&p.x>i.x-i.pop*speed)i.up=lt;
+ for(const b of blades)if(b.l===p.l&&Math.abs(p.x-b.x)<18){const u=bladeAt(b);if(u===0?p.y>LANE[b.l]-28:u===1&&p.y<LANE[b.l]-60)hit()}
+ dark+=((zones.some(z=>z.k==='Z'&&z.l===p.l&&p.x>z.x&&p.x<z.x+z.w)?1:0)-dark)*Math.min(1,6*dt);
+ for(const i of ice)if((!i.pop||i.up)&&i.l===p.l&&p.x>i.x&&p.x<i.x+i.w&&p.y<LANE[i.l]-70)hit();
+ for(const o of coins)if(!o.take&&Math.hypot(o.x-p.x,o.y-p.y+18)<26){o.take=1;got++;splat(o.x,o.y,GOLD,5)}
+ for(const o of scrolls)if(!o.take&&Math.hypot(o.x-p.x,o.y-p.y+18)<32){o.take=1;splat(o.x,o.y,RED,16)}
+ if(save.wear.jejak&&p.on&&!p.stun&&Math.random()<dt*22)fx.push({x:p.x-p.dir*12,y:p.y-8,vx:-p.dir*40,vy:-60-Math.random()*60,r:4,t:.7,col:'#e59faf'});
+ ink=Math.max(ink+inkV*dt,p.x-gap);
+ if(ink>p.x-6){finish(false);splat(p.x,p.y-20,INK,40);return}
+ if(p.x>gate.x&&p.l===gate.l){finish(true);splat(p.x,p.y-30,RED,40)}
+ cam+=(p.x-seat()-cam)*Math.min(1,9*dt);
+}
+// ===== Gambar =====
+const washi=document.createElement('canvas');washi.width=1200;washi.height=540;{const w=washi.getContext('2d');
+ for(let i=0;i<1600;i++){w.strokeStyle=i%2?'rgba(255,255,255,.22)':'rgba(120,90,60,.07)';const a=rnd(i)*1200,b=rnd(i+.3)*540;w.beginPath();w.moveTo(a,b);w.lineTo(a+rnd(i+.6)*18-9,b+rnd(i+.8)*10-5);w.stroke()}}
+function hills(par,base,amp,col,seed){x.fillStyle=col;x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+20;i+=20){const u=(i+cam*par)/170+seed;x.lineTo(i,base-amp*(Math.sin(u)+.5*Math.sin(u*2.3+seed)))}x.lineTo(W,H);x.fill()}
+function scenery(){const n=world.name,par=.24,sp=n==='Bambu'?95:330,a=Math.floor(cam*par/sp)-1;
+ for(let i=a;i<a+W/sp+3;i++){const X=i*sp+rnd(i)*sp*.5-cam*par,b=H-20;
+  if(n==='Bambu'){x.strokeStyle=i%2?'#8fb58a':'#a7c79a';x.lineWidth=9+rnd(i+.4)*6;for(let y=b;y>-20;y-=62){x.beginPath();x.moveTo(X,y);x.lineTo(X+2,y-57);x.stroke()}}
+  else if(n==='Kastel'){x.fillStyle='#8d7f9f';const y=H*.62;for(let j=0;j<4;j++){const w=78-j*16;x.fillRect(X-w*.7,y-j*42,w*1.4,H-y+j*42>60&&j?30:H);x.beginPath();x.moveTo(X-w-10,y-j*42);x.lineTo(X-w*.6,y-j*42-15);x.lineTo(X+w*.6,y-j*42-15);x.lineTo(X+w+10,y-j*42);x.fill()}}
+  else if(n==='Salju'){x.fillStyle='#a9bccd';for(let j=0;j<3;j++){x.beginPath();x.moveTo(X-50+j*11,b-60-j*48);x.lineTo(X,b-150-j*48);x.lineTo(X+50-j*11,b-60-j*48);x.fill()}}
+  else if(n==='Festival Malam'){const y=80+(i%2)*40;x.strokeStyle='#6d6490';x.lineWidth=3;x.beginPath();x.moveTo(X-165,y);x.quadraticCurveTo(X,y+70,X+165,y);x.stroke();for(let j=-2;j<3;j++){const Y=y+52-j*j*9;x.fillStyle=j%2?'#fff1dc':'#e8745c';x.beginPath();x.ellipse(X+j*58,Y+Math.sin(time*2+j)*3,15,19,0,0,7);x.fill()}x.fillStyle='#8d80ad';x.fillRect(X-70,H-190,140,190);x.fillStyle='#e8745c';x.beginPath();x.moveTo(X-92,H-185);x.lineTo(X-60,H-232);x.lineTo(X+60,H-232);x.lineTo(X+92,H-185);x.fill()}
+  else if(n==='Hutan Hantu'){x.strokeStyle='#6f8a84';x.lineCap='round';x.lineWidth=20;x.beginPath();x.moveTo(X,H);x.quadraticCurveTo(X-26,H*.6,X+12,H*.22);x.stroke();x.lineWidth=8;for(let j=0;j<4;j++){const d=j%2?1:-1,y=H*(.3+j*.1);x.beginPath();x.moveTo(X,y+40);x.quadraticCurveTo(X+d*50,y+20,X+d*82,y-28);x.stroke()}x.fillStyle='#ffffffcc';x.beginPath();x.arc(X+120,H*.5+Math.sin(time+i)*22,13,0,7);x.fill()}
+  else if(n==='Langit'){x.fillStyle='#ffffff';const y=H*(.3+rnd(i)*.45);for(let j=0;j<5;j++){x.beginPath();x.arc(X-70+j*35,y-Math.sin(j*.8)*22,34,0,7);x.fill()}x.fillStyle='#e6b85a';x.fillRect(X-34,y-86,7,56);x.fillRect(X+27,y-86,7,56);x.fillRect(X-48,y-92,96,8)}
+  else if(n==='Istana Iblis'){x.fillStyle='#7d5468';x.fillRect(X-60,H*.42,120,H);x.beginPath();x.moveTo(X-96,H*.44);x.lineTo(X-88,H*.33);x.lineTo(X-46,H*.38);x.lineTo(X+46,H*.38);x.lineTo(X+88,H*.33);x.lineTo(X+96,H*.44);x.fill();x.fillStyle='#ffd08a';x.fillRect(X-34,H*.52,18,24);x.fillRect(X+16,H*.52,18,24)}
+  else if(n==='Laut'){const y=H*.7+(i%2)*50;x.lineWidth=4;for(let j=0;j<4;j++){x.strokeStyle=j%2?'#ffffff':'#5f93b5';x.beginPath();x.arc(X,y+60,130-j*28,Math.PI,0);x.stroke()}x.fillStyle='#ffffff';for(let j=0;j<6;j++){x.beginPath();x.arc(X-110+j*22,y-20-Math.sin(j*.6)*48+Math.sin(time*2+j)*4,9,0,7);x.fill()}}
+  else if(n==='Gunung Api'){const y=H*.42+(i%3)*30;x.fillStyle='#7d6480';x.beginPath();x.moveTo(X-210,H);x.lineTo(X-34,y);x.lineTo(X+34,y);x.lineTo(X+210,H);x.fill();x.fillStyle='#f08a5a';x.beginPath();x.moveTo(X-34,y);x.lineTo(X+34,y);x.lineTo(X+20,y+60);x.lineTo(X+6,y+26);x.lineTo(X-8,y+92);x.lineTo(X-20,y+30);x.fill()}
+  else{const y=H*.72;x.strokeStyle='#8a7f8a';x.lineWidth=9;x.beginPath();x.moveTo(X,H);x.quadraticCurveTo(X-22,y+50,X+10,y-40);x.stroke();for(let j=0;j<9;j++){x.fillStyle=['#efb8c0cc','#f6d0d2cc','#e59fafaa'][j%3];x.beginPath();x.arc(X+10+(rnd(i+j)-.5)*120,y-50+(rnd(i+j+.5)-.5)*60,18+rnd(i+j*2)*16,0,7);x.fill()}}}
+ x.fillStyle=world.fall;for(let i=0;i<26;i++){const X=((rnd(i)*W-time*(20+rnd(i+.2)*30)-cam*.3)%W+W)%W,Y=(rnd(i+.7)*H+time*(25+rnd(i+.4)*35))%H;x.beginPath();x.ellipse(X,Y,4,2.6,time+i,0,7);x.fill()}}
+function slab(a,b,y){if(b-a<2)return;x.fillStyle=INK;x.beginPath();x.moveTo(a,y);x.lineTo(b,y);const e=[];for(let i=Math.ceil(a/24)*24;i<b;i+=24)e.push(i);x.lineTo(b-3,y+SLAB-3);for(const i of e.reverse())x.lineTo(i,y+SLAB-5+rnd(i+y)*8);x.lineTo(a+3,y+SLAB-2);x.fill()}
+function text(s,X,Y,z,col=INK){const f=z=>`${z}px "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP",serif`;x.font=f(z);const w=x.measureText(s).width;if(w>W-24)x.font=f(z*(W-24)/w);x.textAlign='center';x.fillStyle=col;x.fillText(s,X,Y)}
+function scrollIcon(X,Y,on){x.globalAlpha=on?1:.25;x.fillStyle=CREAM;x.strokeStyle=INK;x.lineWidth=2;x.fillRect(X-9,Y-13,18,26);x.strokeRect(X-9,Y-13,18,26);x.fillStyle=RED;x.fillRect(X-13,Y-16,26,6);x.fillRect(X-13,Y+10,26,6);text('巻',X,Y+5,13);x.globalAlpha=1}
+function disc(X,Y){x.fillStyle=GOLD;x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.arc(X,Y,10,0,7);x.fill();x.stroke();x.fillStyle=INK;x.fillRect(X-3,Y-3,6,6)}
+function coinText(n,X,Y){disc(X,Y-6);text(n,X+34,Y,20)}
+function box(b,fill,al=1){x.globalAlpha=al;x.fillStyle=fill;x.fillRect(b.x,b.y,b.w,b.h);x.strokeStyle=INK;x.lineWidth=3;x.strokeRect(b.x,b.y,b.w,b.h);x.globalAlpha=1}
+function samurai(){if(p.inv&&Math.sin(time*45)>.3)return;const w=save.wear,sc=w.syal?'#3d4f8a':RED;x.save();x.translate(p.x,p.y);
+ if(p.shield){x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.arc(0,-22,32,0,7);x.stroke()}x.scale(p.dir*.82,.82);
+ const r=p.on&&!p.stun&&state==='main'?Math.sin(time*20)*10:0;x.strokeStyle=INK;x.lineCap='round';x.lineWidth=7;x.beginPath();x.moveTo(-4,-16);x.lineTo(-6+r,-3);x.moveTo(4,-16);x.lineTo(6-r,p.on?-3:-8);x.stroke();
+ x.fillStyle='#6f9fa3';x.beginPath();x.moveTo(-9,-36);x.lineTo(9,-36);x.lineTo(14,-10);x.lineTo(-15,-9);x.fill();x.lineWidth=2.5;x.stroke();
+ x.fillStyle=sc;x.fillRect(-12,-24,24,5);x.beginPath();x.moveTo(-6,-34);x.quadraticCurveTo(-24,-42,-44,-33+Math.sin(time*13)*6);x.lineTo(-24,-26);x.fill();
+ x.fillStyle=w.kitsune?'#fffaf2':'#f7e3d0';x.beginPath();x.arc(1,-41,7,0,7);x.fill();
+ if(w.kitsune){x.beginPath();x.moveTo(2,-46);x.lineTo(15,-39);x.lineTo(2,-35);x.fill();x.lineWidth=1.5;x.stroke();x.fillStyle=RED;x.fillRect(4,-43,5,2)}else{x.fillStyle=INK;x.fillRect(4,-42,3,4)}
+ x.lineWidth=2.5;if(w.kabuto){x.fillStyle='#4a4a5c';x.beginPath();x.arc(1,-44,12,Math.PI,0);x.lineTo(17,-39);x.lineTo(-15,-37);x.fill();x.stroke();x.strokeStyle=GOLD;x.lineWidth=3.5;x.beginPath();x.moveTo(0,-68);x.quadraticCurveTo(2,-54,8,-54);x.quadraticCurveTo(15,-55,17,-68);x.stroke();x.strokeStyle=INK}
+ else{x.fillStyle=GOLD;x.beginPath();x.moveTo(-19,-42);x.lineTo(1,-54);x.lineTo(21,-42);x.fill();x.stroke()}
+ x.lineWidth=3;x.beginPath();x.moveTo(8,-22);x.lineTo(-24,-12);x.stroke();x.restore()}
+function preview(X,Y,id){const q=p,w=save.wear;p={x:0,y:0,on:true,stun:1,inv:0,dir:1,shield:0};save.wear={[id]:1};x.save();x.translate(X,Y);x.scale(1.45,1.45);samurai();x.restore();if(id==='jejak'){x.fillStyle='#e59faf';for(let i=0;i<6;i++){x.beginPath();x.ellipse(X-30-i*7,Y-8-rnd(i)*34,5,3.4,i,0,7);x.fill()}}p=q;save.wear=w}
+function maze(){const A=cam-30,B=cam+W+30,vis=(X,w=60)=>X+w>A&&X-60<B;
+ for(const z of zones)if(vis(z.x,z.w)){const y=LANE[z.l];if(z.k==='W'){x.strokeStyle='#ffffffcc';x.lineWidth=3;for(let i=0;i<9;i++){const X=z.x+((rnd(i)*z.w+time*420)%z.w),Y=y-22-rnd(i+.3)*85;x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+25,Y-7,X+55,Y);x.stroke()}text('風',z.x+20,y-60,30,'#5f9a94')}
+  if(z.k==='O'){x.fillStyle='#ffffff66';x.fillRect(z.x,y-134,z.w,134);x.fillStyle='#ffffff';for(let i=0;i<12;i++){x.beginPath();x.arc(z.x+rnd(i)*z.w,y-((rnd(i+.5)*130+time*45)%130),5,0,7);x.fill()}text('浮',z.x+20,y-60,30,'#6f8fc0')}
+  if(z.k==='C'){x.fillStyle='#4f8fb555';x.fillRect(z.x,y-46,z.w,46);x.strokeStyle='#ffffffcc';x.lineWidth=3;for(let j=0;j<2;j++){x.beginPath();for(let i=0;i<=z.w;i+=10)x.lineTo(z.x+i,y-44+j*18+Math.sin(i*.05+time*3+j)*4);x.stroke()}text('潮',z.x+20,y-66,30,'#3f7391')}}
+ LANE.forEach((y,f)=>{const hs=holes.concat(frags.filter(g=>!g.gone));let a=A;for(const h of hs.filter(h=>h.f===f&&h.x+h.w>A&&h.x<B).sort((m,n)=>m.x-n.x)){slab(a,h.x,y);a=Math.max(a,h.x+h.w)}slab(a,B,y)});
+ slab(A,B,LANE[0]-150);
+ for(const z of zones)if(z.k==='G'&&vis(z.x,z.w)){const y=LANE[z.l];x.fillStyle='#8fc3e0';x.fillRect(z.x,y-1,z.w,7);x.fillStyle='#ffffffcc';for(let i=10;i<z.w;i+=54)x.fillRect(z.x+i,y+1,26,2)}
+ for(const f of frags)if(!f.gone&&vis(f.x,f.w)){const y=LANE[f.f],n=4,w=f.w/n;for(let i=0;i<n;i++){x.fillStyle=i%2?'#b08968':'#c79f7a';x.fillRect(f.x+i*w+1,y+(i%2)*2,w-3,9)}}
+ for(const w of walls)if(vis(w.x)){const top=(w.l?LANE[w.l-1]:LANE[0]-150)+SLAB-4,y=LANE[w.l];x.fillStyle=INK;x.beginPath();x.moveTo(w.x+2,top);x.lineTo(w.x+15,top+3);x.lineTo(w.x+19,(top+y)/2);x.lineTo(w.x+15,y+3);x.lineTo(w.x,y+3);x.lineTo(w.x-2,(top+y)/2);x.fill();
+  x.fillStyle=RED;x.fillRect(w.x-5,(top+y)/2-13,26,26);text('止',w.x+8,(top+y)/2+7,19,CREAM)}
+ for(const d of doors)if(vis(d.x)){const y=LANE[d.l],top=y-136,h=y-top,s=doorShut(d),ph=(lt/(T.door/2))%1,o=s?Math.min(1,ph*6):1-Math.min(1,ph*6);
+  x.fillStyle='#8a5a44';x.fillRect(d.x-4,top,24,7);x.fillStyle='#fff6e6';x.fillRect(d.x,top,16,h*(.12+.88*o));x.strokeStyle='#8a5a44';x.lineWidth=3;x.strokeRect(d.x,top,16,h*(.12+.88*o));
+  x.fillStyle=s?RED:'#5f9a94';x.fillRect(d.x-4,top+7,24,5)}
+ for(const s of spikes)if(vis(s.x)){if(s.pop){const y=LANE[s.l],h=s.up?Math.min(1,(lt-s.up)*9)*26:0;x.fillStyle=s.ink?INK:RED;x.fillRect(s.x-15,y-3,30,5);x.beginPath();for(let i=-1;i<2;i++){x.moveTo(s.x+i*9-5,y);x.lineTo(s.x+i*9+(s.ink?i*3:0),y-h+Math.abs(i)*4);x.lineTo(s.x+i*9+5,y)}x.fill();continue}
+  const y=LANE[s.l],sp=s.ph!==undefined,o=spearOut(s);x.fillStyle=sp?'#5d8a56':RED;x.beginPath();for(let i=-1;i<2;i++){const h=sp?(o?36:6):22;x.moveTo(s.x+i*8-5,y+1);x.lineTo(s.x+i*8,y-h+Math.abs(i)*(o?5:1));x.lineTo(s.x+i*8+5,y+1)}x.fill()}
+ for(const d of pads)if(vis(d.x)){const y=LANE[d.l],m=d.x+d.w/2,q=d.hit?5:0;x.fillStyle='#b5533d';x.fillRect(m-20,y-9+q,40,10-q);x.fillStyle=CREAM;x.strokeStyle=INK;x.lineWidth=2;x.beginPath();x.ellipse(m,y-9+q,20,5,0,0,7);x.fill();x.stroke()}
+ for(const b of blades)if(vis(b.x)){const y=LANE[b.l],u=bladeAt(b),top=y-136,Y=y-22-u*70,safe=u>0&&u<1;x.globalAlpha=safe?.4:1;x.strokeStyle=INK;x.lineWidth=4;x.beginPath();x.moveTo(b.x,top);x.lineTo(b.x,Y);x.stroke();x.fillStyle='#8f97a8';x.beginPath();x.arc(b.x,Y-6,27,.1,3.04);x.quadraticCurveTo(b.x,Y+4,b.x+27,Y-4);x.fill();x.strokeStyle=RED;x.lineWidth=3;x.beginPath();x.arc(b.x,Y-6,27,.2,2.94);x.stroke();x.globalAlpha=1}
+ for(const i of ice)if(vis(i.x,i.w)&&(!i.pop||i.up)){const y=(i.l?LANE[i.l-1]:LANE[0]-150)+SLAB-3;x.fillStyle=i.pop?INK:'#7fb4d6';x.strokeStyle='#ffffff';x.lineWidth=1.5;x.beginPath();for(let j=0;j<5;j++){const X=i.x+j*i.w/5;x.moveTo(X,y);x.lineTo(X+i.w/10,y+40+rnd(j+i.x)*14);x.lineTo(X+i.w/5,y)}x.fill();x.stroke()}
+ for(const f of yokai)if(vis(f.x)&&!(f.die&&f.x<=f.a)&&!(f.back&&f.x>=f.a)){const y=LANE[f.l],b=Math.sin(time*8+f.a)*2;
+  if(f.kind==='api'){const Y=y-(f.hi?84:16);x.fillStyle='#f3a34f';x.beginPath();x.moveTo(f.x-14,Y);x.lineTo(f.x+46+b*4,Y-9);x.lineTo(f.x+30,Y);x.lineTo(f.x+50-b*4,Y+7);x.fill();x.beginPath();x.arc(f.x,Y,15,0,7);x.fill();x.fillStyle=RED;x.beginPath();x.arc(f.x-2,Y,9,0,7);x.fill();continue}
+  if(f.kind==='tengu'){const Y=y-20+b;x.fillStyle=INK;x.beginPath();x.moveTo(f.x-8,Y);x.lineTo(f.x-44,Y-24-b*4);x.lineTo(f.x-30,Y+2);x.lineTo(f.x-42,Y+12+b*2);x.fill();x.fillStyle=RED;x.beginPath();x.arc(f.x,Y,13,0,7);x.fill();x.fillRect(f.x+8,Y-2,20,6);x.fillStyle=CREAM;x.fillRect(f.x+1,Y-7,6,4);continue}
+  if(f.kind==='hantu'){const Y=y-86+b*2;x.fillStyle=RED;x.strokeStyle=INK;x.lineWidth=2.5;x.beginPath();x.ellipse(f.x,Y,16,20,0,0,7);x.fill();x.stroke();x.fillStyle=INK;x.fillRect(f.x-9,Y-23,18,5);x.fillStyle=CREAM;x.beginPath();x.arc(f.x-4,Y-5,6,0,7);x.fill();x.fillStyle=INK;x.fillRect(f.x-8,Y-7,4,5);x.fillStyle='#f6b8b8';x.fillRect(f.x-6,Y+8,9,14);continue}
+  x.fillStyle=INK;x.beginPath();x.ellipse(f.x,y-17+b,16,17,0,0,7);x.fill();x.fillStyle=RED;x.beginPath();x.moveTo(f.x-11,y-29+b);x.lineTo(f.x-9,y-44+b);x.lineTo(f.x-2,y-32+b);x.moveTo(f.x+11,y-29+b);x.lineTo(f.x+9,y-44+b);x.lineTo(f.x+2,y-32+b);x.fill();x.fillStyle=CREAM;x.fillRect(f.x-11,y-22+b,4,5);x.fillRect(f.x-3,y-22+b,4,5)}
+ {const X=gate.x+20,y=LANE[gate.l];x.fillStyle=RED;x.fillRect(X-40,y-92,9,92);x.fillRect(X+31,y-92,9,92);x.fillRect(X-48,y-76,96,7);x.beginPath();x.moveTo(X-60,y-106);x.quadraticCurveTo(X,y-92,X+60,y-106);x.lineTo(X+54,y-90);x.lineTo(X-54,y-90);x.fill()}
+ for(const o of coins)if(!o.take&&vis(o.x))disc(o.x,o.y);
+ for(const o of scrolls)if(!o.take&&vis(o.x))scrollIcon(o.x,o.y+Math.sin(time*4)*3,1);
+ if(item==='lentera')path.filter(q=>'UDBbFfRrPN'.includes(q.k)).slice(0,3).forEach(q=>{const s='UN'.includes(q.k)?'↑':'DF'.includes(q.k)?'↓':'→',X=q.x-34,Y=LANE[q.l]-62;x.fillStyle=GOLD;x.beginPath();x.arc(X,Y,19,0,7);x.fill();text(s,X,Y+8,24)})}
+function draw(){
+ if(state==='menu'||state==='toko'){world=WORLDS[menuW];cam=0}
+ const g=x.createLinearGradient(0,0,0,H);world.sky.forEach((q,i)=>g.addColorStop([0,.55,1][i],q));x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.globalAlpha=.8;x.fillStyle=world.sun;x.beginPath();x.arc(W*.75,H*.13,52,0,7);x.fill();x.globalAlpha=1;
+ hills(.08,H*.6,46,world.hills[0],1);hills(.16,H*.74,38,world.hills[1],4);x.globalAlpha=.55;scenery();x.globalAlpha=1;hills(.32,H*.88,28,world.hills[2],8);
+ x.save();x.translate(-cam+(shake?(Math.random()-.5)*14:0),offY+(shake?(Math.random()-.5)*10:0));if(state!=='menu'&&state!=='toko')maze();if(state!=='kalah'&&state!=='menu'&&state!=='toko')samurai();
+ for(const f of fx){x.fillStyle=f.col;x.globalAlpha=Math.min(1,f.t*2);x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();if(f.s){disc(f.x-18,f.y-7);text(f.s,f.x+12,f.y,26,RED)}}x.globalAlpha=1;
+ const A=cam-30;if(state!=='menu'&&state!=='toko')for(const [o,al] of [[34,.25],[16,.5],[0,1]]){x.globalAlpha=al;x.fillStyle=INK;x.beginPath();x.moveTo(Math.min(A,ink)-60,-offY-10);for(let y=-offY-10;y<=H+18;y+=18)x.lineTo(ink+o-26+Math.sin(y*.035+time*4+o)*13+Math.sin(y*.09-time*6)*7,y);x.lineTo(Math.min(A,ink)-60,H);x.fill()}x.globalAlpha=1;
+ x.restore();if(dark>.02&&state!=='menu'&&state!=='toko'){const X=p.x-cam+40,Y=p.y-20+offY,q=x.createRadialGradient(X,Y,80,X,Y,240);q.addColorStop(0,'rgba(35,38,52,0)');q.addColorStop(1,'rgba(35,38,52,'+.95*dark+')');x.fillStyle=q;x.fillRect(0,0,W,H)}
+ x.drawImage(washi,0,0,W,H);if(flash){x.globalAlpha=flash;x.strokeStyle=RED;x.lineWidth=26;x.strokeRect(0,0,W,H);x.globalAlpha=1}
+ const fullW=W;if(inMenu()){x.fillStyle=state==='menu'?'#f6e3d377':'#f6e3d3f0';x.fillRect(0,0,W,H);x.save();x.translate((W-520)/2,0);W=520}
+ if(state==='menu'){x.fillStyle='#f6e3d3cc';x.fillRect(-(fullW-520)/2,0,fullW,146+my());const o=my();text('迷',46,58+o,44,RED);text(M('Labirin Samurai'),190,52+o,27);coinText(save.coins,W-90,50+o);LANGS.forEach((l,i)=>{const b=langBtn(i);box(b,save.lang===l[0]?'#efb8c0':CREAM);text(l[1],b.x+50,b.y+29,17)});
+  const op=menuW*5<=reach();text(M('Dunia {0}',menuW+1),W/2,184+o,18);text(M(world.name),W/2,230+o,38,RED);
+  x.strokeStyle=INK;x.lineWidth=5;x.setLineDash([12,10]);x.beginPath();for(let i=0;i<5;i++){const k=card(i);x.lineTo(k.x+k.w/2,k.y+k.h/2)}x.stroke();x.setLineDash([]);
+  for(let i=0;i<5;i++){const n=menuW*5+i,k=card(i),ok=n<=reach(),sc=save.scrolls[n+1]||[0,0,0],m=k.x+k.w/2;box(k,!ok?'#d8ccc2':n+1===next()&&!allDone()?'#efb8c0':CREAM);
+   text(ok?n+1:'鎖',ok?k.x+44:m,k.y+47,38,ok?INK:'#2b2a3377');if(ok)sc.forEach((v,j)=>scrollIcon(k.x+94+j*30,k.y+34,v));if(save.kilat[n+1])text('速',k.x+k.w-12,k.y+20,16,RED)}
+  [0,1].forEach(i=>{const b=arrow(i),on=i?menuW<WORLDS.length-1:menuW>0;box(b,CREAM,on?1:.25);text(i?'›':'‹',b.x+23,b.y+64,44)});
+  if(!op)text(M('Tamatkan dunia sebelumnya'),W/2,256+o,16);
+  WORLDS.forEach((w,i)=>{x.fillStyle=i===menuW?RED:i*5<=reach()?INK:'#2b2a3344';x.beginPath();x.arc(W/2+(i-(WORLDS.length-1)/2)*26,664+o,i===menuW?8:6,0,7);x.fill()});
+  [[M(shopOpen()?'Toko 店':'Toko: mulai Dunia 3'),shopOpen()],[M(!shopOpen()?'Lari Kilat: mulai Dunia 3':fast?'Lari Kilat: nyala':'Lari Kilat: mati'),shopOpen(),fast],[!endless()?M('Acak: tamatkan level 20'):save.best?M('Acak endless (rekor {0})',save.best):M('Acak endless'),endless()]].forEach(([s,ok,on],i)=>{const b=btn(i);box(b,!ok?'#d8ccc2':on?'#efb8c0':CREAM);text(s,b.x+b.w/2,b.y+30,18,ok?INK:'#2b2a33aa')})}
+ else if(state==='toko'){const o=my();text('店',46,58+o,44,RED);text(M('Toko'),130,52+o,28);coinText(save.coins,W-190,50+o);text(M('Menu'),W-48,36,20);
+  const head=(a,b,y,col)=>{x.fillStyle=col;y+=o;x.fillRect(12,y-22,W-24,32);text(M(a),72,y,18,CREAM);text(M(b),328,y,14,CREAM)};
+  head('Sekali pakai','habis setelah 1 level, pilih 1 sebelum main',106,'#a8553f');head('Kostum','milik selamanya, hanya mengubah tampilan',358,'#4f7f83');
+  SHOP.forEach((o,i)=>{const k=shopCard(i),n=save.stock[o.id]||0,own=save.own[o.id],on=o.use?save.pick===o.id&&n>0:own&&save.wear[o.id],b=buyBtn(i),m=k.x+k.w/2;box(k,o.use?(on?'#f3b9a4':CREAM):on?'#a9d0cf':'#e3efec');
+   if(o.use){text(o.k,k.x+34,k.y+46,38,RED);text(M(o.name),m+22,k.y+30,18);text(M('Punya {0}',n),m+22,k.y+54,16,n?RED:'#2b2a3388');text(M(o.info),m,k.y+82,14);if(n)text(M(on?'Siap dipakai':'Tap kartu: pakai'),m,k.y+110,14,on?RED:INK)}
+   else{preview(m,k.y+88,o.id);text(M(o.name),m,k.y+114,18);text(M(o.info),m,k.y+134,13)}
+   box(b,own?'#cfe0d0':'#fff',own||save.coins>=o.price?1:.4);text(own?M(on?'Lepas':'Pakai'):M('Beli {0}',o.price),m,b.y+27,18)});
+  text(M('Tidak di mode acak'),W/2,322+o,15)}
+ else{x.fillStyle='#f6e3d3cc';x.fillRect(8,8,W-16,82);text(mode==='acak'?M('Acak {0}',stage):M('Level {0}',level)+(fast?' 速':''),70,36,21);coinText(got,154,36);scrolls.forEach((o,i)=>scrollIcon(250+i*34,30,o.take));text(M('Menu'),W-52,36,19);
+  const bar=(y,f,col)=>{x.fillStyle='#2b2a3333';x.fillRect(44,y,W-64,7);x.fillStyle=col;x.fillRect(44,y,(W-64)*Math.max(0,Math.min(1,f)),7)};
+  bar(57,p.x/gate.x,RED);text('出',26,65,15,RED);const near=1-(p.x-ink)/gap;bar(75,near,near>.6&&Math.sin(time*14)>0?RED:INK);text('墨',26,83,15);
+  if(state==='main'&&mode==='utama'&&cur.hint)for(const i in cur.hint){const d=path[i].x-p.x;if(d<560&&d>-50){x.fillStyle='#fff1dce6';x.fillRect(12,100,W-24,40);text(M(cur.hint[i]),W/2,127,20)}}
+  if(state==='main'&&p.x<330){if(mode==='utama'&&level%5===0)text(M('Kejaran besar'),W/2,180,40,RED);else if(mode==='utama'&&level%5===1){text(M('Dunia {0}: {1}',(level/5|0)+1,M(world.name)),W/2,180,36,RED);if(punish.coin)text(M(punish.surge?'Kena rintangan: koin -{0}, tinta melompat maju':'Kena rintangan: koin -{0}',punish.coin),W/2,212,18)}}
+  if(state!=='main'){x.fillStyle='#f6e3d3d9';x.fillRect(0,92,W,H);const win=state==='menang',end=mode==='utama'&&level===LEVELS.length,o=H/2-270;
+   text(win?'出':'墨',W/2,225+o,120,RED);text(M(win?(end?'Tamat! Samurai keluar dari labirin':'Kamu lolos!'):'Tertelan tinta'),W/2,290+o,34);
+   text(M('Koin +{0}',earned)+(bonus?'   '+M('Bonus +{0}',bonus):'')+(win?'':' '+M('(setengah)')),W/2,335+o,20);
+   if(newBest)text(M('Rekor baru: labirin {0}',stage),W/2,420+o,20,RED);if(win&&unlock)text(M(unlock),W/2,420+o,20,RED);
+   text(M(win?(end?'Tap / Spasi ke menu':'Tap / Spasi untuk lanjut'):mode==='acak'?'Tap / Spasi mulai lagi dari labirin 1':'Tap / Spasi untuk coba lagi'),W/2,380+o,19)}}
+
+ if(inMenu()){x.restore();W=fullW}}
+menu();let last=0,acc=0;
+function loop(t){acc+=Math.min(.1,Math.max(0,t-last)/1000);last=t;while(acc>=1/120){step(1/120);acc-=1/120}draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>

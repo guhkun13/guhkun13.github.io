@@ -51,7 +51,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #pad{--s:clamp(174px,28vh,222px);position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);touch-action:none;display:none}
 .touch #pad{display:block}
 .menu #pad{visibility:hidden}
-#pad button{position:absolute;width:37%;height:37%;border-radius:22px;background:rgba(230,255,251,.82);display:grid;place-items:center;padding:0;pointer-events:none}
+#pad::before{content:"";position:absolute;inset:-44px -44px -20px;border-radius:60px}
+#pad button{position:absolute;width:37%;height:37%;border-radius:22px;background:rgba(230,255,251,.6);display:grid;place-items:center;padding:0;pointer-events:none}
 #pad button.on{background:var(--gold)}
 #pad svg{width:46%;height:46%}
 #pad [data-d=up]{left:31.5%;top:0}#pad [data-d=down]{left:31.5%;bottom:0}
@@ -176,7 +177,9 @@ const CFG = {
   O2_MIN: 20,
   VY: 7.2,            // kecepatan vertikal, meter/detik
   VX: 8.2,            // kecepatan horizontal, meter/detik
-  ACCEL: 7,           // makin besar makin responsif (inersia air)
+  ACCEL: 9.5,         // makin besar makin responsif (inersia air)
+  GLIDE: 3.2,         // perlambatan saat tombol dilepas, makin kecil makin meluncur
+  GRACE: 0.6,         // detik toleransi: oksigen 0 tapi permukaan sudah di depan mata
   FLOOR: 180,         // meter
   WRECK: 86, TRENCH: 100, // mulai zona palung; mahkota ada di kapal karam
   WARN_MARGIN: 3,     // detik sisa di atas estimasi naik
@@ -250,8 +253,11 @@ const S = {
   inv: 0, shake: 0, warn: false, reason: '', overT: 0, beat: 0,
   d: { x: WW / 2, y: 0, vx: 0, vy: 0, a: Math.PI, kick: 0 },
   items: [], jelly: [], parts: [], floats: [], fish: [], cam: -200, bub: 0,
+  stop: 0, rt: 0, sq: 0, sqv: 0, hurt: 0, rings: [], dir: '', foot: 0, grace: 0, cardT: 0, shown: 0,
   seed: 1, gear: SV.up.slice(), ch: null, vy: CFG.VY, face: 1, zone: 0, deep: 0, deepSaid: false, bestSaid: false,
 };
+const punch = id => { if (!RM.matches) $(id).animate([{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'cubic-bezier(.2,1.6,.4,1)' }); };
+const buzz = p => { if (!muted && navigator.vibrate) try { navigator.vibrate(p); } catch (e) { /* tidak didukung */ } };
 const mult = () => S.count ? Math.min(CFG.COMBO_MAX, 1 + CFG.COMBO * (S.count - 1)) : 1;
 const depth = () => Math.max(0, S.d.y / M);
 // waktu naik untuk model gerak ini, termasuk membalik arah
@@ -319,52 +325,117 @@ for (let i = 0; i < 12; i++) {
 
 /* ================= AUDIO ================= */
 let AC = null, master = null, muted = store.get('mute') === '1';
+let sfxBus, musBus, water, waves, rumble, noiseBuf; // sfx & musik lewat "air" (lowpass), makin dalam makin teredam
+const VOL = 0.75;
 function audioInit() { // hanya dipanggil dari gestur pengguna
-  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  if (AC) { if (AC.state !== 'running') AC.resume().catch(() => {}); return; }
   const C = window.AudioContext || window.webkitAudioContext;
   if (!C) return;
   try {
-    AC = new C(); master = AC.createGain(); master.gain.value = muted ? 0 : 0.5; master.connect(AC.destination);
+    AC = new C(); master = AC.createGain(); master.gain.value = muted ? 0 : VOL;
+    const lim = AC.createDynamicsCompressor();
+    lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.18;
+    master.connect(lim); lim.connect(AC.destination);
+    water = AC.createBiquadFilter(); water.type = 'lowpass'; water.frequency.value = 14000; water.Q.value = 0.4; water.connect(master);
+    sfxBus = AC.createGain(); sfxBus.connect(water);
+    musBus = AC.createGain(); musBus.gain.value = 0; musBus.connect(water);
+    noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    waves = bed('bandpass', 620, 0.5); rumble = bed('lowpass', 190, 0.7);
   } catch (e) { AC = null; }
 }
-function tone(f0, f1, dur, vol, type, delay) {
+function bed(type, freq, q) { // alas suara yang terus berputar: ombak dan gemuruh laut dalam
+  const n = AC.createBufferSource(), f = AC.createBiquadFilter(), a = AC.createGain();
+  n.buffer = noiseBuf; n.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q; a.gain.value = 0;
+  n.connect(f); f.connect(a); a.connect(master); n.start(); return a.gain;
+}
+function env(a, t, dur, vol, att) {
+  a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + att);
+  a.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+}
+function tone(f0, f1, dur, vol, type, delay, bus, att) {
   if (!AC || muted) return;
   const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), a = AC.createGain();
   o.type = type || 'sine';
   o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + 0.012);
-  a.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(a); a.connect(master); o.start(t); o.stop(t + dur + 0.02);
+  env(a, t, dur, vol, att || 0.008); o.connect(a); a.connect(bus || sfxBus); o.start(t); o.stop(t + dur + 0.02);
 }
+function hiss(f0, f1, dur, vol, q, delay, att) { // desis: cipratan, napas, kayuhan
+  if (!AC || muted) return;
+  const t = AC.currentTime + (delay || 0), n = AC.createBufferSource(), f = AC.createBiquadFilter(), a = AC.createGain();
+  n.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = q || 0.8;
+  f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  env(a, t, dur, vol, att || 0.01); n.connect(f); f.connect(a); a.connect(sfxBus); n.start(t, Math.random()); n.stop(t + dur + 0.02);
+}
+const PENTA = [0, 2, 4, 7, 9]; // semua nada harta dan musik dari C pentatonik, jadi selalu selaras
+const note = i => 261.63 * Math.pow(2, Math.floor(i / 5) + PENTA[((i % 5) + 5) % 5] / 12);
+const vary = () => 0.94 + Math.random() * 0.12;
 const sfx = {
-  pick(type) {
-    const b = 520 * Math.pow(1.06, Math.min(12, S.count));
-    tone(b, b * 1.5, 0.12, 0.25, 'triangle');
-    if (type === 'chest' || type === 'crown' || type === 'trident') { tone(b, b * 2, 0.2, 0.25, 'triangle', 0.09); tone(b * 1.5, b * 2.5, 0.25, 0.2, 'triangle', 0.18); }
+  pick(type) { // nada naik satu anak tangga tiap harta, lalu berputar di puncak
+    const i = 4 + (S.count <= 9 ? S.count : 7 + S.count % 4), n = note(i);
+    tone(n, n, 0.2, 0.26, 'triangle'); tone(n * 2, n * 2, 0.1, 0.09, 'sine', 0.02);
+    if (type === 'gem' || type === 'pearl') { tone(note(i + 2), note(i + 2), 0.28, 0.16, 'triangle', 0.06); tone(note(i + 5), note(i + 5), 0.35, 0.07, 'sine', 0.12); }
+    if (type === 'chest' || type === 'crown' || type === 'trident') {
+      tone(150, 60, 0.18, 0.5, 'triangle'); hiss(900, 300, 0.12, 0.35, 1.2);
+      [2, 4, 5, 7].forEach((k, j) => tone(note(i + k), note(i + k), 0.35, 0.17, 'triangle', 0.08 + j * 0.07));
+    }
   },
-  air() { tone(300, 900, 0.25, 0.25); },
-  sting() { tone(420, 70, 0.3, 0.3, 'sawtooth'); },
-  bank() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.2, 0.22, 'triangle', i * 0.07)); },
-  buy() { [440, 660, 990].forEach((f, i) => tone(f, f * 1.02, 0.14, 0.25, 'triangle', i * 0.06)); },
-  splash() { tone(700, 180, 0.2, 0.15); },
-  beat() { tone(95, 50, 0.13, 0.9, 'triangle'); tone(80, 45, 0.15, 0.7, 'triangle', 0.17); },
-  over() { tone(300, 60, 0.9, 0.35, 'triangle'); },
+  air() { for (let i = 0; i < 5; i++) tone(320 + i * 90, 620 + i * 150, 0.09, 0.2, 'sine', i * 0.055); hiss(700, 1800, 0.4, 0.16, 0.7, 0.05, 0.12); },
+  sting() { tone(190, 55, 0.28, 0.6, 'triangle'); tone(880, 140, 0.22, 0.13, 'sawtooth'); hiss(2600, 500, 0.22, 0.4, 0.9); tone(330, 210, 0.3, 0.12, 'square', 0.06); },
+  near() { hiss(500, 1500, 0.22, 0.14, 1.6, 0, 0.09); },
+  stroke(turn) { hiss(330 * vary(), 170, turn ? 0.24 : 0.2, turn ? 0.2 : 0.075, 1, 0, 0.05); if (turn) tone(260 * vary(), 480, 0.08, 0.05); },
+  bank(n) { const k = clamp(n, 2, 7); for (let i = 0; i < k; i++) tone(note(5 + i), note(5 + i), 0.18, 0.2, 'triangle', 0.1 + i * 0.055); [5, 7, 8, 10].forEach(i => tone(note(i), note(i), 0.7, 0.1, 'triangle', 0.12 + k * 0.055)); },
+  gasp(close) { hiss(700, 2100, close ? 0.5 : 0.32, close ? 0.5 : 0.22, 0.9, 0.05, 0.16); if (close) hiss(1500, 500, 0.5, 0.24, 0.8, 0.6, 0.1); },
+  buy() { [5, 7, 10].forEach((n, i) => tone(note(n), note(n), 0.2, 0.22, 'triangle', i * 0.06)); hiss(4200, 6000, 0.1, 0.1, 2, 0.12); },
+  splash(big) { hiss(1700 * vary(), 380, big ? 0.5 : 0.35, big ? 0.55 : 0.35, 0.6); tone(240, 90, 0.16, 0.2); for (let i = 0; i < 3; i++) tone(380 + i * 130, 700 + i * 160, 0.07, 0.08, 'sine', 0.16 + i * 0.07); },
+  beat(u) { // ada lapisan 120-190 Hz supaya terdengar di speaker HP
+    const v = 0.5 + 0.35 * u;
+    for (const [d, k] of [[0, 1], [0.16, 0.72]]) { tone(105, 48, 0.15, v * k, 'triangle', d); tone(190 + 40 * u, 110, 0.09, v * k * 0.55, 'triangle', d); }
+  },
+  zone(z) { tone(note(z > 1 ? -8 : -5), note(z > 1 ? -8 : -5), 1.8, 0.3, 'triangle', 0, null, 0.25); tone(note(z > 1 ? -5 : -2), note(z > 1 ? -5 : -2), 1.8, 0.16, 'triangle', 0.2, null, 0.3); },
+  over() { tone(note(2), note(-3), 1.1, 0.28, 'triangle'); tone(105, 42, 0.5, 0.5, 'triangle', 0.1); for (let i = 0; i < 7; i++) tone(520 - i * 45, 760 - i * 60, 0.09, 0.1, 'sine', 0.25 + i * (0.08 + i * 0.012)); },
 };
+/* Musik: arpeggio yang makin jarang dan rendah makin dalam, menepi saat bahaya */
+const CHORD = [[[0, 2, 3], [-1, 2, 4], [-2, 1, 3], [-1, 1, 4]], [[-1, 0, 2], [-2, 0, 3], [-4, -1, 1], [-2, 1, 2]], [[-6, -1, 0], [-7, -2, 0], [-6, -3, -1], [-9, -4, -1]]];
+const ARP = [0, 2, 1, 2, 0, 1, 2, 1], GAP = [[1, 0, 1, 1, 0, 1, 1, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0]];
+let musT = 0, musN = 0;
+function music() {
+  if (!AC || AC.state !== 'running') return;
+  const now = AC.currentTime, dp = S.mode === 'start' ? 0 : clamp(S.d.y / FLOOR_Y, 0, 1), play = S.mode === 'play', to = (p, v, k) => p.setTargetAtTime(v, now, k);
+  to(water.frequency, play || S.mode === 'over' ? 14000 * Math.pow(0.2, Math.min(1, dp * 1.5)) : 14000, 0.15);
+  to(musBus.gain, S.mode === 'pause' ? 0.12 : S.mode === 'over' ? 0.3 : S.warn ? 0.22 : play ? 0.75 : 0.5, S.warn || S.mode === 'over' ? 0.12 : 0.6);
+  to(waves, S.mode === 'pause' ? 0.006 : 0.05 * Math.pow(1 - dp, 14) * (0.7 + 0.3 * Math.sin(now * 0.9)), 0.3);
+  to(rumble, S.mode === 'pause' ? 0.01 : 0.025 + 0.115 * Math.min(1, dp * 1.6), 0.4);
+  if (muted) { musT = 0; return; }
+  if (musT < now) musT = now + 0.05;
+  while (musT < now + 0.15) {
+    const z = play ? S.zone : 0, bar = Math.floor(musN / 16) % 4, c = CHORD[z][bar], st = musN % 8, dl = musT - now;
+    if (musN % 16 === 0) for (const k of c) tone(note(k), note(k), 5.4, 0.055, 'triangle', dl, musBus, 1.6);
+    if (GAP[z][st]) { const k = c[ARP[st]] + (musN % 32 > 23 ? 5 : 0) + (z < 2 ? 5 : 0); tone(note(k), note(k), z > 1 ? 0.9 : 0.5, 0.1, 'sine', dl, musBus); tone(note(k) * 2, note(k) * 2, 0.16, 0.022, 'triangle', dl, musBus); }
+    musN++; musT += z > 1 ? 0.4 : 0.31;
+  }
+}
 function setMute(m) {
   muted = m; store.set('mute', m ? '1' : '0');
-  if (master) master.gain.value = m ? 0 : 0.5;
+  if (master) master.gain.setTargetAtTime(m ? 0 : VOL, AC.currentTime, 0.02);
   $('mOn').style.display = m ? 'none' : ''; $('mOff').style.display = m ? '' : 'none';
   $('bMute').setAttribute('aria-pressed', String(m));
 }
 
 /* ================= INPUT ================= */
 const keys = new Set();        // kode tombol keyboard yang ditahan
-const pads = new Map();        // pointerId -> arah
+const pads = new Map();        // pointerId -> {x, y}, tiap sumbu -1..1
 const KEY = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
 function held(d) {
   for (const c of keys) if (KEY[c] === d) return true;
-  for (const v of pads.values()) if (v === d) return true;
+  for (const v of pads.values()) if ((d === 'left' ? -v.x : d === 'right' ? v.x : d === 'up' ? -v.y : v.y) > 0.3) return true;
   return false;
+}
+function axis(neg, pos, k) { // keyboard + jempol; jempol di sela dua tombol = berenang miring
+  let v = 0;
+  for (const c of keys) v += KEY[c] === pos ? 1 : KEY[c] === neg ? -1 : 0;
+  for (const p of pads.values()) v += p[k];
+  return clamp(v, -1, 1);
 }
 function clearInput() { keys.clear(); pads.clear(); paintPad(); }
 addEventListener('keydown', e => {
@@ -384,13 +455,16 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', clearInput);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInput(); if (S.mode === 'play') togglePause(); } });
+document.addEventListener('visibilitychange', () => { if (AC) (document.hidden ? AC.suspend() : AC.resume()).catch(() => {}); if (document.hidden) { clearInput(); if (S.mode === 'play') togglePause(); } });
 
 const pad = $('pad');
 function padDir(e) {
   const r = pad.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-  if (Math.hypot(x, y) < r.width * 0.07) return pads.get(e.pointerId) || null;
-  return Math.abs(x) > Math.abs(y) ? (x < 0 ? 'left' : 'right') : (y < 0 ? 'up' : 'down');
+  const q = Math.hypot(x, y);
+  if (q < r.width * 0.05) return pads.get(e.pointerId) || { x: 0, y: 0 };
+  // lurus kalau dekat satu tombol, menyatu halus jadi miring di antara dua tombol
+  const soft = v => Math.sign(v) * clamp((Math.abs(v) - 0.3) / 0.32, 0, 1);
+  return { x: soft(x / q), y: soft(y / q) };
 }
 function paintPad() { for (const b of pad.children) b.classList.toggle('on', held(b.dataset.d)); }
 pad.addEventListener('pointerdown', e => {
@@ -478,11 +552,12 @@ function start() {
   Object.assign(S, {
     t: 0, zone: 0, deep: 0, deepSaid: false, bestSaid: false, mode: 'play', score: 0, carried: 0, count: 0, dive: 1, o2: S.o2max,
     inDive: false, inv: 0, shake: 0, warn: false, overT: 0, beat: 0, parts: [], floats: [],
+    stop: 0, sq: 0, sqv: 0, hurt: 0, rings: [], dir: '', foot: 0, grace: 0, cardT: 0, shown: 0,
   });
   Object.assign(S.d, { x: WW / 2, y: 0, vx: 0, vy: 0, a: Math.PI });
   spawn(); show(null); resize(); S.cam = camTarget(); hideToast();
   if (document.activeElement) document.activeElement.blur();
-  sfx.splash(); hud();
+  sfx.splash(true); hud();
 }
 function togglePause() {
   if (S.mode === 'play') { S.mode = 'pause'; clearInput(); show('paused'); $('bResume').focus({ preventScroll: true }); }
@@ -503,9 +578,12 @@ function gameOver(stung, quit) {
   $('ovS').textContent = fmt(S.score); $('ovB').textContent = fmt(S.best);
   $('ovBL').textContent = rec ? T('Rekor baru!', 'New record!') : T('Terbaik', 'Best');
   S.carried = 0; S.count = 0;
-  hideToast(); hud(); show('over'); if (!quit) sfx.over(); $('bAgain').focus({ preventScroll: true });
+  S.shown = S.score; S.stop = 0; hideToast(); hud();
+  if (quit) overCard(); else { S.cardT = 0.9; clearInput(); sfx.over(); buzz(120); burst(S.d.x, S.d.y, '#d8fffa', 12); } // beri jeda sebentar sebelum kartu muncul
 }
+function overCard() { S.cardT = 0; show('over'); $('bAgain').focus({ preventScroll: true }); }
 function surface() {
+  const close = S.o2 < 1.5; S.grace = 0;
   const got = Math.round(S.carried * mult());
   S.inDive = false; S.score += got; S.dive++; SV.cash += got; S.zone = 0;
   const dm = Math.floor(S.deep), rec = dm > SV.deep; S.deep = 0; S.deepSaid = false; if (rec) SV.deep = dm;
@@ -514,10 +592,12 @@ function surface() {
   S.o2max = Math.max(CFG.O2_MIN, full - CFG.O2_SHRINK * Math.max(0, S.dive - CFG.O2_SHRINK_FROM));
   if (got) {
     toast('+' + fmt(got), S.count > 1 ? S.count + T(' harta, dikali ', ' treasures, times ') + fmt1(mult()) : T('Aman di kapal!', 'Safe on the boat!'));
-    sfx.bank(); burst(S.d.x, 4, '#ffd34d', 22);
+    if (close) $('toast').append(document.createElement('br'), T('Nyaris kehabisan napas!', 'That was close!'));
+    sfx.bank(S.count); burst(S.d.x, 4, '#ffd34d', Math.min(40, 12 + S.count * 2)); punch('score'); buzz(25);
   } else { toast(T('Napas penuh', 'Full of air'), T('Ayo selam lagi!', 'Dive again!')); sfx.splash(); }
-  if (rec && dm >= 10) floatText(S.d.x, 70, T('Rekor ', 'Record ') + dm + ' m!', '#ffd34d');
-  if (!S.bestSaid && S.best && S.score > S.best) { S.bestSaid = true; floatText(S.d.x, 104, T('Skor terbaik lewat!', 'New best score!'), '#ffffff'); }
+  sfx.gasp(close); burst(S.d.x, 2, '#e6fffb', 14); S.sqv += 7;
+  if (rec && dm >= 10) floatText(S.d.x, 150, T('Rekor ', 'Record ') + dm + ' m!', '#ffd34d');
+  if (!S.bestSaid && S.best && S.score > S.best) { S.bestSaid = true; floatText(S.d.x, 184, T('Skor terbaik lewat!', 'New best score!'), '#ffffff'); }
   S.carried = 0; S.count = 0; spawn();
 }
 let toastT = 0;
@@ -539,6 +619,12 @@ function burst(x, y, c, n) {
 function floatText(x, y, s, c) { S.floats.push({ x, y, s, c, t: 0 }); }
 
 function update(dt) {
+  S.rt += dt; S.shake = Math.max(0, S.shake - dt * 1.9); S.hurt = Math.max(0, S.hurt - dt * 3);
+  if (S.shown !== S.score) { S.shown = Math.min(S.score, S.shown + Math.max(20, (S.score - S.shown) * 7) * dt); }
+  if (S.stop > 0) { S.stop -= dt; return; } // jeda benturan
+  S.sqv += (-190 * S.sq - 15 * S.sqv) * dt; S.sq = clamp(S.sq + S.sqv * dt, -0.35, 0.35);
+  for (const q of S.rings) q.t += dt;
+  S.rings = S.rings.filter(q => q.t < 0.4);
   S.t += dt;
   const d = S.d;
   moveJelly();
@@ -550,21 +636,28 @@ function update(dt) {
   S.parts = S.parts.filter(p => p.t < p.life && !(p.bub && p.y < 0));
   for (const f of S.floats) { f.t += dt; f.y -= 34 * dt; }
   S.floats = S.floats.filter(f => f.t < 1);
-  S.shake = Math.max(0, S.shake - dt * 2.5);
   if (toastT > 0 && (toastT -= dt) <= 0) hideToast();
 
   if (S.mode === 'over') {
-    S.overT += dt; d.y = Math.min(FLOOR_Y, d.y + 14 * dt); d.vx = d.vy = 0;
+    S.overT += dt; if (S.cardT > 0 && (S.cardT -= dt) <= 0) overCard(); d.y = Math.min(FLOOR_Y, d.y + 14 * dt); d.vx = d.vy = 0;
     S.cam += (camTarget() - S.cam) * Math.min(1, dt * 5); return;
   }
   if (S.mode !== 'play') { S.cam = camTarget(); return; }
 
   // gerak
-  const ix = (held('right') ? 1 : 0) - (held('left') ? 1 : 0);
-  const iy = (held('down') ? 1 : 0) - (held('up') ? 1 : 0);
-  const k = 1 - Math.exp(-CFG.ACCEL * dt);
-  d.vx += (ix * CFG.VX * (S.vy / CFG.VY) * M - d.vx) * k;
-  d.vy += (iy * S.vy * M - d.vy) * k;
+  const ix = axis('left', 'right', 'x');
+  const iy = axis('up', 'down', 'y');
+  const kx = 1 - Math.exp(-(ix ? CFG.ACCEL : CFG.GLIDE) * dt), ky = 1 - Math.exp(-(iy ? CFG.ACCEL : CFG.GLIDE) * dt);
+  const dir = Math.round(ix) + ',' + Math.round(iy);
+  if (dir !== S.dir) { // ganti arah: hentakan badan, gelembung, bunyi kayuh
+    S.dir = dir;
+    if ((ix || iy) && d.y > 12 && S.foot < 0.3) {
+      S.sqv += 2.6; S.foot = 0.42; sfx.stroke(true);
+      for (let i = 0; i < (RM.matches ? 1 : 4); i++) S.parts.push({ x: d.x - ix * 16 + rnd(-7, 7), y: d.y - iy * 16 + rnd(-7, 7), vx: -ix * 30, vy: -iy * 30 - 20, life: 0.7, t: 0, r: rnd(1.5, 4), bub: true });
+    }
+  } else if ((ix || iy) && d.y > 12 && (S.foot -= dt) <= 0) { S.foot = 0.46; S.sqv += 1.3; sfx.stroke(); }
+  d.vx += (ix * CFG.VX * (S.vy / CFG.VY) * M - d.vx) * kx;
+  d.vy += (iy * S.vy * M - d.vy) * ky;
   if (Math.abs(d.vx) > 20) S.face = d.vx < 0 ? -1 : 1;
   d.x += d.vx * dt; d.y += d.vy * dt;
   if (d.x < 26) { d.x = 26; d.vx = 0; }
@@ -577,7 +670,7 @@ function update(dt) {
   let da = (want - d.a) % (Math.PI * 2);
   if (da > Math.PI) da -= Math.PI * 2;
   if (da < -Math.PI) da += Math.PI * 2;
-  d.a += da * Math.min(1, dt * 9);
+  d.a += da * Math.min(1, dt * 13);
   d.kick += dt * (3 + sp * 0.07);
   S.bub -= dt;
   if (d.y > 20 && S.bub <= 0) {
@@ -586,14 +679,14 @@ function update(dt) {
   }
 
   // permukaan & oksigen
-  if (d.y > 2 * M && !S.inDive) { S.inDive = true; sfx.splash(); }
+  if (d.y > 2 * M && !S.inDive) { S.inDive = true; sfx.splash(true); burst(d.x, 2, '#e6fffb', 14); }
   if (d.y <= 1) { if (S.inDive) surface(); S.o2 = S.o2max; }
   else S.o2 -= dt;
   S.inv = Math.max(0, S.inv - dt);
   let stung = '';
   S.deep = Math.max(S.deep, depth());
   const z = depth() > CFG.TRENCH ? 2 : depth() > 58 ? 1 : 0;
-  if (z > S.zone) { S.zone = z; toast(['', T('Kapal Karam', 'Shipwreck'), T('Palung Gelap', 'Dark Trench')][z], ['', T('Peti dan mahkota ada di sini', 'Chests and a crown lie here'), T('Awas ikan lentera', 'Watch out for anglerfish')][z]); }
+  if (z > S.zone) { S.zone = z; sfx.zone(z); toast(['', T('Kapal Karam', 'Shipwreck'), T('Palung Gelap', 'Dark Trench')][z], ['', T('Peti dan mahkota ada di sini', 'Chests and a crown lie here'), T('Awas ikan lentera', 'Watch out for anglerfish')][z]); }
   if (!S.deepSaid && SV.deep >= 10 && S.deep > SV.deep + 1) { S.deepSaid = true; floatText(d.x, d.y - 40, T('Lewat rekor! Pulang dulu ya', 'Past your record! Get home'), '#ffd34d'); }
 
   // ambil barang
@@ -606,33 +699,41 @@ function update(dt) {
     it.got = true;
     if (it.type === 'air') {
       S.o2 = Math.min(S.o2max, S.o2 + CFG.AIR_BONUS);
-      floatText(it.x, it.y - 20, '+' + CFG.AIR_BONUS + T(' detik', ' sec'), '#d8fffa'); burst(it.x, it.y, '#d8fffa', 12); sfx.air();
+      floatText(it.x, it.y - 20, '+' + CFG.AIR_BONUS + T(' detik', ' sec'), '#d8fffa'); burst(it.x, it.y, '#d8fffa', 12); sfx.air(); punch('oxy'); S.rings.push({ x: it.x, y: it.y, t: 0, r: 46, c: '#d8fffa' });
     } else {
       S.carried += CFG.VAL[it.type]; S.count++;
       floatText(it.x, it.y - 20, '+' + fmt(CFG.VAL[it.type]), '#ffd34d');
-      burst(it.x, it.y, it.type === 'gem' ? '#bff4ff' : '#ffd34d', it.type === 'coin' ? 7 : 16); sfx.pick(it.type);
-      if (it.type === 'chest' || it.type === 'crown' || it.type === 'trident') S.shake = 0.5;
+      burst(it.x, it.y, it.type === 'gem' ? '#bff4ff' : '#ffd34d', it.type === 'coin' ? 7 : 16); sfx.pick(it.type); punch('carry'); S.sqv += 3.5;
+      S.rings.push({ x: it.x, y: it.y, t: 0, r: it.type === 'coin' ? 26 : it.type === 'gem' || it.type === 'pearl' ? 40 : 74, c: it.type === 'gem' ? '#bff4ff' : '#ffd34d' });
+      if (it.type === 'chest' || it.type === 'crown' || it.type === 'trident') { S.shake = 0.6; S.stop = 0.035; buzz(30); }
     }
   }
   S.items = S.items.filter(i => !i.got);
 
   // ubur-ubur
   if (S.inv <= 0) for (const j of S.jelly) {
-    if (Math.hypot(j.x - d.x, j.y + 8 * j.s - d.y) < 30 * j.s + 14) {
+    const q = Math.hypot(j.x - d.x, j.y + 8 * j.s - d.y), hit = 30 * j.s + 14;
+    if (q < hit + 16) j.near = true; else if (j.near && q > hit + 24) { j.near = false; sfx.near(); } // lolos tipis
+    if (q < hit) {
+      j.near = false; S.hurt = 1; S.stop = 0.05; S.sqv -= 8; punch('oxy'); buzz([40, 30, 40]);
       const cost = j.an ? CFG.ANGLER_COST : CFG.JELLY_COST;
       S.o2 -= cost; S.inv = CFG.INVULN; S.shake = 1; stung = j.an ? T('ikan lentera', 'an anglerfish') : T('ubur-ubur', 'a jellyfish');
-      const a = Math.atan2(d.y - j.y, d.x - j.x); d.vx = Math.cos(a) * 170; d.vy = Math.sin(a) * 170;
+      const a = Math.atan2(d.y - j.y, d.x - j.x); d.vx = Math.cos(a) * 270; d.vy = Math.sin(a) * 270;
       floatText(d.x, d.y - 26, '-' + cost + T(' detik', ' sec'), '#ff9b82'); burst(d.x, d.y, '#ff9ac4', 14); sfx.sting();
       break;
     }
   }
-  if (S.o2 <= 0) { gameOver(stung); return; }
+  if (S.o2 <= 0) { // toleransi kecil kalau tinggal sekepak lagi ke permukaan
+    S.grace += dt;
+    if (stung || iy >= 0 || eta() > CFG.GRACE || S.grace > CFG.GRACE) { gameOver(stung); return; }
+    S.o2 = 0;
+  } else S.grace = 0;
 
   // peringatan
   S.warn = d.y > 1 && S.o2 < eta() + CFG.WARN_MARGIN;
   if (S.warn) {
     S.beat -= dt;
-    if (S.beat <= 0) { sfx.beat(); S.beat = clamp(0.45 + (S.o2 - eta()) * 0.15, 0.4, 0.95); }
+    if (S.beat <= 0) { sfx.beat(clamp(1 - (S.o2 - eta()) / CFG.WARN_MARGIN, 0, 1)); S.beat = clamp(0.45 + (S.o2 - eta()) * 0.15, 0.4, 0.95); }
   } else S.beat = 0;
   S.cam += (camTarget() - S.cam) * Math.min(1, dt * 6);
   hud();
@@ -641,7 +742,7 @@ const shown = {};
 function put(id, v) { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } }
 function hud() {
   const e = eta();
-  put('st', fmt(S.score));
+  put('st', fmt(S.shown));
   put('ct', fmt(S.carried));
   put('cm', S.count ? 'x' + (S.count > 1 ? fmt1(mult()) : '1') : '');
   put('dv', S.ch ? 'Target ' + fmt(S.ch.score) : T('Selam ke-', 'Dive ') + S.dive);
@@ -651,15 +752,16 @@ function hud() {
   $('fill').style.transform = 'scaleX(' + clamp(S.o2 / S.o2max, 0, 1).toFixed(3) + ')';
   $('hud').classList.toggle('danger', S.warn);
   $('warn').hidden = !S.warn;
-  put('warn', S.o2 < e ? T('Telat! Cari gelembung!', 'Too late! Find a bubble!') : T('Naik sekarang!', 'Go up now!'));
+  put('warn', S.o2 < e - CFG.GRACE ? T('Telat! Cari gelembung!', 'Too late! Find a bubble!') : T('Naik sekarang!', 'Go up now!'));
 }
 
 /* ================= RENDER ================= */
 const cv = $('cv'), g = cv.getContext('2d');
+let maxDPR = 2, slow = 0; // ketajaman turun otomatis kalau HP tidak kuat
 let W = 0, H = 0, DPR = 1, sc = 1, ox = 0, topIn = 0, botIn = 0;
 function resize() {
   const r = $('root'); W = r.clientWidth; H = r.clientHeight;
-  DPR = Math.min(2, window.devicePixelRatio || 1);
+  DPR = Math.min(maxDPR, window.devicePixelRatio || 1);
   const w = Math.round(W * DPR), h = Math.round(H * DPR);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   sc = Math.max(0.75, Math.min(Math.min(480, W) / WW, H / 560));
@@ -797,7 +899,7 @@ function render() {
   const cam = S.cam, vh = H / sc, L = -ox / sc - 10, R = WW - L, y0 = cam, y1 = cam + vh;
   const calm = RM.matches;
   let sx = 0, sy = 0;
-  if (S.shake > 0 && !calm) { sx = Math.sin(S.t * 71) * S.shake * 5; sy = Math.cos(S.t * 59) * S.shake * 5; }
+  if (S.shake > 0 && !calm) { const q = S.shake * S.shake * 9; sx = (Math.sin(S.rt * 71) + Math.sin(S.rt * 113 + 2)) * q * 0.6; sy = (Math.cos(S.rt * 59) + Math.sin(S.rt * 97 + 1)) * q * 0.6; }
   g.setTransform(DPR * sc, 0, 0, DPR * sc, (ox + sx) * DPR, (sy - cam * sc) * DPR);
   g.lineCap = 'round'; g.lineJoin = 'round'; g.globalAlpha = 1;
   // langit + laut
@@ -880,10 +982,12 @@ function render() {
     for (const j of S.jelly) if (j.an && j.y > y0 - 40 && j.y < y1 + 40) at(j.x + 38 * j.s * j.dir, j.y - 34 * j.s, 1, () => { g.globalAlpha = 0.25; ci(0, 0, 13, '#9dffe0'); g.globalAlpha = 1; ci(0, 0, 5, '#d8fff2'); });
     for (const it of S.items) if (it.y > CFG.TRENCH * M && it.y > y0 && it.y < y1) { g.globalAlpha = 0.35 + 0.3 * Math.sin(S.t * 3 + it.ph); ci(it.x, it.y, 3, it.type === 'air' ? '#d8fffa' : '#ffd34d'); g.globalAlpha = 1; }
   }
+  for (const q of S.rings) { const u = q.t / 0.4, o = 1 - (1 - u) * (1 - u); g.globalAlpha = (1 - u) * 0.8; g.strokeStyle = q.c; g.lineWidth = 5 * (1 - u) + 1; g.beginPath(); g.arc(q.x, q.y, 8 + q.r * o, 0, 6.2832); g.stroke(); }
+  const sq = calm ? 0 : S.sq;
   g.save(); g.globalAlpha = S.inv > 0 && (calm || Math.floor(S.t * 9) % 2) ? 0.4 : 1;
   g.translate(d.x, d.y + (d.y < 4 ? 10 + Math.sin(S.t * 1.6) * bob * 0.7 : 0)); 
-  if (SKIN[SV.skin].sub) { g.scale(S.face, 1); g.rotate(clamp(d.vy / 400, -0.45, 0.45)); g.scale(0.72, 0.72); draw.sub(); }
-  else { g.rotate(d.a); g.scale(0.42, 0.42); g.translate(0, 20); draw.diver(); }
+  if (SKIN[SV.skin].sub) { g.scale(S.face, 1); g.rotate(clamp(d.vy / 400, -0.45, 0.45)); g.scale(0.72 * (1 + sq * 0.6), 0.72 * (1 - sq * 0.6)); draw.sub(); }
+  else { g.rotate(d.a); g.scale(0.42 * (1 - sq * 0.8), 0.42 * (1 + sq)); g.translate(0, 20); draw.diver(); }
   g.restore();
   for (const p of S.parts) {
     const a = clamp(1 - p.t / p.life, 0, 1);
@@ -892,6 +996,15 @@ function render() {
   }
   for (const f of S.floats) { g.globalAlpha = clamp((1 - f.t) * 2.5, 0, 1); const m = Math.max(45, f.s.length * 5.6); label(f.s, clamp(f.x, m, WW - m), f.y, 21, f.c); }
   g.globalAlpha = 1;
+  if (S.hurt > 0) { // kilat halus saat tersengat
+    g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = S.hurt * (calm ? 0.12 : 0.26); g.fillStyle = '#ff6b4a'; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+  }
+  if (S.mode === 'over' && S.o2 <= 0) { // pandangan menyempit saat napas habis
+    const u = clamp(S.overT / 0.9, 0, 1), px = ox + d.x * sc, py = (d.y - cam) * sc, rad = Math.hypot(W, H) * (1 - 0.72 * u);
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const v = g.createRadialGradient(px, py, rad * 0.25, px, py, rad); v.addColorStop(0, 'rgba(1,8,22,0)'); v.addColorStop(1, 'rgba(1,8,22,' + (0.72 * u).toFixed(3) + ')');
+    g.fillStyle = v; g.fillRect(0, 0, W, H);
+  }
   // vignette bahaya
   if (S.warn) {
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -906,8 +1019,12 @@ function render() {
 const game = window.__game = { state: S, SV, UP, SKIN, makeCode, readCode, CFG, M, manual: false, eta, mult, held, start, render, update, step(dt) { update(dt); render(); } };
 let last = 0;
 function loop(now) {
-  const dt = clamp((now - last) / 1000 || 0, 0, 0.05); last = now;
-  if (!game.manual) { if (S.mode !== 'pause') update(dt); render(); }
+  const raw = now - last, dt = clamp(raw / 1000 || 0, 0, 0.05); last = now;
+  if (S.mode === 'play' && raw < 400) {
+    slow = Math.max(0, slow + (raw > 21 ? 1 : -1));
+    if (slow > 30 && DPR > 1) { maxDPR = Math.max(1, DPR - 0.5); slow = 0; resize(); }
+  }
+  if (!game.manual) { music(); if (S.mode !== 'pause') update(dt); render(); }
   requestAnimationFrame(loop);
 }
 $('bShop1').onclick = $('bShop2').onclick = openShop; $('bShopX').onclick = $('bChalX').onclick = back;
@@ -921,6 +1038,7 @@ $('bStart').onclick = start; $('bAgain').onclick = start; $('bRestart').onclick 
 $('bResume').onclick = togglePause; $('bPause').onclick = togglePause;
 $('bMute').onclick = () => { audioInit(); setMute(!muted); $('bMute').blur(); };
 addEventListener('resize', resize);
+for (const n of ['click', 'keydown']) addEventListener(n, audioInit, true);
 if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
 applyLang(); setMute(muted); spawn(); hud(); resize(); S.cam = camTarget(); cashUI(); $('bStart').focus({ preventScroll: true }); fromHash();
 requestAnimationFrame(loop);

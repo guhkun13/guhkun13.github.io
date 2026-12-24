@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Layangan Putus</title>
+<meta name="claude:search" content="A one-thumb kite fighting arcade game across five village scenes, each ending in a duel with a local chief. The player drags to fly a kite, crosses strings with rival kites and pulls or releases line to cut them, then catches the loose kites and spends coins on string and kite upgrades. Playable in Indonesian and English. Also: layangan, kite duel, casual mobile game.">
+<meta name="description" content="Adu layangan di langit kampung: silangkan benang, lalu tarik atau ulur sampai benang lawan putus. Lima kampung, lima bos, dan toko. Bahasa Indonesia dan Inggris.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Layangan Putus · Kite Cutter">
+<meta property="og:description" content="Adu layangan di langit kampung: silangkan benang, lalu tarik atau ulur sampai benang lawan putus. Lima kampung, lima bos, dan toko. Bahasa Indonesia dan Inggris.">
+<meta property="og:url" content="https://guhkun13.github.io/layangan-putus/">
+<meta property="og:image" content="https://guhkun13.github.io/layangan-putus/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+:root{--navy:#1b2a6b;--red:#e8322b;--gold:#ffc928;--cream:#fff6e6;--big:'Bowlby One','Arial Black',sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#0c86c4;color:var(--navy);font:700 17px/1.4 'Baloo 2',system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:400 17px/1.15 var(--big);color:var(--navy);background:#fff;border:0;border-radius:18px;min-height:52px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
+.gold{background:var(--gold)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.row>button{flex:1 1 40%}
+#hud{position:fixed;inset:0;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 12px 0}
+#hud button{pointer-events:auto}
+#top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;max-width:720px;margin:auto}
+#top>div{text-align:center;color:#fff;text-shadow:0 2px 0 var(--navy);line-height:1.1}
+#score{font:400 30px/1.1 var(--big)}
+.chip{background:#fff;border-radius:16px;padding:6px 12px;min-width:64px;color:var(--navy)!important;text-shadow:none!important}
+.chip b{display:block;font:400 19px/1.1 var(--big)}.chip span{font-size:13px}
+#bPause{width:52px;padding:0}
+#toast{margin:12px auto 0;width:fit-content;max-width:92%;background:var(--red);color:#fff;border-radius:14px;padding:7px 16px;text-align:center;opacity:0;transition:opacity .2s}
+#toast.on{opacity:1}
+#hint{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:92%;background:var(--navy);color:#fff;border-radius:16px;padding:10px 18px;text-align:center}
+.menu{position:fixed;inset:0;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;touch-action:pan-y}
+.menu>*{width:100%;max-width:400px}
+#start{justify-content:space-between}
+#start h1{margin:20px 0 0;text-align:center;color:#fff;font:400 clamp(46px,15vw,64px)/.95 var(--big);text-shadow:0 4px 0 var(--navy);transform:rotate(-4deg)}
+#start .low{display:grid;gap:10px}
+#pickV{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:18px;padding:4px}#pickV b{flex:1;text-align:center}#pickV button{width:52px;min-height:46px;padding:0;font-size:24px}
+#start p{margin:0;text-align:center;color:#fff;text-shadow:0 1px 3px #0009;font-size:18px}
+.card{background:var(--cream);border-radius:26px;padding:22px 20px;margin:auto;display:grid;gap:12px;text-align:center;box-shadow:0 8px 0 #0f1a4a}
+.card h2{margin:0;font:400 27px/1.1 var(--big)}.card p{margin:0}
+#oScore{font:400 54px/1 var(--big);color:var(--red)}
+.st{display:flex;justify-content:space-around;gap:8px}.st b{display:block;font:400 21px/1.2 var(--big)}.st span{font-size:14px}
+#shop .card{text-align:left;margin:0 auto}
+#shop h3{margin:8px 0 0;font:400 18px/1.2 var(--big)}
+.up{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff;border-radius:16px;padding:8px 8px 8px 14px;line-height:1.2}
+.up small{display:block;font-size:14px;font-weight:600}.up i{display:inline-block;width:16px;height:7px;border-radius:4px;background:#d5d8e6;margin:4px 3px 0 0}.up i.f{background:var(--red)}
+.up button:enabled{background:var(--gold)}.up button{flex:none;min-width:84px;font-size:15px}
+button:disabled{background:#d9dbe4;color:#555d7c;cursor:default}
+#skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#skins button{padding:8px 4px;font-size:14px;display:grid;justify-items:center;gap:4px;border:4px solid #fff}
+#skins button.on{border-color:var(--red)}
+#skins svg{height:64px;width:56px}
+</style>
+<script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(asal){if(ev)q.set('r',asal);else q.set('q','?ref='+asal)}else if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+const asal={fb:'facebook',ig:'instagram',th:'threads',x:'x',wa:'whatsapp'}[new URLSearchParams(location.search).get('ref')],sudah={};
+window.gmulai=m=>{for(const k of['main',m])if(k&&!sudah[k]){sudah[k]=1;gcount(location.pathname.split('/')[1]+'/mulai-'+k,true)}};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud" hidden>
+  <div id="top">
+    <button id="bPause" aria-label="Jeda" data-aria="Pause">II</button>
+    <div><div id="score">0</div><span id="mult"></span></div>
+    <div class="chip"><b id="prog"></b><span id="vil"></span></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="hint" hidden></div>
+</div>
+
+<section class="menu" id="start">
+  <h1>Layangan Putus</h1>
+  <div class="low">
+    <p data-en="Cross your string with theirs, then keep pulling or climbing until it snaps.">Silangkan benangmu, lalu tarik atau ulur terus sampai benang lawan putus.</p>
+    <div id="pickV"><button id="bPrev" aria-label="Kampung sebelumnya" data-aria="Previous village">‹</button><b id="vName"></b><button id="bNext" aria-label="Kampung berikutnya" data-aria="Next village">›</button></div>
+    <button class="gold" id="bPlay" data-en="Fly!">Terbangkan!</button>
+    <div class="row"><button id="bShop1" data-en="Shop">Toko</button><button id="bLang">English</button></div>
+    <button id="bMute"></button>
+    <p id="sBest"></p>
+  </div>
+</section>
+<section class="menu" id="paused" hidden><div class="card">
+  <h2 data-en="Paused">Jeda</h2>
+  <p data-en="Moving along your string saws the hardest. Holding still gets you cut. Longer string: more points, but weaker.">Gerak searah benang paling tajam. Diam berarti digesek. Benang panjang: poin besar, tapi lebih rapuh.</p>
+  <button class="gold" id="bResume" data-en="Resume">Lanjut</button>
+  <div class="row"><button id="bMute2"></button><button id="bQuit" data-en="End round">Akhiri</button></div>
+</div></section>
+<section class="menu" id="over" hidden><div class="card">
+  <h2 id="oTitle"></h2>
+  <div id="oScore">0</div><p id="oBest"></p><p id="oVil"></p>
+  <div class="st"><div><b id="oCuts">0</b><span data-en="cut">diputus</span></div><div><b id="oCatch">0</b><span data-en="caught">ditangkap</span></div><div><b id="oCoins">0</b><span data-en="coins">koin</span></div></div>
+  <button class="gold" id="bAgain"></button>
+  <div class="row"><button id="bShop2" data-en="Shop">Toko</button><button id="bHome" data-en="Home">Beranda</button></div>
+</div></section>
+<section class="menu" id="shop" hidden><div class="card">
+  <h2><span data-en="Shop">Toko</span></h2><p><span id="cash">0</span> <span data-en="coins">koin</span></p>
+  <div id="ups" style="display:grid;gap:8px"></div>
+  <h3 data-en="Kites">Layangan</h3><div id="skins"></div>
+  <button class="gold" id="bBack" data-en="Back">Kembali</button>
+</div></section>
+
+<script>
+'use strict';
+// ---------- Angka yang boleh disetel ----------
+const CFG = {
+  speed: 300, hp: 100, saw: 78,          // kecepatan layangan, kekuatan benang, daya gesek per detik
+  regen: 5, regenWait: 1.5, healCut: 25, healCatch: 12,
+  weakLong: 1.5, weakShort: .7,          // benang panjang lebih rapuh
+  gustEvery: 17, gustTime: 3.5, gustPush: 85,
+  coinEvery: 7, comboTime: 7,
+  perVillage: 5, clearCoins: 30          // lawan biasa per kampung sebelum bos, bonus koin saat lolos
+};
+const COST = [40, 90, 180, 320, 500];
+const UP = [
+  ['Gelasan', 'Glass coating', 'Benangmu lebih tajam', 'Your string cuts faster'],
+  ['Benang kuat', 'Tough string', 'Lebih lama sebelum putus', 'Lasts longer before it snaps'],
+  ['Rangka ringan', 'Light frame', 'Layangan lebih gesit', 'Your kite moves faster'],
+  ['Kail', 'Hook', 'Koin dan layangan putus lebih mudah diraih', 'Grab coins and loose kites from farther']
+];
+const SHAPE = [
+  'M0-70L52-8 0 78-52-8z',                                                            // wajik
+  'M0-62Q18-30 78-34Q58 6 20 10L30 66 0 48-30 66-20 10Q-58 6-78-34Q-18-30 0-62z',     // elang
+  'M0-70Q56-40 40 14L18 40 44 78 0 62-44 78-18 40-40 14Q-56-40 0-70z'                 // bebean (ikan)
+];
+const SKIN = [ // nama id, en, bentuk, dasar, belahan, aksen, harga
+  ['Klasik', 'Classic', 0, '#fff6e6', '#e8322b', '#ffc928', 0],
+  ['Pandan', 'Pandan', 0, '#d6f26b', '#1d8a4e', '#fff6e6', 60],
+  ['Elang', 'Eagle', 1, '#ffb347', '#8a3a14', '#fff6e6', 150],
+  ['Ikan Bali', 'Bali fish', 2, '#ffffff', '#e8322b', '#1b1b1b', 220],
+  ['Malam', 'Night', 1, '#6a4be0', '#241a5e', '#7fe0ff', 320],
+  ['Emas', 'Gold', 2, '#ffe27a', '#d98a00', '#e8322b', 600]
+];
+const NAMES = ['Budi', 'Rangga', 'Ucup', 'Siti', 'Joko', 'Made', 'Togar', 'Ani', 'Asep', 'Wulan', 'Dodi', 'Ayu'];
+const FOE = [['#8a3fd1', '#5c2196', '#ffd84a'], ['#2f62d0', '#122a66', '#7fe0ff'], ['#ff8a1f', '#a84300', '#fff6e6'], ['#22a06b', '#0c5a3a', '#ffd84a'], ['#ff6fa8', '#a81f5c', '#fff6e6']];
+
+// Kampung: nama, bos, langit atas/bawah, bukit jauh/dekat, matahari [warna, tinggi], warna benang lawan. Setelah yang kelima, suasananya berulang.
+const VIL = [
+  { n: ['Genteng', 'Rooftops'], b: ['Pak RT', 'Chief'], sky: ['#0c86c4', '#a6ecea'], hill: ['#6cc3c4', '#3f9fa8'], sun: ['#fff1b0', 200], str: '#123a5c' },
+  { n: ['Sawah', 'Rice fields'], b: ['Pak Tani', 'Old Farmer'], sky: ['#3aa0c9', '#fff2b8'], hill: ['#9ccf6a', '#5fae4a'], sun: ['#fffbe0', 250], str: '#173f2a' },
+  { n: ['Pantai', 'Beach'], b: ['Kapten', 'Captain'], sky: ['#1277d4', '#c9f4ff'], hill: ['#7fd0dc', '#1f9fb8'], sun: ['#fff1b0', 170], str: '#0f2f66' },
+  { n: ['Kota', 'City'], b: ['Juragan', 'Tycoon'], sky: ['#8e5cb0', '#ffb070'], hill: ['#c06a8a', '#7a4585'], sun: ['#ffd27a', 480], str: '#1f1038' },
+  { n: ['Candi', 'Temple'], b: ['Eyang', 'Elder'], sky: ['#141a4a', '#5a5fb0'], hill: ['#39407f', '#262c62'], sun: ['#f4f1d8', 190], str: '#ffb37a' }
+];
+const vil = () => VIL[S.vil % VIL.length], vilName = v => T('Kampung ', 'Village ') + (v + 1) + ': ' + T(...VIL[v % VIL.length].n);
+
+const $ = i => document.getElementById(i), cv = $('cv'), g = cv.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const db = {
+  get(k) { try { return localStorage.getItem('layangan.' + k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('layangan.' + k, v); } catch (e) { /* mode privat */ } }
+};
+const cl = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
+let lang = db.get('lang') || (/^(id|ms|jv|su)/.test(navigator.language || '') ? 'id' : 'en');
+const T = (a, b) => lang === 'en' ? b : a, num = n => Math.round(n).toLocaleString(lang === 'en' ? 'en-US' : 'id-ID');
+
+const SV = { cash: 0, up: [0, 0, 0, 0], own: [0], skin: 0, best: 0, taught: 0, reach: 0 };
+try { const o = JSON.parse(db.get('save') || '{}'); for (const k in SV) if (typeof o[k] === typeof SV[k] && Array.isArray(o[k]) === Array.isArray(SV[k])) SV[k] = o[k]; } catch (e) { /* simpanan rusak: mulai baru */ }
+SV.reach = Math.max(0, SV.reach | 0);
+let sel = SV.reach; // kampung tempat ronde dimulai
+const save = () => db.set('save', JSON.stringify(SV));
+
+// ---------- Dunia ----------
+const H = 844, HAND = 742, TOP = 96, LOW = 610;
+let W = 390, scale = 1, offX = 0, dpr = 1;
+const S = { mode: 'start', t: 0, foes: [], loose: [], coins: [], bits: [], floats: [], p: null };
+let stick = null, revenge = null, backTo = 'start';
+const keys = new Set();
+
+function newPlayer() {
+  return { x: W / 2, y: 430, ax: W / 2, vx: 0, vy: 0, mx: 0, my: 0, hp: CFG.hp + 18 * SV.up[1], max: CFG.hp + 18 * SV.up[1], sharp: 1 + .15 * SV.up[0], sp: CFG.speed * (1 + .07 * SV.up[2]), calm: 0, cross: false };
+}
+function reset() {
+  Object.assign(S, { t: 0, foes: [], loose: [], coins: [], bits: [], floats: [], p: newPlayer(), score: 0, cuts: 0, caught: 0, earned: 0, spawnT: .6, coinT: 5, gustT: CFG.gustEvery, gust: 0, dir: 1, combo: 0, comboT: 0, slow: 0, shake: 0, dead: 0, killer: null, vil: sel, prog: 0, next: 0 });
+}
+const level = () => S.vil * (CFG.perVillage + 1) + S.prog; // dasar semua kenaikan kesulitan
+const lenOf = k => cl((HAND - k.y) / (HAND - TOP), 0, 1);
+const weak = k => CFG.weakShort + (CFG.weakLong - CFG.weakShort) * lenOf(k);
+const multOf = y => y < 235 ? 3 : y < 390 ? 2 : 1;
+
+function spawnFoe() {
+  const slots = [.07, .27, .73, .93].filter(s => !S.foes.some(f => f.slot === s));
+  if (!slots.length) return;
+  const lv = level(), slot = pick(slots), boss = S.prog >= CFG.perVillage;
+  let name = pick(NAMES.filter(n => !S.foes.some(f => f.name === n))), rev = false;
+  if (boss) name = T(...vil().b);
+  else if (revenge) { name = revenge; rev = true; revenge = null; }
+  const hard = Math.min(1, lv / 24) + cl((lv - 24) * .01, 0, .6), hp = boss ? 135 + lv * 3 : 72 + hard * 75;
+  S.foes.push({ name, rev, boss, slot, ax: slot * W, x: slot * W, y: LOW, vx: 0, vy: 0, mx: 0, my: 0, hp, max: hp,
+    sharp: (boss ? .44 : .36) + hard * .5, sp: (boss ? 150 : 125) + hard * 125, col: boss ? ['#2b2b33', '#e8322b', '#ffc928'] : pick(FOE), shape: boss ? 2 : pick([0, 0, 1]),
+    st: 'home', tm: !SV.taught && !lv ? 14 : rnd(2.5, 5) - hard * 1.5, hx: 0, hy: 0, up: 1, cross: false, ct: 0, ph: rnd(0, 6) });
+  home(S.foes.at(-1));
+  if (boss) toast(T(`${name} menantangmu!`, `${name} challenges you!`)); else if (rev) toast(T(`${name} lagi! Balas, poin ×2`, `${name} again! Revenge pays ×2`));
+}
+function home(f) { f.st = 'home'; f.hx = cl(f.ax + (f.slot < .5 ? 1 : -1) * rnd(10, 85), 40, W - 40); f.hy = rnd(180, 430); }
+
+// ---------- Benang ----------
+const N = 10;
+function rope(k) { // titik-titik benang; melengkung sedikit tertiup angin
+  const o = [], sag = 26 + 20 * lenOf(k), sx = (S.gust > 0 ? S.dir * 22 : 8);
+  for (let i = 0; i <= N; i++) { const t = i / N, q = 4 * t * (1 - t); o.push([k.ax + (k.x - k.ax) * t + q * sx, HAND + (k.y - HAND) * t + q * sag * .5]); }
+  return o;
+}
+function hitRope(a, b) {
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const [x1, y1] = a[i], [x2, y2] = a[i + 1], [x3, y3] = b[j], [x4, y4] = b[j + 1];
+    const d = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3); if (!d) continue;
+    const u = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / d, v = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / d;
+    if (u >= 0 && u <= 1 && v >= 0 && v <= 1) return [x1 + u * (x2 - x1), y1 + u * (y2 - y1)];
+  }
+  return null;
+}
+function sawOf(k) { // gerak searah benang (tarik/ulur) menggesek penuh, gerak samping kurang dari separuh
+  const dx = k.x - k.ax, dy = k.y - HAND, L = Math.hypot(dx, dy) || 1;
+  return .1 + Math.min(1.25, (Math.abs(k.mx * dx + k.my * dy) + .45 * Math.abs(k.mx * dy - k.my * dx)) / L / CFG.speed);
+}
+function move(k, tx, ty, dt, grip) {
+  const e = 1 - Math.exp(-dt * 9), x0 = k.x, y0 = k.y;
+  k.vx += (tx - k.vx) * e; k.vy += (ty - k.vy) * e;
+  k.x = cl(k.x + (k.vx * grip + (S.gust > 0 ? S.dir * CFG.gustPush : 0)) * dt, 32, W - 32);
+  k.y = cl(k.y + k.vy * dt, TOP, LOW);
+  const m = 1 - Math.exp(-dt * 14);
+  k.mx += ((k.x - x0) / dt - k.mx) * m; k.my += ((k.y - y0) / dt - k.my) * m;
+}
+
+// ---------- Aturan main ----------
+function update(real) {
+  if (S.slow > 0) S.slow -= real;
+  const dt = S.slow > 0 ? real * .28 : real, p = S.p;
+  S.t += dt; S.shake = Math.max(0, S.shake - real * 3);
+  if (S.dead) { // layangan kita hanyut
+    p.x += 95 * dt; p.y += Math.sin(S.t * 5) * 30 * dt + 26 * dt; S.dead += real;
+    if (S.dead > 2 && S.mode === 'play') gameOver();
+  } else {
+    const [ix, iy] = axis();
+    const idle = !ix && !iy;
+    move(p, idle ? Math.sin(S.t * 1.7) * 12 : ix * p.sp, idle ? Math.cos(S.t * 2.1) * 8 : iy * p.sp, dt, p.cross ? .72 : 1);
+  }
+  // angin
+  S.gustT -= dt; if (S.gust > 0) S.gust -= dt;
+  if (S.gustT <= 0) { S.gust = CFG.gustTime; S.gustT = CFG.gustEvery + rnd(-3, 5); S.dir = Math.random() < .5 ? -1 : 1; toast(T('Angin kencang!', 'Strong wind!') + (S.dir > 0 ? ' →' : ' ←')); sfx.wind(); }
+  // lawan
+  const lv = level(), want = S.prog >= CFG.perVillage || lv < 2 ? 1 : lv < 8 ? 2 : lv < 18 || W < 560 ? 3 : 4;
+  if (S.next > 0) { // jeda setelah bos kalah, lalu pindah kampung
+    const was = S.next; S.next -= dt;
+    if (was > .8 && S.next <= .8) { S.vil++; S.prog = 0; S.coins = []; toast(vilName(S.vil)); }
+  } else if (S.foes.length < want && (S.spawnT -= dt) <= 0) { spawnFoe(); S.spawnT = 1.6; }
+  const pr = rope(p); let any = false;
+  if (!S.dead) p.cross = false;
+  for (const f of [...S.foes]) {
+    f.tm -= dt; let tx, ty;
+    if (f.st === 'leave') { // memberi jalan untuk duel lawan bos
+      f.cross = false; move(f, (f.ax - f.x) * 3, 420, dt, 1);
+      if (f.y > LOW - 6) S.foes.splice(S.foes.indexOf(f), 1);
+      continue;
+    }
+    if (f.st === 'home' || S.dead) {
+      tx = f.hx + Math.sin(S.t * 1.1 + f.ph) * 26; ty = f.hy + Math.cos(S.t * 1.4 + f.ph) * 20;
+      if (f.tm <= 0 && !S.dead) {
+        if (S.foes.filter(o => o.st === 'attack').length < (lv < 10 ? 1 : 2)) { f.st = 'attack'; f.tm = 6; f.ct = 0; } else f.tm = 1;
+      }
+    } else {
+      tx = p.x + (f.ax < p.ax ? 78 : -78); ty = p.y + 60;
+      if (f.cross) { // sudah bersilang: ganti-ganti ulur dan tarik
+        f.ct += dt; const dx = f.x - f.ax, dy = f.y - HAND;
+        if (f.y <= TOP + 4) f.up = -1; if (f.y >= LOW - 90) f.up = 1;
+        tx = f.x + dx * f.up; ty = f.y + dy * f.up;
+      }
+      if (f.tm <= 0 || f.ct > (f.boss ? 2.6 : 2.2) || (!f.boss && f.hp < f.max * .3)) { home(f); f.tm = rnd(2.4, 4.6); }
+    }
+    const dx = tx - f.x, dy = ty - f.y, d = Math.hypot(dx, dy) || 1, v = Math.min(f.sp, d * 3) * (f.st === 'home' ? .75 : 1);
+    move(f, dx / d * v, dy / d * v, dt, f.cross ? .8 : 1);
+    const h = S.dead ? null : hitRope(pr, rope(f));
+    f.cross = !!h;
+    if (h) {
+      any = p.cross = true; p.calm = 0;
+      f.hp -= CFG.saw * p.sharp * sawOf(p) * weak(f) * dt;
+      p.hp -= CFG.saw * f.sharp * sawOf(f) * weak(p) * dt;
+      S.hit = h; if (Math.random() < real * 45) spark(h[0], h[1]);
+      if (f.hp <= 0) cut(f, h); else if (p.hp <= 0) { lose(f, h); any = false; }
+    } else if (f.st === 'home') f.hp = Math.min(f.max, f.hp + 4 * dt);
+  }
+  sfx.grind(any ? sawOf(p) : 0);
+  if (!S.dead) { p.calm += dt; if (p.calm > CFG.regenWait) p.hp = Math.min(p.max, p.hp + CFG.regen * dt); }
+  if ((S.comboT -= dt) <= 0) S.combo = 0;
+  // layangan putus dan koin
+  const reach = 46 + SV.up[3] * 13;
+  for (const l of S.loose) {
+    l.t += dt; l.x += (l.dir * 62 + Math.sin(l.t * 3) * 40) * dt; l.y += (34 + Math.cos(l.t * 4) * 34) * dt; l.r += Math.sin(l.t * 3) * 1.6 * dt;
+    if (!S.dead && l.t > .5 && Math.hypot(l.x - p.x, l.y - p.y) < reach + 8) {
+      l.gone = true; S.caught++; const c = l.boss ? 30 : 10; earn(c); S.score += 50; p.hp = Math.min(p.max, p.hp + CFG.healCatch);
+      say(l.x, l.y, T('Dapat! +', 'Got it! +') + c, '#ffe27a'); sfx.grab();
+    }
+  }
+  S.loose = S.loose.filter(l => !l.gone && l.x > -70 && l.x < W + 70 && l.y < HAND);
+  if ((S.coinT -= dt) <= 0) {
+    S.coinT = CFG.coinEvery + rnd(-1, 3); const cx = rnd(110, W - 110), cy = rnd(135, 300);
+    for (let i = -2; i <= 2; i++) S.coins.push({ x: cx + i * 34, y: cy + i * i * 7, t: 0 });
+  }
+  for (const c of S.coins) {
+    c.t += dt; const d = Math.hypot(c.x - p.x, c.y - p.y);
+    if (!S.dead && d < reach) { c.gone = true; earn(1); S.score += 5; sfx.coin(); burst(c.x, c.y, '#ffc928', 4); }
+  }
+  S.coins = S.coins.filter(c => !c.gone && c.t < 9);
+  for (const b of S.bits) { b.t += real; b.x += b.vx * real; b.y += b.vy * real; b.vy += 420 * real; }
+  S.bits = S.bits.filter(b => b.t < b.l);
+  for (const f of S.floats) { f.t += real; f.y -= 34 * real; }
+  S.floats = S.floats.filter(f => f.t < 1.3);
+  teach(real);
+}
+const earn = n => { S.earned += n; SV.cash += n; };
+function cut(f, h) {
+  S.foes.splice(S.foes.indexOf(f), 1); S.cuts++; S.spawnT = Math.max(S.spawnT, 1.2);
+  S.combo++; S.comboT = CFG.comboTime;
+  const m = multOf(S.p.y), pts = (100 + 20 * S.vil) * m * Math.min(5, S.combo) * (f.boss ? 3 : 1) * (f.rev ? 2 : 1), c = 5 * m * (f.boss ? 3 : 1);
+  S.score += pts; earn(c); S.p.hp = Math.min(S.p.max, S.p.hp + CFG.healCut);
+  S.loose.push({ x: f.x, y: f.y, t: 0, r: 0, dir: S.gust > 0 ? S.dir : f.x < W / 2 ? 1 : -1, col: f.col, shape: f.shape, boss: f.boss });
+  say(h[0], h[1], '+' + num(pts), '#fff'); burst(h[0], h[1], '#ffc928', 16);
+  toast(T(`Benang ${f.name} putus!`, `${f.name}'s string snapped!`) + (S.combo > 1 ? ` ×${S.combo}` : ''));
+  if (f.boss) {
+    const b = CFG.clearCoins + 10 * S.vil; earn(b); S.p.hp = S.p.max; S.next = 3.6; SV.reach = Math.max(SV.reach, S.vil + 1);
+    toast(T(`Kampung ${S.vil + 1} lolos! +${b} koin`, `Village ${S.vil + 1} cleared! +${b} coins`));
+  } else if (++S.prog >= CFG.perVillage) for (const o of S.foes) o.st = 'leave';
+  S.slow = .4; if (!RM.matches) S.shake = 1; sfx.snap(S.combo); buzz(40);
+  if (!SV.taught) { SV.taught = 1; S.tip = 7; } save();
+}
+function lose(f, h) {
+  S.dead = .001; S.killer = f.name; revenge = f.boss ? null : f.name; S.p.hp = 0; S.p.cross = false; S.slow = .6; if (!RM.matches) S.shake = 1.4;
+  burst(h[0], h[1], '#e8322b', 22); sfx.lose(); buzz([60, 40, 120]); toast(T('Benangmu putus!', 'Your string snapped!'));
+}
+function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* tidak didukung */ } }
+function teach(dt) { // petunjuk putaran pertama, hilang setelah lawan pertama putus
+  let s = '';
+  if (S.dead) s = '';
+  else if (!SV.taught) {
+    if (S.p.cross) s = T('Bersilang! Geser naik atau turun terus!', 'Crossed! Keep moving up or down!');
+    else if (S.t < 4) s = T('Sentuh lalu geser dan tahan untuk terbang', 'Touch, drag and hold to fly');
+    else if (S.foes[0]) s = T(`Lewati benang ${S.foes[0].name} supaya bersilang`, `Fly past ${S.foes[0].name}'s string to cross it`);
+  } else if (S.tip > 0) { S.tip -= dt; s = T('Makin tinggi, poin makin besar, benang makin rapuh', 'Higher pays more, but your string gets weaker'); }
+  put('hint', s); $('hint').hidden = !s;
+}
+
+// ---------- Efek ----------
+function burst(x, y, c, n) { for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), v = rnd(60, 260); S.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, c, t: 0, l: rnd(.3, .8), s: rnd(2, 5) }); } }
+function spark(x, y) { burst(x, y, Math.random() < .5 ? '#fff' : '#ffc928', 2); }
+function say(x, y, s, c) { S.floats.push({ x: cl(x, 70, W - 70), y, s, c, t: 0 }); }
+let toastT = 0; function toast(s) { $('toast').textContent = s; $('toast').classList.add('on'); toastT = 2; }
+const shown = {}; function put(id, v) { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } }
+
+// ---------- Suara ----------
+let ac = null, out, grindG, grindF, noise, mute = db.get('mute') === '1', beat = 0, beatT = 0;
+function audioInit() {
+  if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+  try {
+    ac = new C(); out = ac.createGain(); out.gain.value = mute ? 0 : .6; out.connect(ac.destination);
+    noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ac.createBufferSource(); s.buffer = noise; s.loop = true; grindF = ac.createBiquadFilter(); grindF.type = 'bandpass'; grindF.frequency.value = 2400; grindF.Q.value = 5;
+    grindG = ac.createGain(); grindG.gain.value = 0; s.connect(grindF).connect(grindG).connect(out); s.start();
+  } catch (e) { ac = null; }
+}
+function tone(f0, f1, dur, vol, type = 'triangle', delay = 0) {
+  if (!ac) return; const t = ac.currentTime + delay, o = ac.createOscillator(), a = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + .008); a.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(a).connect(out); o.start(t); o.stop(t + dur + .02);
+}
+function hiss(f0, f1, dur, vol) {
+  if (!ac) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), a = ac.createGain();
+  s.buffer = noise; s.loop = true; f.type = 'bandpass'; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + dur * .2); a.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f).connect(a).connect(out); s.start(t); s.stop(t + dur);
+}
+const SCALE = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880];
+const sfx = {
+  grind(v) { if (ac) { grindG.gain.setTargetAtTime(v ? .08 + v * .22 : 0, ac.currentTime, .04); grindF.frequency.setTargetAtTime(1500 + v * 2200, ac.currentTime, .05); } },
+  snap(n) { hiss(5000, 500, .22, .5); tone(900, 180, .16, .35, 'square'); [0, 2, 4].forEach((k, i) => tone(SCALE[Math.min(9, k + n)], SCALE[Math.min(9, k + n)], .35, .22, 'triangle', .1 + i * .08)); },
+  coin() { tone(988, 1319, .14, .16); }, grab() { [3, 5, 8].forEach((k, i) => tone(SCALE[k], SCALE[k], .25, .22, 'triangle', i * .07)); },
+  wind() { hiss(300, 900, 2.4, .35); }, lose() { hiss(4000, 200, .5, .5); [523, 440, 330, 262].forEach((f, i) => tone(f, f * .97, .4, .22, 'triangle', .2 + i * .17)); }, tap() { tone(440, 560, .08, .14); }
+};
+const TUNE = [0, 3, 4, 3, 5, 4, 3, 1, 0, 3, 4, 5, 7, 5, 4, 3];
+function music(dt) { // petikan pentatonik pelan
+  if (!ac || S.mode !== 'play' || S.dead) return; if ((beatT -= dt) > 0) return; beatT = .3;
+  const n = TUNE[beat % 16]; if (beat % 4 !== 3) tone(SCALE[n], SCALE[n], .5, .05); if (beat % 8 === 0) tone(131, 130, .9, .11, 'sine'); beat++;
+}
+function setMute(m) { mute = m; db.set('mute', m ? '1' : '0'); if (out) out.gain.value = m ? 0 : .6; const s = m ? T('Suara: mati', 'Sound: off') : T('Suara: nyala', 'Sound: on'); $('bMute').textContent = s; $('bMute2').textContent = s; }
+
+// ---------- Kontrol: sentuh di mana saja, geser, tahan ----------
+const KEY = { ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' };
+function axis() {
+  let x = (keys.has('r') ? 1 : 0) - (keys.has('l') ? 1 : 0), y = (keys.has('d') ? 1 : 0) - (keys.has('u') ? 1 : 0);
+  if (stick) { const dx = stick.x - stick.ox, dy = stick.y - stick.oy, d = Math.hypot(dx, dy); if (d > 6) { const k = Math.min(1, d / 44) / d; x = dx * k; y = dy * k; } }
+  const m = Math.hypot(x, y); return m > 1 ? [x / m, y / m] : [x, y];
+}
+cv.addEventListener('pointerdown', e => { if (S.mode !== 'play' || stick) return; audioInit(); stick = { id: e.pointerId, ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* pointer sudah lepas */ } });
+cv.addEventListener('pointermove', e => {
+  if (!stick || e.pointerId !== stick.id) return; stick.x = e.clientX; stick.y = e.clientY;
+  const dx = stick.x - stick.ox, dy = stick.y - stick.oy, d = Math.hypot(dx, dy); if (d > 60) { stick.ox = stick.x - dx / d * 60; stick.oy = stick.y - dy / d * 60; } // pusat ikut jari, balik arah cukup sedikit
+});
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => { if (stick && e.pointerId === stick.id) stick = null; });
+addEventListener('keydown', e => {
+  if (e.code === 'Escape' || e.code === 'KeyP') { if (S.mode === 'play') pause(); else if (S.mode === 'paused') resume(); return; }
+  if (S.mode === 'play' && KEY[e.code]) { keys.add(KEY[e.code]); e.preventDefault(); }
+});
+addEventListener('keyup', e => keys.delete(KEY[e.code]));
+addEventListener('blur', () => { keys.clear(); stick = null; pause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// ---------- Layar ----------
+function show(m) { S.mode = m; for (const o of ['start', 'paused', 'over', 'shop']) $(o).hidden = o !== m; $('hud').hidden = m !== 'play'; if (m !== 'play') { sfx.grind(0); keys.clear(); stick = null; } }
+function play() { audioInit(); window.gmulai && gmulai(); reset(); S.tip = 0; show('play'); $('bPause').blur(); toast(vilName(S.vil)); }
+function pause() { if (S.mode === 'play' && !S.dead) show('paused'); }
+function resume() { audioInit(); show('play'); }
+function gameOver(quit) {
+  const rec = S.score > SV.best; if (rec) SV.best = S.score; save();
+  $('oTitle').textContent = quit ? T('Layangan diturunkan', 'Kite brought down') : T(`Diputus ${S.killer}!`, `Cut by ${S.killer}!`);
+  $('oScore').textContent = num(S.score); $('oBest').textContent = rec ? T('Rekor baru!', 'New record!') : T('Rekor ', 'Best ') + num(SV.best);
+  $('oVil').textContent = vilName(S.vil) + ' · ' + (S.prog >= CFG.perVillage ? T('duel bos', 'boss duel') : S.prog + '/' + CFG.perVillage); sel = S.next > 0 ? SV.reach : S.vil;
+  $('oCuts').textContent = S.cuts; $('oCatch').textContent = S.caught; $('oCoins').textContent = '+' + num(S.earned);
+  $('bAgain').textContent = !quit && revenge ? T(`Balas ${revenge}!`, `Get ${revenge} back!`) : quit ? T('Main lagi', 'Play again') : T('Coba lagi', 'Try again');
+  show('over'); $('bAgain').focus({ preventScroll: true });
+}
+function openShop() { backTo = S.mode; show('shop'); shopUI(); $('shop').scrollTop = 0; }
+function shopUI() {
+  $('cash').textContent = num(SV.cash);
+  $('ups').innerHTML = UP.map((u, i) => { const l = SV.up[i], c = COST[l]; return `<div class="up"><div>${T(u[0], u[1])}<small>${T(u[2], u[3])}</small>${COST.map((_, j) => `<i class="${j < l ? 'f' : ''}"></i>`).join('')}</div><button data-u="${i}" aria-label="${T(u[0], u[1])}: ${c ?? T('penuh', 'max')}" ${c && SV.cash >= c ? '' : 'disabled'}>${c ?? T('Penuh', 'Max')}</button></div>`; }).join('');
+  $('skins').innerHTML = SKIN.map((s, i) => { const own = SV.own.includes(i), on = SV.skin === i; return `<button data-s="${i}" class="${on ? 'on' : ''}" ${own || SV.cash >= s[6] ? '' : 'disabled'}><svg viewBox="-80 -80 160 170" aria-hidden="true"><defs><clipPath id="c${i}"><path d="${SHAPE[s[2]]}"/></clipPath></defs><g clip-path="url(#c${i})"><path d="M-90-90H90V90H-90z" fill="${s[3]}"/><path d="M0-90H90V-8H0zM0-8V90H-90V-8z" fill="${s[4]}"/></g><path d="${SHAPE[s[2]]}" fill="none" stroke="#4a2010" stroke-width="5"/><circle cy="-8" r="14" fill="${s[5]}"/></svg>${T(s[0], s[1])}<span>${on ? T('Dipakai', 'In use') : own ? T('Pakai', 'Use') : s[6]}</span></button>`; }).join('');
+}
+$('shop').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.u) { const i = +b.dataset.u, c = COST[SV.up[i]]; if (!c || SV.cash < c) return; SV.cash -= c; SV.up[i]++; sfx.grab(); }
+  else if (b.dataset.s) { const i = +b.dataset.s; if (!SV.own.includes(i)) { if (SV.cash < SKIN[i][6]) return; SV.cash -= SKIN[i][6]; SV.own.push(i); sfx.grab(); } SV.skin = i; }
+  else return;
+  save(); shopUI();
+});
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const e of document.querySelectorAll('[data-en]')) { e.dataset.id ??= e.textContent; e.textContent = T(e.dataset.id, e.dataset.en); }
+  for (const e of document.querySelectorAll('[data-aria]')) { e.dataset.ida ??= e.getAttribute('aria-label'); e.setAttribute('aria-label', T(e.dataset.ida, e.dataset.aria)); }
+  $('bLang').textContent = T('English', 'Indonesia'); homeUI(); setMute(mute);
+}
+function homeUI() { S.vil = sel; $('pickV').hidden = !SV.reach; $('vName').textContent = vilName(sel); $('bPrev').disabled = sel <= 0; $('bNext').disabled = sel >= SV.reach; $('sBest').textContent = SV.best ? T('Rekor ', 'Best ') + num(SV.best) : ''; }
+const on = (id, f) => $(id).addEventListener('click', () => { audioInit(); sfx.tap(); f(); });
+on('bPrev', () => { sel = Math.max(0, sel - 1); homeUI(); }); on('bNext', () => { sel = Math.min(SV.reach, sel + 1); homeUI(); });
+on('bPlay', play); on('bAgain', play); on('bPause', pause); on('bResume', resume); on('bShop1', openShop); on('bShop2', openShop);
+on('bBack', () => { show(backTo); homeUI(); }); on('bHome', () => { reset(); homeUI(); show('start'); }); on('bQuit', () => { revenge = null; gameOver(true); });
+on('bLang', () => { lang = lang === 'en' ? 'id' : 'en'; db.set('lang', lang); applyLang(); }); on('bMute', () => setMute(!mute)); on('bMute2', () => setMute(!mute));
+
+// ---------- Gambar ----------
+function resize() {
+  dpr = Math.min(2, devicePixelRatio || 1); const w = innerWidth, h = innerHeight, old = W;
+  cv.width = w * dpr; cv.height = h * dpr; W = Math.round(cl(w / h * H, 390, 760)); scale = Math.min(h / H, w / W); offX = (w - W * scale) / 2;
+  if (S.p) { const k = W / old; S.p.ax = W / 2; S.p.x *= k; for (const f of S.foes) { f.ax = f.slot * W; f.x *= k; f.hx *= k; } }
+}
+const SH = SHAPE.map(d => new Path2D(d)), TAIL = new Path2D('M0 78q-22 24 0 46t-4 48q-14 20 4 40'), BOW = new Path2D('M0 122l-16-9v18zM0 122l16-9v18zM-4 170l-15-9v18zM-4 170l15-9v18z');
+const CLOUD = new Path2D('M0 40a24 24 0 0 1 8-46 38 38 0 0 1 70-8 30 30 0 0 1 48 20 18 18 0 0 1 0 34z');
+function kite(x, y, r, s, sh, a, b, c) {
+  g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); g.lineCap = 'round';
+  g.save(); g.rotate(-r * .6); g.strokeStyle = b; g.lineWidth = 6; g.stroke(TAIL); g.fillStyle = c; g.fill(BOW); g.restore();
+  g.save(); g.clip(SH[sh]); g.fillStyle = a; g.fillRect(-90, -90, 180, 180); g.fillStyle = b; g.fillRect(0, -90, 90, 82); g.fillRect(-90, -8, 90, 100); g.restore();
+  g.strokeStyle = '#4a2010'; g.lineWidth = 3.5; g.stroke(SH[sh]); g.beginPath(); g.moveTo(0, -66); g.lineTo(0, 60); g.moveTo(-48, -8); g.lineTo(48, -8); g.stroke();
+  g.fillStyle = c; g.beginPath(); g.arc(0, -8, 14, 0, 7); g.fill(); g.restore();
+}
+function string(k, c, w) {
+  const r = rope(k), j = k.cross ? 2.5 : 0; g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); r.forEach(([x, y], i) => { const q = i && i < N ? (Math.random() - .5) * 2 * j : 0; i ? g.lineTo(x + q, y) : g.moveTo(x, y); }); g.stroke();
+}
+function bar(k, w, c) {
+  const y = k.y - 62 - (k.boss ? 26 : 0), f = cl(k.hp / k.max, 0, 1); g.fillStyle = '#0f1a4acc'; g.beginPath(); g.roundRect(k.x - w / 2 - 2, y - 2, w + 4, 11, 6); g.fill();
+  if (f > .02) { g.fillStyle = f < .35 ? '#ff4b3e' : c; g.beginPath(); g.roundRect(k.x - w / 2, y, Math.max(6, w * f), 7, 4); g.fill(); }
+}
+function text(s, x, y, px, c, big) { g.font = (big ? `400 ${px}px "Bowlby One"` : `800 ${px}px "Baloo 2"`) + ',sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = '#1b2a6b'; g.lineWidth = px / 4; g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); }
+function house(x, w, y, wall, roof, dark) {
+  g.fillStyle = wall; g.fillRect(x + 8, y + 40, w - 16, 700); g.fillStyle = roof; g.beginPath(); g.moveTo(x, y + 50); g.lineTo(x + w * .22, y); g.lineTo(x + w * .78, y); g.lineTo(x + w, y + 50); g.fill();
+  g.strokeStyle = dark; g.lineWidth = 3; g.beginPath(); for (const t of [.35, .7]) { g.moveTo(x + w * .22 * (1 - t), y + 50 * t); g.lineTo(x + w - w * .22 * (1 - t), y + 50 * t); } g.stroke();
+  g.fillStyle = '#ffe08a'; for (const t of [.24, .58]) g.fillRect(x + w * t, y + 66, w * .18, 24);
+}
+const tile = (L, R, w, f) => { for (let i = Math.floor(L / w); i * w < R; i++) f(i * w, ((i % 6) + 6) % 6); };
+const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+const poly = (c, ...p) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.fill(); };
+function palm(x, y, h, lean) {
+  g.strokeStyle = '#8a5a30'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x, y - h * .6, x + lean, y - h); g.stroke();
+  g.strokeStyle = '#1f7d45'; g.lineWidth = 8; for (const [a, b] of [[-52, 10], [-40, -20], [-8, -36], [34, -26], [52, 6], [30, 26], [-28, 28]]) { g.beginPath(); g.moveTo(x + lean, y - h); g.quadraticCurveTo(x + lean + a * .6, y - h + b - 16, x + lean + a, y - h + b); g.stroke(); }
+}
+const SCENE = [
+  (L, R) => tile(L, R, 150, (x, i) => house(x, 165, 722 + (i % 2) * 26, ['#ffe9c9', '#ffdcae', '#fff1d8'][i % 3], ['#d8572f', '#c9482a', '#b8553a'][i % 3], '#8f3015')),
+  (L, R) => { // petak sawah berundak, gubuk, kelapa
+    tile(L, R, 390, x => { palm(x + 330, 735, 120, -22); poly('#c98a3a', x + 218, 706, x + 262, 670, x + 306, 706); box(x + 230, 706, 6, 40, '#7a4a20'); box(x + 288, 706, 6, 40, '#7a4a20'); box(x + 226, 726, 72, 7, '#9a6430'); });
+    ['#7cc24a', '#a9d84f', '#5fae3f', '#8fcf4a'].forEach((c, k) => { const y = 738 + k * 34; g.fillStyle = c; g.beginPath(); g.moveTo(L, 900); for (let x = L; x <= R + 12; x += 12) g.lineTo(x, y + Math.sin(x * .016 + k * 2) * 7); g.lineTo(R, 900); g.fill(); g.strokeStyle = '#3f8a34'; g.lineWidth = 3; g.beginPath(); tile(L, R, 26, x => { const q = x + k * 11, v = y + 18 + Math.sin(q * .016 + k * 2) * 7; g.moveTo(q - 4, v - 7); g.lineTo(q, v); g.lineTo(q + 4, v - 7); }); g.stroke(); });
+  },
+  (L, R, time) => { // laut, jukung, pasir
+    box(L, 660, R - L, 100, '#1590b4'); g.strokeStyle = '#ffffff80'; g.lineWidth = 3; g.beginPath(); tile(L, R, 90, (x, i) => { const y = 676 + (i % 3) * 18, q = x + Math.sin(time + i) * 8; g.moveTo(q, y); g.lineTo(q + 34, y); }); g.stroke();
+    tile(L, R, 390, x => { const y = 690 + Math.sin(time * 1.3 + x) * 3; poly('#e8322b', x + 268, y - 6, x + 268, y - 62, x + 312, y - 10); poly('#fff6e6', x + 262, y - 6, x + 262, y - 50, x + 236, y - 8); poly('#7a3a1c', x + 222, y - 4, x + 326, y - 4, x + 306, y + 14, x + 240, y + 14); });
+    g.fillStyle = '#ffe2a0'; g.beginPath(); g.moveTo(L, 900); for (let x = L; x <= R + 12; x += 12) g.lineTo(x, 742 + Math.sin(x * .013) * 9); g.lineTo(R, 900); g.fill();
+    tile(L, R, 390, x => { palm(x + 345, 800, 150, -34); poly('#e8322b', x + 60, 806, x + 104, 776, x + 148, 806); poly('#fff6e6', x + 88, 806, x + 104, 776, x + 120, 806); box(x + 102, 800, 4, 44, '#7a4a20'); });
+  },
+  (L, R) => { // gedung jauh, lalu atap datar dengan tandon air
+    tile(L, R, 64, (x, i) => { const y = [560, 610, 520, 590, 545, 625][i]; box(x, y, 58, 340, '#54306e'); for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) if ((r * 5 + c * 3 + i) % 4) box(x + 9 + c * 15, y + 14 + r * 24, 8, 12, '#ffd27a'); });
+    tile(L, R, 170, (x, i) => { const y = 738 + (i % 2) * 14; box(x + 4, y, 160, 200, ['#d9a48c', '#c98a8f', '#e0b494'][i % 3]); box(x, y - 8, 168, 13, '#8a4a5c'); for (const q of [22, 66, 110]) box(x + q, y + 34, 30, 34, '#5a3560'); if (i % 2) { box(x + 116, y - 24, 4, 18, '#4a2a50'); box(x + 142, y - 24, 4, 18, '#4a2a50'); box(x + 110, y - 58, 42, 36, '#ff8a1f'); box(x + 110, y - 48, 42, 4, '#c85f0a'); } });
+  },
+  (L, R) => { // stupa candi di bawah bulan
+    g.fillStyle = '#fff'; for (let i = 0; i < 44; i++) g.fillRect(L + (i * 197.3) % (R - L), 90 + (i * 83) % 470, i % 5 ? 2 : 4, i % 5 ? 2 : 4);
+    const bell = (x, y, k, c, d) => { g.fillStyle = c; g.beginPath(); g.moveTo(x - 40 * k, y); g.bezierCurveTo(x - 34 * k, y - 26 * k, x - 34 * k, y - 62 * k, x, y - 64 * k); g.bezierCurveTo(x + 34 * k, y - 62 * k, x + 34 * k, y - 26 * k, x + 40 * k, y); g.fill(); g.fillRect(x - 7 * k, y - 78 * k, 14 * k, 18 * k); poly(c, x - 4 * k, y - 76 * k, x, y - 108 * k, x + 4 * k, y - 76 * k); for (const [a, b] of [[-16, 18], [0, 18], [16, 18], [-8, 36], [8, 36]]) poly(d, x + a * k, y - (b + 8) * k, x + (a + 6) * k, y - b * k, x + a * k, y - (b - 8) * k, x + (a - 6) * k, y - b * k); };
+    tile(L, R, 390, x => { bell(x + 195, 738, 1.5, '#4d5494', '#262c62'); bell(x + 60, 738, .9, '#5c63a4', '#2d3470'); bell(x + 330, 738, .9, '#5c63a4', '#2d3470'); });
+    ['#777db8', '#646aa6', '#525892'].forEach((c, k) => { const y = 736 + k * 38; box(L, y, R - L, 200, c); box(L, y, R - L, 6, '#9aa0d4'); tile(L, R, 60, x => box(x + (k % 2) * 30, y + 6, 3, 32, '#454b82')); });
+  }
+];
+function kid(x, y, c, me) {
+  g.fillStyle = '#7a4526'; g.beginPath(); g.arc(x, y - 6, me ? 11 : 9, 0, 7); g.fill(); g.fillStyle = '#20140f'; g.beginPath(); g.arc(x, y - 9, me ? 11 : 9, 3.1, 6.3); g.fill();
+  g.fillStyle = c; g.beginPath(); g.roundRect(x - 11, y + 4, 22, 30, 7); g.fill(); g.strokeStyle = '#7a4526'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 8, y + 10); g.lineTo(x + 3, y - 1 - (me ? 3 : 0)); g.stroke();
+}
+function render(time) {
+  const w = cv.width / dpr, h = cv.height / dpr, V = vil(), base = h - H * scale; // sisa ruang vertikal jadi langit
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sky = g.createLinearGradient(0, 0, 0, h * .85); sky.addColorStop(0, V.sky[0]); sky.addColorStop(1, V.sky[1]); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  g.translate(offX + (Math.random() - .5) * 9 * (S.shake || 0), base + (Math.random() - .5) * 9 * (S.shake || 0)); g.scale(scale, scale);
+  const L = -offX / scale, R = W - L;
+  g.fillStyle = V.sun[0]; g.beginPath(); g.arc(W * .84, V.sun[1], 46, 0, 7); g.fill();
+  for (let i = 0; i < 6; i++) { const sp = R - L + 220, x = ((i * 271 + time * (7 + i * 2)) % sp) + L - 180; g.save(); g.globalAlpha = S.vil % 5 === 4 ? .25 : .8; g.translate(x, 150 + (i * 137) % 400); g.scale(.6 + (i % 3) * .2, .6 + (i % 3) * .2); g.fillStyle = '#fff'; g.fill(CLOUD); g.restore(); }
+  for (const [c, y, a, f] of [[V.hill[0], 625, 26, .012], [V.hill[1], 665, 18, .019]]) { g.fillStyle = c; g.beginPath(); g.moveTo(L, 900); for (let x = L; x <= R + 10; x += 10) g.lineTo(x, y + Math.sin(x * f + y) * a); g.lineTo(R, 900); g.fill(); }
+  const playing = S.mode === 'play' || S.mode === 'paused';
+  if (playing) { // garis tinggi: makin tinggi, pengali makin besar
+    g.setLineDash([4, 12]); for (const [y, s] of [[235, '×3'], [390, '×2']]) { g.strokeStyle = '#ffffff99'; g.lineWidth = 2; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]); text(s, W - 24, y - 7, 17, '#fff', 1); g.setLineDash([4, 12]); } g.setLineDash([]);
+  }
+  if (S.gust > 0) { g.strokeStyle = '#ffffffaa'; g.lineWidth = 3; g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const sp = R - L + 200, x = L - 100 + (((i * 173 + S.dir * time * 620) % sp) + sp) % sp, y = 110 + (i * 97) % 480; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 60, y); g.stroke(); } }
+  SCENE[S.vil % SCENE.length](L, R, time);
+  const skin = SKIN[SV.skin] || SKIN[0], p = S.p, me = [skin[2], skin[3], skin[4], skin[5]];
+  if (playing || S.mode === 'over') {
+    for (const f of S.foes) { string(f, V.str, 2.5); kid(f.ax, HAND + 6, f.col[0]); }
+    kid(p.ax, HAND + 6, '#e8322b', 1);
+    if (!S.dead) string(p, p.hp / p.max < .35 ? '#ff4b3e' : '#fff', 4);
+    for (const c of S.coins) { const s = c.t > 7 && Math.sin(c.t * 18) > 0 ? .3 : 1; g.globalAlpha = s; g.fillStyle = '#d98a00'; g.beginPath(); g.arc(c.x, c.y + 2, 12, 0, 7); g.fill(); g.fillStyle = '#ffc928'; g.beginPath(); g.ellipse(c.x, c.y, 12 * Math.abs(Math.cos(c.t * 2.5)) + 1, 12, 0, 0, 7); g.fill(); g.globalAlpha = 1; }
+    for (const l of S.loose) { g.strokeStyle = '#ffffffcc'; g.lineWidth = 3; g.setLineDash([6, 6]); g.beginPath(); g.arc(l.x, l.y, l.boss ? 66 : 48, 0, 7); g.stroke(); g.setLineDash([]); kite(l.x, l.y, l.r, l.boss ? .8 : .5, l.shape, ...l.col); }
+    for (const f of S.foes) {
+      kite(f.x, f.y, cl(f.mx / 420, -.5, .5) + Math.sin(S.t * 2 + f.ph) * .06, f.boss ? .85 : .55, f.shape, ...f.col); bar(f, f.boss ? 90 : 52, '#7ee06b');
+      text(f.name, f.x, f.y - 70 - (f.boss ? 26 : 0), 15, f.rev ? '#ffc928' : '#fff'); if (f.st === 'attack' && !f.cross) text('!', f.x + 40, f.y - 26, 30, '#ff4b3e', 1);
+    }
+    kite(p.x, p.y, S.dead ? Math.sin(S.t * 4) * .6 : cl(p.mx / 420, -.55, .55) + Math.sin(S.t * 2.3) * .05, .62, ...me); if (!S.dead) bar(p, 64, '#fff');
+    if (p.cross && S.hit) { g.save(); g.translate(...S.hit); g.rotate(time * 9); g.fillStyle = '#ffc928'; g.beginPath(); for (let i = 0; i < 16; i++) { const q = i % 2 ? 8 : 24 + Math.random() * 6, a = i * Math.PI / 8; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 7, 0, 7); g.fill(); g.restore(); }
+    for (const b of S.bits) { g.globalAlpha = 1 - b.t / b.l; g.fillStyle = b.c; g.fillRect(b.x - b.s / 2, b.y - b.s / 2, b.s, b.s); } g.globalAlpha = 1;
+    for (const f of S.floats) { g.globalAlpha = cl(2.6 - f.t * 2, 0, 1); text(f.s, f.x, f.y, 24, f.c, 1); } g.globalAlpha = 1;
+  } else { // layar depan: dua benang bersilang
+    const q = RM.matches ? 0 : time, a = { x: W * .3 + Math.sin(q) * 14, y: 385 + Math.cos(q * 1.3) * 12, ax: W * .72 }, b = { x: W * .73 + Math.sin(q * 1.1 + 2) * 14, y: 350 + Math.sin(q * 1.4) * 12, ax: W * .2 };
+    string(b, V.str, 3); string(a, '#fff', 4); kite(b.x, b.y, .28, .8, 0, ...FOE[1]); kite(a.x, a.y, -.2, 1.15, ...me);
+  }
+  if (S.next > 0 && S.next < 1.6) { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1 - Math.abs(S.next - .8) / .8; g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }
+  if (stick && S.mode === 'play') { g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#ffffff40'; g.beginPath(); g.arc(stick.ox, stick.oy, 50, 0, 7); g.fill(); g.fillStyle = '#ffffffb0'; g.beginPath(); g.arc(stick.x, stick.y, 20, 0, 7); g.fill(); }
+}
+let last = 0;
+function loop(now) {
+  const dt = cl((now - last) / 1000, .001, .033); last = now;
+  if (S.mode === 'play') { update(dt); music(dt); if (S.mode === 'play') { put('score', num(S.score)); put('prog', S.prog >= CFG.perVillage ? T('BOS', 'BOSS') : S.prog + '/' + CFG.perVillage); put('vil', T('Kampung ', 'Village ') + (S.vil + 1)); put('mult', T('poin', 'points') + ' ×' + multOf(S.p.y)); } }
+  if (toastT > 0 && (toastT -= dt) <= 0) $('toast').classList.remove('on');
+  render(now / 1000); requestAnimationFrame(loop);
+}
+addEventListener('resize', resize); resize(); reset(); applyLang(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

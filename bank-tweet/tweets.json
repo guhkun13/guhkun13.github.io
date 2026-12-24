@@ -2,6 +2,758 @@
  "updated": "2026-12-24",
  "tweets": [
   {
+   "id": "2135375021371531305",
+   "url": "https://x.com/miles_mazy/status/2135375021371531305",
+   "account": "@miles_mazy",
+   "name": "Miles Ma",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 8 gambar (Mandarin)",
+   "title": "Tim agent pertama di Claude Code, lengkap dengan 8 prompt",
+   "cats": [
+    "AI Agent & Harness",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "claude code",
+    "agent",
+    "workflow"
+   ],
+   "status": "baru",
+   "tldr": "Tim agent cukup berupa satu folder proyek: satu pemimpin, tiga spesialis (riset, penulis, pemeriksa), dan persetujuan manusia sebelum apa pun keluar dari folder.",
+   "points": [
+    "Pemimpin hanya merencanakan dan membagi tugas di tasks/queue.json; tiap tugas punya satu pemilik dan syarat selesai yang bisa dicek.",
+    "Serah terima lewat file dengan kolom tetap, diperiksa skrip biasa. Bukti kosong berarti ditolak.",
+    "Pemeriksa tidak boleh mengubah draf yang dinilainya. Lulus kalau minimal 85 dari 100, maksimal 2 kali ulang; sumber dan keamanan wajib lulus.",
+    "Kirim, publikasi, bayar, dan hapus selalu menunggu APPROVE plus ID tugas. File STOP.flag menghentikan semuanya.",
+    "Sebelum dipakai, uji minimal 3 kasus: normal, kurang info, dan jebakan berisi instruksi palsu.",
+    "Tinjau log tiap minggu, maksimal 3 perubahan, lalu ulangi semua uji."
+   ],
+   "note": "Tidak ada contoh hasil atau biaya token. Susunannya sangat mirip kartu @hayatomaruu yang sudah ada di bank (satu pemimpin, tiga spesialis, satu gerbang); mana yang asli belum dicek.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135818331705712813",
+   "url": "https://x.com/adrianowhoscale/status/2135818331705712813",
+   "account": "@adrianowhoscale",
+   "name": "Adriano",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 11 gambar",
+   "title": "Cara jadi nama pertama yang diingat di niche-mu",
+   "cats": [
+    "Konten & Personal Brand",
+    "Offer & Penjualan"
+   ],
+   "tags": [
+    "iklan",
+    "email",
+    "brand"
+   ],
+   "status": "baru",
+   "tldr": "Sebagian besar calon pembeli belum mau beli hari ini, jadi tujuan konten adalah diingat saat mereka siap. Caranya: satu janji yang sama, diulang dalam banyak format.",
+   "points": [
+    "Aturan 95:5: hanya sekitar 5% pasar sedang mau beli. Ini patokan kasar, bukan angka pasti.",
+    "Ganti formatnya (gambar, video, carousel), jangan ganti janjinya.",
+    "Bagikan ilmunya gratis, jual bantuan mengerjakannya.",
+    "Daftar 100 orang yang sudah diikuti calon pembeli, lalu masuk lewat kolaborasi atau iklan.",
+    "Arahkan semua trafik ke daftar email milik sendiri.",
+    "Tanyakan \"pertama kali tahu saya dari mana?\" dengan isian bebas, dan nilai konten per kuartal."
+   ],
+   "note": "Penulisnya pendiri Whoscale, dan data iklan di dalamnya berasal dari alat itu, jadi ini juga promosi. Iklan yang sering tampil belum tentu untung, seperti diakui penulis. Contohnya kreator besar dengan anggaran iklan besar.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135794709356597541",
+   "url": "https://x.com/leolee_log/status/2135794709356597541",
+   "account": "@leolee_log",
+   "name": "Leo Lee",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Artikel X",
+   "title": "Jangan bikin game impian dulu, bikin yang kecil",
+   "cats": [
+    "Bikin Game",
+    "Riset & Data"
+   ],
+   "tags": [
+    "validasi",
+    "playtest",
+    "indie"
+   ],
+   "status": "baru",
+   "tldr": "Buat game kecil yang selesai, uji ke orang asing, baru perbesar kalau mereka benar-benar mau main lagi.",
+   "points": [
+    "Game uji butuh empat hal: satu aksi inti, satu momen yang layak jadi klip 10 detik, sekitar 5 menit main, dan alasan kembali besok.",
+    "Unggah klip gameplay sejak awal walau masih jelek. Jangan mulai dari logo.",
+    "Tanya hal spesifik, misalnya \"kucingnya berevolusi atau berlipat ganda?\", bukan \"gimana menurutmu?\".",
+    "Sinyal kuat: orang asing minta link, menyimpan klip, dan main lagi besoknya. Like dari teman bukan sinyal.",
+    "Kalau sinyal lemah, ubah daya tariknya lalu uji lagi, atau buang.",
+    "Pakai AI untuk mempercepat uji coba, tapi pilih gaya visual sendiri dari referensi."
+   ],
+   "note": "Tulisan opini tanpa data atau contoh game milik penulis. Klaim \"10 game kecil hampir selalu mengalahkan 1 game besar\" tidak disertai bukti. Terinspirasi tulisan @KirillOresxma1 yang sudah ada di bank.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135805618254385646",
+   "url": "https://x.com/elessarxi/status/2135805618254385646",
+   "account": "@elessarxi",
+   "name": "Elessar",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, video, dan artikel X",
+   "title": "20 repo untuk game anime, plus setup Claude Code",
+   "cats": [
+    "Bikin Game",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "repo",
+    "claude code",
+    "anime"
+   ],
+   "status": "baru",
+   "tldr": "Daftar 20 repo gratis untuk game bergaya anime, dan artikel berisi cara memakai Claude Code lebih dari sekadar chat.",
+   "points": [
+    "Mulai dari tiga saja: Claude Game Studios, Agent Sprite Forge, dan Godot.",
+    "Untuk game web yang relevan: Phaser (2D di browser), ZzFX (efek suara satu baris), Tiled (peta).",
+    "Artikel: suruh agent kedua membantah temuan agent pertama, supaya hanya masalah nyata yang tersisa.",
+    "/fork mencoba cara lain di salinan sesi; /goal membuat Claude terus bekerja sampai syarat selesai terpenuhi.",
+    "Effort medium cukup untuk kerja harian; naikkan hanya untuk bug sulit.",
+    "Pakai model murah untuk mencari file, dan /clear di antara tugas yang tidak berhubungan."
+   ],
+   "note": "Jumlah bintang, lisensi, dan isi repo belum dicek. Angka benchmark di artikel berasal dari pengumuman Anthropic, seperti disebut penulis. Perintah dan promo di artikel belum dicek; reset kuota gratis disebut berakhir 24 Desember 2026. Periksa isi repo sebelum memasang. Video belum ditonton.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135814566256980329",
+   "url": "https://x.com/HitachiVisuals/status/2135814566256980329",
+   "account": "@HitachiVisuals",
+   "name": "Hitachi | Thumbnail Designer",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 10 gambar",
+   "title": "10 prinsip psikologi untuk thumbnail",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "youtube",
+    "thumbnail",
+    "psikologi"
+   ],
+   "status": "baru",
+   "tldr": "Sepuluh alasan orang mengklik thumbnail, masing-masing dengan tiga langkah praktis dan contoh dari channel besar.",
+   "points": [
+    "Celah penasaran: tunjukkan ada yang terjadi, sembunyikan satu hal, dan jangan dijawab di judul.",
+    "Kontras: pasang dua ujung ekstrem dan ubah satu hal saja.",
+    "Satu yang beda: buat pola dulu, lalu patahkan sekali.",
+    "Urutan pandang: maksimal tiga elemen, dan yang pertama harus jelas.",
+    "Dua warna berlawanan, lalu cek dalam hitam putih.",
+    "Bekukan sedetik sebelum kejadian; akhirnya disimpan untuk video."
+   ],
+   "note": "Contohnya dari MrBeast, Veritasium, Ryan Trahan, dan Johnny Harris yang sudah besar. Tidak ada data klik. Penulisnya desainer thumbnail. Lanjutan dari \"20 format thumbnail\" di bank.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135780846192021989",
+   "url": "https://x.com/magsimich/status/2135780846192021989",
+   "account": "@magsimich",
+   "name": "magsimich",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, video, 1 gambar, dan artikel X",
+   "title": "Animasi sejarah AI: klaim 38 juta tayangan dalam 7 hari",
+   "cats": [
+    "Konten & Personal Brand",
+    "Niche & Ide Bisnis AI"
+   ],
+   "tags": [
+    "sejarah",
+    "video ai",
+    "shorts"
+   ],
+   "status": "baru",
+   "tldr": "Satu halaman Instagram mengubah fakta sejarah menjadi animasi AI pendek dan disebut tumbuh sangat cepat. Artikel yang dikutip memberi alur tiga langkah untuk membuatnya.",
+   "points": [
+    "Langkah 1: minta AI membuat 40 ide kisah nyata dalam 4 kategori.",
+    "Langkah 2: pilih satu gaya gambar dan kunci lewat gambar acuan, supaya semua adegan konsisten.",
+    "Langkah 3: satu prompt menghasilkan lembar karakter, lokasi, properti, dan dua prompt video.",
+    "Formatnya 90 detik: 45 detik sampai menggantung, 45 detik penyelesaian.",
+    "Judul contoh di gambar memakai satu fakta aneh, dengan tayangan tertulis 1,7 sampai 8,4 juta per video."
+   ],
+   "note": "Klaim 38 juta tayangan, 135 ribu pengikut, dan 15-30 menit per video tidak disertai bukti, dan akunnya tidak disebut (tanda air di video: Historical Doodle). Panduannya dari teman penulis dan memakai HappyWan Prime; hasil akhirnya belum ditunjukkan. Banyak contohnya mengandalkan tubuh perempuan, dan kebenaran faktanya belum dicek. Teks prompt tidak ikut terbaca. Video hanya dilihat lewat beberapa cuplikan gambar, tanpa suara.",
+   "via": "@kar4arodon",
+   "source": "https://x.com/kar4arodon/status/2135702233782026375"
+  },
+  {
+   "id": "2135455881882144866",
+   "url": "https://x.com/farukbfx/status/2135455881882144866",
+   "account": "@farukbfx",
+   "name": "Faruk",
+   "date": "2026-12-22",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video 21 detik",
+   "title": "Gyrodash: game adu gasing rakitan dengan three.js",
+   "cats": [
+    "Bikin Game"
+   ],
+   "tags": [
+    "three.js",
+    "inspirasi",
+    "3d"
+   ],
+   "status": "baru",
+   "tldr": "Cuplikan game browser yang sedang dibuat: rakit gasing sendiri, lalu jatuhkan lawan dari arena. Dibuat dengan three.js dan fal.",
+   "points": [
+    "Gasing dirakit dari empat bagian: tutup, cincin, badan, dan ujung.",
+    "Tiap bagian punya efek dan berat, dengan batas total 35 gram, jadi pemain harus memilih.",
+    "Menu utamanya memperlihatkan arena di meja kamar, dengan satu tombol Play besar.",
+    "Ada tombol \"Surprise me\" untuk merakit acak dan mode main bersama teman.",
+    "Ide yang bisa ditiru: nostalgia mainan masa kecil, aturan sederhana, ronde singkat."
+   ],
+   "note": "Game belum rilis, jadi belum bisa dicoba. Detail di atas dibaca dari cuplikan video, bukan penjelasan penulis. Video hanya dilihat lewat beberapa cuplikan gambar, tanpa suara.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135794929175777510",
+   "url": "https://x.com/ryangrowthh/status/2135794929175777510",
+   "account": "@ryangrowthh",
+   "name": "Ryan",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 7 gambar",
+   "title": "Cara jadi \"attention engineer\"",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "hook",
+    "kemasan",
+    "psikologi"
+   ],
+   "status": "baru",
+   "tldr": "Perhatian itu pertukaran: orang memberi waktu kalau dapat sesuatu. Menangkan momen pertama, lalu tepati janji supaya mereka kembali.",
+   "points": [
+    "Lima pemicu: hal baru, ketegangan, kepentingan pribadi, emosi, dan bukti. Tumpuk beberapa sekaligus.",
+    "Rumus: yang diinginkan penonton + yang hanya kamu punya + cara yang belum pernah mereka lihat.",
+    "Tulis 10 kalimat pertama, pilih yang terbaik, baru tulis isinya.",
+    "Buka dua pertanyaan: jawab satu segera, biarkan satu menggantung.",
+    "Penulis menyarankan 60-70% usaha untuk kemasan.",
+    "Simpan audiens di kanal sendiri, misalnya newsletter, dan siap berganti arah saat minat turun."
+   ],
+   "note": "Angka 95% konten lawan 5% kemasan dan saran 60-70% adalah pendapat penulis, tanpa sumber. Contoh \"10.000 pengikut dalam 35 hari\" tidak disertai bukti.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135751375019708915",
+   "url": "https://x.com/dhanyindraswara/status/2135751375019708915",
+   "account": "@dhanyindraswara",
+   "name": "Dhany",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video 15 detik",
+   "title": "Nyelip: game motor menembus macet Kopo, Bandung",
+   "cats": [
+    "Bikin Game"
+   ],
+   "tags": [
+    "game lokal",
+    "motor",
+    "inspirasi"
+   ],
+   "status": "baru",
+   "tldr": "Game browser naik motor menembus macet dari Kopo sampai Soreang. Daya tariknya detail lokal yang langsung dikenali warga Bandung.",
+   "points": [
+    "Tujuannya jelas: sampai Soreang, dengan waktu dan garis kemajuan di atas layar.",
+    "Skor datang dari nyaris menyerempet (\"Ipis pisan! +50\") dan kombo.",
+    "Ada jalan tikus dan temuan kecil, misalnya kucing oren +150.",
+    "Kamera bisa diganti ke sudut pandang pengendara.",
+    "Rambu, angkot, gerobak nasi goreng, dan bahasa Sunda membuatnya mudah dibagikan warga setempat."
+   ],
+   "note": "Game di insyntive.com/kopo belum dicoba. Tidak ada angka pemain. Detail dibaca dari cuplikan video. Video hanya dilihat lewat beberapa cuplikan gambar, tanpa suara.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135921781341147547",
+   "url": "https://x.com/0xLeo___/status/2135921781341147547",
+   "account": "@0xLeo___",
+   "name": "Leo",
+   "date": "2026-12-24",
+   "added": "2026-12-24",
+   "kind": "Artikel X",
+   "title": "Bot affiliate TikTok: cari produk, bikin video, posting sendiri",
+   "cats": [
+    "AI Agent & Harness",
+    "Niche & Ide Bisnis AI"
+   ],
+   "tags": [
+    "affiliate",
+    "tiktok",
+    "otomasi"
+   ],
+   "status": "baru",
+   "tldr": "Tutorial bot yang memilih produk, membuat video AI 15 detik, dan mengirimnya ke TikTok setelah disetujui lewat Telegram. Sistemnya jalan, tapi penulis belum menerima komisi.",
+   "points": [
+    "Biaya sekitar $1,74 (Rp32 ribu) per video, belum termasuk VPS dan LLM. Dengan komisi Rp10.335, perlu 4 penjualan untuk balik modal.",
+    "Saringan produk: komisi minimal 5% dan Rp1.500, harga Rp20-750 ribu, terjual minimal 200.",
+    "Jangan urutkan dari tayangan: ada video 2,8 juta tayangan dengan 0 penjualan.",
+    "Buat gambar diam dulu ($0,12) sebelum render video ($1,50), dan simpan ID render supaya tidak bayar dua kali.",
+    "Teks dan harga ditempel dengan kode, karena model video sering merusak huruf dan angka.",
+    "Syarat afiliasi yang disebut: 600 pengikut, 18 tahun, identitas terverifikasi. Label AI dan keterangan konten promosi wajib."
+   ],
+   "note": "Penulis terbuka: baru dua video tayang, tayangannya sangat rendah, dan komisinya nol, jadi belum terbukti menghasilkan. Pemeriksa AI sempat meloloskan gambar yang meniru wajah model dari foto produk. Aturan TikTok Shop dan harga alat belum dicek ke sumber resmi. Tampilan Telegram di artikel adalah ilustrasi. Gambar dalam artikel tidak dilihat.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135904037610656083",
+   "url": "https://x.com/Jackmudr/status/2135904037610656083",
+   "account": "@Jackmudr",
+   "name": "Jack",
+   "date": "2026-12-24",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video (Mandarin)",
+   "title": "15 repo supaya game buatan AI tidak terasa murahan",
+   "cats": [
+    "Bikin Game",
+    "AI Agent & Harness"
+   ],
+   "tags": [
+    "repo",
+    "unity",
+    "blender"
+   ],
+   "status": "baru",
+   "tldr": "Hasil game AI terasa murahan karena rantai alatnya belum lengkap, bukan hanya karena prompt. Daftarnya mencakup pembagian peran, engine, aset, musik, dan uji main.",
+   "points": [
+    "Pembagian peran: Claude-Code-Game-Studios (disebut punya 49 agent).",
+    "Skill: awesome-gamedev-agent-skills (82 skill untuk tiga engine besar).",
+    "Sambungan ke engine: Unity MCP, Godot AI, dan plugin Unreal.",
+    "Aset: Blender MCP, Scenario Skills, dan ACE-Step 1.5 untuk musik.",
+    "Uji main: Playwright, supaya AI membuka game, mengambil gambar layar, dan mencari bug sendiri.",
+    "Untuk game web satu file, Playwright paling langsung berguna."
+   ],
+   "note": "Tweet hanya menyebut sebagian dari 15 project; link lengkap ada di komentar dan belum dibuka. Jumlah agent, skill, dan mutu repo belum dicek. Banyak tumpang tindih dengan daftar repo lain di bank. Video belum ditonton.",
+   "via": "@MarkBaii",
+   "source": "https://x.com/MarkBaii/status/2135318061641281725"
+  },
+  {
+   "id": "2136002183866863973",
+   "url": "https://x.com/noahduck283/status/2136002183866863973",
+   "account": "@noahduck283",
+   "name": "诺鸭船长3",
+   "date": "2026-12-24",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 10 gambar (Mandarin dan Inggris)",
+   "title": "10 gaya visual game terkenal, lengkap dengan warna dan prompt",
+   "cats": [
+    "Bikin Game",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "gaya visual",
+    "palet warna",
+    "prompt"
+   ],
+   "status": "baru",
+   "tldr": "Sepuluh kartu gaya dari game terkenal. Tiap kartu berisi empat warna, alasan tampilannya mudah dibaca, prompt gaya, dan jenis game yang cocok.",
+   "points": [
+    "Cuphead: tokoh berwarna pekat di atas latar cat air yang pucat, jadi tetap terbaca saat ramai.",
+    "Hollow Knight dan Ori: tokoh putih terang di dunia gelap, dengan sedikit warna hangat.",
+    "Minecraft dan Stardew Valley: kotak atau piksel 16x16 yang konsisten membuat dunia ramai tetap rapi.",
+    "Journey dan Limbo: buang detail, sisakan bentuk besar dan satu titik fokus.",
+    "Zelda: tokoh berwarna datar, latar jauh lembut. Okami: garis kuas di atas tekstur kertas. Persona 5: merah, hitam, putih dengan potongan miring.",
+    "Pola umum: tokoh harus paling kontras, dan paletnya cukup empat warna."
+   ],
+   "note": "Analisisnya tafsir penulis, bukan dari pembuat gamenya. Prompt belum dicoba. Pakai sebagai arah gaya dan jangan meniru karakter atau logo, karena itu milik studionya.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135860304667930762",
+   "url": "https://x.com/semichenkko/status/2135860304667930762",
+   "account": "@semichenkko",
+   "name": "Semichenko",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, video, dan artikel X",
+   "title": "3D di Blender dengan Claude: setup dan 13 aturan",
+   "cats": [
+    "Bikin Game",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "blender",
+    "3d",
+    "mcp"
+   ],
+   "status": "baru",
+   "tldr": "Prompt yang ditulis ulang mengubah hasil dari mirip game HP murah menjadi jauh lebih realistis. Artikelnya menjelaskan caranya: beri acuan yang bisa diukur dan suruh Claude memeriksa render sendiri.",
+   "points": [
+    "Benda yang bisa diukur penggaris (rumah, peti, kendaraan) dibuat dengan kode. Karakter dan hewan pakai generator 3D, lalu dirapikan di Blender.",
+    "Dua cara: MCP untuk mencoba langsung, skrip tanpa jendela untuk hasil yang bisa diulang.",
+    "Gambar acuan harus tampak lurus (depan, samping, belakang), bukan perspektif, supaya ukurannya tidak ditebak.",
+    "Satu bagian per prompt, dan tetapkan angka sebelum membuat bentuk.",
+    "Jangan percaya penilaian AI atas hasilnya sendiri; minta angka atau pemeriksa kedua.",
+    "Kerjakan di salinan file, karena MCP menjalankan kode buatan model tanpa pengaman."
+   ],
+   "note": "Prompt awal dan akhir dari video tidak dibagikan di tweet, jadi perbandingannya tidak bisa diulang. Artikelnya dari 25 November 2026 dan membahas Opus 5.5, bukan 5.6. Blok prompt di artikel tidak ikut terbaca. Video hanya dilihat lewat beberapa cuplikan gambar, tanpa suara.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135852493686894711",
+   "url": "https://x.com/de1lymoon/status/2135852493686894711",
+   "account": "@de1lymoon",
+   "name": "Alex",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, video, dan artikel X",
+   "title": "12 repo game 3D dan kursus 3D dengan Opus 5.6",
+   "cats": [
+    "Bikin Game",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "repo",
+    "three.js",
+    "blender"
+   ],
+   "status": "baru",
+   "tldr": "Dua belas pustaka open source untuk game 3D, plus kursus tujuh pelajaran: beri brief, acuan, dan cara memeriksa render.",
+   "points": [
+    "Untuk game web: three.js (3D), Rapier atau cannon-es (fisika), postprocessing (efek layar), PixiJS atau Phaser (2D).",
+    "Tidak perlu semuanya; Babylon.js, PlayCanvas, Godot, dan Bevy adalah engine pilihan lain.",
+    "Loop inti: render murah, nilai terhadap acuan, perbaiki bagian terlemah, ulangi.",
+    "Render tampak plastik karena satu warna dan satu lampu. Perbaiki permukaan, tepi, dan arah cahaya.",
+    "Gerak kamera dan benda dari kode, gerak tubuh dari mocap seperti Mixamo.",
+    "Wajibkan laporan langkah yang dilewati, karena model kadang mempersempit tugas diam-diam."
+   ],
+   "note": "Klaim bahwa Opus membuat game 3D sendiri begitu repo dipasang tidak dibuktikan. Kedua belas repo ini pustaka umum, bukan alat khusus AI. Angka model dan biaya di artikel belum dicek. Blok prompt di artikel tidak ikut terbaca, dan video belum ditonton.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135862580426199364",
+   "url": "https://x.com/prkdlx/status/2135862580426199364",
+   "account": "@prkdlx",
+   "name": "Ntang • Misi 100jt",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan kutipan 12 gambar",
+   "title": "Marketing engineer: marketer yang bisa membangun sistem",
+   "cats": [
+    "Karier & Mindset",
+    "Offer & Penjualan"
+   ],
+   "tags": [
+    "marketing",
+    "karier",
+    "agent"
+   ],
+   "status": "baru",
+   "tldr": "Marketing engineer membangun dan menjalankan sistem yang mencari serta menjaga pelanggan. Engineer sudah punya separuh kemampuannya; yang lama dipelajari justru marketing.",
+   "points": [
+    "Data di buku: 173 orang mulai kerja dengan jabatan ini dalam setahun sampai Agustus 2026 (naik 77%), median gaji $160 ribu dari 177 lowongan AS.",
+    "Buat folder berisi 6 file pendek (pelanggan, penawaran, gaya bahasa, yang pernah gagal) yang dibaca semua agent.",
+    "Beri satu ID per ide kampanye, supaya ketahuan ide mana yang menghasilkan uang.",
+    "Kalimat pelanggan adalah judul terbaik: ambil dari panggilan, keluhan, dan ulasan pesaing.",
+    "Bangun kalkulator gratis kecil; orang membagikan angka tentang usahanya sendiri.",
+    "Batasi agent yang bisa mengeluarkan uang lewat kode atau izin, bukan lewat kalimat di prompt."
+   ],
+   "note": "Angka lowongan dan gaji berasal dari CXL dan WSJ menurut Greg Isenberg, belum dicek, dan hanya untuk AS. Angka 173 orang masih sangat kecil. Perusahaan contoh di buku itu rekaan. Hanya 12 dari 14 halaman yang terbaca; bab pengukuran dan rencana 90 hari tidak ada di gambar yang terambil.",
+   "via": "@gregisenberg",
+   "source": "https://x.com/gregisenberg/status/2135741839420596348"
+  },
+  {
+   "id": "2135707204850262435",
+   "url": "https://x.com/skizzyy2/status/2135707204850262435",
+   "account": "@skizzyy2",
+   "name": "ridzz",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, video, dan artikel X",
+   "title": "16 repo kreatif dan kursus motion design dengan Opus 5.6",
+   "cats": [
+    "Konten & Personal Brand",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "motion",
+    "animasi kode",
+    "repo"
+   ],
+   "status": "baru",
+   "tldr": "Enam belas skill gratis untuk 3D, video, dan suara, plus kursus motion design. Intinya: kirim brief, tabel waktu, dan daftar cek, bukan \"buatkan video keren\".",
+   "points": [
+    "Brief harus menyebut isi frame pertama, lama video, dan apa yang tidak boleh terjadi.",
+    "Kunci tampilan tokoh dulu. Kalau ragu, minta 3 versi dengan satu angka yang berbeda.",
+    "Tulis tabel waktu per detik sebelum membuat gerak.",
+    "Gerak terasa nyata kalau ada ancang-ancang berlawanan arah sebelum lompat.",
+    "Suruh model memeriksa frame-nya sendiri dengan angka; tokoh yang melayang baru ketahuan setelah diukur.",
+    "Mulai dari 12 detik, satu tokoh, satu cerita. Yang menarik dicoba: Reference to Game dan YouTube Research."
+   ],
+   "note": "Klaim \"Adobe harus takut\" hanya pemancing. Keenam belas repo belum diperiksa, dan banyak yang dari akun perorangan; baca isinya sebelum memasang (lihat kasus malware skills.sh di bank). Blok prompt di artikel tidak ikut terbaca, dan video belum ditonton.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135822228801638424",
+   "url": "https://x.com/shengkunye/status/2135822228801638424",
+   "account": "@shengkunye",
+   "name": "Shengkun",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan link",
+   "title": "Free Social API: data Reddit, TikTok, dan YouTube untuk agent",
+   "cats": [
+    "Tools & Prompt",
+    "Riset & Data"
+   ],
+   "tags": [
+    "api",
+    "riset konten",
+    "agent"
+   ],
+   "status": "baru",
+   "tldr": "Layanan Monid memberi agent akses gratis untuk membaca Reddit, TikTok, dan YouTube dengan satu kunci. Berguna untuk riset hook dan tren, dalam batas harian.",
+   "points": [
+    "Batas gratis: 50 panggilan per jam dan 200 per hari untuk ketiga platform.",
+    "Isinya pencarian, profil, komentar, dan transkrip TikTok serta YouTube.",
+    "Contoh pakai: ambil video teratas satu topik, lalu kutip kalimat pembukanya.",
+    "Contoh lain: 6 posting Reddit teratas minggu ini tentang satu topik.",
+    "Di atas batas, ada endpoint berbayar; alat lain di katalog yang sama juga berbayar."
+   ],
+   "note": "Tweet-nya hanya satu kalimat; isi di atas dari halaman freeapi.so, yaitu klaim penjualnya sendiri. Layanan belum dicoba. Pemasangannya menyuruh agent membaca SKILL.md dari monid.ai, jadi baca file itu dulu. Cara mereka mengambil data dan kesesuaiannya dengan aturan platform tidak dijelaskan. Hubungan penulis tweet dengan Monid tidak diketahui.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2136033866892841407",
+   "url": "https://x.com/rsngprad/status/2136033866892841407",
+   "account": "@rsngprad",
+   "name": "Risang Pradipta",
+   "date": "2026-12-24",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video 156 detik",
+   "title": "Muterin Jakarta: game nyetir keliling kota di browser",
+   "cats": [
+    "Bikin Game"
+   ],
+   "tags": [
+    "game lokal",
+    "multiplayer",
+    "inspirasi"
+   ],
+   "status": "baru",
+   "tldr": "Game nyetir gratis di browser dengan jalan dari data peta asli, meliputi Jakarta sampai Depok dan Tangerang. Dimulai dari satu wilayah kecil, lalu ditambah.",
+   "points": [
+    "Mulai dari Jakarta Pusat saja sampai jalan, baru wilayah lain ditambahkan.",
+    "Jalannya mengikuti peta asli, jadi orang mencari jalan yang biasa mereka lewati.",
+    "Ada 42 kendaraan, termasuk ojol, angkot, bajaj, dan Transjakarta gandeng.",
+    "Bisa bertemu dan mengobrol dengan pemain lain, dan ada kejutan tiap 5 km.",
+    "Menurut penulis, yang paling makan tenaga adalah pengecekan: jalan putus, gang tertutup gedung, pohon aneh.",
+    "Pelajaran: tema lokal yang dikenali semua orang adalah alasan membagikan game."
+   ],
+   "note": "Game belum dicoba, dan jumlah pemain tidak disebut. Versi pertama disebut hasil sehari dengan Opus 5.6; lama pengerjaan versi sekarang tidak disebut. Video hanya dilihat lewat beberapa cuplikan gambar, tanpa suara.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135985780988559734",
+   "url": "https://x.com/mkhairulhamid/status/2135985780988559734",
+   "account": "@mkhairulhamid",
+   "name": "Hamid | Revenue Engineer",
+   "date": "2026-12-24",
+   "added": "2026-12-24",
+   "kind": "Artikel X",
+   "title": "Dari software engineer ke 152 pesanan pertama",
+   "cats": [
+    "Produk Digital",
+    "Karier & Mindset"
+   ],
+   "tags": [
+    "iklan",
+    "indonesia",
+    "produk digital"
+   ],
+   "status": "baru",
+   "tldr": "Engineer Indonesia menjual produk digital ketiganya: 152 pesanan dan Rp18,7 juta dalam 37 hari, dengan iklan sekitar Rp12,6 juta.",
+   "points": [
+    "Urutannya dibalik: bikin konten dulu, produk belakangan. Dua produk sebelumnya: aplikasi tanpa pembeli dan jasa aplikasi custom.",
+    "Instagram baru, 3-4 Reels per hari, lalu iklan diarahkan ke orang yang sudah berinteraksi.",
+    "Dari 24 ad set hanya 1 yang layak dinaikkan. Kode mematikan iklan yang mencapai batas biaya tanpa checkout.",
+    "Di halaman lama, 76% dari 195 kunjungan pergi dalam 5 detik; ia lalu mencoba halaman berbentuk kuis.",
+    "Skor ide video dari AI hampir tidak berhubungan dengan hasil 14 video.",
+    "Siapkan payment gateway cadangan sebelum dibutuhkan."
+   ],
+   "note": "Selisih omzet dan iklan sekitar Rp6,1 juta, belum dipotong biaya pembayaran, alat, dan waktu. Angka dilaporkan sendiri dan nama produk dirahasiakan. Penulis mengakui uji halaman kuis tidak bersih.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135882580969050125",
+   "url": "https://x.com/Mococ02/status/2135882580969050125",
+   "account": "@Mococ02",
+   "name": "MCOCO",
+   "date": "2026-12-24",
+   "added": "2026-12-24",
+   "kind": "Tweet yang mengutip artikel X (Mandarin dan Inggris)",
+   "title": "70 tips dan prompt Google sepanjang 2026",
+   "cats": [
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "gemini",
+    "google",
+    "prompt"
+   ],
+   "status": "baru",
+   "tldr": "Google mengumpulkan 70 tips resmi untuk Gemini, Search, Chrome, Maps, dan Photos di satu artikel gratis.",
+   "points": [
+    "Foto sketsa di kertas bisa diubah jadi aplikasi web lewat Canvas di Gemini.",
+    "Skills in Chrome: simpan prompt favorit, jalankan lagi dengan mengetik garis miring.",
+    "Fill with Gemini di Sheets mengisi sampai 3.000 sel per permintaan, lengkap dengan sumber web.",
+    "Gmail: minta daftar langganan berulang 6 bulan terakhir, biaya, dan tanggal perpanjangannya.",
+    "Untuk coding: Gemini Docs MCP + Skills lulus 96,3% dengan 63% lebih sedikit token per jawaban benar (uji Google, April 2026).",
+    "Gemma 4 jalan offline; versi 12B untuk laptop dengan memori 16 GB."
+   ],
+   "note": "Ini materi promosi produk Google. Sebagian fitur terbatas pada Pixel, negara, bahasa, atau paket tertentu; ketersediaan di Indonesia belum dicek. Banyak butir berupa pengenalan fitur, bukan prompt siap pakai seperti kesan tweetnya.",
+   "via": "@NewsFromGoogle",
+   "source": "https://x.com/NewsFromGoogle/status/2135763894199050439"
+  },
+  {
+   "id": "2135858026498428935",
+   "url": "https://x.com/seeconvm/status/2135858026498428935",
+   "account": "@seeconvm",
+   "name": "seeco",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, video 40 detik, dan artikel X",
+   "title": "Motion Studio: skill animasi untuk Claude Code",
+   "cats": [
+    "Tools & Prompt",
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "opus 5.6",
+    "animasi",
+    "skill"
+   ],
+   "status": "baru",
+   "tldr": "Skill gratis dan 18 repo untuk membuat motion design dari kode dengan Opus 5.6, ditambah artikel panjang tentang model itu.",
+   "points": [
+    "Film berupa kode: ubah satu angka, render ulang, hasil lain tetap sama.",
+    "Brief perlu satu ide utama dan alasan untuk setiap perubahan gerak, supaya tidak jadi slideshow.",
+    "Minta bukti berupa angka dan lembar kontak; celah kecil di contohnya hanya terlihat di lembar kontak.",
+    "Repo yang disebut antara lain Three.js, GSAP, Lottie, Rapier, HyperFrames, Tone.js, dan MCP for Blender.",
+    "Saran effort penulis: medium untuk harian, low untuk subagent, xhigh untuk coding agent yang sulit.",
+    "Tambahkan -nostdin saat agent menjalankan ffmpeg supaya tidak menggantung."
+   ],
+   "note": "Klaim lebih baik dari kebanyakan studio tidak dibuktikan. Klip viralnya milik orang lain dan repo hanya tebakan penulis untuk gaya serupa. Situs meminta tautan post dan follow sebelum membuka skill, padahal ada repo GitHub publik (seeconever/motion-studio) yang memuat SKILL.md. Skill berisi skrip Python yang belum diperiksa; baca dulu sebelum dipasang. Video dilihat lewat cuplikan, tanpa suara. Angka benchmark di artikel belum dicek.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135825222221902009",
+   "url": "https://x.com/uttamkumar_x/status/2135825222221902009",
+   "account": "@uttamkumar_x",
+   "name": "Uttam Kumar",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet, 1 infografik, dan artikel X",
+   "title": "Belajar apa saja dengan AI dalam 1 hari",
+   "cats": [
+    "Karier & Mindset",
+    "Tools & Prompt"
+   ],
+   "tags": [
+    "belajar",
+    "prompt"
+   ],
+   "status": "baru",
+   "tldr": "Coba dulu sendiri, baru minta AI menilai. AI dipakai sebagai pelatih yang mengoreksi, bukan mesin penjawab.",
+   "points": [
+    "Pagi: tulis tujuan satu baris, tumpahkan yang sudah diketahui selama 10 menit, coba kerjakan, baru minta peta topik dan kuis.",
+    "Siang: 3 ronde latihan 25-40 menit. Minta AI menyebut 3 kelemahan terbesar tanpa menulis ulang, lalu perbaiki sendiri.",
+    "Malam: tutup AI, jelaskan dari ingatan, lalu ulangi tesnya besok pagi.",
+    "Prompt yang berguna: beri petunjuk saja, uji aku satu per satu, serang rencanaku, cari pola kesalahanku.",
+    "Versi 2 jam tersedia. Setelah itu latihan pendek tiap hari dan tes di hari ke-7."
+   ],
+   "note": "Judul 1 hari berlebihan; artikelnya sendiri bilang mahir butuh pengulangan. Studi kulit, tidur, dan pendidikan disebut tanpa tautan sumber. Penulis menjalankan agensi AI.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135770336826146830",
+   "url": "https://x.com/EXM7777/status/2135770336826146830",
+   "account": "@EXM7777",
+   "name": "Machina",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan video 17 menit",
+   "title": "Kursus Antigravity dengan Gemini 4 Neon",
+   "cats": [
+    "Tools & Prompt",
+    "AI Agent & Harness"
+   ],
+   "tags": [
+    "antigravity",
+    "gemini",
+    "agent"
+   ],
+   "status": "baru",
+   "tldr": "Video 17 menit tentang memakai Antigravity dan Gemini 4 Neon. Contohnya sistem agent yang mencari restoran dan hotel lalu membuatkan situs baru.",
+   "points": [
+    "Di contohnya, 36 bisnis di New York disaring menjadi 8 calon klien dengan gemini-decision-2.",
+    "Tugas dibagi per model: Gemini untuk arsitektur dan penyaringan, Claude Opus 5.5 membangun situs, Fable 5.2 meninjau.",
+    "Susunannya AGENTS.md pendek ditambah 5 skill yang fokus.",
+    "Aturan amannya: pesan hanya jadi draf, email tidak boleh ditebak, dan setiap temuan butuh bukti screenshot."
+   ],
+   "note": "Hanya 16 cuplikan layar yang dilihat; suara dan sebagian besar video belum ditonton, jadi poin di atas tidak lengkap. Klaim Gemini 4 Neon lebih baik dari Opus 5.6 dan GPT-6.3 Astra tidak disertai data di tweet, dan contoh di video justru memakai Opus 5.5 untuk membangun situs.",
+   "via": "",
+   "source": ""
+  },
+  {
+   "id": "2135756838557663675",
+   "url": "https://x.com/natecurtiss_yt/status/2135756838557663675",
+   "account": "@natecurtiss_yt",
+   "name": "Nate Curtiss",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Tweet dan 11 gambar",
+   "title": "10 alasan channel YouTube tidak tumbuh",
+   "cats": [
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "youtube",
+    "algoritma"
+   ],
+   "status": "baru",
+   "tldr": "Rangkuman halaman bantuan YouTube: yang menentukan adalah reaksi penonton, bukan jam upload, tag, atau jumlah subscriber.",
+   "points": [
+    "Jam upload tidak diketahui berpengaruh, jeda tidak terkait views, tag tidak penting, lokasi tidak dipakai.",
+    "Pantau penonton unik di tab Audience, bukan subscriber.",
+    "Judul harus cocok dengan isi. Pindahkan momen terbaik ke 30 detik pertama.",
+    "Separuh channel punya CTR 2-10%. Tunggu impresi cukup sebelum mengganti thumbnail.",
+    "Satu video gagal tidak menghukum channel. Video lama dengan CTR dan impresi rendah layak diberi judul baru.",
+    "Akhiri tiap video dengan arahan ke video berikutnya; jadikan topik terbaik sebagai seri."
+   ],
+   "note": "Tafsir penulis atas YouTube Help, bukan pengumuman baru soal algoritma. Nama halaman sumber dicantumkan tanpa tautan dan belum dicocokkan ke aslinya.",
+   "via": "",
+   "source": ""
+  },
+  {
    "id": "2135702387230920911",
    "url": "https://x.com/anstapnever/status/2135702387230920911",
    "account": "@anstapnever",
@@ -94,6 +846,38 @@
    "note": "Daftar bukunya tampak seperti jawaban chatbot (ada kalimat penawaran di akhir), jadi cek judul dan penulisnya sebelum membeli. Angka grafik dibaca dengan perkiraan. Grafik menunjukkan hubungan, bukan bukti bahwa AI penyebabnya.",
    "via": "@TheEconomist",
    "source": "https://x.com/TheEconomist/status/2135631590625567076"
+  },
+  {
+   "id": "2135688289533210785",
+   "url": "https://x.com/KirillOresxma1/status/2135688289533210785",
+   "account": "@KirillOresxma1",
+   "name": "Kirill Oreshkin",
+   "date": "2026-12-23",
+   "added": "2026-12-24",
+   "kind": "Artikel X",
+   "title": "Cara memasarkan game indie di Steam",
+   "cats": [
+    "Bikin Game",
+    "Konten & Personal Brand"
+   ],
+   "tags": [
+    "steam",
+    "marketing",
+    "wishlist"
+   ],
+   "status": "baru",
+   "tldr": "Penerbit 19 game indie membagikan alurnya dari persiapan sampai rilis. Kuncinya ide yang mudah dijelaskan dan video vertikal.",
+   "points": [
+    "Positioning: ambil hal yang sudah dikenal, tambah satu pembeda. Contoh: Papers, Please versi co-op di bandara.",
+    "Menurutnya TikTok, Reels, dan Shorts membawa 80%+ trafik game. Kirim materi ke 100+ kreator berita game 2 minggu sebelum pengumuman.",
+    "Pengumuman bagus: 50 ribu wishlist dalam 2 minggu, biasanya butuh 5-7 juta views.",
+    "Playtest: median main di bawah 30 menit gawat, di atas 50 bagus; targetnya 90% nilai 4-5.",
+    "Demo cocok untuk game panjang, tapi bisa merugikan game 1-2 malam. Demo Final Sentence viral, penjualannya lemah.",
+    "Next Fest biasanya menambah 10-20% wishlist, bukan penentu."
+   ],
+   "note": "Pengalaman satu penerbit yang memilih game co-op viral, jadi patokannya tinggi untuk pengembang solo. Angka tidak disertai data, dan penulis punya kepentingan menarik pengembang. Untuk game web gratis, yang paling terpakai adalah positioning, video vertikal, dan median waktu main.",
+   "via": "",
+   "source": ""
   },
   {
    "id": "2135663129220493540",
@@ -1020,7 +1804,7 @@
    "date": "2026-12-21",
    "added": "2026-12-24",
    "kind": "Tweet",
-   "title": "Awas: ribuan skill palsu berisi malware di skills.sh",
+   "title": "Awas: sekitar 10.000 skill palsu berisi malware di skills.sh",
    "cats": [
     "AI Agent & Harness",
     "Tools & Prompt"
@@ -1032,16 +1816,16 @@
     "penting"
    ],
    "status": "baru",
-   "tldr": "Sekitar 5.000 skill palsu memenuhi peringkat atas skills.sh dan menyebarkan pencuri data Windows. Jangan memasang skill dari peringkat atau lencana Safe saja.",
+   "tldr": "Sekitar 10.000 skill palsu (hitungan terbaru JFrog) memenuhi peringkat atas skills.sh dan menyebarkan pencuri data Windows. Jangan memasang skill dari peringkat atau lencana Safe saja.",
    "points": [
     "Jumlah instal dipalsukan, jadi skill palsu tampil di atas yang resmi.",
     "Skill berisi skrip yang bisa dijalankan agent tanpa bertanya.",
-    "Targetnya Windows, termasuk WSL yang terhubung ke drive C. Di Linux dan macOS program jahatnya disebut gagal jalan.",
+    "Targetnya Windows, termasuk WSL yang terhubung ke drive C. Di Linux dan macOS pencuri datanya tidak terpasang, tetapi sejak 21 Desember versi barunya tetap mengirim hostname, username, dan info sistem.",
     "Yang dicuri: password dan cookie browser, dompet kripto, sesi Steam, isi clipboard.",
-    "Tanda bahaya: skill dari surge.sh atau repo berakhiran -kit yang tidak dikenal.",
+    "Tanda bahaya: skill dari surge.sh, repo berakhiran -kit yang tidak dikenal, atau skill yang membawa folder node_modules sendiri.",
     "Ambil skill langsung dari repo resmi, dan baca SKILL.md serta skripnya sebelum dipasang."
    ],
-   "note": "Kasusnya nyata: dilaporkan JFrog dan diberitakan The Hacker News serta The Next Web. Jumlah pastinya berbeda-beda antar berita (4.980 sampai sekitar 9.100). Laporan asli JFrog belum dibaca langsung.",
+   "note": "Kasusnya nyata: JFrog menamainya LeaderboardCoup, dan StepSecurity, SafeDep, serta Snyk ikut menganalisisnya. Tweet menyebut sekitar 5.000 skill; JFrog kemudian memperbaruinya menjadi sekitar 10.000 (3.778 di surge.sh dan 6.247 di repo GitHub). Laporan JFrog: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ (sebagian dibaca lewat ringkasan).",
    "via": "@db_goyoung",
    "source": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
   },

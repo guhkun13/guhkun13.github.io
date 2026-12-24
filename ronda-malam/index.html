@@ -37,13 +37,17 @@ h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:0 0 10px;font-weight:9
 .utama{background:var(--kuning);color:#1b1b22;font-size:20px;font-weight:800;padding:15px 34px;border-radius:14px;min-height:56px;margin-top:8px}
 #naik h2{text-wrap:balance}@media(max-width:600px),(max-height:430px){#naik h2.panjang{font-size:21px;line-height:1.25}}
 #kartu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#kartu.empat{grid-template-columns:repeat(4,1fr)}@media(max-width:600px){#kartu,#kartu.empat{grid-template-columns:1fr}}
-.kartu{background:var(--panel);border:2px solid var(--garis);border-radius:14px;padding:16px;text-align:left;min-height:92px}.kartu:hover,.kartu:focus-visible{border-color:var(--kuning)}
+.kartu{background:var(--panel);border:2px solid var(--garis);border-radius:14px;padding:16px;text-align:left;min-height:92px}.kartu:focus-visible{border-color:var(--kuning)}
 .kartu b{display:block;font-size:20px}.kartu small{color:var(--kuning);font-size:14px;font-weight:700}.kartu span{display:block;color:var(--redup);margin-top:4px}
-.kartu small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px}.kartu i{font-style:normal;font-weight:600;color:var(--biru)}
-.kartu.emas{background:#4a3a12;border-color:var(--kuning);box-shadow:0 0 18px #ffd16659}.kartu.emas span{color:var(--teks)}.kartu.emas:hover,.kartu.emas:focus-visible{border-color:#fff}
-@media(max-width:600px) and (max-height:760px){#kartu.empat{gap:8px}.empat .kartu{padding:9px 14px;min-height:0}.empat .kartu span{margin-top:0}}
+.kartu small{display:block}.kartu i{display:block;font-style:normal;font-size:13px;line-height:1.3;font-weight:600;color:var(--biru);margin-top:4px;text-wrap:balance}
+.bekas{display:grid;place-items:center;border:2px dashed var(--garis);border-radius:14px;color:var(--redup);font-weight:700;text-align:center}
+.kartu.emas{background:#4a3a12;border-color:var(--kuning);box-shadow:0 0 18px #ffd16659}.kartu.emas span{color:var(--teks)}.kartu.emas:focus-visible{border-color:#fff}
+@media(hover:hover) and (pointer:fine){.kartu:hover{border-color:var(--kuning)}.kartu.emas:hover{border-color:#fff}}   /* di layar sentuh hover menempel sesudah ketukan */
+@media(max-width:600px){.kartu.emas,.bekas{order:-1}}
+@media(max-width:600px) and (max-height:760px){#kartu.empat{gap:8px}.empat .kartu{padding:9px 14px;min-height:0}.empat .kartu span,.empat .kartu i{margin-top:0}.empat .kartu:not(.emas){display:grid;grid-template-columns:1fr auto;align-items:center}.empat .kartu:not(.emas) small{order:1}.empat .kartu:not(.emas) :is(span,i){order:2;grid-column:1/-1}}
 @media(max-height:430px){#naik{padding-top:58px;padding-bottom:12px}#naik h2{font-size:22px;margin-bottom:10px}#kartu.empat{gap:8px}.empat .kartu{padding:10px}.empat .kartu b{font-size:17px;line-height:1.2}.empat .kartu span{font-size:15px;line-height:1.3}}
 @media(max-height:430px){#akhir{padding-top:16px;padding-bottom:16px}#akhir h2{margin-bottom:8px}#akhir p{margin-bottom:8px}#akhir #angka{margin:8px 0}#akhir .utama{margin-top:0}}
+@media(max-height:430px){#henti{padding-top:62px;padding-bottom:10px}#henti h2{margin-bottom:6px}#henti p,#henti #resep{margin-bottom:6px}#henti .utama{margin-top:0}#resep{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#resep div:only-child,#resep div:first-child{grid-column:1/-1}}
 #resep{margin:0 0 14px;font-size:14px;color:var(--redup)}#resep span{white-space:nowrap}#resep b{color:var(--teks)}#resepAkhir{color:var(--biru);font-weight:700}
 #angka{display:flex;justify-content:center;gap:26px;margin:18px 0;flex-wrap:wrap}#angka div{color:var(--redup)}#angka b{display:block;font-size:30px;color:var(--teks);font-variant-numeric:tabular-nums}
 </style><script>(()=>{const H='https://guhkun.goatcounter.com/count';
@@ -146,6 +150,8 @@ const Aturan = (() => {
   const GABUNG = {
     sandal: { nama: "Sandal Bumerang", pasang: "gesit", ket: "Sandal pulang ke tanganmu dan kena dua kali jalan", keluar: 1, umur: 2.4, laju: 520, tembus: 2, jarak: 10, sakit: .5 },
     petasan: { nama: "Mercon Renteng", pasang: "otot", ket: "Tiap ledakan melontarkan 3 mercon kecil", anak: 3, jarak: 80, sumbu: .3, R: 56, sakit: .3, maks: 60 },
+    sarung: { nama: "Sarung Puyuh", pasang: "kopi", ket: "Lingkaran sarung kedua di luar, berputar berlawanan arah", n: 3, jarak: 130, putar: .7, sakit: 10, jeda: .4, dorong: 150 },
+    kentongan: { nama: "Bedug Subuh", pasang: "senter", ket: "Tiap bunyi disusul gema yang lebih luas", tunda: .35, jangkau: 1.25, sakit: .4, dorong: 330 },
   };
   const acakDari = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
@@ -153,8 +159,8 @@ const Aturan = (() => {
     const acak = acakDari(benih | 0), TAU = Math.PI * 2;
     const P = { x: 0, y: 0, hp: N.pemain.hp, maks: N.pemain.hp, kebal: 0, lari: 0, jeda: 0, ax: 1, ay: 0, gerak: false };
     const S = { t: 0, P, musuh: [], peluru: [], sandal: [], petasan: [], cahaya: [], makanan: [], sarung: [], ulah: [], punya: { sandal: 1 },
-      lv: 1, xp: 0, kalah: false, menang: false, basmi: 0, pilihan: null, bos: null, pandang, oleh: "", sisaNaik: 0, gabung: null, tawarGabung: null, penuh: [], langkah, ambil, ambilGabung, butuh: () => N.xp(S.lv) };
-    const cd = { sandal: .3, kentongan: 1, petasan: 1 }; let giliran = 0, tabung = 0, putar = 0, kepung = 0;
+      lv: 1, xp: 0, kalah: false, menang: false, basmi: 0, pilihan: null, bos: null, pandang, oleh: "", sisaNaik: 0, gabung: null, tawarGabung: null, lewatGabung: null, penuh: [], langkah, ambil, ambilGabung, butuh: () => N.xp(S.lv) };
+    const cd = { sandal: .3, kentongan: 1, petasan: 1 }; let giliran = 0, tabung = 0, putar = 0, kepung = 0, gema = null;
     const lv = k => S.punya[k] || 0, ulah = (jenis, x, y, o) => S.ulah.push({ jenis, x, y, ...o });
     const sakit = () => 1 + lv("otot") * .15, jeda = () => Math.pow(.91, lv("gesit"));
 
@@ -199,11 +205,12 @@ const Aturan = (() => {
       }
       S.pilihan = o.length ? o : null; S.tawarGabung = S.pilihan ? siapGabung() : null;
     }
-    // Resep yang siap; kalau lebih dari satu, senjata yang lebih dulu penuh (S.penuh = urutan mencapai tingkat 5).
+    // Resep yang siap; kalau lebih dari satu, senjata yang lebih dulu penuh (S.penuh = urutan mencapai tingkat 5). Yang baru dilewati digilir ke resep berikutnya (K13).
     function siapGabung() {
       if (S.gabung) return null;
       const u = k => { const i = S.penuh.indexOf(k); return i < 0 ? 99 : i; };
-      return Object.keys(GABUNG).filter(k => lv(k) >= 5 && lv(GABUNG[k].pasang) >= 1).sort((a, b) => u(a) - u(b))[0] || null;
+      const R = Object.keys(GABUNG).filter(k => lv(k) >= 5 && lv(GABUNG[k].pasang) >= 1).sort((a, b) => u(a) - u(b));
+      return R[(R.indexOf(S.lewatGabung) + 1) % R.length] || null;
     }
     function ambilGabung() {
       const k = S.pilihan && S.tawarGabung; if (!k) return;
@@ -211,7 +218,7 @@ const Aturan = (() => {
     }
     function ambil(i) {
       const k = S.pilihan && S.pilihan[i]; if (!k) return;
-      S.punya[k] = lv(k) + 1; S.pilihan = S.tawarGabung = null; if (lv(k) === 5) S.penuh.push(k);
+      S.punya[k] = lv(k) + 1; S.lewatGabung = S.tawarGabung; S.pilihan = S.tawarGabung = null; if (lv(k) === 5) S.penuh.push(k);
       if (k === "jamu") { P.maks += 20; P.hp = Math.min(P.maks, P.hp + 30); }
       P.kebal = Math.max(P.kebal, .4);
       if (--S.sisaNaik > 0) tawarkan();
@@ -237,11 +244,14 @@ const Aturan = (() => {
           const s = putar + i / n * TAU, x = P.x + Math.cos(s) * R, y = P.y + Math.sin(s) * R; S.sarung.push({ x, y, s });
           for (const e of S.musuh) if (e.sarung <= 0 && Math.hypot(e.x - x, e.y - y) < e.r + 15) { e.sarung = .4; luka(e, 10 * (l > 2 ? 1.4 : 1) * d, e.x - P.x, e.y - P.y, 150); }
         }
+        if (S.gabung === "sarung") puyuh(d);
       }
+      if (gema && (gema.t -= dt) <= 0) { bergema(gema); gema = null; }
       l = lv("kentongan");
       if (l && (cd.kentongan -= dt) <= 0) {
         const R = 105 + (l > 1) * 25 + (l > 4) * 30, q = 15 * (l > 2 ? 1.6 : 1) * (l > 4 ? 1.4 : 1) * d; cd.kentongan = (l > 3 ? 2.3 : 3) * J; ulah("bunyi", P.x, P.y, { R });
         for (const e of S.musuh) if (Math.hypot(e.x - P.x, e.y - P.y) < R + e.r) luka(e, q, e.x - P.x, e.y - P.y, 330);
+        if (S.gabung === "kentongan") { const G = GABUNG.kentongan; gema = { t: G.tunda, R: R * G.jangkau, d: q * G.sakit }; }
       }
       l = lv("petasan");
       if (l && (cd.petasan -= dt) <= 0) {
@@ -272,6 +282,19 @@ const Aturan = (() => {
         b.sudah.add(e); b.arah === 2 ? luka(e, b.d, e.x - P.x, e.y - P.y, 110) : luka(e, b.d, b.vx, b.vy, 110);
         if (b.tembus-- <= 0) { b.t = b.arah === 1 ? Math.min(b.t, sisa) : 0; return; }   // tembusnya habis: berbalik, atau selesai
       }
+    }
+    // Lingkaran luar: jeda kenanya (e.luar, waktu) terpisah dari lingkaran dalam (e.sarung), jadi lingkaran dalam tetap seperti Sarung 5.
+    function puyuh(d) {
+      const G = GABUNG.sarung;
+      for (let i = 0; i < G.n; i++) {
+        const s = i / G.n * TAU - putar * G.putar, x = P.x + Math.cos(s) * G.jarak, y = P.y + Math.sin(s) * G.jarak; S.sarung.push({ x, y, s, luar: true });
+        for (const e of S.musuh) if (!((e.luar || 0) > S.t) && Math.hypot(e.x - x, e.y - y) < e.r + 15) { e.luar = S.t + G.jeda; luka(e, G.sakit * d, e.x - P.x, e.y - P.y, G.dorong); }
+      }
+    }
+    // Gema bedug: pusatnya di pemain saat gema berbunyi; tidak menyentuh jeda bunyi berikutnya.
+    function bergema(o) {
+      ulah("gema", P.x, P.y, { R: o.R });
+      for (const e of S.musuh) if (Math.hypot(e.x - P.x, e.y - P.y) < o.R + e.r) luka(e, o.d, e.x - P.x, e.y - P.y, GABUNG.kentongan.dorong);
     }
     function renteng(b, anak) {
       const G = GABUNG.petasan;
@@ -354,7 +377,7 @@ if (typeof module !== "undefined") module.exports = Aturan;
   let S = null, mode = "awal", adegan = null, henti = 0, guncangT = 9, guncangK = 0, beruntun = 0, terakhir = 0, joy = null, mauLari = false, tundaPilih = 0, bisu = false;
   const simpan = { baca() { try { return JSON.parse(localStorage.getItem("ronda-malam")) || {}; } catch { return {}; } }, tulis(o) { try { localStorage.setItem("ronda-malam", JSON.stringify(o)); } catch {} } };
   const jam = t => (t / 60 | 0) + ":" + String(t % 60 | 0).padStart(2, "0");
-  const BUNYI = { lempar: [.25, .05, 320, 0, .01, .05, 1, 1.5, -8], mati: [.35, .1, 160, 0, .01, .08, 3, 2, -4], ambil: [.35, 0, 900, 0, .02, .06, 0, 1.5, 0, 0, 300, .03], bunyi: [.6, .02, 420, 0, .03, .18, 1, 2.5, -2], ledak: [.9, .1, 70, 0, .05, .3, 4, 2, -.5], kena: [1.3, .05, 110, 0, .05, .2, 2, 2, -3], naik: [.9, 0, 520, .02, .12, .25, 0, 1.5, 0, 0, 260, .08], lari: [.5, .05, 240, .02, .04, .12, 4, 1, 6], seruduk: [1, .05, 60, .02, .15, .3, 3, 1.5, 2], bos: [1.4, 0, 55, .1, .5, .7, 2, 2, -.3], tembak: [.4, .05, 700, 0, .03, .12, 1, 1, -9], makan: [.8, 0, 600, 0, .06, .15, 0, 1, 4], dekat: [.8, 0, 440, .01, .12, .15, 0, 1, 0, 0, 220, .09], detik: [.35, 0, 660, 0, .02, .05, 0, 1], gabung: [1.5, 0, 330, .03, .28, .5, 1, 1.6, 0, 0, 330, .11] }, akhirBunyi = {};
+  const BUNYI = { lempar: [.25, .05, 320, 0, .01, .05, 1, 1.5, -8], mati: [.35, .1, 160, 0, .01, .08, 3, 2, -4], ambil: [.35, 0, 900, 0, .02, .06, 0, 1.5, 0, 0, 300, .03], bunyi: [.6, .02, 420, 0, .03, .18, 1, 2.5, -2], ledak: [.9, .1, 70, 0, .05, .3, 4, 2, -.5], kena: [1.3, .05, 110, 0, .05, .2, 2, 2, -3], naik: [.9, 0, 520, .02, .12, .25, 0, 1.5, 0, 0, 260, .08], lari: [.5, .05, 240, .02, .04, .12, 4, 1, 6], seruduk: [1, .05, 60, .02, .15, .3, 3, 1.5, 2], bos: [1.4, 0, 55, .1, .5, .7, 2, 2, -.3], tembak: [.4, .05, 700, 0, .03, .12, 1, 1, -9], makan: [.8, 0, 600, 0, .06, .15, 0, 1, 4], dekat: [.8, 0, 440, .01, .12, .15, 0, 1, 0, 0, 220, .09], gema: [.8, .03, 95, 0, .03, .28, 0, 1.3, -.6], detik: [.35, 0, 660, 0, .02, .05, 0, 1], gabung: [1.5, 0, 330, .03, .28, .5, 1, 1.6, 0, 0, 330, .11] }, akhirBunyi = {};
   function bunyi(n) {
     const w = performance.now(); if (bisu || !BUNYI[n] || w - (akhirBunyi[n] || 0) < 45) return; akhirBunyi[n] = w;
     if (n === "ambil") { beruntun = w - terakhir < 400 ? beruntun + 1 : 0; terakhir = w; }
@@ -415,7 +438,7 @@ if (typeof module !== "undefined") module.exports = Aturan;
       const TM = Phaser.TintModes;
       this.daftar("cahaya", S.cahaya, "cahaya", 0, (g, a) => g.setScale(a.n > 2 ? 1.7 : 1)); this.daftar("nasi", S.makanan, "nasi", 0);
       this.daftar("musuh", S.musuh, null, 3, (g, e) => { g.setTexture(e.j); const s = Math.sin(t * 9 + e.maks + e.laju) * .06; g.setScale(1 - s, 1 + s); if (e.kilat > 0) g.setTint(0xffffff).setTintMode(TM.FILL); else g.clearTint().setTintMode(TM.MULTIPLY); });
-      this.daftar("sarung", S.sarung, "sarung", 4, (g, a) => g.setRotation(a.s * 2)); this.daftar("sandal", S.sandal, "sandal", 4, (g, b) => g.setRotation(t * 22).setScale(b.arah ? 1.35 : 1)); this.daftar("peluru", S.peluru, "peluru", 7);
+      this.daftar("sarung", S.sarung, "sarung", 4, (g, a) => g.setRotation(a.s * 2).setScale(a.luar ? .85 : 1).setAlpha(a.luar ? .8 : 1)); this.daftar("sandal", S.sandal, "sandal", 4, (g, b) => g.setRotation(t * 22).setScale(b.arah ? 1.35 : 1)); this.daftar("peluru", S.peluru, "peluru", 7);
       this.daftar("petasan", S.petasan.map(b => { const q = b.t / b.lama; return { anak: b.anak, x: b.x0 + (b.x - b.x0) * q, y: b.y0 + (b.y - b.y0) * q - Math.sin(q * Math.PI) * (b.anak ? 24 : 60) }; }), "petasan", 6, (g, b) => g.setScale(b.anak ? .75 : 1));
       const g = this.tanda.clear();
       for (const e of S.musuh) {
@@ -426,7 +449,7 @@ if (typeof module !== "undefined") module.exports = Aturan;
       const h = this.garis.clear(); h.fillStyle(0x14141c).fillRect(P.x - 24, P.y + 27, 48, 9).fillStyle(P.hp < P.maks * .3 ? 0xff5d5d : 0x7ee081).fillRect(P.x - 22, P.y + 29, 44 * P.hp / P.maks, 5);
       const j = this.jejak.clear(); for (const b of S.sandal) if (b.arah) j.lineStyle(9, b.arah === 2 ? 0xffd166 : 0x59a8ff, .35).lineBetween(b.x, b.y, b.x - b.vx * .1, b.y - b.vy * .1);
       this.efek = (this.efek || []).filter(o => (o.t += nyata) < o.lama); for (const o of this.efek) { const q = o.t / o.lama;
-        if (o.anak) { j.fillStyle(0xffd166, .32 * (1 - q)).fillCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); continue; } h.lineStyle(7 * (1 - q) + 1, o.warna, 1 - q).strokeCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); }
+        if (o.anak) { j.fillStyle(0xffd166, .32 * (1 - q)).fillCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); continue; } if (o.tipis) { j.lineStyle(3, o.warna, .6 * (1 - q)).strokeCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); continue; } h.lineStyle(7 * (1 - q) + 1, o.warna, 1 - q).strokeCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); }
       hud();
     }
   }
@@ -436,6 +459,7 @@ if (typeof module !== "undefined") module.exports = Aturan;
       const D = adegan.debu;
       if (u.jenis === "mati") { D.setParticleTint({ pocong: 0xe8e6da, tuyul: 0x8fd05b, genderuwo: 0xb0613f, kunti: 0xf08bd0, raja: 0xffd166 }[u.j]); D.explode(u.j === "raja" ? 60 : u.j === "genderuwo" ? 14 : 5, u.x, u.y); if (u.j === "genderuwo") guncang(3); }
       if (u.jenis === "bunyi" || u.jenis === "ledak") adegan.efek.push({ anak: u.anak, x: u.x, y: u.y, R: u.R, t: 0, lama: .3, warna: u.jenis === "ledak" ? 0xff8c42 : 0xffd166 });
+      if (u.jenis === "gema") adegan.efek.push({ tipis: true, x: u.x, y: u.y, R: u.R, t: 0, lama: .4, warna: 0xffd166 });   // garis tipis di lapisan jejak
       if (u.jenis === "ledak" && !u.anak) guncang(2);
       if (u.jenis === "gabung") { kabar(Aturan.GABUNG[u.k].nama + "!"); guncang(6); henti = .2; D.setParticleTint(0xffd166); D.explode(50, u.x, u.y); adegan.efek.push({ x: u.x, y: u.y, R: 170, t: 0, lama: .5, warna: 0xffd166 }); }
       if (u.jenis === "kena") { guncang(7); henti = .06; D.setParticleTint(0xff5d5d); D.explode(8, u.x, u.y); try { navigator.vibrate && navigator.vibrate(30); } catch {} }
@@ -461,24 +485,30 @@ if (typeof module !== "undefined") module.exports = Aturan;
     $("xp").firstChild.style.transform = `scaleX(${Math.min(1, S.xp / S.butuh())})`; $("lari").classList.toggle("isi", S.P.jeda > 0);
     $("bos").hidden = !S.bos || mode === "akhir"; if (S.bos) $("bos").querySelector("i").style.transform = `scaleX(${Math.max(0, S.bos.hp / S.bos.maks)})`;
   }
-  const layar = m => { mode = m; for (const id of ["awal", "naik", "henti", "akhir"]) $(id).hidden = id !== m; $("hud").hidden = m === "awal" || m === "akhir"; $("lari").hidden = m !== "main"; if (m === "akhir") { $("kabar").style.opacity = 0; $("bos").hidden = true; } joy = null; mauLari = false; };
+  const layar = m => { mode = m; for (const id of ["awal", "naik", "henti", "akhir"]) $(id).hidden = id !== m; $("hud").hidden = m === "awal" || m === "akhir"; $("lari").hidden = $("kabar").hidden = m !== "main"; if (m === "akhir") { $("kabar").style.opacity = 0; $("bos").hidden = true; } joy = null; mauLari = false; };
   function mulai() {
     // 620 = setengah diagonal layar (lihat ukur), jadi musuh muncul tepat di luar layar di perangkat apa pun
     S = Aturan.baru(Date.now(), 620); adegan.efek = []; henti = 0; tandaLalu = Infinity; layar("main"); document.activeElement && document.activeElement.blur(); if (window.gmulai) gmulai();
   }
   function bukaPilihan(aktif) {                 // aktif: resep yang baru saja diambil dari kartu emas
     layar("naik"); tundaPilih = performance.now() + 280;   // cegah salah ketuk saat jari masih menggerakkan tokoh
-    const G = S.tawarGabung && Aturan.GABUNG[S.tawarGabung]; $("kartu").className = G ? "empat" : "";
-    const h = $("judulNaik"); h.textContent = G ? "Gabungan siap! Ambil, lalu pilih satu kartu" : aktif ? `${Aturan.GABUNG[aktif].nama} aktif! Pilih satu kartu` : "Naik level. Pilih satu"; h.className = G || aktif ? "panjang" : "";
-    $("kartu").replaceChildren(...S.pilihan.map((k, i) => { const o = Aturan.PILIHAN[k], l = S.punya[k] || 0, b = document.createElement("button"); b.className = "kartu"; b.innerHTML = `<small>${l ? "Tingkat " + (l + 1) : "Baru"}${pasangan(k)}</small><b>${o.nama}</b><span>${o.ket[l]}</span>`; b.onclick = () => pilih(i); return b; }));
+    const G = S.tawarGabung && Aturan.GABUNG[S.tawarGabung], h = $("judulNaik"); h.style.minHeight = "";
+    if (aktif) {                                // kartu yang sama tetap di tempatnya; bekas kartu emas jadi tanda, bukan tombol
+      h.style.minHeight = h.getBoundingClientRect().height + "px"; h.textContent = `${Aturan.GABUNG[aktif].nama} aktif! Pilih satu kartu`;
+      const e = $("kartu").querySelector(".emas"), d = document.createElement("div"); d.className = "bekas"; d.style.height = e.getBoundingClientRect().height + "px"; d.textContent = "\u2713 Sudah diambil"; e.replaceWith(d);
+      for (const i of $("kartu").querySelectorAll("i")) i.style.visibility = "hidden"; return;   // satu gabungan per ronde
+    }
+    $("kartu").className = G ? "empat" : "";
+    h.textContent = G ? "Gabungan siap! Ambil, lalu pilih satu kartu" : "Naik level. Pilih satu"; h.className = G ? "panjang" : "";
+    $("kartu").replaceChildren(...S.pilihan.map((k, i) => { const o = Aturan.PILIHAN[k], l = S.punya[k] || 0, b = document.createElement("button"); b.className = "kartu"; b.innerHTML = `<small>${l ? "Tingkat " + (l + 1) : "Baru"}</small><b>${o.nama}</b><span>${o.ket[l]}</span>${resepKartu(k)}`; b.onclick = () => pilih(i); return b; }));
     if (G) { const b = document.createElement("button"); b.className = "kartu emas"; b.innerHTML = `<small>GABUNGAN GRATIS${TETIKUS ? " (tombol 4)" : ""}</small><b>${G.nama}</b><span>${G.ket}</span>`; b.onclick = () => pilih(3); $("kartu").append(b); }
   }
-  // Resep gabungan: teks pasangan di kartu, daftar di layar jeda, dan baris di layar akhir
+  // Resep gabungan: resep singkat di kartu, daftar di layar jeda, dan baris di layar akhir
   const RESEP = Object.entries(Aturan.GABUNG), NAMA = k => Aturan.PILIHAN[k].nama;
-  function pasangan(k) {
+  function resepKartu(k) {
     if (S.gabung) return "";                     // satu gabungan per ronde, resep lain tidak berlaku lagi
     const r = RESEP.find(([s, G]) => s === k || G.pasang === k); if (!r) return "";
-    const lain = r[0] === k ? r[1].pasang : r[0]; return `<i>Pasangan: ${NAMA(lain)}${S.punya[lain] ? " \u2713" : ""}</i>`;
+    const [s, G] = r; return `<i>${NAMA(s)} 5${S.punya[s] > 4 ? "\u00a0\u2713" : ""} + ${NAMA(G.pasang)}${S.punya[G.pasang] ? "\u00a0\u2713" : ""} = ${G.nama}</i>`;
   }
   function daftarResep() {
     if (S.gabung) return `<div>Gabungan: <b>${Aturan.GABUNG[S.gabung].nama}</b></div>`;

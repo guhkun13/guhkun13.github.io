@@ -372,13 +372,13 @@ const BOOK = [
   { id: 'mola', r: [23, 37], sp: 0.32, n: ['Mola-mola', 'Mola mola'], h: '20-40 m', k: ['20-40 m di Nusa Penida', '20-40 m at Nusa Penida'], d: ['Di Nusa Penida, penyelam menemui ikan ini di kedalaman 20 sampai 40 m.', 'At Nusa Penida, divers meet this fish 20 to 40 m deep.'], src: 'https://nusapenida.org/' },
   { id: 'manta', r: [44, 58], sp: 0.42, n: ['Pari manta', 'Manta ray'], k: ['Terdalam tercatat: 672 m', 'Deepest on record: 672 m'], d: ['Selaman terdalam pari manta karang yang tercatat adalah 672 m. Untuk manta oseanik, 1.246 m.', 'The deepest recorded dive of a reef manta is 672 m. For an oceanic manta it is 1,246 m.'], src: 'https://www.frontiersin.org/articles/10.3389/fmars.2025.1630451/full' },
   { id: 'coelacanth', r: [120, 160], sp: 0.22, n: ['Coelacanth Indonesia', 'Indonesian coelacanth'], h: '115-219 m', k: ['115-219 m', '115-219 m'], d: ['Kamera robot bawah air merekam ikan ini di Sulawesi Utara dan Biak, di kedalaman 115 sampai 219 m.', 'Underwater robots filmed this fish off North Sulawesi and Biak, 115 to 219 m deep.'], src: 'https://www.jstage.jst.go.jp/article/kmnh/17/0/17_49/_article' },
-  { id: 'molchanov', n: ['Rekor satu napas', 'One-breath record'], h: '± 126 m', k: ['Sekitar 126 m', 'About 126 m'], d: ['Alexey Molchanov mencapai sekitar 126 m dengan sirip dan satu napas.', 'Alexey Molchanov reached about 126 m with fins and a single breath.'], src: 'https://www.thenews.com.pk/latest/1347509-alexey-molchanov-breaks-own-record-with-staggering-126m-freedive-in-cyprus' },
-  { id: 'nautilus', r: [164, 190], sp: 0.3, n: ['Nautilus', 'Nautilus'], k: ['Terlihat sampai 703 m', 'Seen down to 703 m'], d: ['Nautilus pernah terlihat sampai kedalaman 703 m.', 'Nautiluses have been seen as deep as 703 m.'], src: 'https://en.wikipedia.org/wiki/Chambered_nautilus' },
+  { id: 'molchanov', n: ['Rekor satu napas', 'One-breath record'], h: '136 m', k: ['136 m', '136 m'], d: ['Alexey Molchanov mencapai 136 m dengan sirip tunggal dan satu napas pada 2023.', 'Alexey Molchanov reached 136 m with a monofin and a single breath in 2023.'], src: 'https://www.guinnessworldrecords.com/world-records/freediving-constant-weight-men' },
+  { id: 'nautilus', r: [164, 190], sp: 0.3, n: ['Nautilus', 'Nautilus'], k: ['Biasanya 60-240 m', 'Usually 60-240 m'], d: ['Nautilus biasanya hidup di kedalaman 60 sampai 240 m.', 'Nautiluses usually live 60 to 240 m down.'], src: 'https://sealifebase.se/summary/Nautilus-pompilius.html' },
   { id: 'karang', r: [172, 172], n: ['Karang Leptoseris', 'Leptoseris coral'], h: '172 m', k: ['172 m', '172 m'], d: ['Karang Leptoseris hawaiiensis, yang hidup dari cahaya, pernah dikoleksi di 172 m.', 'Leptoseris hawaiiensis, a coral that lives on light, has been collected at 172 m.'], src: 'https://www.cnrs.fr/en/press/record-breaking-observations-depth-172-metres-shed-light-how-hard-coral-survives-without' },
   { id: 'cahaya', n: ['Batas cahaya', 'The edge of sunlight'], h: '200 m', k: ['200 m', '200 m'], d: ['Cahaya matahari jarang menembus lebih dalam dari 200 m.', 'Sunlight rarely reaches deeper than 200 m.'], src: 'https://oceanservice.noaa.gov/facts/light_travel.html' },
   { id: 'nitsch', n: ['Rekor dengan alat bantu', 'Assisted record'], h: '214 m', k: ['214 m, 2007', '214 m, 2007'], d: ['Herbert Nitsch mencapai 214 m dengan satu napas dan alat bantu pada 2007.', 'Herbert Nitsch reached 214 m on a single breath, with assistance, in 2007.'], src: 'https://en.wikipedia.org/wiki/No-limits_apnea' },
   { id: 'gabr', n: ['Rekor scuba', 'Scuba record'], h: '332 m', k: ['332 m, 2014', '332 m, 2014'], d: ['Ahmed Gabr menyelam sampai 332 m pada 2014. Turunnya sekitar 12 menit, naiknya sekitar 14 jam.', 'Ahmed Gabr dived to 332 m in 2014. Going down took about 12 minutes, coming up about 14 hours.'], src: 'https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-male' },
-  { id: 'remuk', n: ['Batas nautilus', 'The nautilus limit'], h: '± 800 m', k: ['Sekitar 800 m', 'About 800 m'], d: ['Cangkang nautilus diperkirakan remuk di sekitar 800 m.', 'A nautilus shell is expected to give way at about 800 m.'], src: 'https://en.wikipedia.org/wiki/Chambered_nautilus' },
+  { id: 'remuk', n: ['Di bawah nautilus', 'Below the nautilus'], h: '800 m', k: ['800 m', '800 m'], d: ['Nautilus tercatat sampai 750 m, dan biasanya hidup di 60 sampai 240 m.', 'Nautiluses are recorded down to 750 m, and usually live at 60 to 240 m.'], src: 'https://sealifebase.se/summary/Nautilus-pompilius.html' },
 ];
 const ANIMALS = ['mola', 'manta', 'coelacanth', 'nautilus'];
 // Relik (fiksi): biasa selalu ada sampai dimiliki; rare = 1 dari RARE_ODDS selam, paling lambat selam ke-RARE_MAX sejak terakhir muncul
@@ -405,11 +405,11 @@ const MIS = {
 };
 // Garis kedalaman dari FAKTA.md; from, to = rentang kedalaman tempat teksnya boleh muncul (tanpa to = seterusnya)
 const LINES = [
-  { at: 126, from: 126, book: 'molchanov', l: ['Sekitar 126 m: Molchanov, satu napas', 'About 126 m: Molchanov, one breath'], b: ['Sekitar 126 m', 'About 126 m'], d: ['Alexey Molchanov pernah sampai sini dengan sirip dan satu napas.', 'Alexey Molchanov reached this depth with fins and a single breath.'] },
+  { at: 136, from: 136, book: 'molchanov', l: ['136 m: Molchanov, satu napas', '136 m: Molchanov, one breath'], b: ['136 m', '136 m'], d: ['Alexey Molchanov pernah sampai sini dengan sirip tunggal dan satu napas.', 'Alexey Molchanov reached this depth with a monofin and a single breath.'] },
   { at: 200, from: 197, to: 260, book: 'cahaya', l: ['200 m: batas cahaya matahari', '200 m: the edge of sunlight'], b: ['200 m', '200 m'], d: ['Cahaya matahari jarang menembus lebih dalam dari ini.', 'Sunlight rarely reaches deeper than this.'] },
   { at: 214, from: 214, to: 320, book: 'nitsch', l: ['214 m: Nitsch, alat bantu', '214 m: Nitsch, assisted'], b: ['214 m', '214 m'], d: ['Herbert Nitsch sampai sini dengan satu napas dan alat bantu, 2007.', 'Herbert Nitsch got here on one breath, with assistance, in 2007.'] },
   { at: 332, from: 332, to: 460, book: 'gabr', l: ['332 m: Gabr, scuba', '332 m: Gabr, scuba'], b: ['332 m', '332 m'], d: ['Ahmed Gabr turun ke sini sekitar 12 menit, lalu naik sekitar 14 jam.', 'Ahmed Gabr took about 12 minutes down to here, then about 14 hours up.'] },
-  { at: 800, from: 800, to: 950, book: 'remuk', l: ['± 800 m: batas nautilus', '± 800 m: nautilus limit'], b: ['Sekitar 800 m', 'About 800 m'], d: ['Cangkang nautilus diperkirakan remuk di sekitar sini.', 'A nautilus shell is expected to give way around here.'] },
+  { at: 800, from: 800, to: 950, book: 'remuk', l: ['800 m: di bawah nautilus', '800 m: below the nautilus'], b: ['800 m', '800 m'], d: ['Nautilus tidak tercatat sedalam ini; biasanya ia hidup di 60 sampai 240 m.', 'Nautiluses are not recorded this deep; they usually live at 60 to 240 m.'] },
 ]; // urutan = nomor bit di simpanan: baris baru selalu ditambah di akhir
 // Isi laut 200-1.000 m, per etape. Harta big muncul sekali per ronde; mid pulih satu tiap kali merapat membawa harta.
 const LEG = [
@@ -605,7 +605,7 @@ function extras() {
     const wall = b.id === 'karang', left = Math.random() < 0.5;
     S.sea.push({ id: b.id, x: 0, y: 0, cx: wall ? (left ? 54 : WW - 54) : WW / 2, y0: yAt(rnd(...b.r)), ax: wall ? 0 : 118, sp: b.sp || 0, ph: rnd(0, 6.28), dir: wall && !left ? -1 : 1 });
   }
-  if (SV.suit) S.sea.push({ id: 'nautilus', x: 0, y: 0, cx: WW / 2, y0: yAt(rnd(400, 480)), ax: 118, sp: 0.3, ph: rnd(0, 6.28), dir: 1 }); // terlihat sampai 703 m
+  if (SV.suit) S.sea.push({ id: 'nautilus', x: 0, y: 0, cx: WW / 2, y0: yAt(rnd(400, 480)), ax: 118, sp: 0.3, ph: rnd(0, 6.28), dir: 1 }); // tercatat sampai 750 m
   moveSea();
   if (guide) return; // selam pertama tetap sederhana
   for (const q of RELIC) if (!SV.relic[q.id] && (SV.suit || q.r[0] < CFG.SHELF)) {
@@ -1736,7 +1736,7 @@ const ART = {
   liberty() { g.save(); g.rotate(0.45); g.scale(0.175, 0.175); draw.liberty(); g.restore(); },
   molchanov() {
     g.save(); g.translate(0, -12); g.rotate(0.05); g.scale(0.36, 0.36); fillP(SH.finA, '#ffcf33'); fillP(SH.finB, '#ffcf33'); fillP(SH.legA, '#16243f'); fillP(SH.legB, '#16243f'); rr(-22, -54, 44, 66, 18, '#16243f'); strokeP(SH.arms, '#16243f', 13); ci(0, 28, 21, '#f0b98a'); fillP(SH.hair, '#16243f'); rr(-17, 25, 34, 17, 8, '#16243f'); rr(-13, 28, 26, 11, 5, '#bff4ff'); g.restore();
-    g.strokeStyle = '#e6fffb'; g.lineWidth = 3; g.setLineDash([5, 6]); g.beginPath(); g.moveTo(-48, 20); g.lineTo(48, 20); g.stroke(); g.setLineDash([]); label('126 m', 0, 36, 17, '#e6fffb');
+    g.strokeStyle = '#e6fffb'; g.lineWidth = 3; g.setLineDash([5, 6]); g.beginPath(); g.moveTo(-48, 20); g.lineTo(48, 20); g.stroke(); g.setLineDash([]); label('136 m', 0, 36, 17, '#e6fffb');
   },
   cahaya() {
     g.fillStyle = '#8fe8f8'; for (const [x, a] of [[-30, 0.55], [-6, 0.75], [18, 0.5]]) { g.globalAlpha = a; g.beginPath(); g.moveTo(x, -44); g.lineTo(x + 16, -44); g.lineTo(x + 8, 18); g.lineTo(x + 2, 18); g.fill(); } g.globalAlpha = 1;
@@ -1985,7 +1985,7 @@ function render() {
     g.globalAlpha = 0.8; g.strokeStyle = '#e6fffb'; g.lineWidth = 2.5; g.setLineDash([4, 9]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
     // 200 m: setelah Lab Senja berdiri dan faktanya dibaca, garisnya cukup; 214 m: menunggu penyelam menjauh dari lab
     if ((l.at === CFG.SHELF && SV.line & 2 && S.docks.some(k => k.id === 'lab')) || (l.at === 214 && (atDock() || SV.line & 4) && Math.abs(d.y - yAt(200)) < 60)) continue;
-    label(T(...l.l), l.at > 126 ? WW / 2 : 150, y + (l.at === CFG.SHELF ? 44 : 16), 15, '#e6fffb');
+    label(T(...l.l), l.at > 136 ? WW / 2 : 150, y + (l.at === CFG.SHELF ? 44 : 16), 15, '#e6fffb');
   }
   if (deepSea && y1 > low + 40) label(T('Di bawah 1.000 m: segera', 'Below 1,000 m: soon'), WW / 2, low + 142, 14, '#8fe8f8');
   if (!deepSea && y1 > low) label(S.ch ? T('Tantangan sampai 200 m', 'Challenges stop at 200 m') : T('Lebih dalam: perlu baju selam dalam', 'Deeper: you need the deep suit'), WW / 2, low + 63, 14, '#ffd34d');

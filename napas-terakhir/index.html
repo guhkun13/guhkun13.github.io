@@ -47,6 +47,12 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .danger #depth{background:var(--coral);color:var(--ink)}
 #toast{position:absolute;left:50%;top:max(24%,200px);transform:translateX(-50%);background:var(--gold);border-radius:20px;padding:8px 20px;text-align:center;font-weight:700;font-size:16px;line-height:1.3;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
 #toast.on{opacity:1}
+/* banner zona: kecil, di celah antara HUD dan penyelam (tempat #warn, yang tidak pernah tampil bersamaan) */
+#toast.z{left:max(12px,calc(50% - 228px));top:calc(var(--hud,123px) + 6px);transform:none;padding:4px 12px 5px;border-radius:14px;text-align:left;font-size:13px;line-height:1.25;max-width:calc(100% - 24px)}
+#toast.z b{font-size:22px}
+#bShopH{pointer-events:auto;position:absolute;left:12px;top:100%;margin-top:8px;min-height:46px;padding:0 14px;border-radius:16px;background:var(--foam);font-size:17px;font-weight:800;line-height:1.1}
+#bShopH.hot{background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
+#paW,#shN{background:#cdf3ee;border-radius:14px;padding:8px 12px;font-size:16px!important}
 #toast b{display:block;font:400 32px/1.1 'Chewy','Baloo 2',system-ui,sans-serif}
 #pad{--s:clamp(174px,28vh,222px);position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);touch-action:none;display:none}
 .touch #pad{display:block}.touch.drag #pad{display:none}
@@ -76,7 +82,17 @@ body:not(.touch) .ctl{display:none}
 .two{display:flex;gap:10px}.two .sec{flex:1}
 .cash{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--gold);border-radius:14px;padding:4px 14px;font-size:19px;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums}
 .cash::before{content:"";width:16px;height:16px;border-radius:50%;background:#ffd34d;box-shadow:inset 0 0 0 4px #f0a92a}
-#over .cash,#start .cash{margin-bottom:12px}
+#start .cash{margin-bottom:12px}
+#next{background:#cdf3ee;border-radius:18px;padding:8px 10px;margin:0 0 12px;font-size:15px;font-weight:700;line-height:1.3}
+#next .g{display:flex;align-items:center;justify-content:center;gap:10px}
+#ovG{white-space:nowrap;font-size:17px;font-weight:800}
+#over.ch .cash,#over.ch #nx{display:none}#over.ch #ovG{white-space:normal;font-size:15px;font-weight:700}
+#nx{margin-top:7px}#nx .g{justify-content:space-between}#nxC{font-variant-numeric:tabular-nums;white-space:nowrap}
+#nxB{height:10px;border-radius:5px;background:#24506e;overflow:hidden;margin-top:3px}#nxF{height:100%;border-radius:5px;background:var(--gold)}
+.sec.hot{background:var(--gold);box-shadow:0 0 0 3px var(--ink)}
+#tip{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:max-content;max-width:min(calc(100% - 32px),400px);background:rgba(4,32,58,.82);color:#fff;border-radius:16px;padding:8px 16px;text-align:center;font-weight:700;font-size:18px;line-height:1.25;text-wrap:balance;pointer-events:none}
+.touch.drag #tip{bottom:22%}.touch:not(.drag) #tip{bottom:calc(clamp(174px,28vh,222px) + 22px + env(safe-area-inset-bottom))}
+.menu #tip{visibility:hidden}
 #shop .card{width:min(100%,430px);padding:16px 14px;text-align:left}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .sh h2{margin:0}
@@ -98,7 +114,19 @@ body:not(.touch) .ctl{display:none}
   #pad{left:auto;right:calc(14px + env(safe-area-inset-right));margin:0}
   .card{padding:14px 18px}.card h1,.card h2{font-size:32px}.card p{margin-bottom:8px;font-size:16px}
 }
+@media (max-width:374px){
+  #hud .row{gap:6px}#hud .pill{padding:0 8px;font-size:17px}
+  #paused .card{padding:16px 18px}
+}
+@media (max-width:340px){#hud .ib{width:44px}#hud .pill{font-size:16px}}
+@media (max-height:480px) and (orientation:landscape){#toast.z{left:12px;top:auto;bottom:calc(4px + env(safe-area-inset-bottom));padding:2px 12px}#toast.z b{display:inline;font-size:18px;margin-right:8px}#toast.z.on~#tip{visibility:hidden}.touch.drag #tip,.touch:not(.drag) #tip{bottom:10px;max-width:260px;font-size:16px}}
+@media (max-height:660px){
+  #over .card{padding:16px 18px}#over h2{font-size:32px;margin-bottom:4px}#over p{font-size:16px;line-height:1.3;margin-bottom:10px}
+  #over .nums{margin-bottom:10px}#over .nums div{padding:5px 6px}#over .nums b{font-size:28px}#next{margin-bottom:10px}
+  #over .big{min-height:58px}#over .sec{min-height:48px;margin-top:8px}
+}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (min-height:481px){#toast{top:max(37%,268px)}}
 </style>
 <script>(()=>{const H='https://guhkun.goatcounter.com/count';
 try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
@@ -106,8 +134,11 @@ let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=
 window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
 if(asal){if(ev)q.set('r',asal);else q.set('q','?ref='+asal)}else if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
 const asal={fb:'facebook',ig:'instagram',th:'threads',x:'x',wa:'whatsapp'}[new URLSearchParams(location.search).get('ref')],sudah={};
-window.gmulai=m=>{for(const k of['main',m])if(k&&!sudah[k]){sudah[k]=1;gcount(location.pathname.split('/')[1]+'/mulai-'+k,true)}};
-addEventListener('load',()=>gcount(location.pathname))})()</script>
+const kirim=n=>{if(!sudah[n]){sudah[n]=1;gcount(location.pathname.split('/')[1]+'/'+n,true)}};let ronde=0;
+window.gmulai=m=>{for(const k of['main',m])if(k)kirim('mulai-'+k);if(++ronde===2)kirim('main-lagi')};
+// kunjungan ulang: hanya tanggal lokal terakhir yang disimpan di perangkat
+const kembali=()=>{try{const d=new Date(),h=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),l=localStorage.getItem('napas.hari');if(l!==h)localStorage.setItem('napas.hari',h);return!!l&&l!==h}catch(e){return false}};
+addEventListener('load',()=>{gcount(location.pathname);if(kembali())kirim('kembali')})})()</script>
 </head>
 <body class="menu">
 <div id="root">
@@ -124,9 +155,11 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
       <div id="bar"><div id="fill"></div></div>
     </div>
     <div id="depth"><div id="dm">0 m</div><div id="eta">naik: 0 detik</div></div>
+    <button id="bShopH" hidden>Toko</button>
     <div id="warn" hidden>Naik sekarang!</div>
   </div>
   <div id="toast" role="status"></div>
+  <div id="tip" role="status" hidden></div>
   <div id="pad" aria-label="Tombol arah" data-aria="Arrow buttons" role="group">
     <button data-d="up" tabindex="-1" aria-label="Atas" data-aria="Up"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3L18 16H2z" fill="#04203a"/></svg></button>
     <button data-d="left" tabindex="-1" aria-label="Kiri" data-aria="Left"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10L16 2V18z" fill="#04203a"/></svg></button>
@@ -144,8 +177,11 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
     <button class="sec ctl"></button>
   </div></div>
   <div class="ov" id="paused" hidden><div class="card">
-    <h2 data-en="Paused" data-en="Paused">Jeda dulu</h2>
+    <div class="lang" role="group" aria-label="Bahasa / Language"><button data-lang="id" lang="id" aria-label="Bahasa Indonesia">ID</button><button data-lang="en" lang="en" aria-label="English">EN</button></div>
+    <h2 data-en="Paused">Jeda dulu</h2>
+    <p id="paW" hidden></p>
     <button class="big" id="bResume" data-en="Resume">Lanjut</button>
+    <button class="sec" id="bShop3" hidden>Toko</button>
     <button class="sec" id="bRestart" data-en="Start over">Ulang dari awal</button>
     <button class="sec" id="bQuit" data-en="Finish, keep my score">Selesai, simpan skor</button>
     <button class="sec ctl"></button>
@@ -154,13 +190,17 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
     <h2 id="ovT">Napas habis!</h2>
     <p id="ovR"></p>
     <div class="nums"><div><span data-en="Score">Skor</span><b id="ovS">0</b></div><div><span id="ovBL">Terbaik</span><b id="ovB">0</b></div></div>
-    <div class="cash" data-cash>0</div>
+    <div id="next">
+      <div class="g"><div class="cash" data-cash>0</div><span id="ovG" hidden></span></div>
+      <div id="nx"><div class="g"><span id="nxT"></span><span id="nxC"></span></div><div id="nxB"><div id="nxF"></div></div></div>
+    </div>
     <button class="big" id="bAgain" data-en="Play again">Main lagi</button>
     <div class="two"><button class="sec" id="bShop2">Toko</button><button class="sec" id="bChal2" data-en="Challenge a friend">Tantang teman</button></div>
     <button class="sec" id="bNormal" hidden data-en="Back to normal game">Balik ke main biasa</button>
   </div></div>
   <div class="ov" id="shop" hidden><div class="card">
     <div class="sh"><h2 data-en="Shop">Toko</h2><div class="cash" data-cash>0</div></div>
+    <p id="shN" hidden data-en="Challenge: new gear only works in a normal game. This run keeps your friend's gear.">Tantangan: alat baru hanya berlaku di main biasa. Ronde ini tetap pakai alat temanmu.</p>
     <div id="list"></div>
     <button class="big" id="bShopX" data-en="Close shop">Tutup toko</button>
   </div></div>
@@ -188,8 +228,10 @@ const CFG = {
   GRACE: 0.6,         // detik toleransi: oksigen 0 tapi permukaan sudah di depan mata
   FLOOR: 180,         // meter
   WRECK: 86, TRENCH: 100, // mulai zona palung; mahkota ada di kapal karam
-  WARN_MARGIN: 3,     // detik sisa di atas estimasi naik
+  WARN_MARGIN: 5.5,   // detik sisa di atas estimasi naik; cukup untuk satu sengatan ubur-ubur (4 detik)
   COMBO: 0.2, COMBO_MAX: 3,
+CASH: 0.2,          // uang toko = bagian ini dari skor yang disetor
+  SALVAGE: 0.25,      // saat napas habis: bagian dari uang yang seharusnya didapat
   VAL: { coin: 10, gem: 60, chest: 250, crown: 1000, pearl: 600, trident: 4000 },
   COIN_GROUPS: 3, GEMS: 6, CHESTS: 3,
   JELLY_BASE: 5, JELLY_PER_DIVE: 2, JELLY_MAX: 20, JELLY_TOP: 15,
@@ -198,10 +240,10 @@ const CFG = {
 };
 // Toko: harga tiap level, dan efek per level
 const UP = [
-  { n: ['Tabung', 'Air tank'], d: ['Napas +4 detik', '+4 seconds of air'], cost: [250, 700, 1800, 4000, 8000], step: 4 },
-  { n: ['Sirip', 'Fins'], d: ['Berenang 8% lebih cepat', 'Swim 8% faster'], cost: [300, 900, 2200, 4500, 9000], step: 0.08 },
-  { n: ['Senter', 'Lamp'], d: ['Melihat lebih jauh di palung', 'See further in the trench'], cost: [500, 1500, 3500], step: 48 },
-  { n: ['Magnet', 'Magnet'], d: ['Harta ketarik dari lebih jauh', 'Pulls treasure from further away'], cost: [350, 1200, 3000], step: 14 },
+  { n: ['Tabung', 'Air tank'], d: ['Napas +4 detik', '+4 seconds of air'], cost: [250, 700, 2200, 6500, 14000], step: 4 },
+  { n: ['Sirip', 'Fins'], d: ['Berenang 8% lebih cepat', 'Swim 8% faster'], cost: [300, 900, 2700, 7000, 15000], step: 0.08 },
+  { n: ['Senter', 'Lamp'], d: ['Melihat lebih jauh di palung', 'See further in the trench'], cost: [500, 1800, 5500], step: 48 },
+  { n: ['Magnet', 'Magnet'], d: ['Harta ketarik dari lebih jauh', 'Pulls treasure from further away'], cost: [350, 1500, 4500], step: 14 },
 ];
 const SKIN = [
   { n: ['Penyelam merah', 'Red diver'], d: ['Setelan pertama', 'Your first suit'], cost: 0, c: ['#ff6b4a', '#16243f', '#0c1730', '#ffcf33'] },
@@ -245,16 +287,24 @@ const int = (v, lo, hi) => clamp(Math.floor(Number(v)) || 0, lo, hi);
 const SV = { cash: 0, up: [0, 0, 0, 0], own: [0], skin: 0, deep: 0 };
 try {
   const o = JSON.parse(store.get('save')) || {};
-  SV.cash = int(o.cash, 0, 1e9); SV.deep = int(o.deep, 0, CFG.FLOOR);
+  SV.cash = int(o.cash, 0, 1e9); SV.deep = o.deep > 0 && o.deep <= CFG.FLOOR ? Math.floor(o.deep) : 0;
   SV.up = UP.map((u, i) => int((o.up || [])[i], 0, u.cost.length));
   SV.own = SKIN.map((_, i) => i).filter(i => !i || (o.own || []).includes(i));
   SV.skin = SV.own.includes(o.skin) ? o.skin : 0;
 } catch (e) { /* mulai dari nol */ }
 const save = () => store.set('save', JSON.stringify(SV));
+// Pemandu selam pertama: hanya untuk pemain tanpa kemajuan, aktif sampai pertama kali setor harta
+// rekor yang rusak (Infinity, negatif, bukan angka) dianggap nol dan ditulis ulang
+const sane = (v, hi) => { v = Math.floor(Number(v)); return v > 0 && v <= hi ? v : 0; };
+const best0 = sane(store.get('best'), 1e9);
+if (store.get('best') !== null && store.get('best') !== String(best0)) store.set('best', best0);
+let guide = store.get('pandu');
+guide = guide === null ? !(SV.cash || SV.deep || SV.skin || SV.own.length > 1 || SV.up.some(Boolean) || best0) : guide === '1';
+store.set('pandu', guide ? '1' : '0');
 
 /* ================= STATE ================= */
 const S = {
-  mode: 'start', t: 0, score: 0, best: Number(store.get('best')) || 0,
+  mode: 'start', t: 0, score: 0, best: best0, best0,
   carried: 0, count: 0, dive: 1, o2: CFG.O2, o2max: CFG.O2, inDive: false,
   inv: 0, shake: 0, warn: false, reason: '', overT: 0, beat: 0,
   d: { x: WW / 2, y: 0, vx: 0, vy: 0, a: Math.PI, kick: 0 },
@@ -395,7 +445,7 @@ const sfx = {
   buy() { [5, 7, 10].forEach((n, i) => tone(note(n), note(n), 0.2, 0.22, 'triangle', i * 0.06)); hiss(4200, 6000, 0.1, 0.1, 2, 0.12); },
   splash(big) { hiss(1700 * vary(), 380, big ? 0.5 : 0.35, big ? 0.55 : 0.35, 0.6); tone(240, 90, 0.16, 0.2); for (let i = 0; i < 3; i++) tone(380 + i * 130, 700 + i * 160, 0.07, 0.08, 'sine', 0.16 + i * 0.07); },
   beat(u) { // ada lapisan 120-190 Hz supaya terdengar di speaker HP
-    const v = 0.5 + 0.35 * u;
+    const v = 0.3 + 0.55 * u; // mulai pelan, mengeras mendekati habis
     for (const [d, k] of [[0, 1], [0.16, 0.72]]) { tone(105, 48, 0.15, v * k, 'triangle', d); tone(190 + 40 * u, 110, 0.09, v * k * 0.55, 'triangle', d); }
   },
   zone(z) { tone(note(z > 1 ? -8 : -5), note(z > 1 ? -8 : -5), 1.8, 0.3, 'triangle', 0, null, 0.25); tone(note(z > 1 ? -5 : -2), note(z > 1 ? -5 : -2), 1.8, 0.16, 'triangle', 0.2, null, 0.3); },
@@ -405,13 +455,14 @@ const sfx = {
 const CHORD = [[[0, 2, 3], [-1, 2, 4], [-2, 1, 3], [-1, 1, 4]], [[-1, 0, 2], [-2, 0, 3], [-4, -1, 1], [-2, 1, 2]], [[-6, -1, 0], [-7, -2, 0], [-6, -3, -1], [-9, -4, -1]]];
 const ARP = [0, 2, 1, 2, 0, 1, 2, 1], GAP = [[1, 0, 1, 1, 0, 1, 1, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0]];
 let musT = 0, musN = 0;
+const still = () => S.mode === 'pause' || (S.mode === 'menu' && backTo === 'play'); // ronde sedang dihentikan (jeda atau toko di kapal)
 function music() {
   if (!AC || AC.state !== 'running') return;
   const now = AC.currentTime, dp = S.mode === 'start' ? 0 : clamp(S.d.y / FLOOR_Y, 0, 1), play = S.mode === 'play', to = (p, v, k) => p.setTargetAtTime(v, now, k);
   to(water.frequency, play || S.mode === 'over' ? 14000 * Math.pow(0.2, Math.min(1, dp * 1.5)) : 14000, 0.15);
-  to(musBus.gain, S.mode === 'pause' ? 0.12 : S.mode === 'over' ? 0.3 : S.warn ? 0.22 : play ? 0.75 : 0.5, S.warn || S.mode === 'over' ? 0.12 : 0.6);
-  to(waves, S.mode === 'pause' ? 0.006 : 0.05 * Math.pow(1 - dp, 14) * (0.7 + 0.3 * Math.sin(now * 0.9)), 0.3);
-  to(rumble, S.mode === 'pause' ? 0.01 : 0.025 + 0.115 * Math.min(1, dp * 1.6), 0.4);
+  to(musBus.gain, still() ? 0.12 : S.mode === 'over' ? 0.3 : S.warn ? 0.22 : play ? 0.75 : 0.5, S.warn || S.mode === 'over' ? 0.12 : 0.6);
+  to(waves, still() ? 0.006 : 0.05 * Math.pow(1 - dp, 14) * (0.7 + 0.3 * Math.sin(now * 0.9)), 0.3);
+  to(rumble, still() ? 0.01 : 0.025 + 0.115 * Math.min(1, dp * 1.6), 0.4);
   if (muted) { musT = 0; return; }
   if (musT < now) musT = now + 0.05;
   while (musT < now + 0.15) {
@@ -448,19 +499,20 @@ addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.id === 'code') { if (e.key === 'Enter') { e.preventDefault(); acceptCode(); } return; }
   if (KEY[e.code]) { keys.add(e.code); e.preventDefault(); return; }
-  if (e.repeat) return;
+  if (e.repeat) { if (/Enter|Space/.test(e.code)) e.preventDefault(); return; } // tombol yang masih ditahan saat mati tidak boleh memulai ulang
   if (e.code === 'KeyP' || e.code === 'Escape') { if (S.mode === 'menu') back(); else togglePause(); e.preventDefault(); return; }
+  if (e.code === 'KeyB' && S.mode === 'play') { openShop(); return; }
   if (e.code === 'KeyM') { setMute(!muted); return; }
   if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
     const f = document.activeElement;
     if (f && f.tagName === 'BUTTON' && !['bStart', 'bAgain', 'bResume'].includes(f.id)) return; // biarkan tombol bekerja
     e.preventDefault();
     if (S.mode === 'pause') togglePause();
-    else if (S.mode === 'start' || (S.mode === 'over' && S.overT > 0.35)) start();
+    else if (S.mode === 'start' || (S.mode === 'over' && !$('over').hidden)) start();
   }
 });
 addEventListener('keyup', e => keys.delete(e.code));
-addEventListener('blur', clearInput);
+addEventListener('blur', () => { clearInput(); if (S.mode === 'play') togglePause(); });
 document.addEventListener('visibilitychange', () => { if (AC) (document.hidden ? AC.suspend() : AC.resume()).catch(() => {}); if (document.hidden) { clearInput(); if (S.mode === 'play') togglePause(); } });
 
 const pad = $('pad');
@@ -505,22 +557,45 @@ $('cv').addEventListener('pointermove', e => {
 for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) $('cv').addEventListener(n, e => {
   if (stick && stick.id === e.pointerId) { stick = null; pads.delete(e.pointerId); }
 });
+// tanpa ini, usapan cepat dianggap gulir oleh browser dan ketukan berikutnya (misalnya tombol Toko) ikut tertelan
+$('cv').addEventListener('touchstart', e => e.preventDefault(), { passive: false });
 $('root').addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('pointerdown', e => {
-  if (e.pointerType === 'touch' && !document.body.classList.contains('touch')) { document.body.classList.add('touch'); resize(); }
+  if (e.pointerType === 'touch' && !document.body.classList.contains('touch')) { document.body.classList.add('touch'); resize(); cashUI(); }
 }, true);
 
 /* ================= FLOW ================= */
 function show(id) { cashUI(); for (const o of ['start', 'paused', 'over', 'shop', 'chal']) $(o).hidden = o !== id; $('hud').hidden = id === 'start' || (S.mode === 'menu' && backTo === 'start'); document.body.classList.toggle('menu', !!id); }
 let backTo = 'start';
+function nextBuy() { // upgrade termurah yang belum dibeli; kalau semua penuh, gaya termurah yang belum dimiliki
+  const low = a => a.sort((x, y) => x.cost - y.cost)[0];
+  return low(UP.map((u, i) => ({ n: u.n, cost: u.cost[SV.up[i]] })).filter(u => u.cost !== undefined)) || low(SKIN.filter((_, i) => !SV.own.includes(i)));
+}
 function cashUI() {
   for (const c of document.querySelectorAll('[data-cash]')) c.textContent = fmt(SV.cash);
-  const can = UP.some((u, i) => SV.up[i] < u.cost.length && u.cost[SV.up[i]] <= SV.cash);
-  for (const b of ['bShop1', 'bShop2']) { $(b).textContent = can ? T('Toko: bisa beli!', 'Shop: buy now!') : T('Toko', 'Shop'); $(b).style.background = can ? 'var(--gold)' : ''; }
+  const n = nextBuy(), can = !!n && n.cost <= SV.cash;
+  for (const b of ['bShop1', 'bShop2', 'bShop3', 'bShopH']) { $(b).textContent = (can ? T('Toko: bisa beli!', 'Shop: buy now!') : T('Toko', 'Shop')) + (b === 'bShopH' && !document.body.classList.contains('touch') ? ' (B)' : ''); $(b).classList.toggle('hot', can); }
+  $('nx').hidden = !n; if (!n) return;
+  $('nxT').textContent = can ? T(...n.n) + T(' sudah bisa dibeli!', ': ready to buy!') : T('Berikutnya: ', 'Next: ') + T(...n.n);
+  $('nxC').textContent = can ? fmt(n.cost) : fmt(SV.cash) + ' / ' + fmt(n.cost);
+  $('nxF').style.width = clamp(SV.cash / n.cost * 100, 0, 100).toFixed(1) + '%';
 }
 function openMenu(id) { backTo = S.mode; S.mode = 'menu'; show(id); }
-function back() { S.mode = backTo; show(backTo); }
-function openShop() { openMenu('shop'); shopUI(); $('shop').scrollTop = 0; }
+function back() {
+  S.mode = backTo;
+  if (backTo !== 'play') { show(backTo); return; }
+  clearInput(); audioInit(); show(null); if (document.activeElement) document.activeElement.blur(); hud();
+}
+const running = () => S.mode === 'play' || S.mode === 'pause';
+const atDock = () => S.d.y <= 1; // tempat toko bisa dibuka di tengah ronde: baru kapal di permukaan
+function openShop() { // satu pintu untuk semua tombol toko; di tengah ronde hanya di atDock(), dan menutupnya kembali ke ronde
+  if (running()) { if (!atDock()) return; S.mode = 'play'; clearInput(); hideToast(); }
+  openMenu('shop'); $('shN').hidden = !(backTo === 'play' && S.ch); shopUI(); $('shop').scrollTop = 0;
+}
+function useGear(gear) { // pasang alat dan isi penuh napas
+  S.gear = gear.slice(); S.vy = CFG.VY * (1 + UP[1].step * S.gear[1]);
+  S.o2max = Math.max(CFG.O2_MIN, CFG.O2 + UP[0].step * S.gear[0] - CFG.O2_SHRINK * Math.max(0, S.dive - CFG.O2_SHRINK_FROM)); S.o2 = S.o2max;
+}
 function shopUI() {
   cashUI();
   $('list').innerHTML = UP.map((u, i) => {
@@ -543,6 +618,7 @@ function buy(b) {
     if (!SV.own.includes(i)) { if (SKIN[i].cost > SV.cash) return; SV.cash -= SKIN[i].cost; SV.own.push(i); }
     SV.skin = i;
   }
+  if (backTo === 'play' && !S.ch) { useGear(SV.up); hud(); }
   save(); sfx.buy(); shopUI();
 }
 // Kode tantangan: seed-alat-skor, contoh k3f9a-2100-2s0
@@ -573,13 +649,13 @@ function fromHash() {
   $('code').value = location.hash.slice(9); $('chT').textContent = T('Ada tantangan! Kalahkan skor ' + fmt(c.score) + '. Lautnya sama, alatnya sama.', 'You have a challenge! Beat ' + fmt(c.score) + '. Same sea, same gear.');
 }
 function start() {
+  clearTimeout(cardTimer);
   if (window.gmulai) gmulai(S.ch ? 'tantangan' : 'biasa');
   audioInit(); clearInput();
   S.seed = S.ch ? S.ch.seed : 1 + Math.floor(Math.random() * 6e7);
-  S.gear = (S.ch ? S.ch.gear : SV.up).slice();
-  S.o2max = CFG.O2 + UP[0].step * S.gear[0]; S.vy = CFG.VY * (1 + UP[1].step * S.gear[1]);
+  S.dive = 1; useGear(S.ch ? S.ch.gear : SV.up); S.best0 = S.best;
   Object.assign(S, {
-    t: 0, zone: 0, deep: 0, deepSaid: false, bestSaid: false, mode: 'play', score: 0, carried: 0, count: 0, dive: 1, o2: S.o2max,
+    t: 0, zone: 0, deep: 0, deepSaid: false, bestSaid: false, mode: 'play', score: 0, carried: 0, count: 0,
     inDive: false, inv: 0, shake: 0, warn: false, overT: 0, beat: 0, parts: [], floats: [],
     stop: 0, sq: 0, sqv: 0, hurt: 0, rings: [], dir: '', foot: 0, grace: 0, cardT: 0, shown: 0,
   });
@@ -588,50 +664,64 @@ function start() {
   if (document.activeElement) document.activeElement.blur();
   sfx.splash(true); hud();
 }
+function pauseUI() { // toko hanya di permukaan; di bawah air beri tahu harta yang akan hilang
+  const v = Math.round(S.carried * mult());
+  $('bShop3').hidden = !atDock(); $('paW').hidden = !v;
+  $('paW').textContent = T('Harta ' + fmt(v) + ' belum disetor. Kalau selesai atau ulang sekarang, harta itu hilang.', 'Treasure worth ' + fmt(v) + ' is not banked yet. Finish or start over now and you lose it.');
+}
 function togglePause() {
-  if (S.mode === 'play') { S.mode = 'pause'; clearInput(); show('paused'); $('bResume').focus({ preventScroll: true }); }
+  if (S.mode === 'play') { S.mode = 'pause'; clearInput(); pauseUI(); show('paused'); $('bResume').focus({ preventScroll: true }); }
   else if (S.mode === 'pause') { S.mode = 'play'; audioInit(); show(null); document.activeElement.blur(); }
 }
 function gameOver(stung, quit) {
   S.mode = 'over'; S.overT = 0; if (!quit) S.o2 = 0; S.warn = false;
   const lost = Math.round(S.carried * mult()), m = Math.max(1, Math.round(depth()));
-  S.reason = quit ? T('Pulang dengan selamat.', 'Home safe and sound.') : stung
+  S.reason = quit ? (atDock() ? T('Pulang dengan selamat.', 'Home safe and sound.') : T('Kamu berhenti di kedalaman ', 'You stopped at ') + m + ' m.') : stung
     ? T('Kena ', 'Hit by ') + stung + T(' pas napas udah tipis, di ', ' while low on air, at ') + m + ' m.'
     : T('Oksigen habis di kedalaman ', 'Out of air at ') + m + ' m.';
-  const rec = S.score > S.best;
-  if (rec) { S.best = S.score; store.set('best', S.best); }
+  saveBest();
+  const rec = !S.ch && S.score > S.best0; // dibanding rekor saat ronde dimulai
   let vs = '';
   if (S.ch) vs = S.score > S.ch.score ? T(' Tantangan ' + fmt(S.ch.score) + ' kamu kalahkan!', ' You beat the ' + fmt(S.ch.score) + ' challenge!') : S.score === S.ch.score ? T(' Skornya seri sama temanmu!', ' You tied with your friend!') : T(' Kurang ' + fmt(S.ch.score - S.score) + ' lagi buat ngalahin temanmu.', ' ' + fmt(S.ch.score - S.score) + ' short of your friend.');
   $('ovT').textContent = quit ? T('Cukup dulu!', 'Good run!') : T('Napas habis!', 'Out of air!'); $('bNormal').hidden = !S.ch;
   $('ovR').textContent = S.reason + vs + (lost ? T(' Harta senilai ' + fmt(lost) + ' tenggelam lagi.', ' Treasure worth ' + fmt(lost) + ' sank again.') : '');
-  $('ovS').textContent = fmt(S.score); $('ovB').textContent = fmt(S.best);
-  $('ovBL').textContent = rec ? T('Rekor baru!', 'New record!') : T('Terbaik', 'Best');
+  $('ovS').textContent = fmt(S.score); $('ovB').textContent = fmt(S.ch ? S.ch.score : S.best);
+  $('ovBL').textContent = S.ch ? T('Skor teman', "Friend's score") : rec ? T('Rekor baru!', 'New record!') : T('Terbaik', 'Best');
+  const kept = quit || S.ch ? 0 : Math.round(S.carried * mult() * CFG.CASH * CFG.SALVAGE); // jadi uang toko, bukan skor
+  if (kept) { SV.cash += kept; save(); }
+  $('over').classList.toggle('ch', !!S.ch); $('ovG').hidden = !kept && !S.ch;
+  $('ovG').textContent = S.ch ? T('Mode tantangan: tanpa uang, rekormu tidak berubah.', 'Challenge mode: no cash, your best stays the same.') : '+' + fmt(kept) + T(' selamat', ' recovered');
   S.carried = 0; S.count = 0;
   S.shown = S.score; S.stop = 0; hideToast(); hud();
-  if (quit) overCard(); else { S.cardT = 0.9; clearInput(); sfx.over(); buzz(120); burst(S.d.x, S.d.y, '#d8fffa', 12); } // beri jeda sebentar sebelum kartu muncul
+  if (quit) overCard(); else { S.cardT = 0.9; clearTimeout(cardTimer); cardTimer = setTimeout(() => { if (S.mode === 'over' && S.cardT > 0) overCard(); }, 850); clearInput(); sfx.over(); buzz(120); burst(S.d.x, S.d.y, '#d8fffa', 12); } // beri jeda sebentar sebelum kartu muncul
 }
-function overCard() { S.cardT = 0; show('over'); $('bAgain').focus({ preventScroll: true }); }
+let cardTimer = 0; // jam nyata, supaya kartu tetap muncul di bawah 1 detik di HP yang lambat
+let tapped = false; // kartu hasil hanya menerima sentuhan yang dimulai setelah kartu tampil, bukan jari yang masih menempel sejak mati
+function overCard() { S.cardT = 0; tapped = false; show('over'); $('over').scrollTop = 0; $('bAgain').focus({ preventScroll: true }); }
+function saveBest() { if (!S.ch && S.score > S.best) { S.best = S.score; store.set('best', S.best); } }
 function surface() {
   const close = S.o2 < 1.5; S.grace = 0;
   const got = Math.round(S.carried * mult());
-  S.inDive = false; S.score += got; S.dive++; SV.cash += got; S.zone = 0;
-  const dm = Math.floor(S.deep), rec = dm > SV.deep; S.deep = 0; S.deepSaid = false; if (rec) SV.deep = dm;
-  save();
-  const full = CFG.O2 + UP[0].step * S.gear[0];
-  S.o2max = Math.max(CFG.O2_MIN, full - CFG.O2_SHRINK * Math.max(0, S.dive - CFG.O2_SHRINK_FROM));
+  S.inDive = false; S.score += got; S.dive++; S.zone = 0;
+  const cash = S.ch ? 0 : Math.round(got * CFG.CASH); SV.cash += cash; saveBest(); // tantangan: tanpa uang dan rekor
+  const dm = Math.floor(S.deep), rec = !S.ch && dm > SV.deep; S.deep = 0; S.deepSaid = false; if (rec) SV.deep = dm;
+  save(); cashUI();
+  useGear(S.gear);
   if (got) {
+    if (guide) { guide = false; store.set('pandu', '0'); }
     toast('+' + fmt(got), S.count > 1 ? S.count + T(' harta, dikali ', ' treasures, times ') + fmt1(mult()) : T('Aman di kapal!', 'Safe on the boat!'));
+    if (cash) $('toast').append(document.createElement('br'), T('Uang toko +', 'Shop cash +') + fmt(cash));
     if (close) $('toast').append(document.createElement('br'), T('Nyaris kehabisan napas!', 'That was close!'));
     sfx.bank(S.count); burst(S.d.x, 4, '#ffd34d', Math.min(40, 12 + S.count * 2)); punch('score'); buzz(25);
   } else { toast(T('Napas penuh', 'Full of air'), T('Ayo selam lagi!', 'Dive again!')); sfx.splash(); }
   sfx.gasp(close); burst(S.d.x, 2, '#e6fffb', 14); S.sqv += 7;
   if (rec && dm >= 10) floatText(S.d.x, 150, T('Rekor ', 'Record ') + dm + ' m!', '#ffd34d');
-  if (!S.bestSaid && S.best && S.score > S.best) { S.bestSaid = true; floatText(S.d.x, 184, T('Skor terbaik lewat!', 'New best score!'), '#ffffff'); }
+  if (!S.ch && !S.bestSaid && S.best0 && S.score > S.best0) { S.bestSaid = true; floatText(S.d.x, 184, T('Skor terbaik lewat!', 'New best score!'), '#ffffff'); }
   S.carried = 0; S.count = 0; spawn();
 }
 let toastT = 0;
-function toast(big, small) {
-  const t = $('toast'); t.textContent = '';
+function toast(big, small, zone) {
+  const t = $('toast'); t.textContent = ''; t.classList.toggle('z', !!zone);
   const b = document.createElement('b'); b.textContent = big; t.append(b, small);
   t.classList.add('on'); toastT = 1.6;
 }
@@ -648,6 +738,7 @@ function burst(x, y, c, n) {
 function floatText(x, y, s, c) { S.floats.push({ x, y, s, c, t: 0 }); }
 
 function update(dt) {
+  if (still()) return;
   S.rt += dt; S.shake = Math.max(0, S.shake - dt * 1.9); S.hurt = Math.max(0, S.hurt - dt * 3);
   if (S.shown !== S.score) { S.shown = Math.min(S.score, S.shown + Math.max(20, (S.score - S.shown) * 7) * dt); }
   if (S.stop > 0) { S.stop -= dt; return; } // jeda benturan
@@ -715,8 +806,8 @@ function update(dt) {
   let stung = '';
   S.deep = Math.max(S.deep, depth());
   const z = depth() > CFG.TRENCH ? 2 : depth() > 58 ? 1 : 0;
-  if (z > S.zone) { S.zone = z; sfx.zone(z); toast(['', T('Kapal Karam', 'Shipwreck'), T('Palung Gelap', 'Dark Trench')][z], ['', T('Peti dan mahkota ada di sini', 'Chests and a crown lie here'), T('Awas ikan lentera', 'Watch out for anglerfish')][z]); }
-  if (!S.deepSaid && SV.deep >= 10 && S.deep > SV.deep + 1) { S.deepSaid = true; floatText(d.x, d.y - 40, T('Lewat rekor! Pulang dulu ya', 'Past your record! Get home'), '#ffd34d'); }
+  if (z > S.zone) { S.zone = z; sfx.zone(z); if (!S.warn) toast(['', T('Kapal Karam', 'Shipwreck'), T('Palung Gelap', 'Dark Trench')][z], ['', T('Peti dan mahkota di sini', 'Chests and a crown here'), T('Awas ikan lentera', 'Watch out for anglerfish')][z], true); }
+  if (!S.ch && !S.deepSaid && SV.deep >= 10 && S.deep > SV.deep + 1) { S.deepSaid = true; floatText(d.x, d.y - 40, T('Lewat rekor! Pulang dulu ya', 'Past your record! Get home'), '#ffd34d'); }
 
   // ambil barang
   for (const it of S.items) {
@@ -761,16 +852,27 @@ function update(dt) {
   // peringatan
   S.warn = d.y > 1 && S.o2 < eta() + CFG.WARN_MARGIN;
   if (S.warn) {
+    if ($('toast').classList.contains('z')) hideToast();
     S.beat -= dt;
-    if (S.beat <= 0) { sfx.beat(clamp(1 - (S.o2 - eta()) / CFG.WARN_MARGIN, 0, 1)); S.beat = clamp(0.45 + (S.o2 - eta()) * 0.15, 0.4, 0.95); }
+    if (S.beat <= 0) { sfx.beat(clamp(1 - (S.o2 - eta()) / CFG.WARN_MARGIN, 0, 1)); S.beat = 0.4 + 0.7 * clamp((S.o2 - eta()) / CFG.WARN_MARGIN, 0, 1); }
   } else S.beat = 0;
   S.cam += (camTarget() - S.cam) * Math.min(1, dt * 6);
   hud();
 }
+function tipText() { // langkah pemandu: turun, ambil, naik; kalimatnya ikut kontrol yang dipakai
+  if (!guide || S.mode !== 'play') return '';
+  const k = !document.body.classList.contains('touch') ? 0 : ctl === 'drag' ? 1 : 2;
+  if (!S.inDive) return [T('Tahan panah bawah atau S buat menyelam', 'Hold the down arrow or S to dive'), T('Sentuh, geser ke bawah, lalu tahan', 'Touch, drag down, and hold'), T('Tahan tombol bawah buat menyelam', 'Hold the down button to dive')][k];
+  const low = S.o2 < eta() + 8;
+  if (S.count < 3 && !low) return T('Berenang ke koin buat mengambilnya', 'Swim into the coins to grab them');
+  const how = [T('Tahan panah atas atau W', 'Hold the up arrow or W'), T('Geser ke atas dan tahan', 'Drag up and hold'), T('Tahan tombol atas', 'Hold the up button')][k];
+  return how + (S.count ? T(', setor harta sebelum napas habis', ' to bank your treasure before air runs out') : T(', isi napas dulu di permukaan', ' to refill your air at the surface'));
+}
 const shown = {};
 function put(id, v) { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } }
 function hud() {
-  const e = eta();
+  const e = eta(), tip = tipText();
+  $('tip').hidden = !tip; if (tip) put('tip', tip);
   put('st', fmt(S.shown));
   put('ct', fmt(S.carried));
   put('cm', S.count ? 'x' + (S.count > 1 ? fmt1(mult()) : '1') : '');
@@ -780,7 +882,7 @@ function hud() {
   put('eta', T('naik: ', 'to surface: ') + Math.ceil(e) + T(' detik', ' s'));
   $('fill').style.transform = 'scaleX(' + clamp(S.o2 / S.o2max, 0, 1).toFixed(3) + ')';
   $('hud').classList.toggle('danger', S.warn);
-  $('warn').hidden = !S.warn;
+  $('warn').hidden = !S.warn; $('bShopH').hidden = !(S.mode === 'play' && atDock());
   put('warn', S.o2 < e - CFG.GRACE ? T('Telat! Cari gelembung!', 'Too late! Find a bubble!') : T('Naik sekarang!', 'Go up now!'));
 }
 
@@ -796,6 +898,7 @@ function resize() {
   sc = Math.max(0.75, Math.min(Math.min(480, W) / WW, H / 560));
   ox = (W - WW * sc) / 2;
   topIn = $('hud').hidden ? 20 : $('hud').offsetHeight;
+  $('root').style.setProperty('--hud', topIn + 'px');
   const side = H <= 480 && W > H;
   botIn = document.body.classList.contains('touch') && !side ? (ctl === 'drag' ? 90 : pad.offsetHeight + 20) : 20;
 }
@@ -1031,7 +1134,7 @@ function render() {
       const b = cv.getBoundingClientRect(), x = stick.ox - b.left, y = stick.oy - b.top;
       g.globalAlpha = 0.35; g.strokeStyle = '#e6fffb'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 48, 0, 6.2832); g.stroke();
       g.globalAlpha = 0.6; ci(stick.x - b.left, stick.y - b.top, 20, '#e6fffb'); g.globalAlpha = 1;
-    } else if (S.dive === 1 && d.y < 4) label(T('Sentuh, lalu geser ke bawah', 'Touch, then drag down'), W / 2, H * 0.72, 22, '#ffffff');
+    } else if (!guide && S.dive === 1 && d.y < 4) label(T('Sentuh, lalu geser ke bawah', 'Touch, then drag down'), W / 2, H * 0.72, 22, '#ffffff');
   }
   if (S.hurt > 0) { // kilat halus saat tersengat
     g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = S.hurt * (calm ? 0.12 : 0.26); g.fillStyle = '#ff6b4a'; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
@@ -1047,7 +1150,7 @@ function render() {
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
     const urgent = clamp(1 - (S.o2 - eta()) / CFG.WARN_MARGIN, 0, 1), pul = calm ? 0.5 : 0.5 + 0.5 * Math.sin(S.t * 8);
     const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.hypot(W, H) * 0.56);
-    v.addColorStop(0, 'rgba(255,107,74,0)'); v.addColorStop(1, 'rgba(255,107,74,' + (0.35 + urgent * 0.3 + pul * 0.15).toFixed(3) + ')');
+    v.addColorStop(0, 'rgba(255,107,74,0)'); v.addColorStop(1, 'rgba(255,107,74,' + (0.15 + urgent * 0.5 + pul * (0.05 + urgent * 0.1)).toFixed(3) + ')');
     g.fillStyle = v; g.fillRect(0, 0, W, H);
   }
 }
@@ -1061,17 +1164,22 @@ function loop(now) {
     slow = Math.max(0, slow + (raw > 21 ? 1 : -1));
     if (slow > 30 && DPR > 1) { maxDPR = Math.max(1, DPR - 0.5); slow = 0; resize(); }
   }
-  if (!game.manual) { music(); if (S.mode !== 'pause') update(dt); render(); }
+  if (!game.manual) { music(); update(dt); render(); }
   requestAnimationFrame(loop);
 }
-$('bShop1').onclick = $('bShop2').onclick = openShop; $('bShopX').onclick = $('bChalX').onclick = back;
+$('bShop1').onclick = $('bShop2').onclick = $('bShop3').onclick = openShop;
+let armed = false; // tombol HUD muncul saat jari bisa masih menempel; hanya sentuhan yang dimulai di tombol yang dihitung
+$('bShopH').onpointerdown = () => { armed = true; };
+$('bShopH').onclick = e => { if (!e.detail || armed) openShop(); armed = false; }; $('bShopX').onclick = $('bChalX').onclick = back;
 $('list').onclick = e => buy(e.target.closest('button'));
 $('bChal1').onclick = () => openChal(false); $('bChal2').onclick = () => openChal(true);
 $('bChalGo').onclick = acceptCode; $('bCopy').onclick = copyChal;
 $('bQuit').onclick = () => gameOver('', true); $('bNormal').onclick = () => { S.ch = null; start(); };
-for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); applyLang(); setCtl(ctl); cashUI(); hud(); };
+for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { lang = b.dataset.lang; store.set('lang', lang); applyLang(); setCtl(ctl); cashUI(); pauseUI(); hud(); };
 for (const b of document.querySelectorAll('.ctl')) b.onclick = () => { setCtl(ctl === 'drag' ? 'pad' : 'drag'); resize(); };
 addEventListener('hashchange', fromHash);
+$('over').addEventListener('pointerdown', () => { tapped = true; }, true);
+$('over').addEventListener('click', e => { if (e.detail && !tapped) { e.stopPropagation(); e.preventDefault(); } }, true); // detail 0 = keyboard
 $('bStart').onclick = start; $('bAgain').onclick = start; $('bRestart').onclick = start;
 $('bResume').onclick = togglePause; $('bPause').onclick = togglePause;
 $('bMute').onclick = () => { audioInit(); setMute(!muted); $('bMute').blur(); };

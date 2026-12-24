@@ -2,17 +2,17 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ronda Malam</title>
-<meta name="description" content="Kampung dikepung pocong, tuyul, dan genderuwo. Bertahan 5 menit, lalu kalahkan rajanya. Seranganmu otomatis, jadi yang diuji kelincahan dan pilihan kekuatanmu, dari sandal, sarung, kentongan, sampai petasan. Sengaja dibuat sulit. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta name="description" content="Kampung dikepung pocong, tuyul, dan genderuwo. Bertahan 5 menit, lalu kalahkan rajanya. Seranganmu otomatis, jadi yang diuji kelincahan dan pilihan kartumu. Kumpulkan kartu Biasa, Langka, dan Pusaka untuk sandal, sarung, kentongan, dan petasan, dengan tiga penjaga yang berbeda. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ronda Malam">
-<meta property="og:description" content="Kampung dikepung pocong, tuyul, dan genderuwo. Bertahan 5 menit, lalu kalahkan rajanya. Seranganmu otomatis, jadi yang diuji kelincahan dan pilihan kekuatanmu, dari sandal, sarung, kentongan, sampai petasan. Sengaja dibuat sulit. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta property="og:description" content="Kampung dikepung pocong, tuyul, dan genderuwo. Bertahan 5 menit, lalu kalahkan rajanya. Seranganmu otomatis, jadi yang diuji kelincahan dan pilihan kartumu. Kumpulkan kartu Biasa, Langka, dan Pusaka untuk sandal, sarung, kentongan, dan petasan, dengan tiga penjaga yang berbeda. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta property="og:url" content="https://guhkun13.github.io/ronda-malam/">
 <meta property="og:image" content="https://guhkun13.github.io/ronda-malam/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ronda Malam">
-<meta name="twitter:description" content="Kampung dikepung pocong, tuyul, dan genderuwo. Bertahan 5 menit, lalu kalahkan rajanya. Seranganmu otomatis, jadi yang diuji kelincahan dan pilihan kekuatanmu, dari sandal, sarung, kentongan, sampai petasan. Sengaja dibuat sulit. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta name="twitter:description" content="Kampung dikepung pocong, tuyul, dan genderuwo. Bertahan 5 menit, lalu kalahkan rajanya. Seranganmu otomatis, jadi yang diuji kelincahan dan pilihan kartumu. Kumpulkan kartu Biasa, Langka, dan Pusaka untuk sandal, sarung, kentongan, dan petasan, dengan tiga penjaga yang berbeda. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta name="twitter:image" content="https://guhkun13.github.io/ronda-malam/og.png">
 <style>
 :root{--malam:#131a2c;--panel:#202a45;--garis:#46557f;--teks:#f3f1e7;--redup:#b4bdd6;--kuning:#ffd166;--merah:#ff5d5d;--biru:#6fe3f2}
@@ -35,21 +35,37 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #kurang{font-size:clamp(24px,6.5vw,34px);line-height:1.2;font-weight:900;color:var(--kuning);margin:0 0 10px}
 h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:0 0 10px;font-weight:900}h2{font-size:28px;margin:0 0 16px}p{margin:0 0 14px;color:var(--redup)}p b{color:var(--teks)}
 .utama{background:var(--kuning);color:#1b1b22;font-size:20px;font-weight:800;padding:15px 34px;border-radius:14px;min-height:56px;margin-top:8px}
-#naik h2{text-wrap:balance}@media(max-width:600px),(max-height:430px){#naik h2.panjang{font-size:21px;line-height:1.25}}
-#kartu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#kartu.empat{grid-template-columns:repeat(4,1fr)}@media(max-width:600px){#kartu,#kartu.empat{grid-template-columns:1fr}}
-.kartu{background:var(--panel);border:2px solid var(--garis);border-radius:14px;padding:16px;text-align:left;min-height:92px}.kartu:focus-visible{border-color:var(--kuning)}
-.kartu b{display:block;font-size:20px}.kartu small{color:var(--kuning);font-size:14px;font-weight:700}.kartu span{display:block;color:var(--redup);margin-top:4px}
-.kartu small{display:block}.kartu i{display:block;font-style:normal;font-size:13px;line-height:1.3;font-weight:600;color:var(--biru);margin-top:4px;text-wrap:balance}
-.bekas{display:grid;place-items:center;border:2px dashed var(--garis);border-radius:14px;color:var(--redup);font-weight:700;text-align:center}
-.kartu.emas{background:#4a3a12;border-color:var(--kuning);box-shadow:0 0 18px #ffd16659}.kartu.emas span{color:var(--teks)}.kartu.emas:focus-visible{border-color:#fff}
-@media(hover:hover) and (pointer:fine){.kartu:hover{border-color:var(--kuning)}.kartu.emas:hover{border-color:#fff}}   /* di layar sentuh hover menempel sesudah ketukan */
-@media(max-width:600px){.kartu.emas,.bekas{order:-1}}
-@media(max-width:600px) and (max-height:760px){#kartu.empat{gap:8px}.empat .kartu{padding:9px 14px;min-height:0}.empat .kartu span,.empat .kartu i{margin-top:0}.empat .kartu:not(.emas){display:grid;grid-template-columns:1fr auto;align-items:center}.empat .kartu:not(.emas) small{order:1}.empat .kartu:not(.emas) :is(span,i){order:2;grid-column:1/-1}}
-@media(max-height:430px){#naik{padding-top:58px;padding-bottom:12px}#naik h2{font-size:22px;margin-bottom:10px}#kartu.empat{gap:8px}.empat .kartu{padding:10px}.empat .kartu b{font-size:17px;line-height:1.2}.empat .kartu span{font-size:15px;line-height:1.3}}
+#naik h2{text-wrap:balance}
+#kartu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:600px){#kartu{grid-template-columns:1fr}}
+/* --k = warna kelangkaan. Merah tidak dipakai: itu tanda bahaya. */
+.biasa{--k:#6db3ff;--d:#1d2f52}.langka{--k:#c79bff;--d:#38265c}.pusaka{--k:#ffb02e;--d:#523710}
+.kartu{position:relative;overflow:hidden;background:var(--d);border:3px solid var(--k);border-radius:14px;padding:12px 14px 14px;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:flex-start}.kartu:focus-visible{outline-color:#fff}
+.kartu small{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;font-size:14px;font-weight:800;margin-bottom:6px}.kartu u{text-decoration:none;color:#14141c;background:var(--k);border-radius:7px;padding:1px 8px;white-space:nowrap}.kartu em{font-style:normal;color:var(--teks);white-space:nowrap}
+.kartu b{display:block;font-size:20px;line-height:1.25}.kartu span{display:block;color:#d3d9ea;margin-top:3px}
+.kartu.pusaka{box-shadow:0 0 22px #ffb02e80}.kartu.pusaka::after{content:"";position:absolute;inset:0 auto 0 0;width:34%;background:linear-gradient(100deg,transparent,#fff5cf59,transparent);transform:translateX(-120%);animation:kilau 1.9s ease-out infinite;pointer-events:none}
+@keyframes kilau{55%,100%{transform:translateX(420%)}}@media(prefers-reduced-motion:reduce){.kartu.pusaka::after{animation:none;opacity:0}}
+#gantiKartu{margin-top:14px;color:var(--teks)}#gantiKartu:disabled{opacity:.55;cursor:default}
+@media(hover:hover) and (pointer:fine){.kartu:hover{border-color:#fff}}   /* di layar sentuh hover menempel sesudah ketukan */
+@media(max-width:600px) and (max-height:760px){#naik{padding-top:56px;padding-bottom:12px}#naik h2{font-size:23px;margin-bottom:10px}#kartu{gap:10px}#gantiKartu{margin-top:10px}}
+@media(max-height:430px){#naik{padding-top:50px;padding-bottom:10px}#naik h2{font-size:22px;margin-bottom:8px}#kartu{gap:8px}.kartu{padding:10px}.kartu b{font-size:17px}.kartu span{font-size:15px;line-height:1.3}#gantiKartu{margin-top:8px;padding-block:6px;min-height:46px}}
 @media(max-height:430px){#akhir{padding-top:16px;padding-bottom:16px}#akhir h2{margin-bottom:8px}#akhir p{margin-bottom:8px}#akhir #angka{margin:8px 0}#akhir .utama{margin-top:0}}
-@media(max-height:430px){#henti{padding-top:62px;padding-bottom:10px}#henti h2{margin-bottom:6px}#henti p,#henti #resep{margin-bottom:6px}#henti .utama{margin-top:0}#resep{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#resep div:only-child,#resep div:first-child{grid-column:1/-1}}
-#resep{margin:0 0 14px;font-size:14px;color:var(--redup)}#resep span{white-space:nowrap}#resep b{color:var(--teks)}#resepAkhir{color:var(--biru);font-weight:700}
+#punya{display:grid;gap:10px;margin-bottom:14px;text-align:left}.kelompok{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:14px;color:var(--redup)}.kelompok b{flex-basis:100%;color:var(--teks);font-size:16px;line-height:1.2}
+.cip{background:var(--d);border:1.5px solid var(--k);color:var(--teks);border-radius:8px;padding:1px 8px;white-space:nowrap}#kartuAkhir{color:var(--biru);font-weight:700}
+@media(min-width:601px){#punya{grid-template-columns:1fr 1fr;gap:12px 24px}}@media(max-height:430px){#henti{padding-top:20px;padding-bottom:10px}#henti h2{margin-bottom:6px}#henti .utama{margin-top:0}}
 #angka{display:flex;justify-content:center;gap:26px;margin:18px 0;flex-wrap:wrap}#angka div{color:var(--redup)}#angka b{display:block;font-size:30px;color:var(--teks);font-variant-numeric:tabular-nums}
+#tokoh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}@media(max-width:600px){#tokoh{grid-template-columns:1fr;gap:8px}}
+.tokoh{display:grid;grid-template-columns:44px 1fr auto;align-content:center;align-items:center;gap:0 10px;background:var(--panel);border:2px solid var(--garis);border-radius:14px;padding:8px 12px;text-align:left;min-height:64px}
+.tokoh img{width:40px;height:44px;object-fit:contain;grid-row:1/4}.tokoh b{font-size:18px;line-height:1.25}.tokoh small{font-size:13px;font-weight:700;color:var(--kuning);white-space:nowrap}
+.tokoh span,.tokoh i{grid-column:2/-1;font-style:normal;font-size:14px;line-height:1.3;color:var(--redup)}.tokoh i{color:var(--biru);font-weight:600}
+.tokoh[aria-pressed=true]{border-color:var(--kuning);background:#33395a}.tokoh:disabled{cursor:default;border-style:dashed;background:#1a2238}.tokoh:disabled img{filter:grayscale(1) brightness(.55)}.tokoh:disabled small{color:var(--redup)}
+@media(hover:hover) and (pointer:fine){.tokoh:enabled:hover{border-color:var(--teks)}}
+#rekor{margin:12px 0 0}#awal p{text-wrap:balance}
+.aksi{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px}.aksi .utama{margin:0;padding-inline:28px}.kecil{background:var(--panel);border:2px solid var(--garis);border-radius:12px;padding:10px 16px;min-height:48px;font-weight:700}
+#teman{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}#teman:empty{display:none}.teman{background:#4a3a12;border:2px solid var(--kuning);border-radius:14px;padding:8px 16px;min-height:56px}.teman b{display:block;color:var(--kuning);font-size:18px}
+@media(max-width:600px) and (max-height:760px){#awal{padding-top:50px;padding-bottom:12px}#awal h1{font-size:34px;margin-bottom:6px}#awal p:not(#rekor){font-size:14px;margin-bottom:8px}#awal #tokoh{gap:6px;margin-bottom:8px}.tokoh{padding:5px 10px;min-height:58px}.tokoh span,.tokoh i{font-size:13px}#awal .utama{margin-top:0}#rekor{margin-top:6px;font-size:14px}}
+@media(max-width:600px) and (max-height:760px){#akhir{padding-top:50px;padding-bottom:12px}#akhir h2,#akhir p{margin-bottom:8px}#akhir #angka{margin:10px 0}#teman{flex-wrap:nowrap}.teman{flex:1;padding:6px 8px;line-height:1.3;font-size:14px}.teman b{font-size:16px}}
+@media(max-height:430px){#awal{padding-top:12px;padding-bottom:10px}#awal h1{font-size:32px;margin-bottom:4px}#awal p:not(#rekor){font-size:14px;margin-bottom:4px}#tokoh{gap:8px;margin-bottom:8px}#awal .utama{margin-top:0;min-height:48px;padding:10px 34px}#rekor{margin-top:4px;font-size:14px}#teman{margin-bottom:8px}.teman{padding:4px 14px;min-height:48px;line-height:1.25}}
+@media(max-height:375px){#akhir{padding-top:8px;padding-bottom:8px}#akhir #angka{margin:2px 0}#akhir h2{margin-bottom:2px;font-size:24px}#akhir p{margin-bottom:4px}#angka b{font-size:24px;line-height:1.2}}
 </style><script>(()=>{const H='https://guhkun.goatcounter.com/count';
 try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
 let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
@@ -62,11 +78,11 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
 <div id="papan"></div><div id="xp"><i></i></div>
 <div id="hud" hidden><span id="jam">0:00</span><span id="raja">Raja 5:00</span><span id="lv"></span><button id="jeda" aria-label="Jeda">II</button></div>
 <div id="bos" hidden>Raja Genderuwo<div><i></i></div></div><div id="kabar" role="status"></div><button id="lari" hidden>Lari</button>
-<div class="layar" id="awal"><div class="isi"><h1>Ronda Malam</h1><p>Kampung dikepung. <b>Raja Genderuwo</b> datang di <b>menit ke-5</b>. Bertahan, lalu kalahkan dia.<br>Seranganmu otomatis. Tugasmu bergerak, memungut cahaya biru, dan memilih kekuatan.</p>
-<p id="cara"></p><button class="utama" id="mulai">Mulai ronda</button><p id="rekor" style="margin-top:16px"></p></div></div>
-<div class="layar" id="naik" hidden><div class="isi"><h2 id="judulNaik">Naik level. Pilih satu</h2><div id="kartu"></div></div></div>
-<div class="layar" id="henti" hidden><div class="isi"><h2>Jeda</h2><p id="punya"></p><div id="resep"></div><button class="utama" id="lanjut">Lanjut</button></div></div>
-<div class="layar" id="akhir" hidden><div class="isi"><h2 id="hasil"></h2><p id="kurang" hidden></p><p id="sebab"></p><div id="angka"></div><p id="resepAkhir"></p><button class="utama" id="lagi">Main lagi</button></div></div>
+<div class="layar" id="awal"><div class="isi"><h1>Ronda Malam</h1><p>Kampung dikepung. <b>Raja Genderuwo</b> datang di <b>menit ke-5</b>. Bertahan, lalu kalahkan dia. Seranganmu otomatis; pungut cahaya biru dan pilih kekuatan.</p>
+<p id="cara"></p><div id="tokoh" role="group" aria-label="Pilih tokoh"></div><button class="utama" id="mulai">Mulai ronda</button><p id="rekor"></p></div></div>
+<div class="layar" id="naik" hidden><div class="isi"><h2 id="judulNaik">Naik level. Pilih satu</h2><div id="kartu"></div><button class="kecil" id="gantiKartu"></button></div></div>
+<div class="layar" id="henti" hidden><div class="isi"><h2>Jeda</h2><div id="punya"></div><button class="utama" id="lanjut">Lanjut</button></div></div>
+<div class="layar" id="akhir" hidden><div class="isi"><h2 id="hasil"></h2><p id="kurang" hidden></p><p id="sebab"></p><div id="angka"></div><p id="kartuAkhir"></p><div id="teman"></div><div class="aksi"><button class="utama" id="lagi">Main lagi</button><button class="kecil" id="ganti">Ganti tokoh</button></div></div></div>
 <script>/**
  * @author       Richard Davey <rich@phaser.io>
  * @copyright    2013-2026 Phaser Studio Inc.
@@ -134,39 +150,114 @@ const Aturan = (() => {
     kunti: { hp: 26, laju: 70, r: 13, dmg: 9, xp: 3 },
     raja: { hp: 10000, laju: 66, r: 46, dmg: 28, xp: 0 },
   };
-  const PILIHAN = {
-    sandal: { nama: "Sandal", jenis: "senjata", ket: ["Lempar ke musuh terdekat", "+1 sandal", "Sakit +40%, tembus 1 musuh", "+1 sandal", "+1 sandal, tembus 2 musuh"] },
-    sarung: { nama: "Sarung", jenis: "senjata", ket: ["Berputar melindungimu", "+1 sarung", "Putaran lebih lebar, sakit +40%", "+1 sarung", "+1 sarung, putaran lebih cepat"] },
-    kentongan: { nama: "Kentongan", jenis: "senjata", ket: ["Gelombang bunyi yang mendorong musuh", "Jangkauan lebih luas", "Sakit +60%", "Lebih sering berbunyi", "Jangkauan dan sakit bertambah"] },
-    petasan: { nama: "Petasan", jenis: "senjata", ket: ["Meledak di kerumunan", "+1 petasan", "Ledakan lebih besar", "Sakit +50%", "+1 petasan"] },
-    otot: { nama: "Otot kuli", jenis: "badan", ket: Array(5).fill("Semua serangan +15%") },
-    gesit: { nama: "Tangan gesit", jenis: "badan", ket: Array(5).fill("Serangan 9% lebih sering") },
-    kopi: { nama: "Kopi hitam", jenis: "badan", ket: Array(5).fill("Lari 8% lebih cepat") },
-    jamu: { nama: "Jamu", jenis: "badan", ket: Array(5).fill("Nyawa maksimal +20, pulih 30") },
-    senter: { nama: "Senter", jenis: "badan", ket: Array(5).fill("Ambil cahaya dari jarak 35% lebih jauh") },
+  // Kartu. Satu baris = satu kartu: id, pemilik, kelangkaan, nama, keterangan, efek, batas ambil (bawaan 1).
+  // efek dijumlahkan per pemilik (lihat hitung) lalu dibaca senjata(). Angka pecahan = persen tambahan. Menyetel kartu cukup di tabel ini.
+  // Pemilik sama dengan id = kartu senjata baru. "habis" hanya ditawarkan kalau semua kartu lain sudah habis.
+  const PELUANG = { biasa: 60, langka: 32, pusaka: 8 }, GANTI = 2, JAMINAN = 6, SYARAT = 2;   // SYARAT = kartu peningkat sebelum Pusaka pemiliknya terbuka
+  const KARTU = Object.fromEntries([
+    ["sandal", "sandal", "biasa", "Sandal", "Lempar ke musuh terdekat", {}],
+    ["sarung", "sarung", "biasa", "Sarung", "Berputar melindungimu", {}],
+    ["kentongan", "kentongan", "biasa", "Kentongan", "Gelombang bunyi yang mendorong musuh", {}],
+    ["petasan", "petasan", "biasa", "Petasan", "Meledak di kerumunan", {}],
+
+    ["sandal_tambah", "sandal", "biasa", "Sandal sebelah", "+1 sandal tiap lemparan", { jumlah: 1 }],
+    ["sandal_keras", "sandal", "biasa", "Sol ban bekas", "Sakit sandal +50%", { sakit: .5 }],
+    ["sandal_borong", "sandal", "langka", "Sandal borongan", "+2 sandal tiap lemparan", { jumlah: 2 }],
+    ["sandal_tembus", "sandal", "langka", "Lemparan lurus", "Sandal menembus 2 musuh lagi", { tembus: 2 }],
+    ["sandal_telak", "sandal", "langka", "Kena jidat", "30% lemparan kena telak: sakit x2,5", { telak: .3 }],
+    ["sandal_bumerang", "sandal", "pusaka", "Sandal Bumerang", "Sandal pulang ke tanganmu dan kena dua kali jalan", { bumerang: 1 }],
+    ["sandal_hujan", "sandal", "pusaka", "Hujan Sandal", "Tiap 4 detik, 12 sandal terbang ke segala arah", { hujan: 1 }],
+
+    ["sarung_tambah", "sarung", "biasa", "Sarung cadangan", "+1 sarung", { jumlah: 1 }],
+    ["sarung_lebar", "sarung", "biasa", "Sarung jumbo", "Putaran 25% lebih lebar", { lebar: .25 }],
+    ["sarung_keras", "sarung", "langka", "Simpul mati", "Sakit sarung +100%", { sakit: 1 }],
+    ["sarung_borong", "sarung", "langka", "Sarung sekampung", "+2 sarung", { jumlah: 2 }],
+    ["sarung_tangkis", "sarung", "langka", "Tangkis", "Sarung menghapus peluru yang tersentuh", { tangkis: 1 }],
+    ["sarung_puyuh", "sarung", "pusaka", "Sarung Puyuh", "Lingkaran sarung kedua di luar, berputar berlawanan arah", { puyuh: 1 }],
+
+    ["kentongan_luas", "kentongan", "biasa", "Bunyi nyaring", "Jangkauan bunyi +25%", { lebar: .25 }],
+    ["kentongan_sering", "kentongan", "biasa", "Tangan pemukul", "Berbunyi 20% lebih sering", { sering: .2 }],
+    ["kentongan_keras", "kentongan", "langka", "Kayu nangka", "Sakit kentongan +100%", { sakit: 1 }],
+    ["kentongan_lambat", "kentongan", "langka", "Bikin lemas", "Musuh yang kena melambat 40% selama 2 detik (Raja kebal)", { lambat: .4 }],
+    ["kentongan_tulang", "kentongan", "langka", "Sampai ke tulang", "Tambahan sakit 6% dari nyawa musuh (Raja 0,5%)", { persen: .06 }],
+    ["kentongan_bedug", "kentongan", "pusaka", "Bedug Subuh", "Tiap bunyi disusul gema yang lebih luas", { bedug: 1 }],
+
+    ["petasan_tambah", "petasan", "biasa", "Petasan sekantong", "+1 petasan tiap lemparan", { jumlah: 1 }],
+    ["petasan_lebar", "petasan", "biasa", "Kertas tebal", "Ledakan 30% lebih lebar", { lebar: .3 }],
+    ["petasan_keras", "petasan", "langka", "Bubuk dobel", "Sakit petasan +100%", { sakit: 1 }],
+    ["petasan_api", "petasan", "langka", "Tanah terbakar", "Bekas ledakan menyala 2 detik", { api: 1 }],
+    ["petasan_dendam", "petasan", "langka", "Sumbu dendam", "Sakit +20% tiap kena musuh yang sama, sampai 6 kali", { dendam: .2 }],
+    ["petasan_renteng", "petasan", "pusaka", "Mercon Renteng", "Tiap ledakan melontarkan 3 mercon kecil", { renteng: 1 }],
+    ["petasan_kembang", "petasan", "pusaka", "Kembang Api", "Tiap 8 detik, satu ledakan raksasa di kerumunan terpadat", { kembang: 1 }],
+
+    ["otot", "badan", "biasa", "Otot kuli", "Semua serangan +20%", { sakit: .2 }, 3],
+    ["gesit", "badan", "biasa", "Tangan gesit", "Semua serangan 12% lebih sering", { sering: .12 }, 3],
+    ["kopi", "badan", "biasa", "Kopi hitam", "Jalan 8% lebih cepat", { cepat: .08 }, 3],
+    ["senter", "badan", "biasa", "Senter", "Ambil cahaya dari jarak 40% lebih jauh", { magnet: .4 }, 3],
+    ["jamu", "badan", "biasa", "Jamu", "Nyawa maksimal +25, pulih 40", { maks: 25, pulih: 40 }, 3],
+    ["wedang", "badan", "langka", "Wedang jahe", "Pulih 1 nyawa tiap 2 detik", { hangat: .5 }],
+    ["kulit", "badan", "langka", "Kebal kulit", "Sakit yang kamu terima berkurang 15%", { tahan: .15 }],
+    ["napas", "badan", "langka", "Napas panjang", "Lari siap 25% lebih cepat", { napas: .25 }],
+    ["cadangan", "badan", "pusaka", "Nyawa cadangan", "Sekali bangkit dengan 50% nyawa dan mendorong semua musuh dekat", { bangkit: 1 }],
+    ["pulih", "habis", "biasa", "Nasi bungkus", "Pulih 40 nyawa", { pulih: 40 }, Infinity],
+  ].map(([id, milik, langka, nama, ket, efek, maks = 1]) => [id, { id, milik, langka, nama, ket, efek, maks, senjata: milik === id }]));
+  const SENJATA = Object.keys(KARTU).filter(k => KARTU[k].senjata);
+  // Angka kartu Pusaka. Pusaka tidak boleh lebih lemah dari senjata aslinya di jarak mana pun (K12, diuji kartu.js).
+  const PUSAKA = {
+    bumerang: { keluar: 1, umur: 2.4, laju: 520, tembus: 1, jarak: 10, sakit: .4 }, hujan: { jeda: 4, n: 12, sakit: .6 },
+    renteng: { anak: 3, jarak: 80, sumbu: .3, R: 56, sakit: .25, maks: 60 }, kembang: { jeda: 8, R: 170, sakit: 3, jarak: 420, sumbu: .7 },
+    puyuh: { n: 3, sakit: .7, luar: 42, putar: .7, jeda: .4, dorong: 150 }, bedug: { tunda: .35, jangkau: 1.25, sakit: .4, dorong: 330 },
+    api: { lama: 2, jeda: .5, sakit: .25, maks: 14 }, bangkit: { nyawa: .5, kebal: 2, jarak: 280, dorong: 1100 },
   };
-  // Senjata gabungan: senjata tingkat 5 + pasangannya minimal tingkat 1. Satu per ronde. Tidak boleh memakai acak(),
-  // supaya ronde tanpa gabungan tetap sama persis dengan versi yang disetujui (game/tools/ronda-malam/sama.js).
-  const GABUNG = {
-    sandal: { nama: "Sandal Bumerang", pasang: "gesit", ket: "Sandal pulang ke tanganmu dan kena dua kali jalan", keluar: 1, umur: 2.4, laju: 520, tembus: 2, jarak: 10, sakit: .5 },
-    petasan: { nama: "Mercon Renteng", pasang: "otot", ket: "Tiap ledakan melontarkan 3 mercon kecil", anak: 3, jarak: 80, sumbu: .3, R: 56, sakit: .3, maks: 60 },
-    sarung: { nama: "Sarung Puyuh", pasang: "kopi", ket: "Lingkaran sarung kedua di luar, berputar berlawanan arah", n: 3, jarak: 130, putar: .7, sakit: 10, jeda: .4, dorong: 150 },
-    kentongan: { nama: "Bedug Subuh", pasang: "senter", ket: "Tiap bunyi disusul gema yang lebih luas", tunda: .35, jangkau: 1.25, sakit: .4, dorong: 330 },
+  // Bantuan nyawa: nasi pasti jatuh kalau nyawa < kurang dan sudah sepi detik tanpa nasi; satu nasi sesudah kepungan lewat.
+  const NASI = { pulih: 30, peluang: .011, kurang: .5, sepi: 25, kepung: 10 }, KEPUNG = { tiap: 75, peringatan: 4 };
+  // Tokoh. Hansip = versi yang disetujui: nilainya diambil dari N, jangan diubah. gerak hanya untuk jalan biasa; laju dan lama lari sama untuk semua.
+  // buka: salah satu syarat cukup. t = rekor waktu (detik), total = jumlah hantu dibasmi dari semua ronde.
+  const TOKOH = {
+    hansip: { nama: "Hansip", ket: "Seimbang", senjata: "sandal", kartu: [], hp: N.pemain.hp, gerak: 1, jeda: N.lari.jeda, buka: null },
+    jamu: { nama: "Mak Jamu", ket: "Kuat, main rapat", senjata: "sarung", kartu: ["sarung_tambah"], hp: 120, gerak: .95, jeda: 2.4, buka: { t: 180 } },
+    ojek: { nama: "Bang Ojek", ket: "Gesit, mudah tumbang", senjata: "petasan", kartu: [], hp: 90, gerak: 1.06, jeda: 1.8, buka: { t: N.lama, total: 10000 } },
+  };
+  // Simpanan pemain, tanpa localStorage supaya bisa diuji di Node (game/tools/ronda-malam/tokoh.js).
+  // Bentuk lama { t, basmi, menang } dan isi rusak diterjemahkan; bidang yang tidak dikenal dibiarkan. Semua ronde lama dimainkan Hansip.
+  const angka = v => (typeof v === "number" || typeof v === "string") && Number.isFinite(+v) && +v > 0 ? +v : 0, benda = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const Simpanan = {
+    rapikan(o) {
+      o = benda(o); const r = { ...o, t: angka(o.t), basmi: angka(o.basmi), menang: angka(o.menang) }, k = benda(o.tokoh);
+      r.total = Math.max(angka(o.total), r.basmi); r.tokoh = { ...k };
+      for (const n of Object.keys(TOKOH)) { const a = n === "hansip" && !k[n] ? r : benda(k[n]); r.tokoh[n] = { ...benda(k[n]), t: angka(a.t), menang: angka(a.menang) }; }
+      r.pilih = Object.keys(TOKOH).includes(o.pilih) && Simpanan.terbuka(r, o.pilih) ? o.pilih : "hansip"; return r;
+    },
+    terbuka(r, n) { const b = TOKOH[n].buka; return !b || r.t >= b.t || r.total >= (b.total || Infinity); },
+    // Catat satu ronde yang selesai. baru: tokoh yang terbuka karena ronde ini.
+    catat(o, S) {
+      const r = Simpanan.rapikan(o), h = JSON.parse(JSON.stringify(r)), k = h.tokoh[S.tokoh];
+      h.t = Math.max(r.t, S.t); h.basmi = Math.max(r.basmi, S.basmi); h.menang += S.menang ? 1 : 0; h.total += S.basmi; h.pilih = S.tokoh;
+      k.t = Math.max(k.t, S.t); k.menang += S.menang ? 1 : 0;
+      return { r: h, baru: Object.keys(TOKOH).filter(n => !Simpanan.terbuka(r, n) && Simpanan.terbuka(h, n)) };
+    },
   };
   const acakDari = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-  function baru(benih = Date.now(), pandang = 520) {
+  function baru(benih = Date.now(), pandang = 520, tokoh = "hansip") {
     const acak = acakDari(benih | 0), TAU = Math.PI * 2;
-    const P = { x: 0, y: 0, hp: N.pemain.hp, maks: N.pemain.hp, kebal: 0, lari: 0, jeda: 0, ax: 1, ay: 0, gerak: false };
-    const S = { t: 0, P, musuh: [], peluru: [], sandal: [], petasan: [], cahaya: [], makanan: [], sarung: [], ulah: [], punya: { sandal: 1 },
-      lv: 1, xp: 0, kalah: false, menang: false, basmi: 0, pilihan: null, bos: null, pandang, oleh: "", sisaNaik: 0, gabung: null, tawarGabung: null, lewatGabung: null, penuh: [], langkah, ambil, ambilGabung, butuh: () => N.xp(S.lv) };
-    const cd = { sandal: .3, kentongan: 1, petasan: 1 }; let giliran = 0, tabung = 0, putar = 0, kepung = 0, gema = null;
-    const lv = k => S.punya[k] || 0, ulah = (jenis, x, y, o) => S.ulah.push({ jenis, x, y, ...o });
-    const sakit = () => 1 + lv("otot") * .15, jeda = () => Math.pow(.91, lv("gesit"));
-
+    const K = TOKOH[tokoh], P = { x: 0, y: 0, hp: K.hp, maks: K.hp, kebal: 0, lari: 0, jeda: 0, ax: 1, ay: 0, gerak: false };
+    const S = { t: 0, P, tokoh, musuh: [], peluru: [], sandal: [], petasan: [], cahaya: [], makanan: [], sarung: [], ulah: [], api: [], punya: {},
+      lv: 1, xp: 0, kalah: false, menang: false, basmi: 0, pilihan: null, bos: null, pandang, oleh: "", sisaNaik: 0, ganti: GANTI, sepi: 0, bangkit: false, nasiT: 0, langkah, ambil, beri, gantiKartu, bisaGanti, butuh: () => N.xp(S.lv) };
+    const cd = { sandal: .3, kentongan: 1, petasan: 1, hujan: 1, kembang: 2 }; let giliran = 0, tabung = 0, putar = 0, kepung = 0, gema = null, awas = false, nasiKepung = Infinity;
+    const punya = k => S.punya[k] || 0, ulah = (jenis, x, y, o) => S.ulah.push({ jenis, x, y, ...o });
+    let E;                              // jumlah efek kartu per pemilik, mis. E.sandal.jumlah
+    const KOSONG = { jumlah: 0, sakit: 0, lebar: 0, sering: 0, tembus: 0, cepat: 0, magnet: 0, hangat: 0, tahan: 0, napas: 0 };
+    function hitung() { E = { badan: { ...KOSONG }, habis: {} }; for (const k of SENJATA) E[k] = { ...KOSONG }; for (const id in S.punya) { const o = KARTU[id]; for (const f in o.efek) E[o.milik][f] = (E[o.milik][f] || 0) + o.efek[f] * S.punya[id]; } }
+    const sakit = k => (1 + E.badan.sakit) * (1 + E[k].sakit), jeda = () => 1 / (1 + E.badan.sering), jedaLari = () => K.jeda * (1 - E.badan.napas);
+    function beri(id) {
+      const o = KARTU[id]; if (punya(id) >= o.maks) return false;
+      S.punya[id] = punya(id) + 1; hitung(); if (o.efek.maks) P.maks += o.efek.maks; if (o.efek.pulih) P.hp = Math.min(P.maks, P.hp + o.efek.pulih);
+      if (o.langka === "pusaka") ulah("pusaka", P.x, P.y, { k: id }); return true;
+    }
     function muncul(j, x, y) {
       const m = MUSUH[j], hp = m.hp * (j === "raja" ? 1 : N.kuat(S.t));
-      const e = { j, x, y, hp, maks: hp, r: m.r, laju: m.laju * N.cepat(S.t) * (.92 + acak() * .16), dmg: m.dmg, xp: m.xp, kx: 0, ky: 0, kilat: 0, sarung: 0, cd: 1.5 + acak() * 2, siap: 0, mode: "", ax: 0, ay: 0, mati: false };
+      const e = { j, x, y, hp, maks: hp, r: m.r, laju: m.laju * N.cepat(S.t) * (.92 + acak() * .16), dmg: m.dmg, xp: m.xp, kx: 0, ky: 0, kilat: 0, sarung: 0, luar: 0, lambat: 0, dendam: 0, cd: 1.5 + acak() * 2, siap: 0, mode: "", ax: 0, ay: 0, mati: false };
       S.musuh.push(e); return e;
     }
     const tepi = (j, s = acak() * TAU, d = pandang + 40) => muncul(j, P.x + Math.cos(s) * d, P.y + Math.sin(s) * d);
@@ -186,118 +277,155 @@ const Aturan = (() => {
       e.mati = true; S.basmi++; ulah("mati", e.x, e.y, { j: e.j });
       if (e.j === "raja") { S.menang = true; return; }
       S.cahaya.push({ x: e.x, y: e.y, n: e.xp, tarik: false });
-      if (acak() < .011) S.makanan.push({ x: e.x, y: e.y });
+      if (acak() < NASI.peluang || P.hp < P.maks * NASI.kurang && S.t - S.nasiT >= NASI.sepi) nasi(e.x, e.y);
+    }
+    const nasi = (x, y) => { S.makanan.push({ x, y }); S.nasiT = S.t; };
+    // Tempat paling longgar di sekitar pemain, untuk nasi sesudah kepungan
+    function longgar() {
+      let b = [-1, P.x + 150, P.y];
+      for (let i = 0; i < 32; i++) { const s = i / 16 * TAU, R = i < 16 ? 150 : 240, x = P.x + Math.cos(s) * R, y = P.y + Math.sin(s) * R; let q = 1e9; for (const e of S.musuh) q = Math.min(q, Math.hypot(e.x - x, e.y - y) - e.r); if (q > b[0]) b = [q, x, y]; }
+      nasi(b[1], b[2]);
     }
     function kena(d, oleh) {
       if (P.kebal > 0 || P.lari > 0) return;
-      P.hp -= d; P.kebal = N.pemain.kebal; S.oleh = oleh; ulah("kena", P.x, P.y, { d });
-      if (P.hp <= 0) { P.hp = 0; S.kalah = true; }
+      d *= 1 - E.badan.tahan; P.hp -= d; P.kebal = N.pemain.kebal; S.oleh = oleh; ulah("kena", P.x, P.y, { d });
+      if (P.hp > 0) return;
+      if (!E.badan.bangkit || S.bangkit) { P.hp = 0; S.kalah = true; return; }
+      const G = PUSAKA.bangkit; S.bangkit = true; P.hp = P.maks * G.nyawa; P.kebal = G.kebal; ulah("bangkit", P.x, P.y, { R: G.jarak });
+      for (const e of S.musuh) { const dx = e.x - P.x, dy = e.y - P.y, q = Math.hypot(dx, dy) || 1; if (e.j !== "raja" && q < G.jarak) { e.kx = dx / q * G.dorong; e.ky = dy / q * G.dorong; } }
     }
     const tembak = (x, y, s, v, oleh) => S.peluru.push({ x, y, vx: Math.cos(s) * v, vy: Math.sin(s) * v, t: 4.5, oleh });
 
-    function tawarkan() {
-      const ada = Object.keys(PILIHAN).filter(k => lv(k) < 5), o = [];
-      while (o.length < 3 && ada.length) {
-        // senjata yang sudah dipunya sedikit lebih sering muncul, supaya bisa dibangun
-        const b = ada.map(k => PILIHAN[k].jenis === "senjata" ? (lv(k) ? 1.5 : 1.2) : 1); let r = acak() * b.reduce((a, c) => a + c, 0), i = 0;
-        while ((r -= b[i]) > 0 && i < ada.length - 1) i++;
-        o.push(ada.splice(i, 1)[0]);
+    const peningkat = m => { let n = 0; for (const id in S.punya) if (KARTU[id].milik === m && !KARTU[id].senjata) n += S.punya[id]; return n; };
+    const boleh = o => o.milik !== "habis" && punya(o.id) < o.maks && (o.senjata || o.milik === "badan" || punya(o.milik) > 0) && (o.langka !== "pusaka" || peningkat(o.milik) >= SYARAT);
+    const kumpulan = () => Object.values(KARTU).filter(boleh);
+    // lalu: kartu yang baru saja ditolak lewat Ganti kartu; dipakai lagi hanya kalau kartu lain kurang dari tiga.
+    function tawarkan(lalu) {
+      let ada = kumpulan(); const o = [], sisih = lalu ? ada.filter(k => lalu.includes(k.id)) : []; if (lalu) ada = ada.filter(k => !lalu.includes(k.id));
+      const pasti = !lalu && S.sepi >= JAMINAN && ada.some(k => k.langka === "pusaka") ? acak() * 3 | 0 : -1;
+      while (o.length < 3 && ada.length + sisih.length) {
+        if (!ada.length) ada = sisih.splice(0);
+        let r = acak() * 100, l = o.length === pasti || r >= PELUANG.biasa + PELUANG.langka ? "pusaka" : r >= PELUANG.biasa ? "langka" : "biasa";
+        const punyaKelas = c => ada.some(k => k.langka === c); if (!punyaKelas(l)) l = ["langka", "biasa", "pusaka"].find(punyaKelas);
+        // senjata baru dan peningkat senjata sedikit lebih sering daripada kartu badan, supaya bisa dibangun
+        const a = ada.filter(k => k.langka === l), b = a.map(k => k.senjata ? 2 : k.milik === "badan" ? 1 : 1.5); let i = 0; r = acak() * b.reduce((x, y) => x + y, 0);
+        while ((r -= b[i]) > 0 && i < a.length - 1) i++;
+        o.push(a[i].id); ada.splice(ada.indexOf(a[i]), 1);
       }
-      S.pilihan = o.length ? o : null; S.tawarGabung = S.pilihan ? siapGabung() : null;
+      if (o.some(k => KARTU[k].langka === "pusaka")) S.sepi = 0; else if (!lalu) S.sepi++;
+      S.pilihan = o.length ? o : ["pulih"];
     }
-    // Resep yang siap; kalau lebih dari satu, senjata yang lebih dulu penuh (S.penuh = urutan mencapai tingkat 5). Yang baru dilewati digilir ke resep berikutnya (K13).
-    function siapGabung() {
-      if (S.gabung) return null;
-      const u = k => { const i = S.penuh.indexOf(k); return i < 0 ? 99 : i; };
-      const R = Object.keys(GABUNG).filter(k => lv(k) >= 5 && lv(GABUNG[k].pasang) >= 1).sort((a, b) => u(a) - u(b));
-      return R[(R.indexOf(S.lewatGabung) + 1) % R.length] || null;
-    }
-    function ambilGabung() {
-      const k = S.pilihan && S.tawarGabung; if (!k) return;
-      S.gabung = k; S.tawarGabung = null; ulah("gabung", P.x, P.y, { k });   // gratis (K11): tiga kartu biasa tetap, lalu ambil(i)
-    }
+    function bisaGanti() { return !!S.pilihan && S.ganti > 0 && kumpulan().length > S.pilihan.length; }
+    function gantiKartu() { if (!bisaGanti()) return false; S.ganti--; tawarkan(S.pilihan); return true; }
     function ambil(i) {
       const k = S.pilihan && S.pilihan[i]; if (!k) return;
-      S.punya[k] = lv(k) + 1; S.lewatGabung = S.tawarGabung; S.pilihan = S.tawarGabung = null; if (lv(k) === 5) S.penuh.push(k);
-      if (k === "jamu") { P.maks += 20; P.hp = Math.min(P.maks, P.hp + 30); }
-      P.kebal = Math.max(P.kebal, .4);
+      S.pilihan = null; beri(k); P.kebal = Math.max(P.kebal, .4);
       if (--S.sisaNaik > 0) tawarkan();
     }
 
+    function lemparSandal(s, bumerang, bagian = 1) {
+      const b = { x: P.x, y: P.y, vx: Math.cos(s) * 430, vy: Math.sin(s) * 430, t: 1, tembus: E.sandal.tembus, d: 18 * sakit("sandal") * bagian, sudah: new Set() };
+      if (bumerang) { const G = PUSAKA.bumerang; b.arah = 1; b.t = G.umur; b.tembus += G.tembus; b.tembusPulang = b.tembus; }
+      S.sandal.push(b);
+    }
+    // Musuh menyentuh ruas dari jarak R0 sampai R pada arah (c, q)
+    const kenaSarung = (e, c, q, R0, R) => { const x = e.x - P.x, y = e.y - P.y, p = Math.max(R0, Math.min(R, x * c + y * q)); return Math.hypot(x - c * p, y - q * p) < e.r + 15; };
+    const telak = () => E.sandal.telak && acak() < E.sandal.telak ? 2.5 : 1;
     function senjata(dt) {
-      const d = sakit(), J = jeda(); let l = lv("sandal");
-      if (l && (cd.sandal -= dt) <= 0) {
-        const n = 1 + (l > 1) + (l > 3) + (l > 4), dekat = S.musuh.map(e => [Math.hypot(e.x - P.x, e.y - P.y) - e.r, e]).filter(a => a[0] < 380).sort((a, b) => a[0] - b[0]);
-        if (dekat.length) {
-          for (let i = 0; i < n; i++) {
-            const e = dekat[i % dekat.length][1], s = Math.atan2(e.y - P.y, e.x - P.x) + (i >= dekat.length ? (i - n / 2) * .2 : 0);
-            S.sandal.push({ x: P.x, y: P.y, vx: Math.cos(s) * 430, vy: Math.sin(s) * 430, t: 1, tembus: l > 4 ? 2 : l > 2 ? 1 : 0, d: 18 * (l > 2 ? 1.4 : 1) * d, sudah: new Set() });
-            if (S.gabung === "sandal") { const b = S.sandal[S.sandal.length - 1], G = GABUNG.sandal; b.arah = 1; b.t = G.umur; b.tembus = G.tembus; }
+      const J = jeda();
+      if (punya("sandal")) {
+        cd.sandal -= dt; const hujan = E.sandal.hujan && (cd.hujan -= dt) <= 0;
+        if (cd.sandal <= 0 || hujan) {
+          const n = 1 + E.sandal.jumlah, dekat = S.musuh.map(e => [Math.hypot(e.x - P.x, e.y - P.y) - e.r, e]).filter(a => a[0] < 380).sort((a, b) => a[0] - b[0]);
+          if (dekat.length && cd.sandal <= 0) {
+            // Kelebihan sandal menyebar 0, +-0,1, +-0,2 rad. Sebarannya tidak bergantung pada n, supaya sandal tambahan tidak menggeser yang sudah kena.
+            for (let i = 0; i < n; i++) { const e = dekat[i % dekat.length][1], l = i - dekat.length; lemparSandal(Math.atan2(e.y - P.y, e.x - P.x) + (l > 0 ? Math.ceil(l / 2) * (l & 1 ? .1 : -.1) : 0), E.sandal.bumerang); }
+            cd.sandal = .62 * J; ulah("lempar", P.x, P.y);
           }
-          cd.sandal = .62 * J; ulah("lempar", P.x, P.y);
+          if (dekat.length && hujan) { const G = PUSAKA.hujan; for (let i = 0; i < G.n; i++) lemparSandal((i + .5) / G.n * TAU, false, G.sakit); cd.hujan = G.jeda * J; ulah("hujan", P.x, P.y); }
         }
       }
-      l = lv("sarung"); S.sarung.length = 0;
-      if (l) {
-        const n = 1 + (l > 1) + (l > 3) + (l > 4), R = l > 2 ? 88 : 68; putar += dt * (l > 4 ? 4.6 : 3.5) / J;
+      S.sarung.length = 0;
+      if (punya("sarung")) {
+        // Sarung jumbo memanjang ke luar (dari R0 ke R), jadi musuh yang menempel tetap kena. Jeda kena ikut J, supaya putaran cepat tidak melewatkan musuh.
+        const n = 1 + E.sarung.jumlah, R0 = 68, R = R0 * (1 + E.sarung.lebar), d = 10 * sakit("sarung"), L = R + PUSAKA.puyuh.luar + 65, rapat = S.musuh.filter(e => Math.abs(e.x - P.x) < L && Math.abs(e.y - P.y) < L); putar += dt * 3.5 / J;
         for (let i = 0; i < n; i++) {
-          const s = putar + i / n * TAU, x = P.x + Math.cos(s) * R, y = P.y + Math.sin(s) * R; S.sarung.push({ x, y, s });
-          for (const e of S.musuh) if (e.sarung <= 0 && Math.hypot(e.x - x, e.y - y) < e.r + 15) { e.sarung = .4; luka(e, 10 * (l > 2 ? 1.4 : 1) * d, e.x - P.x, e.y - P.y, 150); }
+          const s = putar + i / n * TAU, c = Math.cos(s), q = Math.sin(s); S.sarung.push({ x: P.x + c * R, y: P.y + q * R, s, lebar: E.sarung.lebar > 0 });
+          for (const e of rapat) if (e.sarung <= 0 && kenaSarung(e, c, q, R0, R)) { e.sarung = .4 * J; luka(e, d, e.x - P.x, e.y - P.y, 150); }
         }
-        if (S.gabung === "sarung") puyuh(d);
+        if (E.sarung.puyuh) puyuh(d, R0 + PUSAKA.puyuh.luar, R + PUSAKA.puyuh.luar, J, rapat);
       }
       if (gema && (gema.t -= dt) <= 0) { bergema(gema); gema = null; }
-      l = lv("kentongan");
-      if (l && (cd.kentongan -= dt) <= 0) {
-        const R = 105 + (l > 1) * 25 + (l > 4) * 30, q = 15 * (l > 2 ? 1.6 : 1) * (l > 4 ? 1.4 : 1) * d; cd.kentongan = (l > 3 ? 2.3 : 3) * J; ulah("bunyi", P.x, P.y, { R });
-        for (const e of S.musuh) if (Math.hypot(e.x - P.x, e.y - P.y) < R + e.r) luka(e, q, e.x - P.x, e.y - P.y, 330);
-        if (S.gabung === "kentongan") { const G = GABUNG.kentongan; gema = { t: G.tunda, R: R * G.jangkau, d: q * G.sakit }; }
+      if (punya("kentongan") && (cd.kentongan -= dt) <= 0) {
+        const R = 105 * (1 + E.kentongan.lebar), q = 15 * sakit("kentongan"); cd.kentongan = 3 / (1 + E.kentongan.sering) * J; ulah("bunyi", P.x, P.y, { R });
+        bunyikan(R, q, 1, 330);
+        if (E.kentongan.bedug) { const G = PUSAKA.bedug; gema = { t: G.tunda, R: R * G.jangkau, d: q * G.sakit }; }
       }
-      l = lv("petasan");
-      if (l && (cd.petasan -= dt) <= 0) {
-        const c = S.musuh.filter(e => Math.hypot(e.x - P.x, e.y - P.y) < 300);
-        if (c.length) {
-          for (let i = 0; i < 1 + (l > 1) + (l > 4); i++) { const e = c[acak() * c.length | 0]; S.petasan.push({ x0: P.x, y0: P.y, x: e.x, y: e.y, t: 0, lama: .55, R: l > 2 ? 88 : 66, d: 30 * (l > 3 ? 1.5 : 1) * d }); }
-          cd.petasan = 2.6 * J;
+      if (punya("petasan")) {
+        const d = 30 * sakit("petasan"), R = 66 * (1 + E.petasan.lebar);
+        if ((cd.petasan -= dt) <= 0) {
+          const c = S.musuh.filter(e => Math.hypot(e.x - P.x, e.y - P.y) < 300);
+          if (c.length) {
+            for (let i = 0; i < 1 + E.petasan.jumlah; i++) { const e = c[acak() * c.length | 0]; S.petasan.push({ x0: P.x, y0: P.y, x: e.x, y: e.y, t: 0, lama: .55, R, d }); }
+            cd.petasan = 2.6 * J;
+          }
+        }
+        if (E.petasan.kembang && (cd.kembang -= dt) <= 0) {
+          const G = PUSAKA.kembang, e = terpadat(G.jarak, G.R); if (e) { S.petasan.push({ x0: P.x, y0: P.y, x: e.x, y: e.y, t: 0, lama: G.sumbu, R: G.R * (1 + E.petasan.lebar), d: d * G.sakit, besar: true }); cd.kembang = G.jeda * J; }
         }
       }
       for (const b of S.sandal) {
         if (b.arah) { bumerang(b, dt); continue; }
         b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt;
-        for (const e of S.musuh) if (!e.mati && b.t > 0 && !b.sudah.has(e) && Math.abs(e.x - b.x) < 60 && Math.hypot(e.x - b.x, e.y - b.y) < e.r + 9) { b.sudah.add(e); luka(e, b.d, b.vx, b.vy, 110); if (b.tembus-- <= 0) b.t = 0; }
+        for (const e of S.musuh) if (!e.mati && b.t > 0 && Math.abs(e.x - b.x) < 60 && Math.abs(e.y - b.y) < 60 && !b.sudah.has(e) && Math.hypot(e.x - b.x, e.y - b.y) < e.r + 9) { b.sudah.add(e); luka(e, b.d * telak(), b.vx, b.vy, 110); if (b.tembus-- <= 0) b.t = 0; }
       }
       const anak = [];
-      for (const b of S.petasan) if ((b.t += dt) >= b.lama) { ulah("ledak", b.x, b.y, { R: b.R, anak: b.anak }); if (S.gabung === "petasan" && !b.anak) renteng(b, anak); for (const e of S.musuh) if (Math.hypot(e.x - b.x, e.y - b.y) < b.R + e.r) luka(e, b.d, e.x - b.x, e.y - b.y, 180); }
+      for (const b of S.petasan) if ((b.t += dt) >= b.lama) {
+        ulah(b.besar ? "kembang" : "ledak", b.x, b.y, { R: b.R, anak: b.anak }); if (E.petasan.renteng && !b.anak) renteng(b, anak);
+        for (const e of S.musuh) if (Math.hypot(e.x - b.x, e.y - b.y) < b.R + e.r) { const n = e.dendam; luka(e, b.d * (1 + (E.petasan.dendam || 0) * n), e.x - b.x, e.y - b.y, 180); e.dendam = Math.min(6, n + 1); }
+        if (E.petasan.api && !b.anak) { S.api.push({ x: b.x, y: b.y, R: b.R, t: PUSAKA.api.lama, cd: PUSAKA.api.jeda, d: b.d * PUSAKA.api.sakit }); if (S.api.length > PUSAKA.api.maks) S.api.shift(); }
+      }
+      for (const a of S.api) { a.t -= dt; if ((a.cd -= dt) <= 1e-9) { a.cd += PUSAKA.api.jeda; for (const e of S.musuh) if (Math.hypot(e.x - a.x, e.y - a.y) < a.R + e.r) luka(e, a.d, 0, 0, 0); } }
+      S.api = S.api.filter(a => a.t > 1e-9);
       S.sandal = S.sandal.filter(b => b.t > 0); S.petasan = S.petasan.filter(b => b.t < b.lama);
-      if (anak.length) S.petasan.push(...anak.slice(0, Math.max(0, GABUNG.petasan.maks - S.petasan.length)));
+      if (anak.length) S.petasan.push(...anak.slice(0, Math.max(0, PUSAKA.renteng.maks - S.petasan.length)));
+    }
+    // Satu bunyi kentongan atau gemanya. bagian = porsi tambahan sakit dari nyawa musuh.
+    function bunyikan(R, q, bagian, dorong) {
+      const k = E.kentongan;
+      for (const e of S.musuh) { const dx = e.x - P.x, dy = e.y - P.y; if (Math.hypot(dx, dy) >= R + e.r) continue; const raja = e.j === "raja"; if (k.lambat && !raja) e.lambat = S.t + 2; luka(e, q + (k.persen ? (raja ? .005 : k.persen) * e.hp * bagian : 0), dx, dy, dorong); }
+    }
+    function terpadat(jarak, R) {
+      const c = S.musuh.filter(e => Math.hypot(e.x - P.x, e.y - P.y) < jarak); let b = null, m = 0;
+      for (const e of c) { let n = e.j === "raja" ? 40 : 0; for (const o of c) if (Math.abs(o.x - e.x) < R && Math.hypot(o.x - e.x, o.y - e.y) < R) n++; if (n > m) { m = n; b = e; } }
+      return b;
     }
     // arah 1 = keluar, 2 = pulang. Saat pulang, dorongan menjauhi pemain; kalau searah terbang, musuh terseret ke pemain.
     function bumerang(b, dt) {
-      const G = GABUNG.sandal, sisa = G.umur - G.keluar;
+      const G = PUSAKA.bumerang, sisa = G.umur - G.keluar;
       b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt;   // gerak dulu, baru berbalik: sama urutannya dengan sandal biasa
-      if (b.arah === 1 && b.t <= sisa) { b.arah = 2; b.t = sisa; b.tembus = G.tembus; b.d *= G.sakit; b.sudah.clear(); }
+      if (b.arah === 1 && b.t <= sisa) { b.arah = 2; b.t = sisa; b.tembus = b.tembusPulang; b.d *= G.sakit; b.sudah.clear(); }
       if (b.arah === 2) { const dx = P.x - b.x, dy = P.y - b.y, q = Math.hypot(dx, dy) || 1; if (q < 20) { b.t = 0; return; } b.vx = dx / q * G.laju; b.vy = dy / q * G.laju; }
       for (const e of S.musuh) {
-        if (e.mati || b.t <= 0 || b.sudah.has(e) || Math.abs(e.x - b.x) >= 60 || Math.hypot(e.x - b.x, e.y - b.y) >= e.r + G.jarak) continue;
-        b.sudah.add(e); b.arah === 2 ? luka(e, b.d, e.x - P.x, e.y - P.y, 110) : luka(e, b.d, b.vx, b.vy, 110);
+        if (e.mati || b.t <= 0 || Math.abs(e.x - b.x) >= 60 || Math.abs(e.y - b.y) >= 60 || b.sudah.has(e) || Math.hypot(e.x - b.x, e.y - b.y) >= e.r + G.jarak) continue;
+        b.sudah.add(e); const d = b.d * telak(); b.arah === 2 ? luka(e, d, e.x - P.x, e.y - P.y, 110) : luka(e, d, b.vx, b.vy, 110);
         if (b.tembus-- <= 0) { b.t = b.arah === 1 ? Math.min(b.t, sisa) : 0; return; }   // tembusnya habis: berbalik, atau selesai
       }
     }
-    // Lingkaran luar: jeda kenanya (e.luar, waktu) terpisah dari lingkaran dalam (e.sarung), jadi lingkaran dalam tetap seperti Sarung 5.
-    function puyuh(d) {
-      const G = GABUNG.sarung;
+    // Lingkaran luar: jeda kenanya (e.luar, waktu) terpisah dari lingkaran dalam (e.sarung), jadi lingkaran dalam tidak terganggu.
+    function puyuh(d, R0, R, J, rapat) {
+      const G = PUSAKA.puyuh;
       for (let i = 0; i < G.n; i++) {
-        const s = i / G.n * TAU - putar * G.putar, x = P.x + Math.cos(s) * G.jarak, y = P.y + Math.sin(s) * G.jarak; S.sarung.push({ x, y, s, luar: true });
-        for (const e of S.musuh) if (!((e.luar || 0) > S.t) && Math.hypot(e.x - x, e.y - y) < e.r + 15) { e.luar = S.t + G.jeda; luka(e, G.sakit * d, e.x - P.x, e.y - P.y, G.dorong); }
+        const s = i / G.n * TAU - putar * G.putar, c = Math.cos(s), q = Math.sin(s); S.sarung.push({ x: P.x + c * R, y: P.y + q * R, s, luar: true });
+        for (const e of rapat) if (e.luar <= S.t && kenaSarung(e, c, q, R0, R)) { e.luar = S.t + G.jeda * J; luka(e, d * G.sakit, e.x - P.x, e.y - P.y, G.dorong); }
       }
     }
     // Gema bedug: pusatnya di pemain saat gema berbunyi; tidak menyentuh jeda bunyi berikutnya.
     function bergema(o) {
-      ulah("gema", P.x, P.y, { R: o.R });
-      for (const e of S.musuh) if (Math.hypot(e.x - P.x, e.y - P.y) < o.R + e.r) luka(e, o.d, e.x - P.x, e.y - P.y, GABUNG.kentongan.dorong);
+      ulah("gema", P.x, P.y, { R: o.R }); bunyikan(o.R, o.d, PUSAKA.bedug.sakit, PUSAKA.bedug.dorong);
     }
     function renteng(b, anak) {
-      const G = GABUNG.petasan;
+      const G = PUSAKA.renteng;
       for (let i = 0; i < G.anak; i++) { const s = (i / G.anak + S.t) * TAU; anak.push({ x0: b.x, y0: b.y, x: b.x + Math.cos(s) * G.jarak, y: b.y + Math.sin(s) * G.jarak, t: 0, lama: G.sumbu, R: G.R, d: b.d * G.sakit, anak: true }); }
     }
 
@@ -312,6 +440,7 @@ const Aturan = (() => {
           else if (d < 330 && e.cd <= 0) e.siap = .55;
           else if (d < 210) v = -v * .7; else if (d < 270) { const a = ux; ux = -uy; uy = a; }
         } else if (e.j === "raja") v = raja(e, dt, d, ux, uy);
+        if (e.lambat > S.t) v *= 1 - E.kentongan.lambat;
         if (e.mode === "seruduk") { ux = e.ax; uy = e.ay; }
         e.x += (ux * v + e.kx) * dt; e.y += (uy * v + e.ky) * dt; const f = Math.exp(-7 * dt); e.kx *= f; e.ky *= f;
         if (e.j !== "raja") {                        // jangan saling menumpuk; separuh musuh tiap langkah supaya ringan di HP
@@ -342,31 +471,38 @@ const Aturan = (() => {
       const q = Math.hypot(mx, my); P.gerak = q > .1;
       if (P.gerak) { P.ax = mx / q; P.ay = my / q; }
       P.kebal -= dt; P.jeda -= dt;
-      if (lari && P.jeda <= 0) { P.lari = N.lari.lama; P.jeda = N.lari.jeda; ulah("lari", P.x, P.y); }
-      const v = P.lari > 0 ? N.lari.laju : P.gerak ? N.pemain.laju * (1 + lv("kopi") * .08) * Math.min(1, q) : 0; P.lari -= dt;
-      P.x += P.ax * v * dt; P.y += P.ay * v * dt;
+      if (lari && P.jeda <= 0) { P.lari = N.lari.lama; P.jeda = jedaLari(); ulah("lari", P.x, P.y); }
+      const v = P.lari > 0 ? N.lari.laju : P.gerak ? N.pemain.laju * K.gerak * (1 + E.badan.cepat) * Math.min(1, q) : 0; P.lari -= dt;
+      P.x += P.ax * v * dt; P.y += P.ay * v * dt; if (E.badan.hangat) P.hp = Math.min(P.maks, P.hp + E.badan.hangat * dt);
 
       if (!S.bos) {
         tabung += N.kerap(S.t) * dt; while (tabung >= 1) { tabung--; if (S.musuh.length < N.maks) tepi(jenis()); }
-        if ((kepung += dt) >= 75) { kepung = 0; const n = 26 + S.t / 12 | 0; ulah("kepung", P.x, P.y); for (let i = 0; i < n; i++) tepi("pocong", i / n * TAU, Math.min(340, pandang)); }
+        if (!awas && kepung + dt >= KEPUNG.tiap - KEPUNG.peringatan && S.t + KEPUNG.peringatan < N.lama - .5) { awas = true; ulah("awas", P.x, P.y); }
+        if ((kepung += dt) >= KEPUNG.tiap) { kepung = 0; awas = false; nasiKepung = S.t + NASI.kepung; const n = 26 + S.t / 12 | 0; ulah("kepung", P.x, P.y); for (let i = 0; i < n; i++) tepi("pocong", i / n * TAU, Math.min(340, pandang)); }
         if (S.t >= N.lama) { S.musuh.forEach(e => { if (Math.hypot(e.x - P.x, e.y - P.y) > 260) e.mati = true; }); S.bos = tepi("raja"); ulah("bos", P.x, P.y); }
       } else { tabung += 1.6 * dt; while (tabung >= 1) { tabung--; if (S.musuh.length < 70) tepi(jenis()); } }
 
+      if (S.t >= nasiKepung) { nasiKepung = Infinity; longgar(); }
       gerakMusuh(dt); senjata(dt);
-      for (const b of S.peluru) { b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; if (Math.hypot(b.x - P.x, b.y - P.y) < N.pemain.r + 4) { if (P.lari <= 0) b.t = 0; kena(11, b.oleh); } }
+      for (const b of S.peluru) {
+        b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt;
+        if (E.sarung.tangkis && S.sarung.some(a => Math.abs(a.x - b.x) < 25 && Math.hypot(a.x - b.x, a.y - b.y) < 25)) { b.t = 0; ulah("tangkis", b.x, b.y); continue; }
+        if (Math.hypot(b.x - P.x, b.y - P.y) < N.pemain.r + 4) { if (P.lari <= 0) b.t = 0; kena(11, b.oleh); }
+      }
       S.peluru = S.peluru.filter(b => b.t > 0); S.musuh = S.musuh.filter(e => !e.mati);
 
-      const M = N.pemain.magnet * (1 + lv("senter") * .35);
+      const M = N.pemain.magnet * (1 + E.badan.magnet);
       for (const c of S.cahaya) { const dx = P.x - c.x, dy = P.y - c.y, d = Math.hypot(dx, dy) || 1; if (d < M) c.tarik = true; if (c.tarik) { c.v = (c.v || 120) + 900 * dt; c.x += dx / d * Math.min(d, c.v * dt); c.y += dy / d * Math.min(d, c.v * dt); if (d < 18) { c.habis = true; S.xp += c.n; ulah("ambil", c.x, c.y); } } }
       S.cahaya = S.cahaya.filter(c => !c.habis);
       if (S.cahaya.length > 350) { const a = S.cahaya.shift(); S.cahaya[0].n += a.n; }   // digabung, tidak hilang
-      S.makanan = S.makanan.filter(m => { if (Math.hypot(m.x - P.x, m.y - P.y) > 30) return true; P.hp = Math.min(P.maks, P.hp + 20); ulah("makan", m.x, m.y); return false; });
+      S.makanan = S.makanan.filter(m => { if (Math.hypot(m.x - P.x, m.y - P.y) > 30) return true; P.hp = Math.min(P.maks, P.hp + NASI.pulih); ulah("makan", m.x, m.y); return false; });
       while (S.xp >= N.xp(S.lv)) { S.xp -= N.xp(S.lv); S.lv++; S.sisaNaik++; }
-      if (S.sisaNaik > 0 && !S.pilihan && !S.kalah && !S.menang) { tawarkan(); if (S.pilihan) ulah("naik", P.x, P.y); else S.sisaNaik = 0; }
+      if (S.sisaNaik > 0 && !S.pilihan && !S.kalah && !S.menang) { tawarkan(); ulah("naik", P.x, P.y); }
     }
+    beri(K.senjata); K.kartu.forEach(beri); S.ulah.length = 0;
     return S;
   }
-  return { N, MUSUH, PILIHAN, GABUNG, baru };
+  return { N, MUSUH, KARTU, SENJATA, PUSAKA, PELUANG, NASI, KEPUNG, TOKOH, Simpanan, baru };
 })();
 if (typeof module !== "undefined") module.exports = Aturan;
 
@@ -375,9 +511,9 @@ if (typeof module !== "undefined") module.exports = Aturan;
   const $ = id => document.getElementById(id), OLEH = { pocong: "pocong", tuyul: "tuyul", genderuwo: "genderuwo", kunti: "peluru kuntilanak", raja: "Raja Genderuwo" };
   const TETIKUS = matchMedia("(hover:hover) and (pointer:fine)").matches;
   let S = null, mode = "awal", adegan = null, henti = 0, guncangT = 9, guncangK = 0, beruntun = 0, terakhir = 0, joy = null, mauLari = false, tundaPilih = 0, bisu = false;
-  const simpan = { baca() { try { return JSON.parse(localStorage.getItem("ronda-malam")) || {}; } catch { return {}; } }, tulis(o) { try { localStorage.setItem("ronda-malam", JSON.stringify(o)); } catch {} } };
+  const TOKOH = Aturan.TOKOH, KARTU = Aturan.KARTU, simpan = { baca() { try { return Aturan.Simpanan.rapikan(JSON.parse(localStorage.getItem("ronda-malam"))); } catch { return Aturan.Simpanan.rapikan({}); } }, tulis(o) { try { localStorage.setItem("ronda-malam", JSON.stringify(o)); } catch {} } };
   const jam = t => (t / 60 | 0) + ":" + String(t % 60 | 0).padStart(2, "0");
-  const BUNYI = { lempar: [.25, .05, 320, 0, .01, .05, 1, 1.5, -8], mati: [.35, .1, 160, 0, .01, .08, 3, 2, -4], ambil: [.35, 0, 900, 0, .02, .06, 0, 1.5, 0, 0, 300, .03], bunyi: [.6, .02, 420, 0, .03, .18, 1, 2.5, -2], ledak: [.9, .1, 70, 0, .05, .3, 4, 2, -.5], kena: [1.3, .05, 110, 0, .05, .2, 2, 2, -3], naik: [.9, 0, 520, .02, .12, .25, 0, 1.5, 0, 0, 260, .08], lari: [.5, .05, 240, .02, .04, .12, 4, 1, 6], seruduk: [1, .05, 60, .02, .15, .3, 3, 1.5, 2], bos: [1.4, 0, 55, .1, .5, .7, 2, 2, -.3], tembak: [.4, .05, 700, 0, .03, .12, 1, 1, -9], makan: [.8, 0, 600, 0, .06, .15, 0, 1, 4], dekat: [.8, 0, 440, .01, .12, .15, 0, 1, 0, 0, 220, .09], gema: [.8, .03, 95, 0, .03, .28, 0, 1.3, -.6], detik: [.35, 0, 660, 0, .02, .05, 0, 1], gabung: [1.5, 0, 330, .03, .28, .5, 1, 1.6, 0, 0, 330, .11] }, akhirBunyi = {};
+  const BUNYI = { lempar: [.25, .05, 320, 0, .01, .05, 1, 1.5, -8], mati: [.35, .1, 160, 0, .01, .08, 3, 2, -4], ambil: [.35, 0, 900, 0, .02, .06, 0, 1.5, 0, 0, 300, .03], bunyi: [.6, .02, 420, 0, .03, .18, 1, 2.5, -2], ledak: [.9, .1, 70, 0, .05, .3, 4, 2, -.5], kena: [1.3, .05, 110, 0, .05, .2, 2, 2, -3], naik: [.9, 0, 520, .02, .12, .25, 0, 1.5, 0, 0, 260, .08], lari: [.5, .05, 240, .02, .04, .12, 4, 1, 6], seruduk: [1, .05, 60, .02, .15, .3, 3, 1.5, 2], bos: [1.4, 0, 55, .1, .5, .7, 2, 2, -.3], tembak: [.4, .05, 700, 0, .03, .12, 1, 1, -9], makan: [.8, 0, 600, 0, .06, .15, 0, 1, 4], dekat: [.8, 0, 440, .01, .12, .15, 0, 1, 0, 0, 220, .09], gema: [.8, .03, 95, 0, .03, .28, 0, 1.3, -.6], detik: [.35, 0, 660, 0, .02, .05, 0, 1], pusaka: [1.5, 0, 330, .03, .28, .5, 1, 1.6, 0, 0, 330, .11], tawar: [1.1, 0, 780, .02, .3, .4, 0, 1.4, 0, 0, 390, .09, .1], awas: [1.3, 0, 210, .02, .22, .25, 2, 1.4, 0, 0, -60, .12, .12], kembang: [1.3, .08, 48, 0, .12, .5, 4, 1.7, -.3], hujan: [.5, .05, 480, 0, .05, .14, 1, 1.4, -5], tangkis: [.45, .05, 1150, 0, .02, .09, 1, 1.8, -3], bangkit: [1.5, 0, 260, .05, .35, .6, 0, 1.6, 2, 0, 260, .12] }, akhirBunyi = {};
   function bunyi(n) {
     const w = performance.now(); if (bisu || !BUNYI[n] || w - (akhirBunyi[n] || 0) < 45) return; akhirBunyi[n] = w;
     if (n === "ambil") { beruntun = w - terakhir < 400 ? beruntun + 1 : 0; terakhir = w; }
@@ -393,7 +529,11 @@ if (typeof module !== "undefined") module.exports = Aturan;
       const mata = (g, x, y, d, r, c = 0x14141c) => g.fillStyle(c).fillCircle(x - d, y, r).fillCircle(x + d, y, r);
       T("lantai", 128, 128, g => { g.fillStyle(0x131a2c).fillRect(0, 0, 128, 128).fillStyle(0x1b2540).fillRect(0, 0, 63, 63).fillRect(64, 64, 63, 63).fillStyle(0x2a3759).fillCircle(20, 90, 2).fillCircle(98, 30, 2); });
       T("sorot", 256, 256, g => { for (let i = 16; i > 0; i--) g.fillStyle(0xffd166, .012).fillCircle(128, 128, i * 8); });
-      T("hero", 40, 44, g => { g.fillStyle(0x14141c).fillRoundedRect(4, 2, 32, 40, 13).fillStyle(0xffd166).fillRoundedRect(7, 5, 26, 34, 10).fillStyle(0xd8553f).fillRect(7, 25, 26, 6).fillStyle(0x2c2433).fillRoundedRect(7, 4, 26, 9, 4); mata(g, 20, 18, 5, 2.4); });
+      // Gambar tokoh sementara, nama tekstur "hero_" + kunci TOKOH. Kartu di layar awal memakai tekstur yang sama (lihat fotoTokoh).
+      const orang = (n, baju, sabuk, topi) => T("hero_" + n, 40, 44, g => { g.fillStyle(0x14141c).fillRoundedRect(4, 2, 32, 40, 13).fillStyle(baju).fillRoundedRect(7, 5, 26, 34, 10).fillStyle(sabuk).fillRect(7, 25, 26, 6); topi(g); mata(g, 20, 18, 5, 2.4); });
+      orang("hansip", 0xffd166, 0xd8553f, g => g.fillStyle(0x2c2433).fillRoundedRect(7, 4, 26, 9, 4));
+      orang("jamu", 0xf2a7b8, 0x7a4a2b, g => g.fillStyle(0x14141c).fillCircle(20, 6, 6).fillStyle(0x3a2a2a).fillCircle(20, 6, 4).fillRoundedRect(7, 6, 26, 6, 3).fillStyle(0xf2e8cf).fillRect(17, 25, 6, 14));
+      orang("ojek", 0x58c26a, 0xf3f1e7, g => g.fillStyle(0x14141c).fillRoundedRect(4, 1, 32, 14, 7).fillStyle(0xf3f1e7).fillRoundedRect(6, 3, 28, 10, 5).fillStyle(0xd8553f).fillRect(17, 3, 6, 10));
       T("pocong", 34, 40, g => { g.fillStyle(0x14141c).fillRoundedRect(3, 5, 28, 34, 12).fillTriangle(9, 9, 25, 9, 17, 0).fillStyle(0xe8e6da).fillRoundedRect(6, 8, 22, 28, 9).fillStyle(0xb7b4a5).fillRect(6, 27, 22, 3); mata(g, 17, 18, 5, 3.4); });
       T("tuyul", 26, 26, g => { g.fillStyle(0x14141c).fillCircle(13, 13, 12).fillStyle(0x8fd05b).fillCircle(13, 13, 9.5); mata(g, 13, 12, 4, 2.4); });
       T("genderuwo", 60, 60, g => { g.fillStyle(0x14141c).fillRoundedRect(3, 3, 54, 54, 18).fillStyle(0xb0613f).fillRoundedRect(7, 7, 46, 46, 15); mata(g, 30, 25, 10, 5, 0xffe08a); g.fillStyle(0x14141c).fillRect(19, 38, 22, 5); });
@@ -408,12 +548,12 @@ if (typeof module !== "undefined") module.exports = Aturan;
       T("titik", 6, 6, g => g.fillStyle(0xffffff).fillRect(0, 0, 6, 6));
       this.lantai = this.add.tileSprite(0, 0, 10, 10, "lantai").setDepth(-5); this.sorot = this.add.image(0, 0, "sorot").setDepth(-4).setScale(1.7);
       this.tanda = this.add.graphics().setDepth(-1); this.garis = this.add.graphics().setDepth(8);
-      this.jejak = this.add.graphics().setDepth(-2);   // efek gabungan: di bawah tanda bahaya, musuh, dan peluru
-      this.kolam = {}; this.hero = this.add.image(0, 0, "hero").setDepth(5).setVisible(false);
+      this.jejak = this.add.graphics().setDepth(-2); this.panah = this.add.graphics().setDepth(6);   // jejak = efek kartu: di bawah tanda bahaya, musuh, dan peluru
+      this.kolam = {}; this.hero = this.add.image(0, 0, "hero_hansip").setDepth(5).setVisible(false);
       this.debu = this.add.particles(0, 0, "titik", { speed: { min: 40, max: 170 }, lifespan: 330, scale: { start: 1, end: 0 }, emitting: false, maxAliveParticles: 160 }).setDepth(2);
       this.k = this.input.keyboard.addKeys("LEFT,RIGHT,UP,DOWN,A,D,W,S");
       const ukur = () => { const w = this.scale.width, h = this.scale.height, q = Math.hypot(w, h) / 1240; this.cameras.main.setZoom(q); this.lebar = w / q; this.tinggi = h / q; this.lantai.setSize(this.lebar + 60, this.tinggi + 60); };
-      ukur(); this.scale.on("resize", ukur);
+      ukur(); this.scale.on("resize", ukur); fotoTokoh();
     }
     // Gambar satu daftar memakai ulang objek yang ada.
     daftar(n, a, tex, depth, f) {
@@ -437,9 +577,9 @@ if (typeof module !== "undefined") module.exports = Aturan;
       this.hero.setVisible(true).setPosition(P.x, P.y + (P.gerak ? -Math.abs(Math.sin(t * 13)) * 4 : 0)).setFlipX(P.ax < 0).setAlpha(P.kebal > 0 && P.lari <= 0 && (t * 14 | 0) % 2 ? .45 : 1).setScale(P.lari > 0 ? 1.2 : 1, P.lari > 0 ? .85 : 1);
       const TM = Phaser.TintModes;
       this.daftar("cahaya", S.cahaya, "cahaya", 0, (g, a) => g.setScale(a.n > 2 ? 1.7 : 1)); this.daftar("nasi", S.makanan, "nasi", 0);
-      this.daftar("musuh", S.musuh, null, 3, (g, e) => { g.setTexture(e.j); const s = Math.sin(t * 9 + e.maks + e.laju) * .06; g.setScale(1 - s, 1 + s); if (e.kilat > 0) g.setTint(0xffffff).setTintMode(TM.FILL); else g.clearTint().setTintMode(TM.MULTIPLY); });
-      this.daftar("sarung", S.sarung, "sarung", 4, (g, a) => g.setRotation(a.s * 2).setScale(a.luar ? .85 : 1).setAlpha(a.luar ? .8 : 1)); this.daftar("sandal", S.sandal, "sandal", 4, (g, b) => g.setRotation(t * 22).setScale(b.arah ? 1.35 : 1)); this.daftar("peluru", S.peluru, "peluru", 7);
-      this.daftar("petasan", S.petasan.map(b => { const q = b.t / b.lama; return { anak: b.anak, x: b.x0 + (b.x - b.x0) * q, y: b.y0 + (b.y - b.y0) * q - Math.sin(q * Math.PI) * (b.anak ? 24 : 60) }; }), "petasan", 6, (g, b) => g.setScale(b.anak ? .75 : 1));
+      this.daftar("musuh", S.musuh, null, 3, (g, e) => { g.setTexture(e.j); const s = Math.sin(t * 9 + e.maks + e.laju) * .06; g.setScale(1 - s, 1 + s); if (e.kilat > 0) g.setTint(0xffffff).setTintMode(TM.FILL); else { g.clearTint().setTintMode(TM.MULTIPLY); if (e.lambat > t) g.setTint(0x9cc8ff); } });
+      this.daftar("sarung", S.sarung, "sarung", 4, (g, a) => g.setRotation(a.s * 2).setScale(a.luar ? .85 : a.lebar ? 1.2 : 1).setAlpha(a.luar ? .8 : 1)); this.daftar("sandal", S.sandal, "sandal", 4, (g, b) => g.setRotation(t * 22).setScale(b.arah ? 1.35 : 1)); this.daftar("peluru", S.peluru, "peluru", 7);
+      this.daftar("petasan", S.petasan.map(b => { const q = b.t / b.lama; return { anak: b.anak, besar: b.besar, x: b.x0 + (b.x - b.x0) * q, y: b.y0 + (b.y - b.y0) * q - Math.sin(q * Math.PI) * (b.anak ? 24 : b.besar ? 150 : 60) }; }), "petasan", 6, (g, b) => g.setScale(b.anak ? .75 : b.besar ? 2.2 : 1));
       const g = this.tanda.clear();
       for (const e of S.musuh) {
         if (e.j === "kunti" && e.siap > 0) g.lineStyle(4, 0xff5d5d, .9).strokeCircle(e.x, e.y, 24 + e.siap * 40);
@@ -447,22 +587,36 @@ if (typeof module !== "undefined") module.exports = Aturan;
         if (e.j === "raja" && e.mode === "tarik") g.lineStyle(7, 0xff5d5d, .9).strokeCircle(e.x, e.y, 62 + e.siap * 90);
       }
       const h = this.garis.clear(); h.fillStyle(0x14141c).fillRect(P.x - 24, P.y + 27, 48, 9).fillStyle(P.hp < P.maks * .3 ? 0xff5d5d : 0x7ee081).fillRect(P.x - 22, P.y + 29, 44 * P.hp / P.maks, 5);
-      const j = this.jejak.clear(); for (const b of S.sandal) if (b.arah) j.lineStyle(9, b.arah === 2 ? 0xffd166 : 0x59a8ff, .35).lineBetween(b.x, b.y, b.x - b.vx * .1, b.y - b.vy * .1);
+      const j = this.jejak.clear(); for (const a of S.api) { const q = Math.min(1, a.t / .5); j.fillStyle(0xffb347, .15 * q).fillCircle(a.x, a.y, a.R).fillStyle(0xffd166, .13 * q).fillCircle(a.x, a.y, a.R * (.55 + .08 * Math.sin(t * 11 + a.x))); }
+      for (const b of S.sandal) if (b.arah) j.lineStyle(9, b.arah === 2 ? 0xffd166 : 0x59a8ff, .35).lineBetween(b.x, b.y, b.x - b.vx * .1, b.y - b.vy * .1);
       this.efek = (this.efek || []).filter(o => (o.t += nyata) < o.lama); for (const o of this.efek) { const q = o.t / o.lama;
-        if (o.anak) { j.fillStyle(0xffd166, .32 * (1 - q)).fillCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); continue; } if (o.tipis) { j.lineStyle(3, o.warna, .6 * (1 - q)).strokeCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); continue; } h.lineStyle(7 * (1 - q) + 1, o.warna, 1 - q).strokeCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); }
-      hud();
+        if (o.anak || o.isi) { j.fillStyle(0xffd166, .32 * (1 - q)).fillCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); continue; } if (o.tipis) { j.lineStyle(3, o.warna, .6 * (1 - q)).strokeCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); continue; } h.lineStyle(7 * (1 - q) + 1, o.warna, 1 - q).strokeCircle(o.x, o.y, o.R * (1 - (1 - q) ** 3)); }
+      panahNasi(this.panah.clear(), P, this.lebar, this.tinggi, t); hud();
+    }
+  }
+  // Panah hijau di tepi layar untuk nasi di luar layar, paling banyak tiga yang terdekat. Tepi atas dijauhkan dari jam dan hitung mundur.
+  function panahNasi(g, P, lebar, tinggi, t) {
+    const q = adegan.cameras.main.zoom, W = lebar / 2 - 24 / q, atas = tinggi / 2 - 96 / q, bawah = tinggi / 2 - 24 / q;
+    for (const m of S.makanan.map(m => [m.x - P.x, m.y - P.y]).filter(([x, y]) => Math.abs(x) > lebar / 2 || Math.abs(y) > tinggi / 2).sort((a, b) => Math.hypot(...a) - Math.hypot(...b)).slice(0, 3)) {
+      const [x, y] = m, d = Math.hypot(x, y), k = Math.min(W / (Math.abs(x) || 1), (y < 0 ? atas : bawah) / (Math.abs(y) || 1)), ux = x / d, uy = y / d, cx = P.x + x * k, cy = P.y + y * k, r = (9 + Math.sin(t * 6)) / q;
+      const segi = (r, warna) => g.fillStyle(warna).fillTriangle(cx + ux * r, cy + uy * r, cx - ux * r * .7 - uy * r * .85, cy - uy * r * .7 + ux * r * .85, cx - ux * r * .7 + uy * r * .85, cy - uy * r * .7 - ux * r * .85);
+      segi(r * 1.45, 0x14141c); segi(r, 0x7ee081);
     }
   }
   function kejadian() {
     for (const u of S.ulah) {
-      if (u.jenis !== "gabung") bunyi(u.jenis);   // bunyi gabungan sudah dibunyikan saat kartu emas diketuk
+      bunyi(u.jenis);
       const D = adegan.debu;
       if (u.jenis === "mati") { D.setParticleTint({ pocong: 0xe8e6da, tuyul: 0x8fd05b, genderuwo: 0xb0613f, kunti: 0xf08bd0, raja: 0xffd166 }[u.j]); D.explode(u.j === "raja" ? 60 : u.j === "genderuwo" ? 14 : 5, u.x, u.y); if (u.j === "genderuwo") guncang(3); }
       if (u.jenis === "bunyi" || u.jenis === "ledak") adegan.efek.push({ anak: u.anak, x: u.x, y: u.y, R: u.R, t: 0, lama: .3, warna: u.jenis === "ledak" ? 0xff8c42 : 0xffd166 });
       if (u.jenis === "gema") adegan.efek.push({ tipis: true, x: u.x, y: u.y, R: u.R, t: 0, lama: .4, warna: 0xffd166 });   // garis tipis di lapisan jejak
       if (u.jenis === "ledak" && !u.anak) guncang(2);
-      if (u.jenis === "gabung") { kabar(Aturan.GABUNG[u.k].nama + "!"); guncang(6); henti = .2; D.setParticleTint(0xffd166); D.explode(50, u.x, u.y); adegan.efek.push({ x: u.x, y: u.y, R: 170, t: 0, lama: .5, warna: 0xffd166 }); }
+      if (u.jenis === "pusaka") { kabar(KARTU[u.k].nama + "!"); guncang(6); henti = .2; D.setParticleTint(0xffd166); D.explode(50, u.x, u.y); adegan.efek.push({ x: u.x, y: u.y, R: 170, t: 0, lama: .5, warna: 0xffd166 }); }
       if (u.jenis === "kena") { guncang(7); henti = .06; D.setParticleTint(0xff5d5d); D.explode(8, u.x, u.y); try { navigator.vibrate && navigator.vibrate(30); } catch {} }
+      if (u.jenis === "kembang") { guncang(7); adegan.efek.push({ isi: true, x: u.x, y: u.y, R: u.R, t: 0, lama: .4 }, { x: u.x, y: u.y, R: u.R, t: 0, lama: .4, warna: 0xffd166 }); D.setParticleTint(0xffd166); D.explode(30, u.x, u.y); }
+      if (u.jenis === "tangkis") { D.setParticleTint(0x4fc4a0); D.explode(4, u.x, u.y); }
+      if (u.jenis === "bangkit") { kabar("Nyawa cadangan! Bangkit lagi"); guncang(9); henti = .2; for (const R of [u.R, u.R * .6]) adegan.efek.push({ x: u.x, y: u.y, R, t: 0, lama: .5, warna: 0x7ee081 }); D.setParticleTint(0x7ee081); D.explode(40, u.x, u.y); }
+      if (u.jenis === "awas") kabar("Kepungan datang!");
       if (u.jenis === "kepung") kabar("Dikepung! Cari celah");
       if (u.jenis === "bos") { kabar("Raja Genderuwo datang"); guncang(12); }
       if (u.jenis === "seruduk") guncang(5);
@@ -483,56 +637,62 @@ if (typeof module !== "undefined") module.exports = Aturan;
     hitungMundur();
     const s = [jam(S.t), "Lv " + S.lv].join("|"); if (s !== hudLama) { hudLama = s; $("jam").textContent = jam(S.t); $("lv").textContent = "Lv " + S.lv; }
     $("xp").firstChild.style.transform = `scaleX(${Math.min(1, S.xp / S.butuh())})`; $("lari").classList.toggle("isi", S.P.jeda > 0);
-    $("bos").hidden = !S.bos || mode === "akhir"; if (S.bos) $("bos").querySelector("i").style.transform = `scaleX(${Math.max(0, S.bos.hp / S.bos.maks)})`;
+    $("bos").hidden = !S.bos || mode === "akhir" || mode === "awal"; if (S.bos) $("bos").querySelector("i").style.transform = `scaleX(${Math.max(0, S.bos.hp / S.bos.maks)})`;
   }
-  const layar = m => { mode = m; for (const id of ["awal", "naik", "henti", "akhir"]) $(id).hidden = id !== m; $("hud").hidden = m === "awal" || m === "akhir"; $("lari").hidden = $("kabar").hidden = m !== "main"; if (m === "akhir") { $("kabar").style.opacity = 0; $("bos").hidden = true; } joy = null; mauLari = false; };
-  function mulai() {
+  const layar = m => { mode = m; for (const id of ["awal", "naik", "henti", "akhir"]) $(id).hidden = id !== m; $("hud").hidden = m === "awal" || m === "akhir"; $("lari").hidden = $("kabar").hidden = m !== "main"; if (m === "akhir" || m === "awal") { $("kabar").style.opacity = 0; $("bos").hidden = true; } joy = null; mauLari = false; };
+  // Pilih tokoh. dipilih = tokoh yang dipakai "Mulai ronda" dan "Main lagi"
+  let dipilih = simpan.baca().pilih;
+  const ribu = n => String(Math.floor(n)).replace(/\B(?=(\d{3})+$)/g, "."), pakai = k => [k.senjata, ...k.kartu].map((n, i) => i ? KARTU[n].ket : KARTU[n].nama).join(", ");
+  function syarat(k, r) { const b = TOKOH[k].buka, a = r.t ? ` (rekormu ${jam(r.t)})` : ""; return (b.t >= Aturan.N.lama ? "Bertemu Raja" : `Bertahan sampai ${jam(b.t)}`) + a + (b.total ? ` atau ${ribu(r.total)}\u00a0/\u00a0${ribu(b.total)} dibasmi` : ""); }
+  function layarAwal() {
+    const r = simpan.baca(); if (!Aturan.Simpanan.terbuka(r, dipilih)) dipilih = "hansip";
+    $("tokoh").replaceChildren(...Object.entries(TOKOH).map(([k, o]) => {
+      const buka = Aturan.Simpanan.terbuka(r, k), h = r.tokoh[k], b = document.createElement("button"); b.className = "tokoh"; b.dataset.tokoh = k; b.disabled = !buka; b.setAttribute("aria-pressed", k === dipilih);
+      b.innerHTML = `<img alt=""><b>${o.nama}</b><small>${!buka ? "Terkunci" : k === dipilih ? "\u2713 Dipilih" : ""}</small><span>${buka ? `${o.ket}. Senjata awal ${pakai(o)}` : syarat(k, r)}</span>${buka && h.t ? `<i>Rekor ${jam(h.t)}${h.menang ? `, menang ${h.menang} kali` : ""}</i>` : ""}`;
+      b.onclick = () => { dipilih = k; layarAwal(); $("tokoh").querySelector(`[data-tokoh=${k}]`).focus({ preventScroll: true }); }; return b;
+    }));
+    $("rekor").textContent = r.t ? `Rekor: ${jam(r.t)}, ${ribu(r.basmi)} dibasmi${r.menang ? `, menang ${r.menang} kali` : ""}` : ""; fotoTokoh();
+  }
+  function fotoTokoh() { if (adegan && adegan.hero) for (const b of $("tokoh").children) adegan.textures.exists("hero_" + b.dataset.tokoh) && (b.querySelector("img").src = adegan.textures.getBase64("hero_" + b.dataset.tokoh)); }
+  function mulai(k) {
+    if (!adegan || !adegan.hero) return;       // Phaser belum siap
     // 620 = setengah diagonal layar (lihat ukur), jadi musuh muncul tepat di luar layar di perangkat apa pun
-    S = Aturan.baru(Date.now(), 620); adegan.efek = []; henti = 0; tandaLalu = Infinity; layar("main"); document.activeElement && document.activeElement.blur(); if (window.gmulai) gmulai();
+    const r = simpan.baca(); if (TOKOH[k] && Aturan.Simpanan.terbuka(r, k)) dipilih = k; r.pilih = dipilih; simpan.tulis(r);
+    S = Aturan.baru(Date.now(), 620, dipilih); adegan.hero.setTexture("hero_" + dipilih); adegan.efek = []; henti = 0; tandaLalu = Infinity; layar("main"); document.activeElement && document.activeElement.blur(); if (window.gmulai) gmulai();
   }
-  function bukaPilihan(aktif) {                 // aktif: resep yang baru saja diambil dari kartu emas
+  // Kelangkaan dibedakan warna, bentuk tanda, dan tulisan sekaligus
+  const KELAS = { biasa: ["\u25cf", "Biasa"], langka: ["\u25c6\u25c6", "Langka"], pusaka: ["\u2605\u2605\u2605", "Pusaka"] }, pemilik = o => o.senjata ? "Senjata baru" : o.milik === "badan" ? "Badan" : o.milik === "habis" ? "Bekal" : KARTU[o.milik].nama;
+  function bukaPilihan() {
     layar("naik"); tundaPilih = performance.now() + 280;   // cegah salah ketuk saat jari masih menggerakkan tokoh
-    const G = S.tawarGabung && Aturan.GABUNG[S.tawarGabung], h = $("judulNaik"); h.style.minHeight = "";
-    if (aktif) {                                // kartu yang sama tetap di tempatnya; bekas kartu emas jadi tanda, bukan tombol
-      h.style.minHeight = h.getBoundingClientRect().height + "px"; h.textContent = `${Aturan.GABUNG[aktif].nama} aktif! Pilih satu kartu`;
-      const e = $("kartu").querySelector(".emas"), d = document.createElement("div"); d.className = "bekas"; d.style.height = e.getBoundingClientRect().height + "px"; d.textContent = "\u2713 Sudah diambil"; e.replaceWith(d);
-      for (const i of $("kartu").querySelectorAll("i")) i.style.visibility = "hidden"; return;   // satu gabungan per ronde
-    }
-    $("kartu").className = G ? "empat" : "";
-    h.textContent = G ? "Gabungan siap! Ambil, lalu pilih satu kartu" : "Naik level. Pilih satu"; h.className = G ? "panjang" : "";
-    $("kartu").replaceChildren(...S.pilihan.map((k, i) => { const o = Aturan.PILIHAN[k], l = S.punya[k] || 0, b = document.createElement("button"); b.className = "kartu"; b.innerHTML = `<small>${l ? "Tingkat " + (l + 1) : "Baru"}</small><b>${o.nama}</b><span>${o.ket[l]}</span>${resepKartu(k)}`; b.onclick = () => pilih(i); return b; }));
-    if (G) { const b = document.createElement("button"); b.className = "kartu emas"; b.innerHTML = `<small>GABUNGAN GRATIS${TETIKUS ? " (tombol 4)" : ""}</small><b>${G.nama}</b><span>${G.ket}</span>`; b.onclick = () => pilih(3); $("kartu").append(b); }
+    const kartu = S.pilihan.map(k => KARTU[k]), pusaka = kartu.some(o => o.langka === "pusaka");
+    $("judulNaik").textContent = pusaka ? "Ada kartu Pusaka! Pilih satu" : "Naik level. Pilih satu"; if (pusaka) bunyi("tawar");
+    $("kartu").replaceChildren(...kartu.map((o, i) => {
+      const b = document.createElement("button"), n = S.punya[o.id] || 0; b.className = "kartu " + o.langka; b.dataset.id = o.id;
+      b.innerHTML = `<small><u>${KELAS[o.langka].join(" ")}</u><em>${pemilik(o)}${o.maks > 1 && o.maks < 9 ? ` ${n + 1}/${o.maks}` : ""}</em></small><b>${o.nama}</b><span>${o.ket}</span>`; b.onclick = () => pilih(i); return b;
+    }));
+    const g = $("gantiKartu"); g.disabled = !S.bisaGanti(); g.textContent = `Ganti kartu (sisa ${S.ganti})${TETIKUS ? " \u00b7 G" : ""}`;
   }
-  // Resep gabungan: resep singkat di kartu, daftar di layar jeda, dan baris di layar akhir
-  const RESEP = Object.entries(Aturan.GABUNG), NAMA = k => Aturan.PILIHAN[k].nama;
-  function resepKartu(k) {
-    if (S.gabung) return "";                     // satu gabungan per ronde, resep lain tidak berlaku lagi
-    const r = RESEP.find(([s, G]) => s === k || G.pasang === k); if (!r) return "";
-    const [s, G] = r; return `<i>${NAMA(s)} 5${S.punya[s] > 4 ? "\u00a0\u2713" : ""} + ${NAMA(G.pasang)}${S.punya[G.pasang] ? "\u00a0\u2713" : ""} = ${G.nama}</i>`;
+  function gantiKartu() { if (mode === "naik" && performance.now() >= tundaPilih && S.gantiKartu()) { bunyi("lempar"); bukaPilihan(); } }
+  // Layar jeda: kartu yang dimiliki, satu kelompok per senjata
+  function daftarKartu() {
+    return [...Aturan.SENJATA, "badan"].map(m => {
+      const a = Object.keys(S.punya).map(k => KARTU[k]).filter(o => o.milik === m && !o.senjata); if (!a.length && !S.punya[m]) return "";
+      return `<div class="kelompok"><b>${m === "badan" ? "Badan" : KARTU[m].nama}</b>${a.map(o => `<span class="cip ${o.langka}">${KELAS[o.langka][0]} ${o.nama}${S.punya[o.id] > 1 ? " x" + S.punya[o.id] : ""}</span>`).join("") || "<span>belum ada kartu peningkat</span>"}</div>`;
+    }).join("");
   }
-  function daftarResep() {
-    if (S.gabung) return `<div>Gabungan: <b>${Aturan.GABUNG[S.gabung].nama}</b></div>`;
-    return "<div><b>Gabungan</b> (satu per ronde)</div>" + RESEP.map(([k, G]) => { const l = S.punya[k] || 0; return `<div><b>${G.nama}</b>: <span>${NAMA(k)} ${l}/5${l > 4 ? " \u2713" : ""}</span> <span>+ ${NAMA(G.pasang)}${S.punya[G.pasang] ? " \u2713" : ""}</span></div>`; }).join("");
-  }
-  function resepAkhir() {
-    if (S.gabung) return `Gabungan: ${Aturan.GABUNG[S.gabung].nama}`;
-    const u = k => { const i = S.penuh.indexOf(k); return i < 0 ? 99 : i; };
-    const [n, k, G] = RESEP.map(([k, G]) => [5 - (S.punya[k] || 0) + (S.punya[G.pasang] ? 0 : 1), k, G]).sort((a, b) => a[0] - b[0] || u(a[1]) - u(b[1]))[0];
-    if (!n) return `${G.nama} sudah siap, tinggal kamu ambil`;
-    const butuh = [(S.punya[k] || 0) < 5 && `${NAMA(k)} tingkat 5`, !S.punya[G.pasang] && NAMA(G.pasang)].filter(Boolean).join(" dan ");
-    return `${G.nama} ${n <= 2 ? "tinggal butuh" : "butuh"} ${butuh}`;
-  }
-  function pilih(i) { if (mode !== "naik" || performance.now() < tundaPilih || !(i === 3 ? S.tawarGabung : S.pilihan[i])) return; let aktif; if (i === 3) { aktif = S.tawarGabung; S.ambilGabung(); bunyi("gabung"); } else S.ambil(i); if (S.pilihan) bukaPilihan(aktif); else { layar("main"); document.activeElement && document.activeElement.blur(); } }
+  function kartuAkhir() { const a = Object.keys(S.punya).map(k => KARTU[k]), p = a.filter(o => o.langka === "pusaka").length; return `${a.reduce((n, o) => n + S.punya[o.id], 0)} kartu, ${p ? p + " Pusaka" : "belum ada Pusaka"}`; }
+  function pilih(i) { if (mode !== "naik" || performance.now() < tundaPilih || !S.pilihan[i]) return; S.ambil(i); if (S.pilihan) bukaPilihan(); else { layar("main"); document.activeElement && document.activeElement.blur(); } }
   function tamat() {
-    const r = simpan.baca(), baru = S.t > (r.t || 0); simpan.tulis({ t: Math.max(S.t, r.t || 0), basmi: Math.max(S.basmi, r.basmi || 0), menang: (r.menang || 0) + (S.menang ? 1 : 0) });
+    const r = simpan.baca(), baru = S.t > r.t, c = Aturan.Simpanan.catat(r, S); simpan.tulis(c.r);
     hud(); layar("akhir"); $("hasil").textContent = S.menang ? "Kampung aman!" : "Ronda berakhir"; $("sebab").textContent = S.menang ? "Raja Genderuwo tumbang." : `Tumbang oleh ${OLEH[S.oleh]}.` + (baru && r.t ? " Rekor waktu baru!" : r.t ? ` Rekormu ${jam(r.t)}.` : "");
     const k = $("kurang"); k.hidden = S.menang; if (!S.menang) k.textContent = S.bos ? `Nyawa Raja tinggal ${Math.ceil(S.bos.hp * 100 / S.bos.maks)}%` : `Kurang ${jam(Math.ceil(Aturan.N.lama - S.t))} lagi bertemu Raja`;
-    $("resepAkhir").textContent = resepAkhir();
+    $("kartuAkhir").textContent = kartuAkhir();
+    $("teman").replaceChildren(...c.baru.map(k => { const b = document.createElement("button"); b.className = "teman"; b.innerHTML = `<b>${TOKOH[k].nama} bergabung!</b><span>Main sebagai ${TOKOH[k].nama}</span>`; b.onclick = () => mulai(k); return b; }));
     $("angka").innerHTML = [["Bertahan", jam(S.t)], ["Dibasmi", S.basmi], ["Level", S.lv]].map(a => `<div><b>${a[1]}</b>${a[0]}</div>`).join("");
   }
-  function jeda() { if (mode === "main") { layar("henti"); $("punya").textContent = Object.entries(S.punya).map(([k, v]) => k === S.gabung ? Aturan.GABUNG[k].nama : NAMA(k) + " " + v).join(" · "); $("resep").innerHTML = daftarResep(); } else if (mode === "henti") layar("main"); }
+  function jeda() { if (mode === "main") { layar("henti"); $("punya").innerHTML = daftarKartu(); } else if (mode === "henti") layar("main"); }
 
-  $("mulai").onclick = $("lagi").onclick = mulai; $("jeda").onclick = $("lanjut").onclick = jeda;
+  $("mulai").onclick = $("lagi").onclick = () => mulai(dipilih); $("ganti").onclick = () => { layarAwal(); layar("awal"); }; $("gantiKartu").onclick = gantiKartu; $("jeda").onclick = $("lanjut").onclick = jeda;
   $("lari").addEventListener("pointerdown", e => { e.preventDefault(); mauLari = true; });
   // Joystick muncul di tempat jari menyentuh
   const B = $("papan"), gerak = e => { if (!joy || e.pointerId !== joy.id) return; let x = e.clientX - joy.x, y = e.clientY - joy.y; const q = Math.hypot(x, y); if (q > 60) { joy.x += x * (1 - 60 / q); joy.y += y * (1 - 60 / q); } const m = Math.max(12, Math.min(q, 45)); joy.dx = q < 8 ? 0 : x / q * m / 45; joy.dy = q < 8 ? 0 : y / q * m / 45; };
@@ -542,12 +702,13 @@ if (typeof module !== "undefined") module.exports = Aturan;
     if (e.repeat) return;
     if (e.code === "Space" && mode === "main") { e.preventDefault(); mauLari = true; }
     if (e.code === "KeyP" || e.code === "Escape") jeda();
-    if (mode === "naik" && /^(Digit|Numpad)[1234]$/.test(e.code)) pilih(+e.code.slice(-1) - 1);
-    if (e.code === "KeyR" && mode === "akhir") mulai();
+    if (mode === "naik" && /^(Digit|Numpad)[123]$/.test(e.code)) pilih(+e.code.slice(-1) - 1);
+    if (e.code === "KeyG") gantiKartu();
+    if (e.code === "KeyR" && mode === "akhir") mulai(dipilih);
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden && mode === "main") jeda(); });
   $("cara").innerHTML = TETIKUS ? "<b>WASD</b> atau panah untuk gerak, <b>spasi</b> untuk lari menembus musuh, <b>1 2 3</b> untuk memilih" : "Geser jari di mana saja untuk gerak. Tombol <b>Lari</b> menembus musuh";
-  const r0 = simpan.baca(); $("rekor").textContent = r0.t ? `Rekor: ${jam(r0.t)}, ${r0.basmi} dibasmi${r0.menang ? `, menang ${r0.menang} kali` : ""}` : "";
+  layarAwal();
   ZZFX.volume = .25;
   new Phaser.Game({ type: Phaser.AUTO, parent: "papan", backgroundColor: "#131a2c", banner: false, audio: { noAudio: true }, scale: { mode: Phaser.Scale.RESIZE, width: "100%", height: "100%" }, scene: Ronda });
   window.__ronda = { get S() { return S; }, set S(v) { S = v; }, get mode() { return mode; }, get adegan() { return adegan; } };

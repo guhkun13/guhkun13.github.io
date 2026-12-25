@@ -50,6 +50,10 @@ button:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .haz{color:#c40018}.haz svg{vertical-align:-3px;margin-right:4px}
 #toast,#tip{pointer-events:none;text-align:center;border-radius:18px;font-weight:700;line-height:1.25;width:max-content;max-width:calc(100% - 28px);text-wrap:balance}
 #toast{margin:8px auto 0;background:var(--gold);padding:8px 18px;font-size:16px;display:none}#toast.on{display:block;animation:masuk .2s}#toast b{display:block;font:400 28px/1.1 'Chewy','Baloo 2',system-ui,sans-serif}
+#tahu{pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));width:max-content;max-width:min(430px,calc(100% - 28px));background:rgba(4,32,58,.88);color:var(--foam);border-radius:18px;padding:8px 16px 9px;text-align:center;text-wrap:balance;font-size:16px;font-weight:600;line-height:1.25;animation:masuk .3s}#tahu b{display:block;color:var(--gold);font-weight:800;font-size:15px}
+@media (max-width:899px){#bSenter:not([hidden])~#tahu{bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media (max-height:480px) and (min-width:600px){#tahu,#bSenter:not([hidden])~#tahu{left:auto;transform:none;right:calc(84px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));max-width:min(330px,calc(58% - 100px))}}
+#log .row .alt{padding:4px 6px;line-height:1.15}@media (max-width:899px){#log .row .alt{font-size:14.5px}}.it.fk{padding:10px 13px}.it.fk p{font-size:16px}
 #tip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom));background:rgba(4,32,58,.86);color:var(--foam);padding:9px 16px;font-size:17px}
 .ov{position:absolute;inset:0;display:grid;place-items:safe center;padding:14px;background:rgba(3,22,44,.5);overflow:auto;touch-action:pan-y}
 .box{width:min(100%,410px);background:var(--foam);border-radius:28px;padding:18px 18px 16px;text-align:center;box-shadow:0 0 0 4px var(--ink)}
@@ -74,7 +78,7 @@ button:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #card b{font-size:var(--nm)}#card small{font-size:var(--kc)}#card p{font-size:var(--kl);line-height:1.25;margin-top:3px}
 .ib{width:58px;height:58px}.ib svg{transform:scale(1.25)}#next{height:58px;font-size:20px;padding:5px 16px 0}#next small{font-size:17px}#next i{height:7px}
 #oxy{padding:6px 16px 12px}#oxy .t{font-size:20px}#o2t{font-size:27px}#bar{height:18px;border-radius:9px}#dm{font-size:46px}#wk svg{width:36px;height:36px}#eta{font-size:20px}#depth{padding:8px 16px 5px}
-#warn{font-size:25px;padding:10px 18px}#toast{font-size:22px;padding:10px 24px}#toast b{font-size:38px}#tip{font-size:23px;padding:11px 22px;max-width:680px}
+#warn{font-size:25px;padding:10px 18px}#toast{font-size:22px;padding:10px 24px}#toast b{font-size:38px}#tip{font-size:23px;padding:11px 22px;max-width:680px}#tahu{font-size:22px;max-width:620px;padding:11px 24px 12px}#tahu b{font-size:20px}
 .box{width:min(100%,600px);padding:24px 26px 20px}.box h1{font-size:48px}.box p{font-size:22px}.big{font-size:31px;min-height:68px}.alt{font-size:20px;min-height:54px}.kls{font-size:18px}
 }
 @media (min-width:1280px) and (min-height:600px){#hud{--nm:34px;--kl:22px;--kc:18px}#card{top:max(16px,calc(50vh - 290px));max-height:calc(100vh - 32px)}}
@@ -89,7 +93,7 @@ button:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .it b{font-size:17px;font-weight:800;line-height:1.15;display:block}.it span{font-size:13px;font-weight:800;opacity:.75}.it p{font-size:15px;margin:1px 0 0;line-height:1.25}.it a{display:inline-block;padding:7px 0 3px;font-size:14px;font-weight:800;color:#075;overflow-wrap:anywhere}
 .menu .alt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px 4px;font-size:15px;line-height:1.2;white-space:nowrap}.menu svg{width:26px;height:26px;flex:none}@media (max-width:374px){.menu .alt{font-size:13.5px}}@media (max-height:480px) and (min-width:600px){.menu .alt{flex-direction:row;gap:8px;padding:0 6px}.menu svg{width:23px;height:23px}}@media (min-width:900px) and (min-height:600px){.menu .alt{font-size:20px;padding:9px 4px 6px}.menu svg{width:34px;height:34px}}
 .kls{display:inline-block;padding:9px 4px 1px;font-size:14px;font-weight:800;color:#075}#oShare{width:100%;margin-top:8px}
-@media (min-width:900px) and (min-height:600px){#log .box{width:min(100%,900px);height:calc(100vh - 92px)}#log h1{font-size:38px}#log .alt{min-height:52px}.it{gap:18px;padding:10px;border-radius:20px}.it canvas,.it img{width:300px;height:200px;border-radius:14px}.it b{font-size:28px}.it span{font-size:18px}.it p{font-size:22px;line-height:1.3}.it small{font-size:17px}.it a{font-size:18px}}
+@media (min-width:900px) and (min-height:600px){#log .box{width:min(100%,900px);height:calc(100vh - 92px)}#log h1{font-size:38px}#log .alt{min-height:52px}.it.fk{padding:14px 20px}.it.fk p{font-size:22px}.it{gap:18px;padding:10px;border-radius:20px}.it canvas,.it img{width:300px;height:200px;border-radius:14px}.it b{font-size:28px}.it span{font-size:18px}.it p{font-size:22px;line-height:1.3}.it small{font-size:17px}.it a{font-size:18px}}
 @media (min-width:1800px) and (min-height:900px){#log .box{width:1100px}.it canvas,.it img{width:390px;height:260px}.it b{font-size:33px}.it p{font-size:25px}}
 /* tombol senter: kanan bawah, jauh dari papan; hanya di bawah 200 m */
 #bSenter{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--ink);touch-action:none}#bSenter[aria-pressed=false]{background:#24506e}#bSenter .k{fill:#fff6c4;stroke:var(--ink)}#bSenter[aria-pressed=false] .k,#bSenter[aria-pressed=true] .x{display:none}
@@ -127,8 +131,9 @@ addEventListener('load',()=>{gcount(location.pathname);if(kembali())kirim('kemba
   </div>
   <div id="tip" hidden></div>
   <button class="ib" id="bSenter" aria-pressed="true" hidden><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path class="k" d="M19 9L30 3v18l-11-6z" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 9h10l5-3v13l-5-3H3z" fill="#e6fffb" stroke="#04203a" stroke-width="2" stroke-linejoin="round"/><path class="x" d="M5 27L27 4" stroke="#ff6b4a" stroke-width="4" stroke-linecap="round"/></svg><i aria-hidden="true">L</i></button>
+  <div id="tahu" role="status" hidden><b></b><span></span></div>
   <div class="ov" id="ov"><div class="box" id="box"></div></div>
-  <div class="ov" id="log" hidden><div class="box" role="dialog" aria-labelledby="logT"><div class="kop"><h1 id="logT"></h1><button class="ib" id="bClose"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M4 4l14 14M18 4L4 18" stroke="#04203a" stroke-width="4" stroke-linecap="round"/></svg></button></div><div id="list" tabindex="0"></div><div class="row"><button class="alt" id="bKredit"></button><button class="alt" id="bErase"></button></div></div></div>
+  <div class="ov" id="log" hidden><div class="box" role="dialog" aria-labelledby="logT"><div class="kop"><h1 id="logT"></h1><button class="ib" id="bClose"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M4 4l14 14M18 4L4 18" stroke="#04203a" stroke-width="4" stroke-linecap="round"/></svg></button></div><div id="list" tabindex="0"></div><div class="row"><button class="alt" id="bTahu"></button><button class="alt" id="bKredit"></button><button class="alt" id="bErase"></button></div></div></div>
 </div>
 <script>
 'use strict';
@@ -480,7 +485,7 @@ const ART = {
 };
 
 /* ================= TEMUAN =================
-   Fakta hanya dari studio/napas-terakhir/FAKTA.md. dr = rentang kedalaman biasa menurut sumber (dicek tes), h = yang ditampilkan.
+   Fakta hanya dari studio/how-deep/FAKTA.md. dr = rentang kedalaman biasa menurut sumber (dicek tes), h = yang ditampilkan.
    x, m = letak; ground = duduk di batu, setinggi ini dari permukaannya; swim = [ayun x, ayun y, laju]; r = jarak berkenalan; s = ukuran; tetap = tidak berbalik arah.
    naik: hewan migran, m = letak siangnya; naik = letak malamnya { x, m, swim, dr }, atau 0 kalau sumber tidak memberi kedalaman malam (hanya ada siang). Tanpa naik = penghuni tetap.
    bad: lihat bagian HEWAN; reach = jari-jari garis bergerigi, wind = detik ancang-ancang. */
@@ -758,27 +763,56 @@ let pulang = null, kunciPulang = ''; // rute ke titik istirahat terdekat untuk l
 function siapRute() { const V = laju0(), k = V + '|' + terbuka() + '|' + awet() + '|' + !!S.gas; if (kunciPulang !== k) { kunciPulang = k; pulang = rute(V, null, terbuka()); } return V; }
 function rumah() { const d = S.d, V = siapRute(), a = arah(pulang, d.x, d.y); a.t = d.y < 4 ? 0 : a.t * 1.04 + (rasa.rugi[0] + (1 - Math.min(1, (d.vx * a.x + d.vy * a.y) / V)) / 2 * rasa.rugi[1]) * boros(d.y); return a; }
 
+/* ================= TAHUKAH KAMU: fakta umum, muncul sekali saat pertama melewati kedalamannya; bukan temuan, tidak memberi napas ================= */
+const TAHU = [
+  { id: 'cahaya', m: 2, f: ["Pada 1 meter, cahaya matahari sudah tinggal 45%. Pada 10 meter tinggal 16%.", "At 1 m, only 45% of the sunlight is left. At 10 m, only 16%."], src: 'https://en.wikipedia.org/wiki/Photic_zone' },
+  { id: 'oksigen', m: 6, f: ["Sekitar separuh oksigen di Bumi dihasilkan laut, kebanyakan oleh plankton. Hewan laut memakai kira-kira sebanyak itu juga.", "About half of Earth's oxygen is made in the ocean, mostly by plankton. Sea life uses about as much."], src: 'https://oceanservice.noaa.gov/facts/ocean-oxygen.html' },
+  { id: 'paru', m: 10, f: ["Pada 10 meter, tekanan dua kali di permukaan. Udara di paru-paru menyusut kira-kira separuh.", "At 10 m, pressure is twice that at the surface. The air in your lungs shrinks to about half."], src: 'https://www.frontiersin.org/articles/10.3389/fphys.2021.639377/full' },
+  { id: 'jatuh', m: 15, f: ["Setelah sekitar 10 sampai 15 meter, tubuh penyelam bebas biasanya tenggelam sendiri tanpa mengayuh. Namanya jatuh bebas.", "Past about 10 to 15 m, a freediver's body usually sinks by itself, no kicking needed. It is called free fall."], src: 'https://www.divessi.com/en/blog/how-to-master-freediving-buoyancy-10370.html' },
+  { id: 'jantung', m: 22, f: ["Wajah yang terkena air dingin memperlambat jantung manusia sekitar 10 sampai 25%.", "Cold water on the face slows the human heart by about 10 to 25%."], src: 'https://en.wikipedia.org/wiki/Diving_reflex' },
+  { id: 'spons', m: 30, f: ["Dulu penyelam spons Yunani biasa turun sekitar 30 meter dengan satu napas.", "Greek sponge divers used to go down about 30 m on one breath."], src: 'https://en.wikipedia.org/wiki/Sponge_diving' },
+  { id: 'darah', m: 36, f: ["Tanpa cahaya merah, darah tampak hijau di dalam laut.", "Without red light, blood looks green under the sea."], src: 'https://wtamu.edu/~cbaird/sq/2015/07/16/is-human-blood-ever-any-color-other-than-red/' },
+  { id: 'antikythera', m: 45, f: ["Pada 1900 penyelam spons menemukan kapal karam Antikythera. Isinya antara lain mesin kuno yang sering disebut komputer tertua.", "In 1900 sponge divers found the Antikythera wreck. It held an ancient device often called the oldest computer."], src: 'https://en.wikipedia.org/wiki/Antikythera_wreck' },
+  { id: 'nyanyi', m: 54, f: ["Paus bungkuk jantan bernyanyi. Satu lagunya biasanya 4 sampai 33 menit.", "Male humpback whales sing. One song typically lasts 4 to 33 minutes."], src: 'https://en.wikipedia.org/wiki/Humpback_whale' },
+  { id: 'lonceng', m: 62, f: ["Lonceng selam sudah digambarkan Aristoteles pada abad ke-4 SM: kuali terbalik yang menyimpan udara.", "Aristotle described a diving bell in the 4th century BC: an upturned cauldron that holds air."], src: 'https://en.wikipedia.org/wiki/Diving_bell' },
+  { id: 'bajau', m: 71, f: ["Orang Bajau mencari makan sampai lebih dari 70 meter. Limpa mereka sekitar 50% lebih besar daripada tetangganya, orang Saluan.", "The Bajau dive past 70 m for food. Their spleens are about 50% larger than those of their Saluan neighbours."], src: 'https://vcresearch.berkeley.edu/node/20672' },
+  { id: 'aqualung', m: 82, f: ["Aqua-Lung, alat selam karya Gagnan dan Cousteau, lahir di Prancis pada musim dingin 1942-1943.", "The Aqua-Lung, by Gagnan and Cousteau, was invented in France in the winter of 1942-1943."], src: 'https://en.wikipedia.org/wiki/Aqua-Lung' },
+  { id: 'satupersen', m: 101, f: ["Pada 100 meter, cahaya matahari tinggal 1%.", "At 100 m, only 1% of the sunlight is left."], src: 'https://en.wikipedia.org/wiki/Photic_zone' },
+  { id: 'monas', m: 132, f: ["Sedalam 132 meter, Monas akan tenggelam seluruhnya.", "At 132 m, Jakarta's National Monument would be fully under water."], src: 'https://en.wikipedia.org/wiki/National_Monument_(Indonesia)' },
+  { id: 'arlindo', m: 176, f: ["Arus Lintas Indonesia membawa air hangat dari Pasifik ke Samudra Hindia, antara lain lewat Selat Lombok.", "The Indonesian Throughflow carries warm Pacific water to the Indian Ocean, partly through the Lombok Strait."], src: 'https://en.wikipedia.org/wiki/Indonesian_Throughflow' },
+  { id: 'seribu', m: 222, f: ["Dalam kondisi yang tepat, cahaya matahari masih terdeteksi sampai sekitar 1.000 meter.", "Under the right conditions, sunlight can still be detected down to about 1,000 m."], src: 'https://oceanservice.noaa.gov/facts/light_travel.html' },
+  { id: 'bolabaja', m: 245, f: ["Pada 1930 Beebe dan Barton turun 245 meter di dalam bola baja, Bathysphere. Pada 1934 mereka mencapai 923 meter.", "In 1930 Beebe and Barton went down 245 m in a steel ball, the Bathysphere. In 1934 they reached 923 m."], src: 'https://en.wikipedia.org/wiki/Bathysphere' },
+  { id: 'merahhitam', m: 282, f: ["Banyak hewan laut dalam berwarna merah. Tanpa cahaya merah mereka tampak hitam, jadi sulit dilihat.", "Many deep-sea animals are red. Without red light they look black, so they are hard to see."], src: 'https://oceanexplorer.noaa.gov/ocean-fact/red-color/' },
+  { id: 'cuvier', m: 322, f: ["Paus berparuh Cuvier pernah tercatat menyelam 2.992 meter, terdalam di antara mamalia.", "A Cuvier's beaked whale was recorded at 2,992 m, the deepest dive known for a mammal."], src: 'https://en.wikipedia.org/wiki/Cuvier%27s_beaked_whale' },
+  { id: 'salju', m: 352, f: ["Sisa makhluk mati jatuh ke dasar seperti salju. Namanya salju laut, dan sebagian butirnya butuh berminggu-minggu untuk sampai ke dasar.", "Remains of dead sea life drift down like snow. This marine snow can take weeks to reach the bottom."], src: 'https://oceanservice.noaa.gov/facts/marinesnow.html' },
+  { id: 'tekanan', m: 403, f: ["Pada 400 meter, tekanan air sekitar 41 kali tekanan di permukaan.", "At 400 m, pressure is about 41 times that at the surface."], src: 'https://oceanservice.noaa.gov/facts/pressure.html' },
+  { id: 'peta', m: 436, f: ["Sampai April 2026, baru 28,7% dasar laut dunia dipetakan dengan sonar modern.", "As of April 2026, only 28.7% of the world's seafloor had been mapped with modern sonar."], src: 'https://oceanservice.noaa.gov/facts/exploration.html' },
+  { id: 'penguin', m: 472, f: ["Penguin kaisar pernah tercatat menyelam sampai 564 meter.", "An emperor penguin was recorded diving to 564 m."], src: 'https://en.wikipedia.org/wiki/Emperor_penguin' },
+  { id: 'rata', m: 487, f: ["Laut rata-rata sedalam 3.682 meter. 500 meter baru sekitar sepertujuhnya.", "The ocean averages 3,682 m deep. 500 m is only about one seventh of that."], src: 'https://oceanservice.noaa.gov/facts/oceandepth.html' },
+];
+
 /* ================= KEADAAN ================= */
 const $ = id => document.getElementById(id), RM = matchMedia('(prefers-reduced-motion: reduce)');
 const store = { mem: {}, get(k) { try { return localStorage.getItem('napasjelajah.' + k); } catch (e) { return this.mem[k] ?? null; } }, set(k, v) { this.mem[k] = v; try { localStorage.setItem('napasjelajah.' + k, v); } catch (e) { /* bingkai tertutup: simpan di memori saja */ } } };
-const kosong = () => ({ found: {}, best: 0, ...Object.fromEntries(TUJU.flatMap(q => [[q.d, 0], [q.t, 0]])), senter: 0, biasa: 0, dives: 0, t: 0, fresh: 0, gear: 0, era: 0 });
+const kosong = () => ({ found: {}, fakta: {}, best: 0, ...Object.fromEntries(TUJU.flatMap(q => [[q.d, 0], [q.t, 0]])), senter: 0, biasa: 0, dives: 0, t: 0, fresh: 0, gear: 0, era: 0 });
 // Simpanan selalu digabung dengan yang ada di perangkat, supaya tab lain atau tombol Kembali tidak menimpa temuan. era naik hanya lewat "mulai dari nol".
 const angka = (v, hi) => typeof v === 'number' && v > 0 && v < 1e9 ? Math.min(v, hi) : 0;
 const urai = k => { try { const o = JSON.parse(store.get(k)); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } };
 function rapikan(o) {
   const s = kosong(), f = o.found && typeof o.found === 'object' ? o.found : {}; for (const k in f) if (f[k] && /^[a-z]{2,20}$/.test(k)) s.found[k] = 1; // temuan yang tidak dikenal versi ini tetap dibawa
+  const w = o.fakta && typeof o.fakta === 'object' ? o.fakta : {}; for (const k in w) if (w[k] && /^[a-z]{2,20}$/.test(k)) s.fakta[k] = 1;
   s.best = angka(o.best, UJUNG); for (const q of TUJU) { s[q.d] = o[q.d] ? 1 : 0; s[q.t] = angka(o[q.t], 1e8); } s.senter = Math.floor(angka(o.senter, 3)); s.fresh = o.fresh ? 1 : 0; s.gear = Math.floor(angka(o.gear, GEAR.length)); s.era = Math.floor(angka(o.era, 1e6)); s.biasa = Math.floor(angka(o.biasa, 12)); for (const k of ['dives', 't']) s[k] = angka(o[k], 1e8); return s;
 }
-function satukan(a, b) { Object.assign(a.found, b.found); for (const k of ['best', ...TUJU.map(q => q.d), 'senter', 'dives', 't', 'gear']) a[k] = Math.max(a[k], b[k]); for (const k of TUJU.map(q => q.t)) a[k] = a[k] && b[k] ? Math.min(a[k], b[k]) : a[k] || b[k]; }
-function baca() { // 'dalam', 'dalam3', 'dalam4', 'dalam5' = salinan: tab lama yang hanya mengenal 0-100 m menulis ulang 'save', yang mengenal 0-200 m juga 'dalam', 0-300 m juga 'dalam3', 0-400 m juga 'dalam4', tanpa kemajuan baru
-  const o = urai('save'); if (!o) return null; const s = rapikan(o); for (const k of ['dalam', 'dalam3', 'dalam4', 'dalam5']) { const q = urai(k); if (q) { const d = rapikan(q); if (d.era === s.era) satukan(s, d); } } return s;
+function satukan(a, b) { Object.assign(a.found, b.found); Object.assign(a.fakta, b.fakta); for (const k of ['best', ...TUJU.map(q => q.d), 'senter', 'dives', 't', 'gear']) a[k] = Math.max(a[k], b[k]); for (const k of TUJU.map(q => q.t)) a[k] = a[k] && b[k] ? Math.min(a[k], b[k]) : a[k] || b[k]; }
+function baca() { // 'dalam', 'dalam3', 'dalam4', 'dalam5' = salinan: tab lama yang hanya mengenal 0-100 m menulis ulang 'save', yang mengenal 0-200 m juga 'dalam', 0-300 m juga 'dalam3', 0-400 m juga 'dalam4', yang belum mengenal fakta juga 'dalam5', tanpa kemajuan baru
+  const o = urai('save'); if (!o) return null; const s = rapikan(o); for (const k of ['dalam', 'dalam3', 'dalam4', 'dalam5', 'dalam6']) { const q = urai(k); if (q) { const d = rapikan(q); if (d.era === s.era) satukan(s, d); } } return s;
 }
 let SV = baca() || kosong(), curang = null; // curang: napas tak terbatas sedang aktif = { simpanan asli, pilihan titik }; selama itu tidak ada yang ditulis
 function gabung() { // true kalau ada yang baru dari tab lain
   const o = baca(); if (!o || o.era < SV.era) return false; if (o.era > SV.era) { SV = o; return true; }
   const n = count(), b = SV.best; satukan(SV, o); return count() > n || SV.best > b;
 }
-const save = () => { if (curang) return; gabung(); const s = JSON.stringify(SV); for (const k of ['save', 'dalam', 'dalam3', 'dalam4', 'dalam5']) store.set(k, s); };
+const save = () => { if (curang) return; gabung(); const s = JSON.stringify(SV); for (const k of ['save', 'dalam', 'dalam3', 'dalam4', 'dalam5', 'dalam6']) store.set(k, s); };
 const segarkan = () => { if (!curang && gabung() && S.mode === 'start' && $('log').hidden) layar('start'); };
 addEventListener('storage', segarkan); addEventListener('pageshow', segarkan);
 const lama = k => { try { return localStorage.getItem('napas.' + k); } catch (e) { return null; } }; // simpanan versi klasik: hanya dibaca
@@ -813,7 +847,7 @@ atur();
 
 function mulai() { // satu selam baru dari kapal atau lonceng
   S.di = titikMulai(); S.gas = (diBell() || {}).gas || 0; S.padam = false; S.malam = waktu; atur(); siapkanFoto(Math.max(0, NAMA.indexOf(S.di) - 1)); if (!curang) { store.set('titik300', '1'); if (SV.done3) store.set('titik400', '1'); if (SV.done4) store.set('titik500', '1'); } SV.gear = Math.max(SV.gear, siapAmbil(DALAM)); Object.assign(S, { mode: 'play', d: baru(), inDive: false, warn: false, jauh: false, abai: 0, inv: 0, slow: 0, lam: 0, sepi: 0, lama: 0, now: [], top: 0, overT: 0, hurt: 0, cards: [], card: null, floats: [], home: { t: 0, x: 0, y: -1, ke: 0 } });
-  for (const q of TUJU) S[q.s] = false; S.max = S.o2 = o2max(); for (const c of HEWAN) Object.assign(c, { x: c.hx, y: c.hy, st: 0, tt: 0, wait: 0, usai: 0 }); S.cam = null; $('card').classList.remove('on'); siapRute(); layar(null); save(); if (SV.dives) toast(waktuT(S.malam), migranT(S.malam), 2.4);
+  for (const q of TUJU) S[q.s] = false; S.max = S.o2 = o2max(); S.tahu = null; S.sela = 2; for (const c of HEWAN) Object.assign(c, { x: c.hx, y: c.hy, st: 0, tt: 0, wait: 0, usai: 0 }); S.cam = null; $('card').classList.remove('on'); siapRute(); layar(null); save(); if (SV.dives) toast(waktuT(S.malam), migranT(S.malam), 2.4);
 }
 const waktuT = v => v ? T('Selam malam', 'Night dive') : T('Selam siang', 'Day dive'), migranT = v => v ? T('Hewan migran sedang naik', 'Migrating animals have come up') : T('Hewan migran ada di laut dalam', 'Migrating animals are down deep');
 function merapat(di) { // sampai di kapal atau lonceng: dalam yang tercapai sah, alat baru diambil, napas penuh
@@ -961,7 +995,7 @@ function gambarIkan(vis) {
 let acc = 0;
 function update(dt) {
   S.hurt = Math.max(0, S.hurt - dt * 2); if (S.mode === 'over') { S.overT += dt; S.t += dt; S.d.y += 10 * dt; return; } if (S.mode !== 'play') { if (S.mode === 'start') { S.t += dt; gerakIkan(dt); } return; }
-  SV.t += dt; panel(dt); S.slow = Math.max(0, S.slow - dt); S.lam += ((S.slow > 0.25 ? 1 : 0) - S.lam) * (1 - Math.exp(-9 * dt)); // lam: 1 = sedang membaca kartu pertama
+  SV.t += dt; panel(dt); tahu(dt); S.slow = Math.max(0, S.slow - dt); S.lam += ((S.slow > 0.25 ? 1 : 0) - S.lam) * (1 - Math.exp(-9 * dt)); // lam: 1 = sedang membaca kartu pertama
   const dD = dt * (1 - (1 - CFG.SLOWD) * S.lam), dO = S.slow > 0 ? 0 : dt; dt *= 1 - (1 - CFG.SLOWK) * S.lam;
   S.t += dt; S.inv = Math.max(0, S.inv - dt); const d = S.d, [ix, iy] = S.bot || sumbu(), V = laju0();
   acc = Math.min(acc + dD, 0.1); const L = diBell(), diam_ = !S.inDive && L && !ix && !iy; while (acc >= STEP) { if (diam_) { d.vx += ((L.x - d.x) * 1.6 - d.vx) * 0.03; d.vy += ((L.y - d.y) * 1.6 - d.vy) * 0.03; } swim(d, ix, iy, STEP, V); acc -= STEP; } lentur(d, ix, iy, dD);
@@ -1045,11 +1079,19 @@ function hud() {
   { const b = $('bSenter'), a = adaSenter(); if (b.hidden === a) b.hidden = !a; const v = String(!S.padam); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); }
   const n0 = SV.dives <= 1 && S.mode === 'play'; let tip = !n0 ? '' : !S.inDive ? (matchMedia('(pointer:coarse)').matches ? T('Sentuh layar, geser ke arah renang, lalu tahan', 'Touch, drag the way you want to swim, and hold') : T('Tahan panah atau WASD untuk berenang', 'Hold the arrows or WASD to swim')) : S.now.length === 0 ? T('Dekati apa pun yang membuatmu penasaran. Temuan baru memberi napas', 'Swim up to anything that makes you curious. New finds give you air') : S.now.length === 1 && !S.card ? T('Garis merah bergerigi = berbahaya. Lihat dari luar garis', 'Jagged red line = dangerous. Look from outside it') : '';
   if (S.mode === 'play' && SV.done && SV.best < 115 && !S.warn && !S.card) { const m = mAt(S.d.y); if (!S.inDive && S.di === 'lonceng') tip = T('Titik istirahat: napas penuh setiap kali kembali ke lonceng ini', 'Rest point: full air every time you come back to this bell'); else if (S.inDive && m > 101.5 && m < 120) tip = T('Di bawah 100 m napas lebih cepat habis. Temuan dan alat baru menolongmu', 'Below 100 m your breath runs out faster. New finds and gear help'); }
-  if (tip && S.inDive && HEWAN.some(c => c.bad && jarak(c, S.d) < c.reach + 240)) tip = ''; // jangan menutupi tanda bahaya
+  if (tip && (S.tahu || S.inDive && dekatBahaya())) tip = ''; // jangan menutupi tanda bahaya
   if (S.tip !== tip) { S.tip = tip; $('tip').textContent = tip; $('tip').hidden = !tip; }
+  const w = S.tahu && S.mode === 'play' ? S.tahu.k : null, simpan1 = w && S.tahu.awal && SV.fakta[w.id], wk = w ? w.id + lang + (simpan1 ? 1 : '') : ''; if (shown.tahu !== wk) { shown.tahu = wk; const e = $('tahu'); e.hidden = !w; if (w) { e.firstChild.textContent = T('Tahukah kamu?', 'Did you know?') + (simpan1 ? T(' Tersimpan di buku', ' Saved in your logbook') : ''); e.lastChild.textContent = TT(w.f); } }
 }
 /* Papan di bawah HUD: S.card = { k: temuan, t: detik tampil, baru: kenalan pertama, pergi: detik sejak menjauh }. Kenalan pertama antre, masing-masing CFG.SLOW detik;
    sesudah itu papan menampilkan yang terdekat setiap kali didekati, dan berganti hanya kalau yang lain jelas lebih dekat, supaya tidak berkedip. */
+const dekatBahaya = () => HEWAN.some(c => c.bad && jarak(c, S.d) < c.reach + 240), nTahu = () => TAHU.filter(q => SV.fakta[q.id]).length;
+function tahu(dt) { // S.tahu = { k: fakta, t: detik tampil, l: lama }. Menepi untuk peringatan, bahaya, dan pesan lain; kartu baru di atas tidak mengusirnya, hanya menahan waktunya supaya keduanya sempat dibaca; tercatat sesudah 60% waktunya, kalau belum akan muncul lagi
+  const q = S.tahu, kartuBaru = S.cards.length || (S.card && S.card.baru), ganggu = !S.inDive || S.warn || toastT > 0 || dekatBahaya(); S.sela = Math.max(0, S.sela - dt);
+  if (q) { if (!kartuBaru) q.t += dt; if (q.t >= q.l * 0.6 && !SV.fakta[q.k.id]) { SV.fakta[q.k.id] = 1; save(); } if (ganggu || q.t > q.l) { S.tahu = null; S.sela = SV.fakta[q.k.id] ? 9 : 2; } return; }
+  const m = mAt(S.d.y); if (ganggu || kartuBaru || S.tip || S.sela || (SV.done && SV.best < 115 && m > 99)) return; /* di bawah 100 m pertama kali: petunjuk napas didahulukan */ let k = null; for (const f of TAHU) if (!SV.fakta[f.id] && f.m <= m && m < f.m + 9) k = f;
+  if (k) S.tahu = { k, awal: !nTahu(), t: 0, l: 3.5 + TT(k.f).length / 18 };
+}
 function panel(dt) {
   const q = S.card; if (q) { q.t += dt; if (q.baru && q.t < CFG.SLOW) return; }
   if (S.cards.length) { S.card = { k: S.cards.shift(), t: 0, baru: 1, pergi: 0 }; return; } if (q) q.baru = 0;
@@ -1080,7 +1122,7 @@ async function bagikan() { // menu berbagi di HP; kalau tidak ada, salin; kalau 
   try { await navigator.clipboard.writeText(t + ' ' + ALAMAT); b.textContent = T('Tersalin, tinggal ditempel', 'Copied, now paste it'); } catch (e) { b.style.userSelect = b.style.webkitUserSelect = 'text'; b.textContent = t + ' ' + ALAMAT; }
 }
 function layar(id) { // kartu tengah: start, pause, over, win (100 m), win2 (200 m), win3 (300 m), win4 (400 m), win5 (500 m, penutup); null = tidak ada
-  $('ov').hidden = !id; $('hud').hidden = id === 'start'; if (!id) { ukur(); return; } $('bSenter').hidden = true; $('box').className = id === 'win5' ? 'box akhir' : 'box'; if (id !== 'pause') $('toast').classList.remove('on'); const n = count(), nama = S.now.map(i => TT(DATA.find(c => c.id === i).n)).join(', '), menit = Math.max(1, Math.round((SV[(TUJU.find(q => q.w === id) || TUJU[0]).t] || SV.t) / 60)), g = GEAR.filter(k => n >= k.at).slice(SV.gear).map(k => TT(k.n)).join(', ');
+  $('ov').hidden = !id; $('hud').hidden = id === 'start'; if (id) { shown.tahu = ''; $('tahu').hidden = true; } if (!id) { ukur(); return; } $('bSenter').hidden = true; $('box').className = id === 'win5' ? 'box akhir' : 'box'; if (id !== 'pause') $('toast').classList.remove('on'); const n = count(), nama = S.now.map(i => TT(DATA.find(c => c.id === i).n)).join(', '), menit = Math.max(1, Math.round((SV[(TUJU.find(q => q.w === id) || TUJU[0]).t] || SV.t) / 60)), g = GEAR.filter(k => n >= k.at).slice(SV.gear).map(k => TT(k.n)).join(', ');
   const tombol = (t, a) => `<button class="big" id="oGo">${t}</button><div class="row menu"><button class="alt" id="oLog" aria-label="${T('Buku temuan', 'Logbook')} ${n}/${DATA.length}">${IKON_BUKU}<span>${T('Buku', 'Log')} ${n}/${DATA.length}</span></button><button class="alt" id="oMute">${suaraT()}</button><button class="alt" id="oLang" lang="${lang === 'id' ? 'en' : 'id'}">${IKON_BAHASA}<span>${lang === 'id' ? 'English' : 'Indonesia'}</span></button></div>`;
   const bagi = curang ? '' : `<button class="alt" id="oShare">${T('Bagikan hasil', 'Share result')}</button>`; S.tuju = id === 'pause' ? S.di : titikMulai();
   const istirahat = !(id === 'pause' && S.inDive), pendek = terbuka() > 1, titik = '<div class="pilih">' + (SV.done && istirahat ? `<div class="row pil" role="group" aria-label="${T('Mulai dari', 'Start from')}">${[['kapal', T('Kapal', 'Boat'), 0], ...BELL.map(L => [L.k, T('Lonceng', 'Bell'), L.m])].slice(0, terbuka() + 1).map(([k, s, m]) => `<button class="alt" data-titik="${k}" aria-label="${s}, ${m} m" aria-pressed="${k === S.tuju}">${pendek ? m ? m + ' m' : s : s + ', ' + m + ' m'}</button>`).join('')}</div>` : '') + (istirahat && (SV.dives || SV.done) ? `<div class="row pil" role="group" aria-label="${T('Waktu selam', 'Time of dive')}">${[0, 1].map(v => `<button class="alt" data-waktu="${v}" aria-pressed="${v === waktu}">${ikonWaktu(v)}${v ? T('Malam', 'Night') : T('Siang', 'Day')}</button>`).join('')}</div>${SV.done3 ? `<p id="wkt">${migranT(waktu)}.</p>` : ''}` : '') + '</div>';
@@ -1102,16 +1144,17 @@ function layar(id) { // kartu tengah: start, pause, over, win (100 m), win2 (200
 }
 function lanjut() { if (!S.inDive && (S.tuju && S.tuju !== S.di || waktu !== S.malam)) mulai(); else { S.mode = 'play'; layar(null); } }
 function jeda() { if (S.mode === 'play') { S.mode = 'pause'; lepas(); save(); layar('pause'); } else if (S.mode === 'pause') lanjut(); }
-let yakin = false, dariMain = false, kredit = false;
-function buku() { dariMain = S.mode === 'play'; if (dariMain) jeda(); $('log').hidden = false; yakin = kredit = false; isiBuku(); $('bClose').focus({ preventScroll: true }); }
+let yakin = false, dariMain = false, kredit = false, fakta = false;
+function buku() { dariMain = S.mode === 'play'; if (dariMain) jeda(); $('log').hidden = false; yakin = kredit = fakta = false; isiBuku(); $('bClose').focus({ preventScroll: true }); }
 const bulat = m => m < 5 ? Math.round(m) : Math.round(m / 5) * 5;
 function kapan(c) { // petunjuk siang dan malam di buku
   if (c.hm) return T(' · malam ', ' · night ') + '± ' + bulat(c.naik.m) + T(' m, siang lebih dalam', ' m, deeper by day');
   return c.naik === undefined ? c.m > 300.5 && !c.tempat ? T(' · siang dan malam', ' · day and night') : '' : T(' · siang ', ' · day ') + '± ' + bulat(c.m) + ' m' + (c.naik ? T(', malam ', ', night ') + '± ' + bulat(c.naik.m) + ' m' : T(', malam pergi naik', ', gone up at night'));
 }
 function isiBuku() {
-  $('logT').textContent = kredit ? T('Kredit foto', 'Photo credits') : T('Buku temuan ', 'Logbook ') + count() + '/' + DATA.length; $('bErase').textContent = T('Mulai dari nol', 'Start over'); $('bErase').hidden = !!curang; $('bKredit').textContent = kredit ? T('Kembali ke buku', 'Back to logbook') : T('Kredit foto', 'Photo credits');
+  $('bTahu').textContent = fakta ? T('Kembali ke buku', 'Back to logbook') : T('Tahukah kamu ', 'Did you know ') + nTahu() + '/' + TAHU.length; $('logT').textContent = fakta ? T('Tahukah kamu? ', 'Did you know? ') + nTahu() + '/' + TAHU.length : kredit ? T('Kredit foto', 'Photo credits') : T('Buku temuan ', 'Logbook ') + count() + '/' + DATA.length; $('bErase').textContent = T('Mulai dari nol', 'Start over'); $('bErase').hidden = !!curang; $('bKredit').textContent = kredit ? T('Kembali ke buku', 'Back to logbook') : T('Kredit foto', 'Photo credits');
   const L = $('list'); L.innerHTML = ''; L.scrollTop = 0; const tautan = (u, t) => { const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.href = u; a.textContent = t; return a; };
+  if (fakta) { for (const q of TAHU) { const f = SV.fakta[q.id], e = document.createElement('div'), u = document.createElement('div'); e.className = 'it fk' + (f ? '' : ' no'); u.innerHTML = '<span></span><p></p>'; u.firstChild.textContent = T('sekitar ', 'around ') + bulat(q.m) + ' m'; u.lastChild.textContent = f ? TT(q.f) : '???'; if (f) u.append(tautan(q.src, T('Sumber: ', 'Source: ') + new URL(q.src).hostname.replace('www.', ''))); e.append(u); L.append(e); } return; }
   for (const c of [...DATA].sort((a, b) => a.m - b.m)) { const F = FOTO[c.id], f = SV.found[c.id], e = document.createElement('div'), u = document.createElement('div'); e.className = 'it' + (f || kredit ? '' : ' no');
     if (kredit) { if (!F) continue; u.innerHTML = '<b></b><small></small>'; u.firstChild.textContent = f ? TT(c.n) : '???'; u.lastChild.textContent = (F.k ? ketFoto(c.id) + ', ' : '') + F.a + ', ' + F.l + (F.u ? T(', dipotong dan diperkecil', ', cropped and resized') : ''); u.append(tautan(F.s, T('Halaman foto', 'Photo page')), ' '); if (F.lu) { const a = tautan(F.lu, T('Lisensi', 'Licence')); a.style.marginLeft = '16px'; u.append(a); } e.append(u); L.append(e); continue; }
     e.append(fotoEl(c, f)); u.innerHTML = f ? `<b></b><span>${c.h}${kapan(c)}${c.bad ? ' · ' + BAHAYA(c) : ''}</span><p></p>` : `<b>???</b><span>${T('sekitar ', 'around ')}${bulat(c.m)} m${kapan(c)}${c.bad ? ' · ' + BAHAYA(c) : ''}</span>`;
@@ -1123,7 +1166,8 @@ $('bClose').onclick = tutupBuku; $('bLog').onclick = buku; $('bPause').onclick =
 { // tujuh ketukan di penunjuk Napas, jeda paling lama 1 detik. Ketukan di sini tidak sampai ke laut
   let n = 0, t0 = -1e9; $('oxy').addEventListener('pointerdown', e => { e.preventDefault(); if (S.mode !== 'play') return; n = e.timeStamp - t0 <= 1000 ? n + 1 : 1; t0 = e.timeStamp; if (n >= 7) { n = 0; t0 = -1e9; gantiCurang(); } });
 }
- $('bKredit').onclick = () => { kredit = !kredit; yakin = false; isiBuku(); };
+$('bKredit').onclick = () => { kredit = !kredit; yakin = fakta = false; isiBuku(); };
+$('bTahu').onclick = () => { fakta = !fakta; yakin = kredit = false; isiBuku(); };
 // sentuhan di luar kotak menutup buku dan jeda; harus mulai dan berakhir di luar, jadi gulir atau geser tidak menutup
 for (const [id, f] of [['log', tutupBuku], ['ov', () => { if (S.mode === 'pause') jeda(); }]]) { let luar = false; const o = $(id); o.addEventListener('pointerdown', e => { luar = e.target === o; }); o.addEventListener('click', e => { if (e.target === o && luar) { luar = false; f(); } }); }
 $('bErase').onclick = () => { if (!yakin) { yakin = true; $('bErase').textContent = T('Yakin hapus semua?', 'Really erase all?'); return; } { const era = Math.max(SV.era, (baca() || SV).era) + 1; SV = kosong(); SV.era = era; } setWaktu(0); S.malam = 0; S.gas = 0; for (const q of TUJU) S[q.s] = false; atur(); save(); $('log').hidden = true; S.mode = 'start'; S.di = 'kapal'; S.d = baru(); S.cam = null; S.now = []; S.cards = []; S.card = null; S.inDive = false; S.max = S.o2 = CFG.O2; layar('start'); };

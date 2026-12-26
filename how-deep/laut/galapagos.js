@@ -2,15 +2,16 @@
    Hanya data dan gambar; tidak menjalankan apa pun saat dimuat. Alat mesin (g, ci, el, isi, garis, mata, goyang, S, HEWAN, dasar, toast, T, yAt) boleh dipakai di dalam fungsi.
    Data hewan: studio/how-deep/data/galapagos.json. Medan dan letak adalah angka permainan, bukan data lapangan. Tidak ada arus, tidak ada lonceng. */
 LAUT.galapagos = {
-  n: ['Galapagos', 'Galapagos'], dalam: 100, lebar: 2400, start: 700, benih: 7301,
-  dasarTerbuka: 1, // tebing terus turun: jangan gambar dasar di 100 m
-  // batu: poligon [x, meter]. Dari kiri: pantai lava, paparan batu 0-12 m, pasir miring 14-35 m, tebing lava yang jatuh melewati 100 m; lalu satu batu pantai dan satu gerbang batu
+  n: ['Galapagos', 'Galapagos'], dalam: 160, lebar: 2400, start: 700, benih: 7301,
+  // batu: poligon [x, meter]. Dari kiri: pantai lava, paparan batu 0-12 m, pasir miring 14-35 m, tebing lava yang jatuh ke dasar kanal 161 m; lalu satu batu pantai, satu gerbang batu, dan sisi seberang kanal yang naik lagi. Di atas 95 m sama dengan E15
   batu: [
-    [[-300, -5], [-40, -3.4], [60, -2.6], [140, -1], [190, 1.2], [250, 3.5], [320, 7], [390, 9.2], [520, 10], [640, 9.6], [760, 11], [860, 11.6], [950, 14], [1060, 19.5], [1180, 26], [1280, 31], [1370, 35], [1420, 40], [1455, 49], [1440, 58], [1470, 70], [1450, 84], [1495, 97], [1480, 114], [-300, 114]],
+    [[-300, -5], [-40, -3.4], [60, -2.6], [140, -1], [190, 1.2], [250, 3.5], [320, 7], [390, 9.2], [520, 10], [640, 9.6], [760, 11], [860, 11.6], [950, 14], [1060, 19.5], [1180, 26], [1280, 31], [1370, 35], [1420, 40], [1455, 49], [1440, 58], [1470, 70], [1450, 84], [1495, 97], [1480, 114], [1400, 119], [1415, 126], [1340, 131], [1290, 138], [1310, 145], [1230, 150], [1130, 154], [1080, 159], [1160, 160.8], [1400, 161], [1900, 161.2], [2500, 161], [2500, 176], [-300, 176], [-300, 114]],
     [[215, -1.6], [255, -2], [292, -0.9], [306, 1.6], [280, 3.6], [235, 4], [205, 1.2]],
     [[1770, 114], [1782, 82], [1755, 62], [1772, 47], [1812, 39], [1878, 37], [1950, 40], [1990, 50], [1968, 66], [1994, 88], [1984, 114], [1928, 114], [1932, 80], [1916, 61], [1878, 52], [1842, 61], [1828, 82], [1836, 114]],
+    [[2500, 101], [2300, 104], [2120, 108], [1900, 110], [1770, 111.5], [1725, 114], [1760, 119], [1800, 125], [1740, 131], [1765, 138], [1690, 144], [1720, 151], [1640, 156], [1600, 163], [2500, 165]],
   ],
   gua: [{ r: 62, p: [[1520, 66], [1400, 64], [1280, 67]], ruang: [1285, 67, 85] }],
+  keping: { x: 1150, warna: '#9be37a', tanda: 'iguana' }, // titik terdalam; benda game, bukan fakta
   // letak hewan baru yang datanya di bagian ISI; rentang napas (dasar) datang dari JSON
   letak: {
     iguanalaut: { x: 450, m: 5, swim: [70, 0, 0.3], napas: { turun: 6, atas: 5 }, laju: 55, r: 115, s: 1.25, tinggi: 40 },
@@ -43,7 +44,7 @@ LAUT.galapagos = {
     silvertip: { x: 1620, m: 70, swim: [80, 20, 0.3] },
   },
   ikan: [], // kawanan hiasan yang ada di mesin adalah jenis Indo-Pasifik; tidak dipakai di sini
-  air: { atas: '#2a9d98', bawah: '#06182c' },
+  air: { atas: '#2a9d98', bawah: '#06182c', m: 100 },
   latar(x0, y0, x1) { // batu lava gelap di pantai dan alga hijau di paparan; hanya hiasan
     if (y0 > yAt(13) || x0 > 960) return;
     for (const [x, y, a] of [[-10, -4.0, 40], [70, -2.9, 30], [250, -2.1, 26]]) { el(x, yAt(y), a, a * 0.5, '#2b2a30'); el(x + a * 0.6, yAt(y) + 6, a * 0.55, a * 0.32, '#3a383f'); }

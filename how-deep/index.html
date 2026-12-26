@@ -101,6 +101,11 @@ button:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media (min-width:900px) and (min-height:600px){#bSenter{width:68px;height:68px;right:24px;bottom:24px}#bSenter svg{transform:scale(1.25)}#bSenter i{display:block}}
 .box.akhir{background:linear-gradient(#12698f,#07284b 52%,#030f20);color:var(--foam)}.akhir .sum{background:rgba(230,255,251,.13)}.jejak{display:flex;justify-content:center;gap:8px;margin-bottom:10px}.jejak div{flex:1;max-width:92px;font-size:14px;font-weight:800}.jejak canvas{display:block;width:100%;border-radius:14px;background:rgba(17,132,168,.55)}
 @media (max-height:660px),(min-width:900px) and (max-height:780px){.jejak{display:none}}
+/* HUD ringkas: jeda, buku, dan napas satu baris; alat berikutnya hanya muncul di pangkalan dan sesudah temuan, di sisi kiri penunjuk kedalaman */
+#oxy{flex:1;min-width:0;margin-top:0;height:46px;border-radius:15px;padding:3px 12px 0}#oxy .t{min-height:0;font-size:14px;line-height:24px;gap:8px}#o2l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#o2t{flex:none;font-size:18px}#bar{height:11px}
+.sub{margin-top:10px}#next{flex:0 1 210px;animation:masuk .3s}#depth{padding:5px 12px 3px}#dm{font-size:29px}#wk{vertical-align:2px}#wk svg{width:22px;height:22px}#eta{font-size:13.5px}#warn{font-size:16px}#card{margin-top:10px;padding:8px 13px 8px 8px;gap:12px}#card p{margin-top:3px;line-height:1.25}
+@media (min-width:900px) and (min-height:600px){#oxy{height:58px;padding:4px 16px 0}#oxy .t{font-size:18px;line-height:30px}#o2t{font-size:25px}#bar{height:14px}#next{flex-basis:300px}#dm{font-size:42px}#wk svg{width:32px;height:32px}#eta{font-size:18px}#warn{font-size:22px}#card{margin:0;padding:12px}}
+@media (max-width:599px) and (min-height:700px){.box{padding:22px 20px 18px}.box p{margin-bottom:14px}.big{margin-bottom:12px}.pil,.pilih{margin-bottom:12px}}
 </style>
 <script>/* link lama (museum, tantangan) milik versi klasik */{const f=()=>{if(/^#(museum|tantang)-/.test(location.hash))location.replace('klasik/'+location.search+location.hash)};f();addEventListener('hashchange',f)}</script>
 <script>(()=>{const H='https://guhkun.goatcounter.com/count';
@@ -122,10 +127,9 @@ addEventListener('load',()=>{gcount(location.pathname);if(kembali())kirim('kemba
     <div class="row">
       <button class="ib" id="bPause"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="2" width="5" height="16" rx="2" fill="#04203a"/><rect x="12" y="2" width="5" height="16" rx="2" fill="#04203a"/></svg></button>
       <button class="ib" id="bLog"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M13 6Q8 2 2 4v17q6-2 11 2 5-4 11-2V4q-6-2-11 2z" fill="#04203a"/><path d="M13 7v14M5 8q3-.5 5 1M5 12q3-.5 5 1M21 8q-3-.5-5 1M21 12q-3-.5-5 1" stroke="#e6fffb" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
-      <div id="next"><small id="nk"></small><span id="nx"></span><i><b id="nb"></b></i></div>
+      <div id="oxy"><div class="t"><span id="o2l"></span><span id="o2t"></span></div><div id="bar"><div id="fill"></div><div id="need"></div></div></div>
     </div>
-    <div id="oxy"><div class="t"><span id="o2l"></span><span id="o2t"></span></div><div id="bar"><div id="fill"></div><div id="need"></div></div></div>
-    <div class="sub"><div id="warn" role="alert" hidden></div><div id="depth"><div><span id="wk"></span><span id="dm">0 m</span></div><div id="eta"></div></div></div>
+    <div class="sub"><div id="next"><small id="nk"></small><span id="nx"></span><i><b id="nb"></b></i></div><div id="warn" role="alert" hidden></div><div id="depth"><div><span id="wk"></span><span id="dm">0 m</span></div><div id="eta"></div></div></div>
     <div id="card" role="status"></div>
     <div id="toast" role="status"></div>
   </div>
@@ -847,7 +851,7 @@ atur();
 
 function mulai() { // satu selam baru dari kapal atau lonceng
   S.di = titikMulai(); S.gas = (diBell() || {}).gas || 0; S.padam = false; S.malam = waktu; atur(); siapkanFoto(Math.max(0, NAMA.indexOf(S.di) - 1)); if (!curang) { store.set('titik300', '1'); if (SV.done3) store.set('titik400', '1'); if (SV.done4) store.set('titik500', '1'); } SV.gear = Math.max(SV.gear, siapAmbil(DALAM)); Object.assign(S, { mode: 'play', d: baru(), inDive: false, warn: false, jauh: false, abai: 0, inv: 0, slow: 0, lam: 0, sepi: 0, lama: 0, now: [], top: 0, overT: 0, hurt: 0, cards: [], card: null, floats: [], home: { t: 0, x: 0, y: -1, ke: 0 } });
-  for (const q of TUJU) S[q.s] = false; S.max = S.o2 = o2max(); S.tahu = null; S.sela = 2; for (const c of HEWAN) Object.assign(c, { x: c.hx, y: c.hy, st: 0, tt: 0, wait: 0, usai: 0 }); S.cam = null; $('card').classList.remove('on'); siapRute(); layar(null); save(); if (SV.dives) toast(waktuT(S.malam), migranT(S.malam), 2.4);
+  for (const q of TUJU) S[q.s] = false; S.max = S.o2 = o2max(); S.tahu = S.ikan = null; S.ikanAkhir = ''; S.alat = 0; S.sela = 2; for (const c of HEWAN) Object.assign(c, { x: c.hx, y: c.hy, st: 0, tt: 0, wait: 0, usai: 0 }); S.cam = null; $('card').classList.remove('on'); siapRute(); layar(null); save(); if (SV.dives) toast(waktuT(S.malam), migranT(S.malam), 2.4);
 }
 const waktuT = v => v ? T('Selam malam', 'Night dive') : T('Selam siang', 'Day dive'), migranT = v => v ? T('Hewan migran sedang naik', 'Migrating animals have come up') : T('Hewan migran ada di laut dalam', 'Migrating animals are down deep');
 function merapat(di) { // sampai di kapal atau lonceng: dalam yang tercapai sah, alat baru diambil, napas penuh
@@ -856,7 +860,7 @@ function merapat(di) { // sampai di kapal atau lonceng: dalam yang tercapai sah,
   for (const q of capai) { SV[q.d] = 1; SV[q.t] = SV.t; const b = BELL[TUJU.indexOf(q)]; if (b) pilihTitik(b.k); kirim(q.m + 'm'); } if (L) kirim(L.kirim);
   const ganti = S.lama > 15; if (ganti) { setWaktu(!S.malam); S.malam = waktu; atur(); } S.lama = 0; // hari berganti di antara dua selam, bukan karena keluar-masuk sebentar
   S.inDive = S.warn = S.jauh = false; for (const q of TUJU) S[q.s] = false; S.now = []; S.top = 0; S.max = S.o2 = o2max(); siapRute(); save(); bunyi.naik(); if (L) bunyi.lonceng();
-  const g = GEAR.slice(g0, SV.gear); if (puncak) { S.mode = 'win'; S.menang = puncak.w; hud(); layar(S.menang); return; }
+  const g = GEAR.slice(g0, SV.gear); if (puncak) { bunyi.menang(); S.mode = 'win'; S.menang = puncak.w; hud(); layar(S.menang); return; }
   toast(g.length ? T('Alat baru!', 'New gear!') : di !== 'kapal' ? T('Istirahat di lonceng', 'Resting at the bell') : T('Pulang selamat', 'Safely back'), g.length ? g.map(k => TT(k.n) + ' (' + TT(k.d) + ')').join(', ') : !n && SV.biasa > b0 ? T('Tubuhmu makin terbiasa: napas lebih awet di bawah 100 m', 'Your body is adapting: breath lasts longer below 100 m') : n + T(' temuan baru. ', ' new finds. ') + (S.gas === 2 ? T('Udara segar +', 'Fresh air +') : S.gas ? T('Gas segar +', 'Fresh gas +') : T('Napas segar +', 'Fresh breath +')) + CFG.FRESH + T(' detik', ' s') + (ganti ? '. ' + (S.malam ? T('Sekarang malam', 'It is night now') : T('Sekarang siang', 'It is day now')) : ''), 3.2);
 }
 const pilihTitik = k => { pilihan = k; if (!curang) store.set('titik', k); };
@@ -871,7 +875,7 @@ function habis() { S.mode = 'over'; S.overT = 0; S.warn = S.jauh = false; SV.fre
 
 /* ================= TEMUAN ================= */
 function kenal(c) {
-  SV.found[c.id] = 1; S.now.push(c.id); const air = S.jauh ? 0 : CFG.AIR[c.m < 20 ? 0 : c.m < 50 ? 1 : 2]; S.o2 += air; if (air) S.slow = Math.max(0, S.slow) + CFG.SLOW; S.sepi = 0; S.cards.push(c); save(); // air 0: sudah terlalu jauh dari rumah, tetap tercatat
+  SV.found[c.id] = 1; S.now.push(c.id); const air = S.jauh ? 0 : CFG.AIR[c.m < 20 ? 0 : c.m < 50 ? 1 : 2]; S.o2 += air; if (air) S.slow = Math.max(0, S.slow) + CFG.SLOW; S.sepi = 0; S.cards.push(c); S.alat = 5; save(); // air 0: sudah terlalu jauh dari rumah, tetap tercatat
   S.floats.push({ x: S.d.x, y: S.d.y - 46, s: air && !curang ? '+' + air + satuan() : T('Tercatat', 'Noted'), c: '#d8fffa', t: 0 }); bunyi.temu(); for (let i = 0; i < 9; i++) gelembung(S.d.x, S.d.y - 10, 26);
 }
 const jarak = (c, d) => c.pts ? Math.min(...c.pts.map(([x, m]) => Math.hypot(x - d.x, yAt(m) - d.y))) : Math.hypot(c.x - d.x, c.y - d.y);
@@ -980,6 +984,52 @@ function gerakIkan(dt) {
       const vx = w.vx + f.vx; f.d += ((Math.abs(vx) > 6 ? Math.sign(vx) : w.dir) - f.d) * (1 - Math.exp(-(4 + f.s * 3) * dt)); f.m = clamp((f.vy + Math.cos(S.t * 1.2 + f.ph * 2) * 5) / 160, -0.5, 0.5); }
   }
 }
+const NAMAIKAN = { // nama dan satu keterangan pendek dari FAKTA.md, muncul di dekat kawanan saat didekati
+  'betok-hijau': [['Betok hijau', 'Blue green damselfish'], ['Bergerombol di atas karang bercabang', 'Gathers above branching coral']],
+  'sersan': [['Sersan mayor', 'Indo-Pacific sergeant'], ['Cirinya lima pita gelap tegak', 'Look for its five dark bars']],
+  'anthias-emas': [['Anthias', 'Sea goldie'], ['Bergerombol besar di atas bongkahan karang', 'Big schools hover over coral heads']],
+  'ekor-kuning': [['Ekor kuning', 'Yellow and blueback fusilier'], ['Bergerombol di air terbuka dekat terumbu', 'Schools in open water near reefs']],
+  'pisang-pisang': [['Pisang-pisang', 'Dark-banded fusilier'], ['Ada garis hitam di tiap cuping ekornya', 'Each tail lobe has a black streak']],
+  'kakatua': [['Kakatua', 'Daisy parrotfish'], ['Hidup di terumbu sampai 50 m', 'Lives on reefs down to 50 m']],
+  'moorish': [['Moorish idol', 'Moorish idol'], ['Sirip punggungnya panjang seperti cambuk', 'Its back fin trails like a whip']],
+  'bendera': [['Kepe-kepe bendera', 'Schooling bannerfish'], ['Melayang jauh di atas dasar laut', 'Hovers high above the seabed']],
+  'triger-gigi': [['Triger gigi merah', 'Redtoothed triggerfish'], ['Suka terumbu luar yang berarus', 'Likes outer reefs with currents']],
+  'kuwe': [['Kuwe mata besar', 'Bigeye trevally'], ['Siang hari berkumpul dalam gerombolan besar', 'Forms big schools by day']],
+  'barakuda': [['Barakuda sirip hitam', 'Blackfin barracuda'], ['Siang hari bergerombol di terumbu berarus', 'Schools by day on reefs with currents']],
+  'naso': [['Naso', 'Sleek unicornfish'], ['Kerabat ikan unicorn, tetapi tanpa tanduk', 'A unicornfish without a horn']],
+  'kakap-garis': [['Kakap garis biru', 'Bluestripe snapper'], ['Suka gua karang dan bangkai kapal', 'Likes reef caves and shipwrecks']],
+  'selar': [['Selar bentong', 'Oxeye scad'], ['Siang hari bergerombol besar dekat pantai', 'Big schools near the coast by day']],
+  'ekor-kuning-dalam': [['Ekor kuning dalam', 'Yellowtail blue snapper'], ['Sebenarnya masih keluarga kakap', 'Belongs to the snapper family']],
+  'layang': [['Layang', 'Mackerel scad'], ['Gerombolan cepat di tepi laut dalam', 'Fast schools at the edge of deep water']],
+  'swanggi': [['Swanggi', 'Moontail bullseye'], ['Biasanya dalam kelompok kecil', 'Usually in small groups']],
+  'kuwe-hitam': [['Kuwe hitam', 'Black jack'], ['Tercatat sampai 354 m', 'Recorded down to 354 m']],
+  'kakap-muda': [['Kakap merah muda', 'Crimson jobfish'], ['Biasanya hidup di 180-270 m', 'Usually lives at 180-270 m']],
+  'lentera': [['Ikan lentera', 'Lanternfish'], ['Tubuhnya punya organ cahaya', 'Its body carries light organs']],
+  'lentera-siang': [['Ikan lentera', 'Lanternfish'], ['Malam hari naik sampai 10-100 m', 'Rises to 10-100 m at night']],
+  'lentera-malam': [['Ikan lentera', 'Lanternfish'], ['Naik dari laut dalam hanya di malam hari', 'Comes up from the deep only at night']],
+  'lentera-dalam': [['Ikan lentera', 'Lanternfish'], ['Tubuhnya punya organ cahaya', 'Its body carries light organs']],
+  'synagrops': [['Synagrops japonicus', 'Synagrops japonicus'], ['Tercatat di laut selatan Jawa', 'Recorded in the sea south of Java']],
+  'champsodon': [['Champsodon longipinnis', 'Champsodon longipinnis'], ['Tercatat di selatan Jawa, 257-281 m', 'Recorded south of Java, 257-281 m']],
+  'janggut': [['Ikan janggut', 'Beardfish'], ['Punya sepasang janggut di dagunya', 'Has a pair of whiskers on its chin']],
+  'ekor-tikus': [['Ikan ekor tikus', 'Rattail'], ['Hidup dekat dasar, selatan Jawa', 'Lives near the bottom, south of Java']],
+  'ekor-tikus-dalam': [['Ikan ekor tikus', 'Rattail'], ['Hidup dekat dasar, selatan Jawa', 'Lives near the bottom, south of Java']],
+  'neobythites': [['Neobythites purus', 'Neobythites purus'], ['Tercatat di selatan Jawa, 312-727 m', 'Recorded south of Java, 312-727 m']],
+  'alfonsino': [['Alfonsino', 'Alfonsino'], ['Biasanya hidup di 400-600 m', 'Usually lives at 400-600 m']],
+  'porosus': [['Neoscopelus porosus', 'Neoscopelus porosus'], ['Tercatat di selatan Jawa, 312-870 m', 'Recorded south of Java, 312-870 m']],
+};
+function sapaIkan(dt) { // S.ikan = { w: kawanan, a: pekat 0..1, t, sisi: -1 di atas kawanan, 1 di bawahnya }; satu nama pada satu waktu, menepi untuk peringatan, bahaya, dan kartu temuan baru
+  const d = S.d, B = S.ikan, ganggu = !S.inDive || S.warn || S.slow > 0 || HEWAN.some(c => c.bad && jarak(c, d) < c.reach + 60); let b = null, bv = 150; S.desir = Math.max(0, (S.desir || 0) - dt);
+  for (const w of KAWANAN) { if (!w.dekat) continue; let q = 1e9, z = null; for (const f of w.a) { const l = f.x === undefined ? 1e9 : Math.hypot(f.x - d.x, f.y - d.y); if (l < q) { q = l; z = f; } } w.q = q; if (q < bv && (S.nyala < 0.5 || terang(z.x, z.y) > 0.1)) { bv = q; b = w; } if (q < 78 && !S.desir && S.inDive && Math.hypot(d.vx, d.vy) > 50) { S.desir = 2.6; bunyi.desir(); } }
+  if (B) { B.t += dt; const tetap = !ganggu && B.w.dekat && B.w.q < 230 && !(b && b !== B.w && B.t > 1.5 && bv < B.w.q * 0.6); B.a = clamp(B.a + (tetap ? dt * 5 : -dt * 4), 0, 1); if (!B.a) S.ikan = null; }
+  else if (b && !ganggu) { S.ikan = { w: b, a: 0.01, t: 0, sisi: b.y > d.y ? 1 : -1 }; if (S.ikanAkhir !== b.j.id) { S.ikanAkhir = b.j.id; bunyi.ikan(); } }
+}
+function tulisIkan() { // dalam piksel layar supaya selalu terbaca; tidak menutupi penyelam, papan, atau pesan bawah
+  const B = S.ikan; if (!B || S.mode !== 'play') return; const w = B.w, d = S.d, [n, f] = NAMAIKAN[w.j.id], besar = W >= 900 && H >= 600, p1 = besar ? 22 : 17, p2 = besar ? 17 : 14, h = p1 + p2 + 18, fn = (b, p) => b + ' ' + p + "px 'Baloo 2',system-ui,sans-serif", X = x => ox + (x - S.cam.x) * sc, Y = y => (y - S.cam.y) * sc;
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = B.a; g.font = fn(800, p1); let l = g.measureText(TT(n)).width; g.font = fn(600, p2); l = Math.max(l, g.measureText(TT(f)).width) + 26;
+  const kiri = Math.max(padL, sisi) + l / 2 + 10, papan_ = $('card').className && !sisi && !padL ? $('card').offsetTop + $('card').offsetHeight : padL ? 0 : topIn + 70, bawah = H - (S.tahu || S.tip ? 130 : S.nyala > 0.5 ? 88 : 18), jauh = 62 * sc + h / 2 + 6;
+  let y = Y(w.y) + B.sisi * ((w.r * 0.72 + w.j.T + 14) * sc + h / 2); y = B.sisi > 0 ? Math.max(y, Y(d.y) + jauh) : Math.min(y, Y(d.y) - jauh); y = clamp(y, papan_ + h / 2 + 8, Math.max(papan_ + h / 2 + 8, bawah - h / 2)); const x = clamp(X(w.x), kiri, Math.max(kiri, W - l / 2 - 10));
+  rr(x - l / 2, y - h / 2, l, h, 14, 'rgba(4,32,58,.74)'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffd34d'; g.font = fn(800, p1); g.fillText(TT(n), x, y - h / 2 + 8 + p1 / 2); g.fillStyle = '#e6fffb'; g.font = fn(600, p2); g.fillText(TT(f), x, y + h / 2 - 7 - p2 / 2); g.restore();
+}
 function ikanGambar(j) { // satu gambar kecil per jenis, dibuat sekali; menghadap kiri
   if (j.img) return j.img; const k = document.createElement('canvas'), z = 4, w = j.L + 16, h = j.T * (j.cambuk ? 2.6 : 1.7) + 8; k.width = w * z; k.height = h * z; const x = k.getContext('2d'); x.scale(z, z); x.translate(w / 2 - 2, h / 2); const a = j.L / 2, b = j.T / 2, q = P2(`M${-a} 0Q${-a * 0.45} ${-b * 1.35} ${a * 0.35} ${-b * 0.7}L${a} ${-b * 0.16}V${b * 0.16}L${a * 0.35} ${b * 0.7}Q${-a * 0.45} ${b * 1.35}${-a} 0z`);
   x.fillStyle = j.e; x.fill(P2(`M${a - 1.5} 0L${a + 7} ${-b * 0.95}L${a + 7 - (j.cabang || 4)} 0L${a + 7} ${b * 0.95}z`)); x.fillStyle = j.p; x.fill(P2(`M${-a * 0.35} ${-b * 0.7}Q0 ${-b * 1.75} ${a * 0.65} ${-b * 1.05}L${a * 0.5} ${-b * 0.3}zM0 ${b * 0.6}L${a * 0.6} ${b * 1.15}L${a * 0.5} ${b * 0.3}z`));
@@ -995,7 +1045,7 @@ function gambarIkan(vis) {
 let acc = 0;
 function update(dt) {
   S.hurt = Math.max(0, S.hurt - dt * 2); if (S.mode === 'over') { S.overT += dt; S.t += dt; S.d.y += 10 * dt; return; } if (S.mode !== 'play') { if (S.mode === 'start') { S.t += dt; gerakIkan(dt); } return; }
-  SV.t += dt; panel(dt); tahu(dt); S.slow = Math.max(0, S.slow - dt); S.lam += ((S.slow > 0.25 ? 1 : 0) - S.lam) * (1 - Math.exp(-9 * dt)); // lam: 1 = sedang membaca kartu pertama
+  SV.t += dt; S.alat = Math.max(0, (S.alat || 0) - dt); panel(dt); tahu(dt); S.slow = Math.max(0, S.slow - dt); S.lam += ((S.slow > 0.25 ? 1 : 0) - S.lam) * (1 - Math.exp(-9 * dt)); // lam: 1 = sedang membaca kartu pertama
   const dD = dt * (1 - (1 - CFG.SLOWD) * S.lam), dO = S.slow > 0 ? 0 : dt; dt *= 1 - (1 - CFG.SLOWK) * S.lam;
   S.t += dt; S.inv = Math.max(0, S.inv - dt); const d = S.d, [ix, iy] = S.bot || sumbu(), V = laju0();
   acc = Math.min(acc + dD, 0.1); const L = diBell(), diam_ = !S.inDive && L && !ix && !iy; while (acc >= STEP) { if (diam_) { d.vx += ((L.x - d.x) * 1.6 - d.vx) * 0.03; d.vy += ((L.y - d.y) * 1.6 - d.vy) * 0.03; } swim(d, ix, iy, STEP, V); acc -= STEP; } lentur(d, ix, iy, dD);
@@ -1004,15 +1054,15 @@ function update(dt) {
   if (SV.senter === 2 && d.y >= yAt(402) && toastT <= 0) { SV.senter = 3; toast(T('Cahaya hidup', 'Living light'), (matchMedia('(pointer:coarse)').matches ? T('Kilat dan pendar datang dari hewan. Matikan senter di kanan bawah untuk melihatnya dari jauh.', 'Flashes and glows come from animals. Turn the torch off, bottom right, to see them from afar.') : T('Kilat dan pendar datang dari hewan. Tekan L untuk mematikan senter dan melihatnya dari jauh.', 'Flashes and glows come from animals. Press L to turn the torch off and see them from afar.')), 6); }
   if (S.inDive) {
     if (!curang) S.o2 -= dO * boros(d.y) * (CFG.SWIM.glide + (1 - CFG.SWIM.glide) * Math.min(1, Math.hypot(ix, iy))); S.top = Math.max(S.top, mAt(d.y));
-    S.lama += dt; for (const q of TUJU) if (!S[q.s] && d.y >= yAt(q.m - (q.m > 100 ? 0.6 : 0.4))) { S[q.s] = true; if (!SV[q.d]) toast(q.m + ' m!', TT(q.p), 4); }
+    S.lama += dt; for (const q of TUJU) if (!S[q.s] && d.y >= yAt(q.m - (q.m > 100 ? 0.6 : 0.4))) { S[q.s] = true; bunyi.capai(); if (!SV[q.d]) toast(q.m + ' m!', TT(q.p), 4); }
     for (const c of HEWAN) if (!SV.found[c.id] && jarak(c, d) < c.r) kenal(c);
     const sampai = BELL.find((L, i) => i < terbuka() && keLC(d, L) < L.r); if (d.y < 3) merapat('kapal'); else if (sampai) merapat(sampai.k);
     else if (curang) { S.home = rumah(); S.o2 = Math.max(S.o2, S.max); S.warn = S.jauh = false; }
     else { S.home = rumah(); S.abai = S.warn && d.vx * S.home.x + d.vy * S.home.y < -20 ? S.abai + dt : Math.max(0, S.abai - dt * 2); S.jauh = S.o2 < S.home.t || S.abai > CFG.ABAI; const w = S.o2 < S.home.t + CFG.MARGIN; if (w && !S.warn) bunyi.pulang(); S.warn = w || (S.warn && S.o2 < S.home.t + CFG.MARGIN + 1); if (S.o2 <= 0) { S.o2 = 0; habis(); } }
   }
   for (const c of HEWAN) gerakHewan(c, dt);
-  gerakIkan(dt); pikat(dt);
-  if (S.inDive && Math.random() < dt * (0.7 + d.eff)) gelembung(d.x - Math.sin(d.a) * 20, d.y + Math.cos(d.a) * 20, 6);
+  gerakIkan(dt); sapaIkan(dt); pikat(dt);
+  if (S.inDive && Math.random() < dt * (0.7 + d.eff)) { gelembung(d.x - Math.sin(d.a) * 20, d.y + Math.cos(d.a) * 20, 6); bunyi.buih(); }
 }
 
 /* ================= KONTROL: geser dan tahan, atau panah/WASD ================= */
@@ -1032,6 +1082,7 @@ addEventListener('keydown', e => {
 const adaSenter = () => S.mode === 'play' && SV.senter > 0 && S.d.y >= yAt(200); // senter hanya ada di bawah 200 m
 function gantiSenter() { if (!adaSenter()) return; S.padam = !S.padam; audio(); nada(S.padam ? 520 : 760, S.padam ? 380 : 900, 0.09, 0.14, 'triangle'); hud(); }
 $('bSenter').addEventListener('pointerdown', e => { e.preventDefault(); gantiSenter(); }); $('bSenter').addEventListener('click', e => { if (!e.detail) gantiSenter(); else $('bSenter').blur(); }); // jari kedua tidak menghasilkan click; click tanpa detail = papan ketik
+addEventListener('click', e => { if (e.target.closest && e.target.closest('button') && !e.target.closest('#bSenter')) { audio(); bunyi.klik(); } }, true);
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => { lepas(); if (S.mode === 'play') jeda(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { lepas(); if (S.mode === 'play') jeda(); save(); } else segarkan(); if (AC) (document.hidden ? AC.suspend() : AC.resume()).catch(() => {}); });
@@ -1046,15 +1097,27 @@ for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEven
 cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); $('root').addEventListener('contextmenu', e => e.preventDefault());
 
 /* ================= SUARA ================= */
-let AC = null, out = null, noise = null;
+let AC = null, out = null, noise = null, LATAR = null, jantung = 0, panggil = 14, kayuhan = 0;
 function audio() {
   if (AC) { if (AC.state !== 'running') AC.resume().catch(() => {}); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-  try { AC = new C(); out = AC.createGain(); out.gain.value = muted ? 0 : 0.5; out.connect(AC.destination); noise = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const b = noise.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1;
-    const n = AC.createBufferSource(), f = AC.createBiquadFilter(), a = AC.createGain(); n.buffer = noise; n.loop = true; f.type = 'lowpass'; f.frequency.value = 260; a.gain.value = 0.12; n.connect(f); f.connect(a); a.connect(out); n.start(); } catch (e) { AC = null; }
+  try { AC = new C(); out = AC.createGain(); out.gain.value = muted ? 0 : 0.5; { const k = AC.createDynamicsCompressor(); k.threshold.value = -14; k.ratio.value = 5; out.connect(k); k.connect(AC.destination); } noise = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const b = noise.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1;
+    const alas = (tipe, fr) => { const n = AC.createBufferSource(), f = AC.createBiquadFilter(), a = AC.createGain(); n.buffer = noise; n.loop = true; f.type = tipe; f.frequency.value = fr; a.gain.value = 0; n.connect(f); f.connect(a); a.connect(out); n.start(0, Math.random()); return { f: f.frequency, a: a.gain }; };
+    LATAR = { air: alas('lowpass', 260), ombak: alas('bandpass', 620), dengung: AC.createGain() }; LATAR.dengung.gain.value = 0; LATAR.dengung.connect(out); for (const [f, v] of [[73, 1], [110.4, 0.6], [146.5, 0.35]]) { const o = AC.createOscillator(), a = AC.createGain(); o.frequency.value = f; a.gain.value = v; o.connect(a); a.connect(LATAR.dengung); o.start(); } } catch (e) { AC = null; }
 }
-function nada(f0, f1, dur, vol, type, delay) { if (!AC || muted) return; const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), a = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + 0.012); a.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(a); a.connect(out); o.start(t); o.stop(t + dur + 0.02); }
-function desis(freq, dur, vol) { if (!AC || muted) return; const t = AC.currentTime, n = AC.createBufferSource(), f = AC.createBiquadFilter(), a = AC.createGain(); n.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; a.gain.setValueAtTime(vol, t); a.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.connect(f); f.connect(a); a.connect(out); n.start(t); n.stop(t + dur); }
+function nada(f0, f1, dur, vol, type, delay, naik) { if (!AC || muted) return; const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), a = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(vol, t + (naik || 0.012)); a.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(a); a.connect(out); o.start(t); o.stop(t + dur + 0.02); }
+function desis(freq, dur, vol) { if (!AC || muted) return; const t = AC.currentTime, n = AC.createBufferSource(), f = AC.createBiquadFilter(), a = AC.createGain(); n.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; a.gain.setValueAtTime(vol, t); a.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.connect(f); f.connect(a); a.connect(out); n.start(t, Math.random()); n.stop(t + dur); }
+function suasana(dt) { // suara laut mengikuti kedalaman: ombak di permukaan, gemeretak terumbu, dengung dan panggilan jauh di laut dalam; ditambah kayuhan dan detak jantung
+  if (!AC || !LATAR || muted || AC.state !== 'running') return; const main = S.mode === 'play', m = S.d ? mAt(S.d.y) : 0, k = main ? 1 : 0.45, t = AC.currentTime, ke = (p, v) => p.setTargetAtTime(v, t, 0.35), acak_ = Math.random;
+  ke(LATAR.ombak.a, k * 0.17 * clamp(1 - m / 16, 0, 1) * (0.62 + 0.38 * Math.sin(S.t * 0.8))); ke(LATAR.air.a, k * (0.12 + 0.05 * clamp(m / 200, 0, 1))); ke(LATAR.air.f, 380 - 210 * clamp(m / 150, 0, 1)); ke(LATAR.dengung.gain, k * 0.055 * clamp((m - 50) / 150, 0, 1) * (0.75 + 0.25 * Math.sin(S.t * 0.21)));
+  if (!main) return; const d = S.d;
+  if (m > 1 && m < 70 && acak_() < dt * 11 * (1 - m / 70)) desis(2600 + acak_() * 3600, 0.012 + acak_() * 0.02, 0.05 + acak_() * 0.13); // gemeretak udang di terumbu
+  if (m > 80 && (panggil -= dt) <= 0) { panggil = 18 + acak_() * 22; const f = 150 + acak_() * 110; nada(f, f * 0.62, 2.8, 0.075, 'sine', 0, 0.9); nada(f * 0.99, f * 0.6, 2.8, 0.03, 'sine', 0.55, 0.9); }
+  const q = Math.floor(d.kick / Math.PI); if (q !== kayuhan) { kayuhan = q; if (d.eff > 0.25 && d.y > 6) desis(340 + acak_() * 160, 0.32, 0.2 * d.eff); }
+  if (S.warn && S.inDive && (jantung -= dt) <= 0) { const u = clamp((S.o2 - S.home.t) / CFG.MARGIN, 0, 1); jantung = 0.5 + 0.45 * u; nada(120, 62, 0.14, 0.42, 'triangle'); nada(105, 55, 0.16, 0.3, 'triangle', 0.17); }
+}
 const bunyi = {
+  klik() { nada(620, 820, 0.06, 0.12, 'triangle'); }, ikan() { nada(740, 880, 0.13, 0.07); nada(1110, 1175, 0.18, 0.05, 'sine', 0.08); }, desir() { desis(1500, 0.3, 0.16); desis(900, 0.45, 0.12); }, buih() { const f = 380 + Math.random() * 420; nada(f, f * 1.7, 0.07, 0.07); if (Math.random() < 0.5) nada(f * 1.2, f * 2, 0.06, 0.05, 'sine', 0.08); },
+  tahu() { nada(587, 587, 0.35, 0.09, 'sine'); nada(880, 880, 0.55, 0.08, 'sine', 0.14); }, capai() { [392, 587, 784].forEach((f, i) => nada(f, f, 0.8, 0.15, 'triangle', i * 0.13)); }, menang() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => nada(f, f, i === 6 ? 1.2 : 0.35, 0.17, 'triangle', 0.4 + i * 0.13)); },
   temu() { [523, 659, 784, 1047].forEach((f, i) => nada(f, f, 0.5, 0.16, 'triangle', i * 0.09)); }, lonceng() { nada(880, 878, 1.6, 0.16, 'sine', 0.35); nada(1320, 1316, 1.1, 0.07, 'sine', 0.35); }, naik() { [392, 523, 659].forEach((f, i) => nada(f, f, 0.4, 0.16, 'triangle', i * 0.1)); desis(900, 0.5, 0.3); },
   awas() { nada(180, 260, 0.16, 0.22, 'square'); nada(180, 300, 0.2, 0.22, 'square', 0.2); }, kena() { nada(320, 70, 0.4, 0.4, 'sawtooth'); desis(500, 0.3, 0.4); },
   pulang() { nada(660, 660, 0.18, 0.25, 'triangle'); nada(495, 495, 0.3, 0.25, 'triangle', 0.2); }, habis() { nada(300, 50, 1.1, 0.3); }, byur() { desis(700, 0.6, 0.5); },
@@ -1070,9 +1133,9 @@ const shown = {}, put = (id, v) => { if (shown[id] !== v) { shown[id] = v; $(id)
 let toastT = 0; function toast(b, s, t) { $('toast').innerHTML = '<b></b><span></span>'; $('toast').firstChild.textContent = b; $('toast').lastChild.textContent = s; $('toast').classList.add('on'); toastT = t; }
 function hud() {
   const n = count(), k = GEAR[SV.gear], siap = GEAR.filter(q => n >= q.at).length > SV.gear, prev = SV.gear ? GEAR[SV.gear - 1].at : 0;
-  put('nk', siap ? T('Siap diambil saat pulang', 'Collect it back at base') : k ? T('Berikutnya, ', 'Next, ') + (k.at - n) + T(' temuan lagi', ' more') : T('Semua alat terbuka', 'All gear unlocked')); put('nx', k ? TT(k.n) : T('Temuan ', 'Finds ') + n + '/' + DATA.length);
+  { const e = $('next'), h = S.warn || (S.inDive && !(S.alat > 0)); if (e.hidden !== h) e.hidden = h; } put('nk', siap ? T('Siap diambil saat pulang', 'Collect it back at base') : k ? T('Berikutnya, ', 'Next, ') + (k.at - n) + T(' temuan lagi', ' more') : T('Semua alat terbuka', 'All gear unlocked')); put('nx', k ? TT(k.n) : T('Temuan ', 'Finds ') + n + '/' + DATA.length);
   $('nb').style.transform = `scaleX(${siap ? 1 : k ? clamp((n - prev) / (k.at - prev), 0, 1) : n / DATA.length})`;
-  { const b = S.inDive ? Math.round(boros(S.d.y) * 10) / 10 : 1; put('o2l', namaNapas() + (curang ? '' : b > 1 ? T(' (habis ', ' (used ') + (b + '').replace('.', T(',', '.')) + T('× lebih cepat)', '× faster)') : '')); } put('o2t', curang ? '∞' : Math.ceil(S.o2) + T(' detik', ' s')); put('dm', Math.round(mAt(S.d.y)) + ' m'); { const k = S.malam + lang; if (shown.wk !== k) { shown.wk = k; $('wk').innerHTML = ikonWaktu(S.malam, 1); } }
+  { const b = S.inDive ? Math.round(boros(S.d.y) * 10) / 10 : 1; put('o2l', namaNapas() + (curang ? '' : b > 1 ? T(' boros ', ' use ') + (b + '').replace('.', T(',', '.')) + '×' : '')); } put('o2t', curang ? '∞' : Math.ceil(S.o2) + T(' detik', ' s')); put('dm', Math.round(mAt(S.d.y)) + ' m'); { const k = S.malam + lang; if (shown.wk !== k) { shown.wk = k; $('wk').innerHTML = ikonWaktu(S.malam, 1); } }
   put('eta', S.inDive ? (S.home.ke ? T('ke lonceng: ', 'to the bell: ') : T('pulang: ', 'way back: ')) + Math.ceil(S.home.t) + T(' detik', ' s') : S.di !== 'kapal' ? T('di lonceng', 'at the bell') : T('permukaan', 'surface'));
   const full = Math.max(S.max, S.o2); $('fill').style.transform = `scaleX(${S.o2 / full})`; $('need').style.transform = `scaleX(${Math.min(S.o2, S.inDive && !curang ? S.home.t : 0) / full})`; // garis miring = napas yang dipakai untuk pulang
   $('hud').classList.toggle('low', S.warn); if ($('warn').hidden === S.warn) $('warn').hidden = !S.warn; put('warn', S.jauh ? S.gas === 2 ? T('Terlalu jauh! Temuan tak memberi udara', 'Too far! Finds give no air now') : S.gas ? T('Terlalu jauh! Temuan tak memberi gas', 'Too far! Finds give no gas now') : T('Terlalu jauh! Temuan tak memberi napas', 'Too far! Finds give no air now') : S.home.ke ? T('Ke lonceng sekarang! Ikuti panah', 'To the bell now! Follow the arrow') : T('Pulang sekarang! Ikuti panah', 'Head back now! Follow the arrow'));
@@ -1081,16 +1144,16 @@ function hud() {
   if (S.mode === 'play' && SV.done && SV.best < 115 && !S.warn && !S.card) { const m = mAt(S.d.y); if (!S.inDive && S.di === 'lonceng') tip = T('Titik istirahat: napas penuh setiap kali kembali ke lonceng ini', 'Rest point: full air every time you come back to this bell'); else if (S.inDive && m > 101.5 && m < 120) tip = T('Di bawah 100 m napas lebih cepat habis. Temuan dan alat baru menolongmu', 'Below 100 m your breath runs out faster. New finds and gear help'); }
   if (tip && (S.tahu || S.inDive && dekatBahaya())) tip = ''; // jangan menutupi tanda bahaya
   if (S.tip !== tip) { S.tip = tip; $('tip').textContent = tip; $('tip').hidden = !tip; }
-  const w = S.tahu && S.mode === 'play' ? S.tahu.k : null, simpan1 = w && S.tahu.awal && SV.fakta[w.id], wk = w ? w.id + lang + (simpan1 ? 1 : '') : ''; if (shown.tahu !== wk) { shown.tahu = wk; const e = $('tahu'); e.hidden = !w; if (w) { e.firstChild.textContent = T('Tahukah kamu?', 'Did you know?') + (simpan1 ? T(' Tersimpan di buku', ' Saved in your logbook') : ''); e.lastChild.textContent = TT(w.f); } }
+  const w = S.tahu && S.mode === 'play' && (sisi || !S.card) ? S.tahu.k : null, simpan1 = w && S.tahu.awal && SV.fakta[w.id], wk = w ? w.id + lang + (simpan1 ? 1 : '') : ''; if (shown.tahu !== wk) { shown.tahu = wk; const e = $('tahu'); e.hidden = !w; if (w) { e.firstChild.textContent = T('Tahukah kamu?', 'Did you know?') + (simpan1 ? T(' Tersimpan di buku', ' Saved in your logbook') : ''); e.lastChild.textContent = TT(w.f); } }
 }
 /* Papan di bawah HUD: S.card = { k: temuan, t: detik tampil, baru: kenalan pertama, pergi: detik sejak menjauh }. Kenalan pertama antre, masing-masing CFG.SLOW detik;
    sesudah itu papan menampilkan yang terdekat setiap kali didekati, dan berganti hanya kalau yang lain jelas lebih dekat, supaya tidak berkedip. */
 const dekatBahaya = () => HEWAN.some(c => c.bad && jarak(c, S.d) < c.reach + 240), nTahu = () => TAHU.filter(q => SV.fakta[q.id]).length;
 function tahu(dt) { // S.tahu = { k: fakta, t: detik tampil, l: lama }. Menepi untuk peringatan, bahaya, dan pesan lain; kartu baru di atas tidak mengusirnya, hanya menahan waktunya supaya keduanya sempat dibaca; tercatat sesudah 60% waktunya, kalau belum akan muncul lagi
-  const q = S.tahu, kartuBaru = S.cards.length || (S.card && S.card.baru), ganggu = !S.inDive || S.warn || toastT > 0 || dekatBahaya(); S.sela = Math.max(0, S.sela - dt);
+  const q = S.tahu, kartuBaru = S.cards.length || (S.card && (S.card.baru || !sisi)), ganggu = !S.inDive || S.warn || toastT > 0 || dekatBahaya(); S.sela = Math.max(0, S.sela - dt);
   if (q) { if (!kartuBaru) q.t += dt; if (q.t >= q.l * 0.6 && !SV.fakta[q.k.id]) { SV.fakta[q.k.id] = 1; save(); } if (ganggu || q.t > q.l) { S.tahu = null; S.sela = SV.fakta[q.k.id] ? 9 : 2; } return; }
   const m = mAt(S.d.y); if (ganggu || kartuBaru || S.tip || S.sela || (SV.done && SV.best < 115 && m > 99)) return; /* di bawah 100 m pertama kali: petunjuk napas didahulukan */ let k = null; for (const f of TAHU) if (!SV.fakta[f.id] && f.m <= m && m < f.m + 9) k = f;
-  if (k) S.tahu = { k, awal: !nTahu(), t: 0, l: 3.5 + TT(k.f).length / 18 };
+  if (k) bunyi.tahu(); if (k) S.tahu = { k, awal: !nTahu(), t: 0, l: 3.5 + TT(k.f).length / 18 };
 }
 function panel(dt) {
   const q = S.card; if (q) { q.t += dt; if (q.baru && q.t < CFG.SLOW) return; }
@@ -1184,7 +1247,7 @@ function kamera(dt) { // pandangan mendahului arah renang dengan halus; kamerany
   const d = S.d, vw = Math.min(WW, W / sc), vh = H / sc, kiri = padL / sc, [ix, iy] = S.mode === 'play' ? S.bot || sumbu() : [0, 0], lebar = Math.min(vw - kiri, 700) * 0.2, tinggi = Math.min(vh, 800) * 0.13;
   let c = S.cam; const baru_ = !c; if (baru_) c = S.cam = { x: 0, y: 0, vx: 0, vy: 0, lx: 0, ly: 0, pb: 0 };
   const k = 1 - Math.exp(-1.9 * dt); c.lx += ((clamp(d.vx / 150, -1, 1) * 0.75 + ix * 0.25) * lebar - c.lx) * k; c.ly += ((clamp(d.vy / 150, -1, 1) * 0.75 + iy * 0.25) * tinggi - c.ly) * k;
-  const pb = $('card').className && !padL && !sisi ? (topIn + 73 + $('card').offsetHeight + 46) / sc : 0; c.pb += ((pb || topIn / sc) - c.pb) * (baru_ ? 1 : 1 - Math.exp(-4 * dt)); // papan tidak pernah menutupi penyelam
+  const pb = $('card').className && !padL && !sisi ? ($('card').offsetTop + $('card').offsetHeight + 46) / sc : 0; c.pb += ((pb || topIn / sc) - c.pb) * (baru_ ? 1 : 1 - Math.exp(-4 * dt)); // papan tidak pernah menutupi penyelam
   const tx = clamp(d.x + c.lx - (vw + kiri) / 2, -Math.max(kiri, sisi / sc), WW - vw), tb = Math.max((topIn + (H - topIn) * 0.46) / sc - c.ly, c.pb), ty = clamp(d.y - tb, -(topIn / sc + 100), yAt(DASAR) - vh + 60);
   if (baru_) { c.x = tx; c.y = ty; return; }
   const o = 5.2, e = Math.exp(-o * dt), x = c.x - tx, y = c.y - ty, p = (c.vx + o * x) * dt, q = (c.vy + o * y) * dt; c.vx = (c.vx - o * p) * e; c.x = tx + (x + p) * e; c.vy = (c.vy - o * q) * e; c.y = ty + (y + q) * e;
@@ -1349,6 +1412,7 @@ function gambar() {
   if (S.nyala > 0.01) { senter(vis); cahayaHidup(vis, x0, y0, x1, y1); }
   g.save(); g.globalAlpha = S.inv > 0 && (calm || Math.floor(S.t * 9) % 2) ? 0.45 : 1; g.translate(d.x, d.y + (d.y < 4 ? 10 : 0)); draw.diver(d); g.restore();
   for (const c of HEWAN) if (!SV.found[c.id] && !c.pts && !(S.nyala > 0.01 && c.m > 200.5) && vis(c.x, c.y, 130)) { const r = 74 * Math.min(1.8, c.s || 1), a = (0.13 + 0.17 * gelap) * (calm ? 0.8 : 0.72 + 0.28 * Math.sin(S.t * 1.5 + c.ph)), q = g.createRadialGradient(c.x, c.y, 4, c.x, c.y, r); q.addColorStop(0, `rgba(214,255,240,${a.toFixed(3)})`); q.addColorStop(1, 'rgba(214,255,240,0)'); g.fillStyle = q; g.fillRect(c.x - r, c.y - r, r * 2, r * 2); } // cahaya lembut di sekitar yang belum dikenal
+  tulisIkan();
   for (const c of HEWAN) if (c.bad && vis(c.x, c.y, c.reach + 40)) tanda(c, dm); // di atas gelap: tanda bahaya selalu terbaca
   BELL.forEach((L, k) => { if (!vis(L.x, L.y, 260)) return; const b = terbuka() > k, r = b ? 230 : 90, M = L.m + ' m', q = g.createRadialGradient(L.x, L.y - 10, 8, L.x, L.y - 10, r); q.addColorStop(0, `rgba(255,214,120,${b ? 0.42 : 0.1})`); q.addColorStop(1, 'rgba(255,214,120,0)'); g.fillStyle = q; g.fillRect(L.x - r, L.y - 10 - r, r * 2, r * 2); label(b ? T('Lonceng ' + M, M + ' bell') : T('Lonceng: masih tertutup', 'Bell: still closed'), L.x, L.y - 84, 18, b ? '#ffd34d' : '#c9d6da'); if (!b && keLC(d, L) < 330) label(T('Terbuka kalau kamu pulang sendiri dari ' + M, 'Opens once you make it back from ' + M + ' yourself'), L.x, L.y - 108, 14, '#c9d6da'); });
   if (S.warn && S.mode === 'play') panah(d.x + S.home.x * 60, d.y + S.home.y * 60, Math.atan2(S.home.y, S.home.x), 1.1, '#ffd34d');
@@ -1366,8 +1430,8 @@ function potret(ctx, c, ada) { // gambar kecil di buku dan papan; belum ditemuka
 
 /* ================= PUTARAN ================= */
 function langkah(dt) { update(dt); { const d = S.d, tuju = S.inDive ? d.a + Math.PI / 2 : Math.PI / 2; S.nyala += ((SV.senter ? clamp((mAt(d.y) - 196) / 4, 0, 1) : 0) - S.nyala) * (1 - Math.exp(-5 * dt)); if (S.nyala < 0.005) S.nyala = 0; S.sorot += ((S.padam ? 0 : 1) - S.sorot) * (1 - Math.exp(-5 * dt)); if (Math.abs(S.sorot - (S.padam ? 0 : 1)) < 0.005) S.sorot = S.padam ? 0 : 1; S.sinar += sudut(tuju - S.sinar) * (1 - Math.exp(-8 * dt)); if (S.mode === 'play') siapkanFoto(d.y > yAt(370) ? 3 : d.y > yAt(270) ? 2 : d.y > yAt(170) ? 1 : 0); S.gm += clamp(S.malam - S.gm, -dt * 1.2, dt * 1.2); } if (toastT > 0 && (toastT -= dt) <= 0) $('toast').classList.remove('on'); for (const b of S.bubs) { b.t += dt; b.y -= 46 * dt; } S.bubs = S.bubs.filter(b => b.t < b.l && b.y > 2); for (const f of S.floats) f.t += dt; S.floats = S.floats.filter(f => f.t < 1.6); kamera(dt); }
-let last = 0, simpan = 0, lambat = 0; const P = window.__p = { S, kartuTengah: layar, get SV() { return SV; }, CFG, GEAR, DATA, HEWAN, SEMUA, TUJU, BELL, NAMA, atur, waktu: setWaktu, get kiniWaktu() { return waktu; }, K, NX, NY, CELL, sd, rute, arah, rumah, laju0, swim, lentur, rangka, draw, RASA, rasa: pilihRasa, LC, LC2, terang, terangHidup, get curang() { return !!curang; }, terbuka, titik: pilihTitik, boros, merapat, o2max, get kunciRasa() { return kunciRasa; }, update, langkah, gambar, hud, kartu, panel, pikat, mulai, count, yAt, mAt, layar: (x, y) => [ox + (x - S.cam.x) * sc, (y - S.cam.y) * sc], manual: false };
-function putar(now) { requestAnimationFrame(putar); const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; if (P.manual) return; lambat = clamp(lambat + (dt > 0.024 ? 1 : -1), 0, 60); if (lambat >= 60 && maxDPR > 1) { maxDPR = maxDPR > 1.5 ? 1.5 : 1; lambat = 0; ukur(); } /* tersendat: kurangi ketajaman */ langkah(dt); gambar(); if (S.mode !== 'start') hud(); kartu(); if (S.mode === 'play' && (simpan += dt) > 10) { simpan = 0; save(); } }
+let last = 0, simpan = 0, lambat = 0; const P = window.__p = { S, KAWANAN, NAMAIKAN, bunyi, suasana, get AC() { return AC; }, kartuTengah: layar, get SV() { return SV; }, CFG, GEAR, DATA, HEWAN, SEMUA, TUJU, BELL, NAMA, atur, waktu: setWaktu, get kiniWaktu() { return waktu; }, K, NX, NY, CELL, sd, rute, arah, rumah, laju0, swim, lentur, rangka, draw, RASA, rasa: pilihRasa, LC, LC2, terang, terangHidup, get curang() { return !!curang; }, terbuka, titik: pilihTitik, boros, merapat, o2max, get kunciRasa() { return kunciRasa; }, update, langkah, gambar, hud, kartu, panel, pikat, mulai, count, yAt, mAt, layar: (x, y) => [ox + (x - S.cam.x) * sc, (y - S.cam.y) * sc], manual: false };
+function putar(now) { requestAnimationFrame(putar); const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; if (P.manual) return; lambat = clamp(lambat + (dt > 0.024 ? 1 : -1), 0, 60); if (lambat >= 60 && maxDPR > 1) { maxDPR = maxDPR > 1.5 ? 1.5 : 1; lambat = 0; ukur(); } /* tersendat: kurangi ketajaman */ langkah(dt); suasana(dt); gambar(); if (S.mode !== 'start') hud(); kartu(); if (S.mode === 'play' && (simpan += dt) > 10) { simpan = 0; save(); } }
 let antre = [], sibuk = false; const PITA = [0, 200, 300, 400, 1e9], dimuat = []; function siapkanFoto(p) { // foto disiapkan satu per satu; kelompok p = PITA[p] sampai PITA[p + 1] meter, baru dimuat saat pemain mendekat
   if (dimuat[p]) return; dimuat[p] = 1; antre = [...DATA.filter(c => FOTO[c.id] && c.m > PITA[p] && c.m <= PITA[p + 1]).sort((a, b) => a.m - b.m), ...antre];
   const f = () => { const c = antre.shift(); sibuk = !!c; if (!c) return; const i = new Image(); i.onload = i.onerror = f; sumberFoto(i, c.id); }; if (!sibuk) f(); }

@@ -254,8 +254,8 @@ const PULANG=[
  '<b>Rumah Sri</b><br><br>“Dia tidak nakal, Bu,” bisik Sri. “Dia pinjam api karena mau pulang. Sudah lama sekali dia jalan paling belakang.”',
  '<b>Rumah Slamet</b><br><br>“Lima. Semua sudah sampai,” kata Slamet. Lalu ia melihat ke jalan yang gelap di belakang Anda.<br><br>“Kalau Ibu, siapa yang mengantar?”'];
 const doRumah=()=>{const r=RM[nk],k=ANAK[nk];r.on=true;r.f.visible=r.h.visible=true;k.g.visible=false;k.kil.material.opacity=0;nk++;antar=null;kumpul=false;korek=Math.max(korek,santai?8:6);kuat=1;nyala=true;rombong().forEach(k=>{k.nyala=true;k.kuat=1});ang={f:'tenang',t:nk>4?14:7,ux:1,uz:0};denting(294,.16,3.5);setTimeout(()=>denting(440,.12,3),260);hud();save();doc(`<div class="surat">${PULANG[nk-1]}</div>`,[[nk>4?'Berjalan pulang':'Jalan lagi',()=>say(nk>4?'Tidak ada lagi yang berjalan di depan.':nk===2?'Tekan '+(hp?'Hitung':'R')+' kalau ragu berapa yang ikut.':'“Pelan-pelan saja. Ibu di belakang.”',5)]])};
-const TEMU=RM[4].s+26;
-const temu=()=>{bareng=true;KE.nyala=true;KE.kuat=1;S=TEMU;kumpul=false;ang={f:'tenang',t:11,ux:1,uz:0};denting(659,.12,3);setTimeout(()=>denting(784,.1,3),350);kc.visible=true;hud();doc('<div class="surat">Lilinnya menyala. Untuk pertama kali, tidak langsung padam.<br><br>“Saya nunggu yang jalan paling belakang,” katanya. “Kata Simbah, dia yang tahu jalan pulang.”<br><br>Seekor kucing belang keluar dari padi dan duduk di dekat kakinya.<br><br><b>Ratri kenal kucing itu.</b></div>',[['“Jalan duluan. Saya di belakang.”',()=>say('Ia mengangguk, lalu berjalan di depan.',4)]])};
+const TEMU=RM[4].s+26;let temuS=TEMU;// pindah ke depan kalau pemain melewatinya, supaya akhir cerita selalu tercapai
+const temu=()=>{bareng=true;KE.nyala=true;KE.kuat=1;S=temuS;kumpul=false;ang={f:'tenang',t:11,ux:1,uz:0};denting(659,.12,3);setTimeout(()=>denting(784,.1,3),350);kc.visible=true;hud();doc('<div class="surat">Lilinnya menyala. Untuk pertama kali, tidak langsung padam.<br><br>“Saya nunggu yang jalan paling belakang,” katanya. “Kata Simbah, dia yang tahu jalan pulang.”<br><br>Seekor kucing belang keluar dari padi dan duduk di dekat kakinya.<br><br><b>Ratri kenal kucing itu.</b></div>',[['“Jalan duluan. Saya di belakang.”',()=>say('Ia mengangguk, lalu berjalan di depan.',4)]])};
 
 // ---------- akhir ----------
 const jamT=s=>`${s/60|0} menit ${Math.round(s%60)} detik`;
@@ -264,7 +264,7 @@ const AKHIR=['Anak itu naik ke teras. Di pintu ia menoleh sekali, dan Ratri meli
 const akhir=()=>doc('<div class="surat">Rumah juragan batik. Gelap, seperti malam itu.<br><br>Anak itu berhenti di depan tangga. Selendangnya terlalu besar untuk bahunya. Ratri ingat berat selendang itu, dan bau malam batik di ujungnya.<br><br>“Ibu tidak takut jalan paling belakang?”<br><br>“Takut,” kata Ratri. “Tapi dari belakang, semua lilinnya kelihatan.”</div>',[['“Masuklah dulu. Saya jaga dari sini.”',()=>adegan(0)],['“Kita masuk bersama.”',()=>adegan(1)]]);
 const adegan=k=>{ad={k,t:0};panduan.sembunyi(1);awas('');nyala=true;kuat=1;KE.nyala=true;KE.kuat=1;const a=lokal(RB,-2.5,8.4),b=lokal(RB,-1.6,8.7);mb.position.set(a[0],tanah(...a),a[1]);mb2.position.set(b[0],tanah(...b),b[1]);mbT=1;const q=lokal(RB,1.6,16.2);ad.q=q;dengkur()};
 
-const mulai=o=>{o=o||{};santai=!!o.santai;waktu=o.waktu||0;padamN=o.padamN||0;bantuN=o.bantuN||0;nk=o.nk||0;korek=o.korek??(santai?8:6);kenal=o.kenal||{};bareng=false;antar=null;kumpul=false;ad=null;mbT=0;hitA=[];gelapS=0;gelapK=0;payT=0;capek=0;lepasT=false;pay=false;$('payung').setAttribute('aria-pressed',false);kr=0;nyala=true;kuat=1;kc.visible=false;
+const mulai=o=>{o=o||{};santai=!!o.santai;waktu=o.waktu||0;padamN=o.padamN||0;bantuN=o.bantuN||0;nk=o.nk||0;korek=o.korek??(santai?8:6);kenal=o.kenal||{};bareng=false;temuS=TEMU;KE.op=0;antar=null;kumpul=false;ad=null;mbT=0;hitA=[];gelapS=0;gelapK=0;payT=0;capek=0;lepasT=false;pay=false;$('payung').setAttribute('aria-pressed',false);kr=0;nyala=true;kuat=1;kc.visible=false;
  RM.forEach((r,i)=>{r.on=i<nk;r.f.visible=r.h.visible=r.on});PL.forEach(l=>{l.on=l.f.visible=l.h.visible=false});S=nk?RM[nk-1].s:7;ANAK.forEach((k,i)=>{k.nyala=i<5;k.kuat=1;k.gelap=0;k.g.visible=i>=nk&&i<5;k.op=0;const[x,z]=di(S-(i-nk)*BR);k.x=x;k.z=z});
  const[x,z,dx,dz]=di(Math.max(.5,S-(nk>4?0:(5-nk)*BR+1.4)));px=x;pz=z;yaw=Math.atan2(-dx,-dz);pit=-.08;ang={f:'tenang',t:nk?8:4,ux:1,uz:0};$('tirai').style.opacity=0;awas('');$('ov').hidden=true;hudS='';hud();save();audio();play=true;$('c').focus({preventScroll:true});
  panduan.ulang(nk>0);if(nk){kunci();say('“Jalan lagi. Ibu di belakang.”',4)}else doc('<div class="surat"><b>1932</b><br><br>Dua puluh tahun sudah lewat sejak malam di hutan itu. Ratri sekarang mengajar anak-anak membaca di bale desa.<br><br>Kelas selesai terlalu malam. Lima anak, lima lilin, dan jalan panjang lewat sawah.<br><br>Ratri tahu tempatnya. <b>Yang paling belakang.</b></div>',[['Berangkat',()=>say('Anak-anak tahu jalannya. Tugas Anda menjaga supaya lilin mereka tetap menyala.',7)]])};
@@ -314,17 +314,19 @@ let jkT=0,kdT=2,buT=12,lgT=2,lgI=0;const latar=(dt,gerak)=>{if(!ac)return;
 // ---------- panduan: tugas sekarang, arah, dan tombol yang harus ditekan ----------
 const pusat=r=>r.reduce((a,k)=>[a[0]+k.x/r.length,a[1]+k.z/r.length],[0,0]);
 const tempatJaga=r=>{const c=pusat(r);let m=0;for(const k of r)m=Math.max(m,(k.x-c[0])*ang.ux+(k.z-c[1])*ang.uz);return[c[0]+ang.ux*(m+.75),c[1]+ang.uz*(m+.75)]};
-const tujuan=()=>{const r=rombong(),g=r.find(k=>!k.nyala),nm=k=>k.r?'anak itu':k.n;
+const tujuan=()=>{const t=tujuanL(),q=t[2];if(q){const d=Math.hypot(q[0]-px,q[1]-pz);if(d>9){const[a,s]=dekatS(px,pz),e=dekatS(q[0],q[1])[1];if(Math.abs(e-s)>6){const p=di(s+Math.sign(e-s)*(a>3?1:4.5));t[2]=[p[0],p[1]];t[3]=Math.abs(e-s)}}}return t};
+const tujuanL=()=>{const r=rombong(),g=r.find(k=>!k.nyala),nm=k=>k.r?'anak itu':k.n;
  if(ang.f==='pinjam')return['Cari cahaya kecil di belakang','Tatap sampai apinya kembali',[KE.x,KE.z]];
  if((ang.f==='datang'||ang.f==='tiup')&&r.length)return['Lindungi lilin anak-anak','Berdiri di sisi datangnya angin, lalu buka payung',tempatJaga(r)];
  if(g&&nyala)return['Nyalakan lilin '+nm(g),'Arahkan titik tengah ke lilinnya, lalu tekan [E]',[g.x,g.z]];
  if(!nyala){const k=r.find(k=>k.nyala);if(k)return['Minta api dari '+nm(k),'Arahkan titik tengah ke lilinnya, lalu tekan [E]',[k.x,k.z]];return['Nyalakan lilin Anda',['Tekan [F]','Ketuk Korek'],null]}
- if(nk>4&&!bareng){if(KE.op>.3)return['Dekati anak kecil itu','Nyalakan lilinnya dengan [E]',[KE.x,KE.z]];const p=di(dekatS(px,pz)[1]+4);return['Berjalan pulang','Ikuti jalan setapak',[p[0],p[1]],Math.max(2,TEMU-S)]}
+ if(nk>4&&!bareng){if(KE.op>.3)return['Dekati anak kecil itu','Nyalakan lilinnya dengan [E]',[KE.x,KE.z]];const p=di(dekatS(px,pz)[1]+4);return['Berjalan pulang','Ikuti jalan setapak',[p[0],p[1]],Math.max(2,temuS-S)]}
  if(bareng&&S>=PJ-.3)return['Sudah sampai','Dekati anak itu, lalu tekan [E]',[KE.x,KE.z]];
  const bl=r[r.length-1],u=bareng?PJ:RM[nk].s;return[bareng?'Antar anak itu pulang':`Antar ${NAMA[nk]} pulang`,`Berjalan di belakang ${nm(bl)}. ${r.length<2?'Ia':'Mereka'} tahu jalannya. Masih ${Math.max(1,Math.round((u-S)/.6))} langkah`,Math.hypot(bl.x-px,bl.z-pz)>3.2?[bl.x,bl.z]:null]};
 const darurat=()=>{const r=rombong();if(ad||antar||kr>0)return'';const au=arah(px+ang.ux*9,pz+ang.uz*9);
  if(ang.f==='pinjam')return arah(KE.x,KE.z)==='depan'?'Tatap cahaya kecil itu sampai apinya kembali':`Menoleh ke ${arah(KE.x,KE.z)}, lalu tatap cahaya kecil itu`;
  if((ang.f==='datang'||ang.f==='tiup')&&r.some(k=>k.nyala)){if(r.every(k=>dilindungi(k)))return payungOk()?['Bagus. Tahan [Spasi] sampai angin lewat','Bagus. Tunggu sampai angin lewat']:'Bagus. Tempat ini terlindung dari angin';if(r.length>1&&!kumpul)return['Tekan [Q] untuk merapatkan anak-anak','Ketuk Rapat untuk merapatkan anak-anak'];const p=tempatJaga(r);if(Math.hypot(p[0]-px,p[1]-pz)>.75)return'Ikuti panah ke sisi datangnya angin';if(-Math.sin(yaw)*ang.ux-Math.cos(yaw)*ang.uz<.5)return`Menoleh ke ${au}, ke arah angin`;if(lepasT)return'Lengan pegal, tunggu sebentar';return payT>.6?'Mundur sedikit, dekatkan payung ke anak-anak':['Tahan [Spasi] untuk membuka payung','Ketuk Payung untuk membuka payung']}
+ if(nk>4&&!bareng&&KE.op>.3&&nyala)return'Dekati anak kecil di jalan, lalu tekan [E] untuk menyalakan lilinnya';if(bareng&&S>=PJ-.3&&KE.nyala)return'Sudah sampai. Dekati anak itu, lalu tekan [E]';
  if(hp&&pay)return'Angin lewat. Ketuk Payung lagi untuk menutupnya';if(r.length&&!nyala&&!r.some(k=>k.nyala)&&korek>0)return['Semua gelap. Tekan [F] untuk menyalakan lilin','Semua gelap. Ketuk Korek untuk menyalakan lilin'];
  if(kumpul&&r.every(k=>k.nyala)&&r.length)return['Aman. Tekan [Q] supaya anak-anak jalan lagi','Aman. Ketuk Jalan lagi'];return''};
 const panduan=Pandu({hp,doc,main:()=>play,yaw:()=>yaw,walk:()=>walk,posisi:()=>[px,pz],terkunci:()=>document.pointerLockElement===cv||!!look,tujuan,darurat,pintas:{aksi:'E',korek:'F',payung:'Spasi',kumpul:'Q',hitung:'R'},
@@ -349,18 +351,17 @@ const step=dt=>{T+=dt;if(capT>0&&(capT-=dt)<=0)$('cap').style.opacity=0;
  // rombongan: berjalan kalau semua lilin menyala dan Anda dekat
  let gerak=false;if(n){const semua=R.every(k=>k.nyala),bl=R[n-1],dj=Math.hypot(bl.x-px,bl.z-pz),ujung=nk<5?RM[nk].s:PJ;
   if(antar){const k=ANAK[nk],q=gerakA(k,RM[nk].pt[0],RM[nk].pt[1],dt,1.3);R.slice(1).forEach((o,i)=>{const p=di(S-(i+1)*BR);gerakA(o,p[0],p[1],dt,1.6,k.x-o.x,k.z-o.z)});if(q<.1&&(antar.t-=dt)<0)return doRumah()}
-  else{if(!kumpul&&semua&&dj<7.5&&S<ujung&&ang.f!=='pinjam'&&!(n===1&&ang.f!=='tenang')){gerak=true;S=Math.min(ujung,S+dt*(bareng?1.25:1.4))}
+  else{if(!kumpul&&semua&&(dj<7.5||dekatS(px,pz)[1]>S)&&S<ujung&&ang.f!=='pinjam'&&!(n===1&&ang.f!=='tenang')){gerak=true;S=Math.min(ujung,S+dt*(bareng?1.25:1.4))}
    if(S>=ujung&&nk<5&&semua){antar={t:.7};kumpul=false;reda(9);say(`“Itu rumahku!” ${ANAK[nk].n} berjalan ke pintu.`,3)}
    if(S>=PJ&&bareng&&!kenal.sampai){kenal.sampai=1;say('Ia berhenti di depan rumah.',5)}
    const c=di(S-(n-1)*BR/2);R.forEach((k,i)=>{const p=di(S-i*BR);if(kumpul&&n>1){const a=i/n*6.28+.6;gerakA(k,c[0]+Math.cos(a)*.52,c[1]+Math.sin(a)*.52,dt,2.5,-Math.cos(a),-Math.sin(a))}else gerakA(k,p[0],p[1],dt,2.1,gerak?p[2]:px-k.x,gerak?p[3]:pz-k.z)});
-   if(dj>=7.5&&!kumpul&&capT<=0&&(jarakT-=dt)<0){jarakT=9;say(`${bl.n}: “Bu Ratri? Jangan jauh-jauh.”`,3)}}
+   if(dj>=7.5&&!gerak&&!kumpul&&capT<=0&&(jarakT-=dt)<0){jarakT=9;say(`${bl.n}: “Bu Ratri? Jangan jauh-jauh.”`,3)}}
   // api dibagi waktu merapat
   if(kumpul&&R.some(k=>k.nyala)&&!semua&&ang.f!=='tiup'){if((bagiT+=dt)>1.3){bagiT=0;nyalaA(R.find(k=>!k.nyala),kenal.beri)}}else bagiT=0;
   R.forEach(k=>{if(k.nyala){if(ang.f!=='tiup'&&!(ang.f==='pinjam'&&ang.k===k))k.kuat=Math.min(1,k.kuat+dt*.5)}else{k.gelap+=dt;if(k.gelap>=14&&k.gelap-dt<14&&nk>0)say(`${k.n}: “Bu, ada yang pegang tanganku.”`,4);if(k.gelap>(santai?18:30)){nyalaA(k,1);bantuN++;say(`Lilin ${k.n} menyala lagi. Bukan Anda yang menyalakan.`,4.5)}}});
   if(ang.f==='tenang'&&!semua&&!kenal.mati){kenal.mati=1;say(`Anak-anak berhenti kalau ada yang gelap. Dekati ${R.find(k=>!k.nyala).n}, lalu bagi api Anda.`,6)}
  }else{// sendirian: tidak ada yang berjalan di depan
-  S=Math.max(S,dekatS(px,pz)[1]);const[x,z,dx,dz]=di(TEMU);KE.x=x;KE.z=z;KE.nyala=false;const d=Math.hypot(x-px,z-pz);KE.op=ease(KE.op,d<13?1:0,dt*1.2);if(d<13){KE.g.visible=true;const t=Math.atan2(px-x,pz-z);KE.ar+=Math.atan2(Math.sin(t-KE.ar),Math.cos(t-KE.ar))*Math.min(1,dt*2);if(!kenal.lihat){kenal.lihat=1;say('Di tengah jalan ada anak kecil. Lilinnya mati.',5)}}else if(S>RM[4].s+9&&!kenal.sepi){kenal.sepi=1;say('Ada yang bersenandung di belakang Anda. Lagu yang tadi.',5)}
-  if(!keras(px,pz)&&S>TEMU+3)S=TEMU}
+  const sp=dekatS(px,pz)[1];S=Math.max(S,Math.min(sp,temuS));if(sp>temuS+7&&temuS<PJ-.2){temuS=Math.min(PJ-.1,sp+10);KE.op=0}const[x,z]=di(temuS);KE.x=x;KE.z=z;KE.nyala=false;const d=Math.hypot(x-px,z-pz);KE.op=ease(KE.op,d<13?1:0,dt*1.2);if(d<13){KE.g.visible=true;const t=Math.atan2(px-x,pz-z);KE.ar+=Math.atan2(Math.sin(t-KE.ar),Math.cos(t-KE.ar))*Math.min(1,dt*2);if(!kenal.lihat){kenal.lihat=1;say('Di tengah jalan ada anak kecil. Lilinnya mati.',5)}}else if(S>RM[4].s+9&&!kenal.sepi){kenal.sepi=1;say('Ada yang bersenandung di belakang Anda. Lagu yang tadi.',5)}}
  if(korek<1&&!nyala&&kr<=0&&!R.some(k=>k.nyala)){if((gelapS+=dt)>5){gelapS=0;korek=3;desis(.2,2600,.1);say('Ada kotak korek di tanah, dekat kaki Anda. Entah milik siapa.',5);hud()}}else gelapS=0;
  angin(dt);
  if(hitA.length&&(hitT-=dt)<0){const[t,k]=hitA.shift();hitT=.95;say(t,2.4);if(k)suaraAnak(k,1);else if(k===null)nada('triangle',300,260,.6,.05,[px+Math.sin(yaw)*4,pz+Math.cos(yaw)*4],.1)}

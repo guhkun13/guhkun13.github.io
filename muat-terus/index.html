@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muat Terus!</title>
-<meta name="description" content="Tumpuk karung beras, galon, kasur, kandang ayam, sampai lemari di motor, lalu antar lewat jalan kampung atau pegunungan sebelum waktunya habis. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motornya cuma kuat 120 kg. Satu barang jatuh, kalah. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta name="description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat dan motor roda tiga. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Muat Terus!">
-<meta property="og:description" content="Tumpuk karung beras, galon, kasur, kandang ayam, sampai lemari di motor, lalu antar lewat jalan kampung atau pegunungan sebelum waktunya habis. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motornya cuma kuat 120 kg. Satu barang jatuh, kalah. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta property="og:description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat dan motor roda tiga. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta property="og:url" content="https://guhkun13.github.io/muat-terus/">
 <meta property="og:image" content="https://guhkun13.github.io/muat-terus/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muat Terus!">
-<meta name="twitter:description" content="Tumpuk karung beras, galon, kasur, kandang ayam, sampai lemari di motor, lalu antar lewat jalan kampung atau pegunungan sebelum waktunya habis. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motornya cuma kuat 120 kg. Satu barang jatuh, kalah. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta name="twitter:description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat dan motor roda tiga. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta name="twitter:image" content="https://guhkun13.github.io/muat-terus/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
@@ -35,10 +35,14 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #c98d4e}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button:disabled{opacity:.5}
 #rak button{display:grid;grid-template-columns:auto auto;place-content:center;place-items:center;column-gap:4px;min-height:52px;padding:2px;font-size:14px}#rak span{grid-column:1/3}#rak small{font-size:13px;line-height:1.1;color:#8a3b2c;white-space:nowrap;text-align:left}
-#barisbeban{display:flex;gap:8px;margin-bottom:10px}#lintas{flex:none;min-height:44px;padding:0 14px;font-size:15px;white-space:nowrap}
+#barisbeban{display:flex;gap:8px;margin-bottom:10px}
 #beban{position:relative;flex:1;min-width:0;height:44px;padding:0 10px;display:grid;place-items:center;border-radius:12px;overflow:hidden;background:#4a1c2e;color:#fff3d1;text-align:center;line-height:1.15;font-size:15px}
 #beban i{position:absolute;inset:0 auto 0 0;background:#176b6b;transition:width .2s}#beban.berat i{background:#b5541c}#beban.salah i{background:#c22f33}#beban span{position:relative}
 #rak .tolak{background:#b4b4b4;color:#3d3d3d;box-shadow:0 4px 0 #858585}#rak .tolak small{color:#3d3d3d}#rak .tolak canvas{filter:grayscale(1);opacity:.5}
+#rak .baru{box-shadow:0 4px 0 #c98d4e,inset 0 0 0 3px #f2b632}#rak .tolak.baru{box-shadow:0 4px 0 #858585,inset 0 0 0 3px #f2b632}
+#pilih{padding:14px;border-radius:18px;background:#176b6b;color:#fff3d1;box-shadow:inset 0 0 0 4px #f2b632,0 8px 24px #2a0f1a55;text-align:center}#pilih h2{margin:0 0 8px;font:400 24px/1.1 "Lilita One",system-ui,sans-serif}
+#daftar{display:grid;gap:9px;margin-bottom:12px}#daftar button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:4px 14px;text-align:left}#daftar b{white-space:nowrap}#daftar small{font-size:13px;text-align:right}
+#daftar .kini{box-shadow:0 4px 0 #c98d4e,inset 0 0 0 3px #f2b632}#daftar button:disabled{opacity:1;background:#b4b4b4;color:#3d3d3d;box-shadow:0 4px 0 #858585;cursor:default}#tutup{width:100%;min-height:44px;background:#0f5252;color:#fff3d1;box-shadow:inset 0 0 0 2px #fff3d166}
 .baris{display:flex;gap:10px}.baris button{flex:1}
 button.utama{background:#c22f33;color:#fff3d1;box-shadow:0 4px 0 #7d1a2a;flex:2;font:400 23px "Lilita One",system-ui,sans-serif}
 button.utama:active{box-shadow:0 1px 0 #7d1a2a}
@@ -66,6 +70,13 @@ button.utama:active{box-shadow:0 1px 0 #7d1a2a}
 @media(orientation:landscape) and (min-height:481px){#muat{width:min(94vw,640px)}}
 @media(max-height:480px){#rak button{font-size:12px;letter-spacing:-.2px;padding:2px 1px;column-gap:2px}#rak canvas{width:33px;height:28px}#rak small{font-size:12px}}
 @media(max-height:480px) and (max-width:800px){#muat{width:min(57vw,400px)}#rak{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#rak button{min-height:46px}#akhiri{position:absolute;right:60px;top:0;width:88px;margin:0;padding:0;font-size:14px}} /* HP pendek direbahkan */
+#pilih p{margin:-4px 0 8px;font-size:15px}#daftar b small{display:block;font-weight:600;text-align:left;white-space:normal;line-height:1.15}#daftar em{font-style:normal;font-size:15px;text-align:right;white-space:nowrap;color:#8a3b2c}#daftar em small{display:block}#daftar button:disabled em{color:inherit}
+#daftar .untung{background:#ffe08a}#rak button{position:relative}#rak [data-perlu]::after{content:attr(data-perlu);position:absolute;top:-7px;left:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#c22f33;color:#fff;font-size:13px;line-height:22px}
+#lintas,#garasi{flex:none;min-height:44px;padding:0 12px;font-size:15px;white-space:nowrap}
+#rak.sedikit{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:480px){#lintas,#garasi{padding:0 8px}#barisbeban{gap:6px}#beban{padding:0 4px;font-size:14px}}
+@media(max-height:700px){#daftar{gap:7px}#pilih{padding:10px 12px}#daftar button{min-height:46px}}
+@media(max-height:480px){#pilih{left:auto;right:12px;transform:none;width:min(62vw,512px);padding:10px}#daftar{grid-template-columns:1fr 1fr}#daftar button{padding:4px 10px;min-height:46px}#daftar small{font-size:12px}}
 </style>
 <script>(()=>{const H='https://guhkun.goatcounter.com/count';
 try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
@@ -84,10 +95,11 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
 <button id="reset" class="ikon" hidden aria-label="Ulang dari awal"><svg viewBox="0 0 24 24" fill="none" stroke="#7d1a2a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 1 0 2.4-5.3L4.5 9M4.5 4v5h5"/></svg></button>
 <div id="petunjuk" hidden>TAHAN layar = gas &nbsp;·&nbsp; LEPAS = rem</div>
 <div id="muat" class="panel">
-  <div id="barisbeban"><div id="beban" role="status"><i></i><span></span></div><button id="lintas"></button></div>
+  <div id="barisbeban"><div id="beban" role="status"><i></i><span></span></div><button id="lintas">Pesanan</button><button id="garasi">Garasi</button></div>
   <div id="rak"></div>
   <div class="baris"><button id="turun">Turunkan 1</button><button id="kosong" aria-label="Turunkan semua muatan">Kosongkan</button><button id="jalan" class="utama">JALAN!</button></div>
 </div>
+<div id="pilih" class="panel" hidden><h2 id="pj"></h2><p id="pk"></p><div id="daftar"></div><button id="tutup">Kembali</button></div>
 <div id="jeda" class="panel" hidden><h2>Jeda</h2>
   <div class="baris"><button id="jubah">Ubah muatan</button><button id="julang">Ulang</button><button id="lanjut" class="utama">Lanjut</button></div>
 </div>
@@ -103,7 +115,7 @@ const A = {                 // angka yang bisa disetel lewat ?atur
   empuk: .07,               // makin besar, tumpukan makin gampang oleng
   redam: 1.2, jatuh: .5,    // batas miring sebelum jatuh (radian)
 };
-const G = 9.8, H = 1/240, SUMBU = 1.25, RAK = .8, PATOKAN = 60;
+const G = 9.8, H = 1/240, PATOKAN = 60;
 // m = berat (kg), kuat = berat terbanyak yang boleh menindihnya (kg)
 const BARANG = {
   karung: {nama:"Karung beras", w:.9,  h:.35, m:25, kuat:150, nilai:14, abu:"#b5b5b5"},
@@ -116,31 +128,64 @@ const BARANG = {
   motor:  {nama:"Motor",        w:1.3, h:.95, m:55, kuat:45, nilai:38, abu:"#7e7e7e"},
   telur:  {nama:"Telur sekrat", w:.5,  h:.3,  m:6, kuat:5,  nilai:16, abu:"#dadada"},
   kulkas: {nama:"Kulkas",       w:.65, h:1.3, m:50, kuat:70, nilai:44, abu:"#c4c4c4"},
-  monster:{nama:"Anak monster", w:.7,  h:1.05, m:35, kuat:30, nilai:36, abu:"#6c6c6c", tendang:1},
-  durian: {nama:"Durian raksasa", w:.75, h:.7, m:30, kuat:0, nilai:46, abu:"#969696"},
+  toren:  {nama:"Toren air",    w:.85, h:1.15, m:42, kuat:30, nilai:48, abu:"#8f8f8f", empuk:2.6},   // airnya berayun
+  gerobak:{nama:"Gerobak bakso",w:1.2, h:1.4, m:48, kuat:20, nilai:54, abu:"#777777", empuk:1.9},
+  peti:   {nama:"Peti kayu",    w:1.2, h:.65, m:60, kuat:240, nilai:90, abu:"#999999", khusus:"roda3"},   // khusus = hanya muat di kendaraan itu
+  keramik:{nama:"Dus keramik",  w:.9,  h:.5,  m:75, kuat:180, nilai:120, abu:"#888888", khusus:"roda3"},
+  kambing:{nama:"Kambing",      w:1,   h:.95, m:35, kuat:25, nilai:110, abu:"#aaaaaa", khusus:"roda3", tendang:1},
 };
-const KENDARAAN = { bebek:{nama:"Motor bebek", maks:120} };   // maks = total beban (kg)
+// maks = total beban (kg); gas, v, rem, empuk = pengali angka di A; dasar = pengali goyah barang terbawah; sok = pengali kemiringan badan; lama = pengali batas waktu
+const KENDARAAN = {
+  bebek:{nama:"Motor bebek", maks:120, sumbu:1.25, rak:.8, rakX:.1, rakY:.95, gas:1, v:1, rem:1, empuk:1, dasar:1, sok:1, lama:1, bawa:["karung","ayam","kursi","kasur","galon","sepeda","telur","lemari","motor","kulkas","toren","gerobak"]},
+  roda3:{nama:"Motor roda tiga", maks:300, sumbu:1.9, rak:1.3, rakX:.12, rakY:.86, gas:.85, v:.9, rem:.9, empuk:1.05, dasar:1, sok:1, lama:1.15, bawa:["karung","ayam","kasur","galon","lemari","motor","kulkas","toren","gerobak","peti","keramik","kambing"]},
+};
+// alat dibeli dengan uang hasil main dan dipasang di semua kendaraan
+const ALAT = {
+  tali:{nama:"Tali karet", guna:"Tumpukan lebih tahan goyang", harga:200, pasang:K=>K.empuk*=.85},
+  mesin:{nama:"Mesin bore up", guna:"Lebih cepat, tapi hati-hati", harga:400, pasang:K=>{K.gas*=1.2;K.v*=1.2;}},
+  sok: {nama:"Sokbreker", guna:"Motor tetap datar di tanjakan", harga:500, pasang:K=>K.sok*=.75},
+  rak: {nama:"Rak lebar", guna:"Barang paling bawah lebih stabil", harga:300, pasang:K=>{K.rak*=1.2;K.dasar*=.7;}},
+};
+let kend, KD, SUMBU, RAK; // kendaraan yang sedang dipakai, sesudah alat dipasang
+function pakaiKendaraan(k,alat=[]){ kend=k; KD={...KENDARAAN[k]}; for(const a of alat) ALAT[a].pasang(KD); SUMBU=KD.sumbu; RAK=KD.rak; }
+pakaiKendaraan("bebek");
 const beratMuatan = d => d.reduce((a,k)=>a+BARANG[k].m,0);
 // null kalau k boleh ditaruh di puncak tumpukan d, atau alasan kenapa tidak
-function tolak(d,k,kend="bebek"){
-  const K=KENDARAAN[kend]; if(beratMuatan(d)+BARANG[k].m>K.maks) return `Kelebihan beban! ${K.nama} kuat ${K.maks} kg`;
+function tolak(d,k,kd=kend){
+  const K=KENDARAAN[kd]; if(!K.bawa.includes(k)) return `${BARANG[k].nama} tidak muat di ${K.nama}`; if(beratMuatan(d)+BARANG[k].m>K.maks) return `Kelebihan beban! ${K.nama} kuat ${K.maks} kg`;
   let atas=BARANG[k].m;
   for(let i=d.length-1;i>=0;i--){ if(atas>BARANG[d[i]].kuat) return `${BARANG[d[i]].nama} cuma kuat ditindih ${BARANG[d[i]].kuat} kg`; atas+=BARANG[d[i]].m; }
   return null;
 }
-const rapikan = d => d.reduce((a,k)=>Object.keys(BARANG).includes(k)&&!tolak(a,k)?[...a,k]:a,[]);
+const rapikan = (d,kd=kend) => d.reduce((a,k)=>Object.keys(BARANG).includes(k)&&!tolak(a,k,kd)?[...a,k]:a,[]);
 // Rintangan selalu sama tiap main: [jenis, posisi, lebar, tinggi]
-const LINTASAN = { kampung:{nama:"Kampung", ke:"Ke kampung", panjang:160, waktu:1, batas:50, lereng:[], rintangan:[
+// Urutan = urutan terbuka. syarat = bayaran minimal (ribu) untuk membuka lintasan berikutnya; baru = barang yang ikut terbuka di lintasan itu
+const LINTASAN = { kampung:{nama:"Kampung", panjang:160, waktu:1, batas:50, ngebut:28, syarat:50, baru:["karung","ayam","kursi","kasur"], lereng:[], rintangan:[
   ["polisi tidur",18,.9,.07],["tanjakan",26,22,1.5],["polisi tidur",54,.9,.08],["polisi tidur",57,.9,.08],
   ["lubang",67,1.1,-.09],["tanjakan",74,16,1.7],["keriting",95,12,.035],["lubang",112,1.1,-.1],
   ["turunan",118,18,-1.6],["polisi tidur",142,.9,.09],["lubang",149,1.1,-.1],
 ]},
-  // lereng: [nama, mulai, panjang, kemiringan], melengkung 6 m di kedua ujung. waktu = pengali patokan bonus cepat; batas = detik sebelum terlambat
-  gunung:{nama:"Pegunungan", ke:"Ke gunung", panjang:210, waktu:1.5, batas:80, rintangan:[
+  sawah:{nama:"Sawah", panjang:180, waktu:1.15, batas:55, ngebut:32, syarat:80, baru:["galon","sepeda"], lereng:[], rintangan:[
+    ["lubang",16,1.1,-.08],["jembatan bambu",24,14,1.3],["jalan becek",46,16,.04],["lubang",68,1.1,-.1],["lubang",72,1.1,-.1],
+    ["jembatan bambu",82,12,1.3],["turunan",100,18,-1.6],["polisi tidur",124,.9,.08],["jalan becek",130,14,.045],["jembatan bambu",150,13,1.4],["lubang",170,1.1,-.1],
+  ]},
+  // lereng: [nama, mulai, panjang, kemiringan], melengkung 6 m di kedua ujung. waktu = pengali patokan bonus cepat; batas = detik sebelum terlambat; ngebut = batas pesanan kilat
+  gunung:{nama:"Pegunungan", panjang:210, waktu:1.5, batas:80, ngebut:36, syarat:100, baru:["telur","lemari"], rintangan:[
     ["polisi tidur",12,.9,.07],["lubang",80,1.1,-.09],["gundukan",102,20,2],["polisi tidur",126,.9,.08],["lubang",136,1.1,-.09],
     ["polisi tidur",144,.9,.08],["gundukan",178,20,2.1],["lubang",203,1.1,-.09],
   ], lereng:[["tanjakan panjang",20,58,.04],["turunan panjang",96,46,-.08],["tanjakan curam",150,24,.06],["turunan curam",176,24,-.1]]},
+  pantai:{nama:"Pantai", panjang:230, waktu:1.5, batas:65, ngebut:41, syarat:120, baru:["motor","kulkas"], lereng:[], rintangan:[
+    ["bukit pasir",16,13,1.1],["bukit pasir",29,13,1.2],["bukit pasir",42,13,1.3],["lubang",62,1.1,-.1],["jembatan kayu",70,20,.045],
+    ["polisi tidur",98,.9,.09],["bukit pasir",106,16,1.8],["bukit pasir",122,12,1.3],["lubang",142,1.1,-.11],["lubang",145.5,1.1,-.11],
+    ["jembatan kayu",154,18,.05],["turunan",178,18,-1.8],["bukit pasir",200,12,1.3],["bukit pasir",212,12,1.3],
+  ]},
+  kota:{nama:"Kota", panjang:260, waktu:1.75, batas:80, ngebut:48, baru:["toren","gerobak"], rintangan:[
+    ["polisi tidur",14,.9,.09],["polisi tidur",17,.9,.09],["polisi tidur",20,.9,.09],["lubang",32,1.1,-.12],["rel kereta",88,3,.06],
+    ["tanjakan",94,12,1.6],["gorong-gorong",106,12,-1.4],["polisi tidur",122,.9,.1],["lubang",127,1.1,-.12],["galian kabel",132,12,.05],["gorong-gorong",147,13,-1.7],["rel kereta",164,3,.06],
+    ["lubang",213,1.1,-.12],["tanjakan",217,12,1.6],["gorong-gorong",229,12,-1.5],["polisi tidur",245,.9,.1],["polisi tidur",248,.9,.1],["lubang",254,1.1,-.12],
+  ], lereng:[["naik jalan layang",40,22,.09],["turun jalan layang",62,22,-.09],["naik jembatan",172,20,.1],["turun jembatan",190,20,-.1]]},
 };
+const KL=Object.keys(LINTASAN), ISI_RAK=[...KL.flatMap(k=>LINTASAN[k].baru),...Object.keys(BARANG).filter(k=>BARANG[k].khusus)], GELOMBANG={"keriting":8,"jalan becek":7,"jembatan kayu":14,"galian kabel":9,"rel kereta":2}; // banyaknya gundukan kecil dalam satu rintangan
 let lin, JALAN, LERENG, PANJANG; // lintasan yang sedang dipakai
 function pakaiLintasan(k){ lin=k; ({rintangan:JALAN, lereng:LERENG, panjang:PANJANG}=LINTASAN[k]); }
 pakaiLintasan("kampung");
@@ -148,7 +193,7 @@ const LENGKUNG = 6, naikan = u => u<0?0:u<LENGKUNG?u*u/(2*LENGKUNG):u-LENGKUNG/2
 const miring = x => LERENG.reduce((n,[,a,l,m])=>n+m*(jepit(x-a)-jepit(x-a-l+LENGKUNG)),0);
 function tanah(x){
   let y = 0;
-  for (const [j,a,l,t] of JALAN) if (x>a && x<a+l) y += t*.5*(1-Math.cos(2*Math.PI*(x-a)/l*(j=="keriting"?8:1)));
+  for (const [j,a,l,t] of JALAN) if (x>a && x<a+l) y += t*.5*(1-Math.cos(2*Math.PI*(x-a)/l*(GELOMBANG[j]||1)));
   for (const [,a,l,m] of LERENG) y += m*(naikan(x-a)-naikan(x-a-l+LENGKUNG));
   return y;
 }
@@ -160,7 +205,7 @@ function buatMotor(daftar){
 function langkah(s, gas){
   s.t += H;
   // motor: gas dan rem dihaluskan 0,2 detik supaya tidak menyentak
-  let mau = gas ? A.gas*(1-(s.v/A.maks)**2) : (s.v>0 ? -A.rem : 0);
+  let mau = gas ? A.gas*KD.gas*(1-(s.v/(A.maks*KD.v))**2) : (s.v>0 ? -A.rem*KD.rem : 0);
   if (LERENG.length && (gas||s.v>0)) mau -= G*Math.sin(Math.atan(miring(s.x+SUMBU/2)));   // tanjakan menahan, turunan mendorong; berhenti = rem tangan
   s.a += (mau-s.a)*Math.min(1,H/.2);
   s.v += s.a*H; if (s.v<=0){ s.v=0; if(s.a<0) s.a=0; }
@@ -168,7 +213,7 @@ function langkah(s, gas){
   // suspensi: rak mengikuti kedua roda
   const r = tanah(s.x), f = tanah(s.x+SUMBU);
   const ay = 196*((r+f)/2-s.y) - 14*s.vy; s.vy += ay*H; s.y += s.vy*H;
-  const ap = 144*(Math.atan2(f-r,SUMBU)-s.p) - 17*s.vp; s.vp += ap*H; s.p += s.vp*H;
+  const ap = 144*(Math.atan2(f-r,SUMBU)*KD.sok-s.p) - 17*s.vp; s.vp += ap*H; s.p += s.vp*H;
   const n = s.brg.length; if (!n) return;
   // posisi sendi dan pusat massa
   const X=[],Y=[],cx=[],cy=[]; let x=0,y=0,phi=-s.p;
@@ -183,7 +228,7 @@ function langkah(s, gas){
       for (let k=i;k<n;k++){ const b=s.brg[k]; z += b.m*((cx[k]-X[i])*(cx[k]-X[j])+(cy[k]-Y[i])*(cy[k]-Y[j])+(b.w*b.w+b.h*b.h)/12); }
       M[i][j]=z; }
     const b=s.brg[i], alas=Math.min(b.w, i?s.brg[i-1].w:RAK)/2;
-    const K = berat*G*alas/(A.empuk*(b.empuk||1)), C = 2*A.redam*Math.sqrt(K*M[i][i]);
+    const K = berat*G*alas/(A.empuk*KD.empuk*(i?1:KD.dasar)*(b.empuk||1)), C = 2*A.redam*Math.sqrt(K*M[i][i]);
     if (b.tendang && s.x>10) tq += (s.t%3<.12 ? (s.t%6<3?1:-1)*berat*G*alas*.9 : 0);   // ayam menendang tiap 3 detik
     T[i] = tq - K*(s.q[i]+H*s.w[i]) - C*s.w[i] + ap*M[i][0];
     M[i][i] += H*C + H*H*K;
@@ -211,32 +256,55 @@ function pantau(jarak){ // jarak antar-frame (ms) selama jalan; rata-rata 90 fra
   if(jarak>250) return; jumlahJarak+=jarak; if(++nFrame<90) return;
   const lambat=jumlahJarak/nFrame>20, turun=TINGKAT.find(t=>t<DPR); nFrame=jumlahJarak=0; if(lambat&&turun){ batasDPR=turun; ukur(); }
 }
-const baca=(k,d)=>{try{return JSON.parse(localStorage.getItem("muat-"+k))??d}catch{return d}}, tulis=(k,v)=>{try{localStorage.setItem("muat-"+k,JSON.stringify(v))}catch{}};
+const SEMUA=new URLSearchParams(location.search).has("semua"), AWALAN=SEMUA?"muat-coba-":"muat-"; // ?semua = mencoba semua isi, simpanannya terpisah
+const baca=(k,d)=>{try{return JSON.parse(localStorage.getItem(AWALAN+k))??d}catch{return d}}, tulis=(k,v)=>{try{localStorage.setItem(AWALAN+k,JSON.stringify(v))}catch{}};
 const angka=(v,maks)=>typeof v=="number"&&v>=0&&v<=maks?v:null; // simpanan yang rusak diabaikan
 // rekor per kendaraan dan jalan; kunci lama "muat-rekor" sengaja dibiarkan karena rumusnya berbeda
-const kunciRekor=()=>"rekor-bebek-"+lin, kunciBendera=()=>lin=="kampung"?"bendera":"bendera-bebek-"+lin;
+const kunciRekor=(l=lin)=>`rekor-${kend}-${l}`, kunciBendera=()=>lin=="kampung"&&kend=="bebek"?"bendera":`bendera-${kend}-${lin}`, kunciIsi=()=>kend=="bebek"?"isi":"isi-"+kend;
 const PANGKAT=[[0,"Kenek Baru"],[60,"Kurir Kampung"],[100,"Sopir Andal"],[145,"Juragan Muatan"],[185,"Raja Jalanan"],[215,"Legenda Kampung"]]; // [rekor minimal (ribu), nama], hanya gelar
 const pangkat=r=>PANGKAT.filter(p=>r>=p[0]).pop()[1];
 const targetPangkat=r=>{ const n=PANGKAT.find(p=>r<p[0]); return n?`${rp(n[0]-r)} lagi jadi ${n[1]}`:`Pangkat tertinggi: ${pangkat(r)}`; };
 let jatuhTerakhir=null, bendera=null; // bendera = yang digambar, baru ikut jatuhTerakhir pada percobaan berikutnya
-let rekor=0, BAWAAN=["karung","motor"], muatan=baca("isi",BAWAAN);
-muatan=Array.isArray(muatan)?rapikan(muatan):[]; if(!muatan.length) muatan=[...BAWAAN];
+let rekor=0, BAWAAN=["karung","ayam"], muatan, tantangan=null; // tantangan = {isi,bayar} yang sedang dilawan
+// level = banyaknya lintasan yang terbuka. Pemain versi lama: dihitung dari rekornya, dan yang sudah ke gunung tetap punya gunung
+let level=angka(baca("level",null),KL.length); level=level&&Math.floor(level);
+if(!level){ level=1; KL.forEach((k,i)=>{ if(LINTASAN[k].syarat&&(angka(baca("rekor-bebek-"+k,0),1e6)??0)>=LINTASAN[k].syarat) level=i+2; }); if(baca("lintasan","")=="gunung") level=Math.max(level,3); tulis("level",level); }
+if(SEMUA) level=KL.length; // untuk mencoba semua lintasan
+// ---------- usaha: uang (ribu), alat dan kendaraan yang dimiliki, tiga pesanan per kendaraan, dan pesanan yang diambil (-1 = angkut bebas) ----------
+const punyaKunci=(o,k)=>Object.keys(o).includes(k), KENDARAAN_BELI={roda3:1500};
+let usaha; function bacaUsaha(){ let u=baca("usaha",null); if(!u||typeof u!="object") u={uang:SEMUA?3000:0}; const daftar=(a,o)=>Array.isArray(a)?[...new Set(a)].filter(k=>punyaKunci(o,k)):[];
+  const h={uang:Math.floor(angka(u.uang,9999999)??0), alat:daftar(u.alat,ALAT), kend:[...new Set(["bebek",...daftar(u.kend,KENDARAAN)])], pakai:"bebek", pesanan:{}, aktif:-1};
+  if(h.kend.includes(u.pakai)) h.pakai=u.pakai;
+  for(const k of h.kend){ const p=u.pesanan?.[k]; if(Array.isArray(p)&&p.length==3&&p.every(o=>o&&JENIS_PESANAN[o.j]&&KL.slice(0,level).includes(o.lin)&&Array.isArray(o.isi)&&o.isi.length&&rapikan(o.isi,k).length==o.isi.length&&angka(o.batas,300)&&angka(o.bonus,1e4)!=null)) h.pesanan[k]=p; }
+  if([0,1,2].includes(u.aktif)&&h.pesanan[h.pakai]) h.aktif=u.aktif; return usaha=h; }
+const simpanUsaha=()=>tulis("usaha",usaha), JENIS_PESANAN=["Santai","Kilat","Nekat"];
+const pesanan=()=>tantangan||usaha.aktif<0?null:usaha.pesanan[kend]?.[usaha.aktif]??null;
+const batasKini=()=>pesanan()?.batas??Math.round(LINTASAN[lin].batas*KD.lama);
+const kurang=()=>{ const sisa=[...muatan]; return (pesanan()?.isi??[]).filter(k=>{ const i=sisa.indexOf(k); if(i<0) return true; sisa.splice(i,1); return false; }); }; // barang pesanan yang belum dimuat
+const sebut=d=>ISI_RAK.filter(k=>d.includes(k)).map(k=>`${d.filter(x=>x==k).length} ${BARANG[k].nama.toLowerCase()}`).join(", ");
+function pasangKendaraan(){ tantangan?pakaiKendaraan(tantangan.kend,tantangan.alat):pakaiKendaraan(usaha.pakai,usaha.alat); } // tantangan memakai kendaraan dan alat pengirimnya, supaya adil
+const milikPemain=k=>(BARANG[k].khusus?usaha.kend.includes(BARANG[k].khusus):KL.slice(0,level).some(l=>LINTASAN[l].baru.includes(k))), boleh=k=>KENDARAAN[kend].bawa.includes(k)&&(milikPemain(k)||!!tantangan?.isi.includes(k)), sah=d=>rapikan(d.filter(k=>punyaKunci(BARANG,k)&&milikPemain(k)));
+const pemainBaru=baca("isi",null)==null&&baca("usaha",null)==null; bacaUsaha(); pasangKendaraan();
+if(pemainBaru&&!SEMUA) usaha={...usaha,aktif:0,pesanan:{bebek:[{j:0,lin:"kampung",isi:["karung","ayam"],batas:50,bonus:15},{j:1,lin:"kampung",isi:["karung","kursi"],batas:28,bonus:30},{j:2,lin:"kampung",isi:["karung","kasur","ayam"],batas:50,bonus:45}]}};
+muatan=baca(kunciIsi(),BAWAAN); muatan=Array.isArray(muatan)?sah(muatan):[]; if(!muatan.length) muatan=[...BAWAAN];
 const MAKS=14;
 function gantiLintasan(k){ pakaiLintasan(k); rekor=angka(baca(kunciRekor(),0),1e6)??0; jatuhTerakhir=angka(baca(kunciBendera(),null),PANJANG); }
-const lintasanPilihan=()=>{ const k=baca("lintasan","kampung"); return Object.keys(LINTASAN).includes(k)?k:"kampung"; }; // pilihan pemain sendiri, tidak ikut berubah oleh link tantangan
-gantiLintasan(lintasanPilihan());
+const lintasanPilihan=()=>{ const k=baca("lintasan","kampung"); return KL.slice(0,level).includes(k)?k:KL[level-1]; }; // pilihan pemain sendiri, tidak ikut berubah oleh link tantangan
+gantiLintasan(pesanan()?.lin??lintasanPilihan());
 // ---------- link tantangan: #t=1-bebek-kampung-<huruf muatan dari bawah>-<ribuan>. Huruf lama jangan pernah diganti ----------
-const KODE_BARANG={k:"karung",g:"galon",r:"kursi",s:"kasur",a:"ayam",l:"lemari",p:"sepeda",m:"motor",t:"telur",f:"kulkas",n:"monster",d:"durian"}; // dicadangkan: o b e h w x
-const KODE_KENDARAAN={bebek:"bebek"}, KODE_LINTASAN={kampung:"kampung",gunung:"gunung"}, POLA=/^#t=1-([a-z0-9]{1,12})-([a-z0-9]{1,12})-([A-Za-z]{1,14})-([1-9]\d{0,4})$/;
+const KODE_BARANG={k:"karung",g:"galon",r:"kursi",s:"kasur",a:"ayam",l:"lemari",p:"sepeda",m:"motor",t:"telur",f:"kulkas",o:"toren",b:"gerobak",e:"peti",h:"keramik",w:"kambing"}; // dicadangkan: x. Bekas monster dan durian, jangan dipakai lagi: n d
+const KODE_KENDARAAN={bebek:"bebek",viar:"roda3"}, KODE_ALAT=["tali","rak","mesin","sok"], KODE_LINTASAN=Object.fromEntries(KL.map(k=>[k,k])), POLA=/^#t=1-([a-z0-9]{1,12})-([a-z0-9]{1,12})-([A-Za-z]{1,14})-([1-9]\d{0,4})$/;
 const punya=(o,k)=>Object.keys(o).includes(k);
-function buatLink(d,n){ const h=Object.keys(KODE_BARANG); return (location.protocol=="https:"?location.origin+location.pathname:"https://guhkun13.github.io/muat-terus/")+"#t=1-bebek-"+lin+"-"+d.map(k=>h.find(x=>KODE_BARANG[x]==k)).join("")+"-"+n; }
+// alat pengirim ditulis sebagai angka 1-15 di belakang kendaraan (tali 1, rak 2, mesin 4, sok 8); urutannya jangan diubah
+const kodeAlat=()=>KODE_ALAT.reduce((n,a,i)=>n+((tantangan?tantangan.alat:usaha.alat).includes(a)?1<<i:0),0);
+function buatLink(d,n){ const h=Object.keys(KODE_BARANG); return (location.protocol=="https:"?location.origin+location.pathname:"https://guhkun13.github.io/muat-terus/")+"#t=1-"+Object.keys(KODE_KENDARAAN).find(x=>KODE_KENDARAAN[x]==kend)+(kodeAlat()||"")+"-"+lin+"-"+d.map(k=>h.find(x=>KODE_BARANG[x]==k)).join("")+"-"+n; }
 function bacaLink(hash){ // isi link berasal dari orang lain: null kalau ada satu saja yang tidak sah
-  const m=POLA.exec(hash); if(!m||!punya(KODE_KENDARAAN,m[1])||!punya(KODE_LINTASAN,m[2])) return null;
+  const m=POLA.exec(hash), v=m&&/^([a-z]+)(\d{0,2})$/.exec(m[1]); if(!v||+v[2]>15||!punya(KODE_KENDARAAN,v[1])||!punya(KODE_LINTASAN,m[2])) return null;
   const huruf=[...m[3]]; if(!huruf.every(x=>punya(KODE_BARANG,x))) return null;
-  const isi=huruf.map(x=>KODE_BARANG[x]), bayar=+m[4]; return rapikan(isi).length==isi.length&&isi.length<=MAKS&&bayar<=Math.round(hargaMuatan(isi)*1.15)?{isi,bayar,lin:KODE_LINTASAN[m[2]]}:null;
+  const isi=huruf.map(x=>KODE_BARANG[x]), bayar=+m[4], kd=KODE_KENDARAAN[v[1]]; return rapikan(isi,kd).length==isi.length&&isi.length<=MAKS&&bayar<=Math.round(hargaMuatan(isi)*1.15)?{isi,bayar,lin:KODE_LINTASAN[m[2]],kend:kd,alat:KODE_ALAT.filter((_,i)=>+v[2]>>i&1)}:null;
 }
-let tantangan=null, pesan="", linkBuntu="", milikku=null, hasilku=null, gasTotal=0; // tantangan = {isi,bayar} yang sedang dilawan; milikku = muatan pemain sebelum tantangan (null = belum punya simpanan); hasilku = perjalanan terakhir yang sampai
-let jeda=false, tunda=0; // jeda = dibekukan pemain; tunda = detik beku setelah Lanjut supaya jari sempat kembali ke layar
+let pesan="", linkBuntu="", milikku=null, hasilku=null, gasTotal=0; // milikku = muatan pemain sebelum tantangan (null = belum punya simpanan); hasilku = perjalanan terakhir yang sampai
+let barisRak=3, jeda=false, tunda=0; // jeda = dibekukan pemain; tunda = detik beku setelah Lanjut supaya jari sempat kembali ke layar
 let mode="muat", s=buatMotor(muatan), gas=false, serpih=[], debu=[], skala=60, kx=0, sejakAkhir=0, sisa=0, lalu=0;
 
 // ---------- suara (dibuat setelah sentuhan pertama) ----------
@@ -250,7 +318,8 @@ addEventListener("pointerdown",()=>{ try{ ac=ac||new (window.AudioContext||webki
 function petok(){ if(!ac||bisu) return; const t=ac.currentTime; for(const [d,f] of [[0,620],[.09,900]]){ const o=ac.createOscillator(),a=ac.createGain(); o.type="sawtooth";o.frequency.setValueAtTime(f,t+d);o.frequency.exponentialRampToValueAtTime(f*.6,t+d+.07);a.gain.setValueAtTime(.05,t+d);a.gain.exponentialRampToValueAtTime(.001,t+d+.08);o.connect(a).connect(ac.destination);o.start(t+d);o.stop(t+d+.09);} }
 function nada(f0,f1,lama,tipe,v,tunda=0){ if(!ac||bisu) return; const t=ac.currentTime+tunda,o=ac.createOscillator(),a=ac.createGain(); o.type=tipe;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+lama);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+lama);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+lama); }
 const bel=()=>{ for(const d of [0,.13]){ nada(2300,2250,.25,"sine",.12,d); nada(3480,3400,.15,"sine",.05,d); } };
-const geram=()=>{ nada(95,190,.13,"sawtooth",.1); nada(200,75,.22,"sawtooth",.1,.13); nada(400,150,.22,"square",.02,.13); };  // "grauw" kecil
+const embek=()=>{ for(let i=0;i<4;i++) nada(430-i*12,390-i*12,.09,"sawtooth",.05,i*.085); };
+const mangkuk=()=>{ for(const d of [0,.12,.24]) nada(1500,1420,.12,"sine",.12,d); };  // ting ting ting
 const gedebuk=()=>{ nada(75,32,.4,"sine",.6); nada(210,90,.12,"triangle",.25); };
 function deru(){ if(!ac) return; if(!mesin){ const o=ac.createOscillator(),f=ac.createBiquadFilter(),a=ac.createGain(); o.type="sawtooth";f.type="lowpass";f.frequency.value=420;a.gain.value=0;o.connect(f).connect(a).connect(ac.destination);o.start();mesin={o,a}; }
   const t=ac.currentTime; mesin.o.frequency.setTargetAtTime(48+s.v*11+(gas?14:0),t,.06); mesin.a.gain.setTargetAtTime(mode=="jalan"&&!jeda&&!tunda&&!bisu&&!document.hidden?(gas?.075:.035):0,t,.05); }
@@ -263,56 +332,65 @@ $("bisu").onclick=()=>{bisu=!bisu;tulis("bisu",bisu);ikonBisu();$("bisu").blur()
 function sebabJatuh(s){
   const q=s.q[s.jatuh], phi=s.q.slice(0,s.jatuh+1).reduce((a,b)=>a+b,0), arah=Math.abs(q)>=.8*Math.abs(phi)?q:phi;
   const [nama,a,l]=JALAN.filter(([,a,l])=>s.x+SUMBU>=a&&s.x<=a+l+4).pop()||LERENG.find(([,a,l])=>s.x+SUMBU/2>=a&&s.x+SUMBU/2<=a+l)||["jalan datar"], m=s.x+SUMBU/2; // m = titik tengah motor
-  const sisiTurun=(nama=="tanjakan"||nama=="gundukan")&&m>a+l/2;
+  const sisiTurun=(["tanjakan","gundukan","jembatan bambu","bukit pasir"].includes(nama))&&m>a+l/2;
   return {arah:arah>0?"depan":"belakang", tempat:!sisiTurun?"di "+nama:m>a+l?"setelah "+nama:"di sisi turun "+nama, sisiTurun, lerengTurun:miring(m)<-.02};
 }
 // gasLama = bagian dari 1 detik terakhir saat gas ditahan (0-1): jangan menyuruh hal yang sudah dilakukan pemain
 let catatanGas=[]; const gasLama=()=>catatanGas.length?catatanGas.filter(Boolean).length/catatanGas.length:0;
 const saran=(x,arah,gasLama,sisiTurun,lerengTurun)=>x<18?"Tumpukan goyah. Coba turunkan satu.":arah!="depan"?"Coba lepas gas lebih awal.":lerengTurun?"Turunan bikin kencang. Rem pelan-pelan lebih awal.":gasLama<.8?"Coba tahan gas sebentar lebih awal.":sisiTurun?"Kekencangan! Lepas gas sebelum turun.":"Kekencangan! Lepas gas lebih awal.";
-const rp=n=>"Rp"+n+" ribu";
-const alasan=k=>muatan.length>=MAKS?`Tumpukan sudah ${MAKS} barang`:tolak(muatan,k)?.replace("cuma kuat ditindih 0 kg","tidak bisa ditindih"), bisaTambah=()=>Object.keys(BARANG).some(k=>!alasan(k));
-// durian tidak bisa ditindih, tetapi masih bisa diangkat dulu lalu diberi barang di bawahnya
-const bisaSelip=()=>{ const p=muatan[muatan.length-1], d=muatan.slice(0,-1); return !!p&&muatan.length<MAKS&&!BARANG[p].kuat&&Object.keys(BARANG).some(k=>!tolak(d,k)&&!tolak([...d,k],p)); };
+const rp=n=>n>=1000?"Rp"+String(n/1000).replace(".",",")+" juta":"Rp"+n+" ribu";
+const alasan=k=>muatan.length>=MAKS?`Tumpukan sudah ${MAKS} barang`:tolak(muatan,k), bisaTambah=()=>ISI_RAK.some(k=>boleh(k)&&!alasan(k));
+const kodeLanjut=()=>KL[KL.indexOf(lin)+1], mengejar=()=>KL.indexOf(lin)==level-1&&level<KL.length; // sedang di lintasan terakhir yang terbuka
 function segar(){
   s=buatMotor(muatan); $("judul").textContent=tantangan?"Tantangan!":"Muat Terus!";
-  $("info").textContent=pesan||(tantangan?`Kalahkan ${rp(tantangan.bayar)} · muatanmu ${rp(hargaMuatan(muatan))}`:`${muatan.length} barang · ${rp(hargaMuatan(muatan))} · Rekor ${rp(rekor)}`); $("pangkat").textContent=tantangan?(lin=="kampung"?"":"Di pegunungan. ")+"Muatannya boleh kamu ubah":LINTASAN[lin].nama+" · Pangkat: "+pangkat(rekor); $("lintas").hidden=!!tantangan; $("lintas").textContent=LINTASAN[lintasanLain()].ke; $("pangkat").hidden=false; $("akhiri").hidden=!tantangan;
-  $("turun").disabled=$("kosong").disabled=$("jalan").disabled=!muatan.length;
-  const kg=beratMuatan(muatan), mk=KENDARAAN.bebek.maks, bb=$("beban"); clearTimeout(segar.t);
+  const ps=pesanan(), kr=kurang();
+  $("info").textContent=pesan||(tantangan?`Kalahkan ${rp(tantangan.bayar)} · muatanmu ${rp(hargaMuatan(muatan))}`:`Dompet ${rp(usaha.uang)} · Upah ${rp(hargaMuatan(muatan)+(ps?.bonus??0))}`);
+  $("pangkat").textContent=tantangan?(lin=="kampung"&&kend=="bebek"?"":`${KD.nama} di ${LINTASAN[lin].nama}. `)+"Muatannya boleh kamu ubah":ps?(kr.length?"Muat "+sebut(kr):`${LINTASAN[lin].nama}, ${ps.batas} detik · Lengkap! Boleh ditambah`):`Angkut bebas ke ${LINTASAN[lin].nama}`+(mengejar()?` · Antar ${rp(LINTASAN[lin].syarat)}, buka ${LINTASAN[kodeLanjut()].nama}`:"");
+  $("lintas").hidden=$("garasi").hidden=!!tantangan; $("pangkat").hidden=false; $("akhiri").hidden=!tantangan; $("garasi").classList.toggle("untung",!!bisaBeli());
+  $("turun").disabled=$("kosong").disabled=!muatan.length; $("jalan").disabled=!muatan.length||kr.length>0;
+  const kg=beratMuatan(muatan), mk=KD.maks, bb=$("beban"); clearTimeout(segar.t);
   bb.className=kg>mk*.8?"berat":""; bb.firstChild.style.width=kg/mk*100+"%"; bb.lastChild.textContent=`Beban ${kg} / ${mk} kg`;
-  for(const b of $("rak").children) b.classList.toggle("tolak",!!alasan(b.dataset.k));
+  let n=0; for(const b of $("rak").children){ const k=b.dataset.k; b.hidden=!boleh(k); n+=!b.hidden; b.classList.toggle("tolak",!!alasan(k)); const q=kr.filter(x=>x==k).length; q?b.dataset.perlu=q:delete b.dataset.perlu; b.classList.toggle("baru",level>1&&LINTASAN[KL[level-1]].baru.includes(k)); }
+  $("rak").classList.toggle("sedikit",n<=4); barisRak=Math.ceil(n/4);
 }
 function tombolJalan(){ const j=mode=="jalan"; $("henti").hidden=$("reset").hidden=!j||jeda; $("jeda").hidden=!j||!jeda; }
 function aturJeda(v){ if(mode!="jalan"||v==jeda) return; jeda=v; gas=false; tunda=v?0:.8; $("petunjuk").hidden=v; $("judul").textContent=v?"":"Siap..."; tombolJalan(); }
 function ulangi(){ if(mode!="jalan") return; window.gmulai&&gmulai("ulang"); mulai(); }
-function keMuat(){ mode="muat"; jeda=false; tunda=0; tombolJalan(); gas=false; serpih=[]; debu=[]; $("muat").hidden=false; $("hasil").hidden=$("petunjuk").hidden=true; bendera=jatuhTerakhir; segar(); cekLink(); }
+function keMuat(){ mode="muat"; jeda=false; tunda=0; tombolJalan(); gas=false; serpih=[]; debu=[]; $("muat").hidden=false; $("pilih").hidden=$("hasil").hidden=$("petunjuk").hidden=true; bendera=jatuhTerakhir; segar(); cekLink(); }
 function cekLink(){ const h=location.hash; if(mode=="jalan"||!h.startsWith("#t=")||h==linkBuntu) return; // sedang jalan: dibaca nanti oleh keMuat
   try{ history.replaceState(null,"",location.pathname+location.search); }catch{ linkBuntu=h; }
-  const t=bacaLink(h); hapusPesan(); if(t){ if(!tantangan){ const d=simpanan(); milikku=d&&(muatan.length?[...muatan]:d); } tantangan=t; muatan=[...t.isi]; gantiLintasan(t.lin); } else beriPesan("Link tantangan tidak bisa dibaca");
+  const t=bacaLink(h); hapusPesan(); if(t){ if(!tantangan){ const d=simpanan(); milikku=d&&(muatan.length?[...muatan]:d); } tantangan=t; muatan=[...t.isi]; pasangKendaraan(); gantiLintasan(t.lin); } else beriPesan(/^#t=1-[a-z]+\d*-[a-z]+-[a-z]*[nd]/.test(h)?"Barang di link itu sudah tidak ada":"Link tantangan tidak bisa dibaca");
   keMuat(); }
-function simpanan(){ let d=baca("isi",null); d=Array.isArray(d)?rapikan(d):[]; return d.length?d:null; }
+function simpanan(){ let d=baca(kunciIsi(),null); d=Array.isArray(d)?sah(d):[]; return d.length?d:null; }
 function akhiriTantangan(){ // muatan pemain sendiri kembali; pemain baru melanjutkan muatan yang sedang tampil
-  if(milikku){ muatan=milikku; beriPesan("Muatanmu kembali"); } else if(!muatan.length) muatan=[...BAWAAN];
-  tantangan=milikku=null; gantiLintasan(lintasanPilihan()); keMuat(); }
+  tantangan=null; pasangKendaraan(); if(milikku){ muatan=milikku; beriPesan("Muatanmu kembali"); } else { muatan=sah(muatan); if(!muatan.length) muatan=[...BAWAAN]; }
+  milikku=null; gantiLintasan(pesanan()?.lin??lintasanPilihan()); keMuat(); }
 function beriPesan(x){ pesan=x; clearTimeout(hapusPesan.t); hapusPesan.t=setTimeout(hapusPesan,3000); }
 function hapusPesan(){ clearTimeout(hapusPesan.t); if(!pesan) return; pesan=""; if(mode=="muat") segar(); }
 addEventListener("hashchange",cekLink); addEventListener("click",hapusPesan,true);
-function mulai(){ clearTimeout(segar.t); hapusPesan(); if(!tantangan) tulis("isi",muatan); nFrame=jumlahJarak=gasTotal=0; s=buatMotor(muatan); serpih=[]; debu=[]; gas=false; mode="jalan"; jeda=false; tunda=0; tombolJalan(); sejakAkhir=0; sisa=0; catatanGas=[]; $("info").textContent=`${muatan.length} barang`;
-  bendera=jatuhTerakhir; $("muat").hidden=$("hasil").hidden=$("pangkat").hidden=$("akhiri").hidden=true; $("petunjuk").hidden=false; $("judul").textContent=""; window.gmulai&&gmulai("jalan"); if(lin!="kampung") window.gmulai&&gmulai("jalan-"+lin); if(tantangan) window.gmulai&&gmulai("tantangan"); }
+function mulai(){ clearTimeout(segar.t); hapusPesan(); if(!tantangan){ tulis(kunciIsi(),muatan); simpanUsaha(); } nFrame=jumlahJarak=gasTotal=0; s=buatMotor(muatan); serpih=[]; debu=[]; gas=false; mode="jalan"; jeda=false; tunda=0; tombolJalan(); sejakAkhir=0; sisa=0; catatanGas=[]; $("info").textContent=`${muatan.length} barang`;
+  bendera=jatuhTerakhir; $("muat").hidden=$("hasil").hidden=$("pangkat").hidden=$("akhiri").hidden=true; $("petunjuk").hidden=false; $("judul").textContent=""; window.gmulai&&gmulai("jalan"); if(lin!="kampung") window.gmulai&&gmulai("jalan-"+lin); if(kend!="bebek") window.gmulai&&gmulai("jalan-"+kend); if(tantangan) window.gmulai&&gmulai("tantangan"); }
 const KATA={sampai:["Utamakan selamat, muatan belakangan.","Pelan asal sampai, oleng asal selamat.","Rezeki anak sholeh, muatannya setinggi rumah."],gagal:["Pulang malu, tidak pulang rindu.","Rezeki tidak ke mana, muatannya yang ke mana-mana.","Niat hati sekali jalan, apa daya sekali tumpah."]};
 function akhir(){
   const kt2=KATA[s.sampai?"sampai":"gagal"]; $("hs").textContent="\u201c"+kt2[Math.floor(Math.random()*kt2.length)]+"\u201d";
   $("petunjuk").hidden=true; $("hasil").hidden=false; $("hasil").classList.toggle("kalah",!s.sampai); $("tantang").hidden=!s.sampai; $("tautan").hidden=true; clearTimeout(bagikan.t); $("tantang").textContent=ajakan();
-  let target=targetPangkat(rekor);
-  if(s.sampai){ const b=bonusCepat(s.tAkhir), n=Math.round(hargaMuatan(muatan)*b), baru=n>rekor, dulu=pangkat(rekor); if(baru){rekor=n;tulis(kunciRekor(),n);}
-    $("hj").textContent=pangkat(rekor)!=dulu?`Naik pangkat: ${pangkat(rekor)}!`:baru?"Sampai! REKOR BARU":"Sampai!"; $("hasil").classList.toggle("naik",!!tantangan||pangkat(rekor)!=dulu); $("saran").hidden=true; $("hp").textContent=`${rp(n)} (cepat x${b.toFixed(2)}, ${s.tAkhir.toFixed(1)} detik) · Rekor ${rp(rekor)}`;
-    const maks=Math.round(hargaMuatan(muatan)*1.15); target=targetPangkat(rekor); let a=bisaTambah()?"tambah":bisaSelip()?"selip":n<maks?"ulang":"tukar"; // penuh dan bayaran sudah mentok: mengulang tidak berguna
+  let target=targetPangkat(rekor), buka=""; const ps=pesanan(); $("ubah").textContent="Ubah muatan"; $("ubah").dataset.a="";
+  if(s.sampai){ const b=bonusCepat(s.tAkhir), n=Math.round(hargaMuatan(muatan)*b/(s.lambat?2:1)), baru=n>rekor, dulu=pangkat(rekor); if(baru){rekor=n;tulis(kunciRekor(),n);} const S=LINTASAN[lin].syarat;
+    if(!tantangan&&mengejar()&&n>=S){ buka=kodeLanjut(); tulis("level",++level); window.gmulai&&gmulai("buka-"+buka); }
+    $("hj").textContent=pangkat(rekor)!=dulu?`Naik pangkat: ${pangkat(rekor)}!`:baru?"Sampai! REKOR BARU":"Sampai!"; $("hasil").classList.toggle("naik",!!tantangan||pangkat(rekor)!=dulu); $("saran").hidden=!!tantangan; $("hp").textContent=`${rp(n)} (cepat x${b.toFixed(2)}, ${s.tAkhir.toFixed(1)} detik) · Rekor ${rp(rekor)}`;
+    const maks=Math.round(hargaMuatan(muatan)*1.15); target=mengejar()?`Kurang ${rp(S-n)} untuk buka ${LINTASAN[kodeLanjut()].nama}`:targetPangkat(rekor); let a=bisaTambah()?"tambah":n<maks?"ulang":"tukar"; // penuh dan bayaran sudah mentok: mengulang tidak berguna
     if(tantangan){ const x=n-tantangan.bayar; tantangan.menang=x>0; if(x<=0&&maks>tantangan.bayar) a="ulang"; else if(x<=0&&a=="ulang") a="tukar";
       $("hj").textContent=x>0?"Tantangan menang!":x?"Belum menang":"Seri!";
-      target=x>0?`Lebih ${rp(x)} dari temanmu`:(x?`Kurang ${rp(-x)}. `:`Sama-sama ${rp(n)}. `)+{ulang:"Lebih cepat lagi!",tambah:"Tambah satu barang!",selip:"Isi bawah durian dulu!",tukar:"Tukar dengan barang lebih mahal!"}[a];
-      if(pangkat(rekor)!=dulu) target+=` · Naik pangkat: ${pangkat(rekor)}!`; if(x>0&&milikku) a="milikku"; }
+      target=x>0?`Lebih ${rp(x)} dari temanmu`:(x?`Kurang ${rp(-x)}. `:`Sama-sama ${rp(n)}. `)+{ulang:"Lebih cepat lagi!",tambah:"Tambah satu barang!",tukar:"Tukar dengan barang lebih mahal!"}[a];
+      if(pangkat(rekor)!=dulu) target+=` · Naik pangkat: ${pangkat(rekor)}!`; if(x>0&&(milikku||KL.indexOf(lin)>=level||!muatan.every(milikPemain))) a="milikku"; }
+    else { const bonus=ps?Math.round(ps.bonus/(s.lambat?2:1)):0, dapat=n+bonus; bacaUsaha(); usaha.uang=Math.min(9999999,usaha.uang+dapat); if(ps){ usaha.pesanan[kend]=null; usaha.aktif=-1; a="pesanan"; setTimeout(()=>{ if(!$("hasil").hidden) siapkanPesanan(); },600); } simpanUsaha(); // dibaca ulang dulu: mungkin ada tab lain
+      if(pangkat(rekor)==dulu) $("hj").textContent=`Dapat ${rp(dapat)}!`; $("hp").textContent=(ps?`Muatan ${rp(n)} + pesanan ${rp(bonus)}`:`${rp(n)} (cepat x${b.toFixed(2)})`)+(s.lambat?". Telat, dibayar setengah":` · ${s.tAkhir.toFixed(1)} detik`);
+      $("saran").textContent=`Dompet ${rp(usaha.uang)}. ${targetBeli()}`; if(!mengejar()) target=baru?"Rekor muatan baru di "+LINTASAN[lin].nama:targetPangkat(rekor); $("ubah").textContent="Garasi"; $("ubah").dataset.a="garasi"; }
+    if(buka&&!tantangan){ a="pesanan"; $("hj").textContent=LINTASAN[buka].nama+" terbuka!"; $("hasil").classList.add("naik"); target="Barang baru: "+LINTASAN[buka].baru.map(k=>BARANG[k].nama).join(" dan "); }
     hasilku={isi:[...muatan],n,menang:!!tantangan?.menang};
-    $("lagi").textContent={tambah:"Tambah satu lagi?",ulang:"Jalan lagi",selip:"Isi bawah durian",tukar:"Tukar barang",milikku:"Muatanku lagi"}[a]; $("lagi").dataset.a=a;
-  } else { $("hj").textContent=s.telat?"Terlambat!":BARANG[muatan[s.jatuh]].nama+" jatuh!"; $("hp").textContent=s.telat?`Barang harus sampai dalam ${LINTASAN[lin].batas} detik`:`Condong ke ${s.sebab.arah} ${s.sebab.tempat}`;
+    $("lagi").textContent={tambah:"Tambah satu lagi?",ulang:"Jalan lagi",tukar:"Tukar barang",milikku:milikku?"Muatanku lagi":"Main sendiri",pesanan:"Pesanan baru"}[a]; $("lagi").dataset.a=a;
+  } else { $("hj").textContent=s.telat?"Terlambat!":BARANG[muatan[s.jatuh]].nama+" jatuh!"; let rugi=0; if(!tantangan&&!s.telat){ bacaUsaha(); rugi=Math.min(usaha.uang,Math.round(muatan.slice(s.jatuh).reduce((a,k)=>a+BARANG[k].nilai,0)/2)); usaha.uang-=rugi; simpanUsaha(); }
+    $("hp").textContent=s.telat?`Barang harus sampai dalam ${batasKini()} detik`:`Condong ke ${s.sebab.arah} ${s.sebab.tempat}`; if(!tantangan) target=(rugi?`Ganti rugi ${rp(rugi)}. `:"")+`Dompet ${rp(usaha.uang)}`;
     $("saran").hidden=false; $("saran").textContent=s.telat?"Tahan gas lebih lama di jalan yang rata.":saran(s.xJatuh,s.sebab.arah,gasLama(),s.sebab.sisiTurun,s.sebab.lerengTurun);
     $("lagi").textContent="Coba lagi"; $("lagi").dataset.a="ulang"; if(tantangan){ tantangan.menang=false; target=`Tantangan ${rp(tantangan.bayar)} belum kalah`; } }
   $("target").textContent=target;
@@ -324,28 +402,55 @@ async function bagikan(){ window.gmulai&&gmulai("bagikan"); const {isi,n,menang}
   catch{ clearTimeout(bagikan.t); $("tantang").textContent=ajakan(); const i=$("tautan"); i.value=link; i.hidden=false; i.focus(); i.select(); } }
 $("tantang").onclick=bagikan;
 $("henti").onclick=()=>aturJeda(true); $("lanjut").onclick=()=>aturJeda(false); $("reset").onclick=$("julang").onclick=ulangi; $("jubah").onclick=keMuat;
-const lintasanLain=()=>{ const k=Object.keys(LINTASAN); return k[(k.indexOf(lin)+1)%k.length]; };
-$("lintas").onclick=()=>{ gantiLintasan(lintasanLain()); tulis("lintasan",lin); bendera=jatuhTerakhir; gambar.ky=undefined; segar(); };
-const ISI_RAK=["karung","ayam","kursi","sepeda","motor","monster","galon","kasur","lemari","kulkas","telur","durian"];
+const TOKO=[...Object.keys(ALAT).map(k=>({k,harga:ALAT[k].harga,nama:ALAT[k].nama})),...Object.entries(KENDARAAN_BELI).map(([k,harga])=>({k,harga,nama:KENDARAAN[k].nama}))].sort((a,b)=>a.harga-b.harga);
+const punyaku=k=>usaha.alat.includes(k)||usaha.kend.includes(k), bisaBeli=()=>TOKO.find(b=>!punyaku(b.k)&&b.harga<=usaha.uang);
+function targetBeli(){ const b=bisaBeli(), n=TOKO.find(b=>!punyaku(b.k)); return b?b.nama+" bisa dibeli!":n?`Kurang ${rp(n.harga-usaha.uang)} untuk ${n.nama.toLowerCase()}`:"Semua sudah terbeli"; }
+function panel(judul,ket,baris){ $("muat").hidden=true; $("hasil").hidden=true; $("pilih").hidden=false; $("pj").textContent=judul; $("pk").textContent=ket; $("pk").hidden=!ket; $("daftar").textContent="";
+  for(const {html,kelas="",mati,tekan} of baris){ const b=document.createElement("button"); b.innerHTML=html; b.className=kelas; b.disabled=!!mati; b.onclick=tekan; $("daftar").append(b); } }
+function pilihLintasan(k){ usaha.aktif=-1; simpanUsaha(); gantiLintasan(k); tulis("lintasan",k); bendera=jatuhTerakhir; gambar.ky=undefined; keMuat(); }
+function bukaPilihan(){ panel("Angkut bebas","Bawa apa saja, tanpa bonus pesanan",KL.map((k,i)=>{ const r=angka(baca(kunciRekor(k),0),1e6)??0, p=LINTASAN[KL[i-1]];
+  return {html:`<b>${i+1}. ${LINTASAN[k].nama}</b><small>${i>=level?`Terkunci. Antar ${rp(p.syarat)} di ${p.nama}`:r?"Rekor "+rp(r):"Belum pernah sampai"}</small>`,kelas:k==lin&&usaha.aktif<0?"kini":"",mati:i>=level,tekan:()=>pilihLintasan(k)}; })); }
+function bukaPesanan(){ keMuat(); siapkanPesanan(); panel("Pilih pesanan","Dompet "+rp(usaha.uang),[...usaha.pesanan[kend].map((o,i)=>({kelas:usaha.aktif==i?"kini":"",tekan:()=>ambilPesanan(i),
+    html:`<b>${JENIS_PESANAN[o.j]} · ${LINTASAN[o.lin].nama}<small>${sebut(o.isi)}</small></b><em>${rp(hargaMuatan(o.isi)+o.bonus)}<small>${o.batas} detik</small></em>`})),
+  {html:"<b>Angkut bebas</b><small>Pilih lintasan sendiri</small>",tekan:bukaPilihan}]); }
+function ambilPesanan(i){ if(i!=usaha.aktif) muatan=[]; usaha.aktif=i; simpanUsaha(); const l=pesanan().lin; gantiLintasan(l); tulis("lintasan",l); gambar.ky=undefined; keMuat(); }
+function bukaGarasi(){ keMuat(); panel("Garasi",`Dompet ${rp(usaha.uang)}`,[...usaha.kend.map(k=>{ const p=usaha.pakai==k; return {html:`<b>${KENDARAAN[k].nama}<small>Kuat ${KENDARAAN[k].maks} kg</small></b><em>${p?"Dipakai":"Pakai"}</em>`,kelas:p?"kini":"",tekan:()=>{ if(!p) gantiKendaraan(k); bukaGarasi(); }}; }),
+  ...TOKO.filter(b=>!usaha.kend.includes(b.k)).map(({k,harga,nama})=>{ const ada=punyaku(k), kr=harga-usaha.uang; return {html:`<b>${nama}<small>${ALAT[k]?.guna??`Kuat ${KENDARAAN[k].maks} kg, muatan mahal`}</small></b><em>${ada?"Terpasang":rp(harga)}${!ada&&kr>0?`<small>Kurang ${rp(kr)}</small>`:""}</em>`,mati:ada||kr>0,kelas:ada?"":"untung",tekan:()=>beli(k,harga)}; }),
+  {html:`<b>Truk<small>Segera hadir</small></b><em>${rp(5000)}</em>`,mati:true}]); }
+function beli(k,harga){ bacaUsaha(); if(!punyaku(k)&&usaha.uang>=harga){ usaha.uang-=harga; if(ALAT[k]) usaha.alat.push(k); else usaha.kend.push(k); simpanUsaha(); pasangKendaraan(); bel(); window.gmulai&&gmulai("beli-"+k); if(!ALAT[k]) gantiKendaraan(k); } bukaGarasi(); }
+function gantiKendaraan(k){ tulis(kunciIsi(),muatan); usaha.pakai=k; usaha.aktif=-1; simpanUsaha(); pasangKendaraan(); muatan=simpanan()??[...BAWAAN]; gantiLintasan(lintasanPilihan()); }
+// ---------- pesanan: disusun acak, lalu dicoba dulu oleh pengantar tiruan, jadi selalu mungkin diselesaikan ----------
+function cobaAntar(isi,l,batas){ pakaiLintasan(l); const t=buatMotor(isi); let gas=true; for(let i=0;t.t<batas&&t.jatuh<0&&!t.sampai;i++){ if(i%24==0){ let u=0; for(let k=0;k<isi.length;k++) u+=t.q[k]+t.w[k]*.25; gas=u>.05?true:u<-.05&&t.v>1.5?false:t.v<6.5; } langkah(t,gas); } return t.sampai; }
+function buatPesanan(j,lain){ const K=ISI_RAK.filter(k=>milikPemain(k)&&KENDARAAN[kend].bawa.includes(k)), acakan=n=>Math.floor(Math.random()*n), calon=[];
+  for(let c=0;c<80;c++){ const i=j==2?level-1:acakan(level), l=KL[i], L=LINTASAN[l], n=j==2?3+acakan(4):2+acakan(2), isi=[]; for(let q=0;q<40&&isi.length<n;q++){ const k=K[acakan(K.length)]; if(!tolak(isi,k)) isi.push(k); }
+    const h=hargaMuatan(isi), pas=(L.syarat??130)*(kend=="bebek"?1:2.4)*(1+.08*usaha.alat.length); if(isi.length<2||lain.some(o=>o.lin==l&&sebut(o.isi)==sebut(isi))||(j==2?h>pas*1.7:h>pas)) continue;
+    const baru=j==2&&(kend=="bebek"?i&&L.baru:["peti","keramik","kambing"]); // pesanan nekat memperkenalkan barang baru
+    calon.push({i,l,L,isi,h,nilai:j==2?Math.min(0,h-pas)+(baru&&baru.some(k=>isi.includes(k))?25:0)+acakan(10):0}); }
+  calon.sort((a,b)=>b.nilai-a.nilai); // nekat: yang bayarannya cukup didahulukan; lainnya tetap acak
+  for(const {i,l,L,isi,h} of calon.slice(0,8)){ const batas=Math.round((j==1?L.ngebut:L.batas)*KD.lama); if(cobaAntar(isi,l,batas*.97)) return {j,lin:l,isi,batas,bonus:Math.max(10,Math.round(h*([.3,.8,.7][j]+.1*i)/5)*5)}; }
+  return {j,lin:"kampung",isi:["karung","ayam"],batas:Math.round(50*KD.lama),bonus:15}; }
+function siapkanPesanan(){ if(usaha.pesanan[kend]) return; const l=lin, p=[]; for(let j=0;j<3;j++) p.push(buatPesanan(j,p)); pakaiLintasan(l); usaha.pesanan[kend]=p; usaha.aktif=-1; simpanUsaha(); }
+$("lintas").onclick=bukaPesanan; $("garasi").onclick=bukaGarasi; $("tutup").onclick=keMuat;
+
 for(const k of ISI_RAK){ const b=document.createElement("button"); b.dataset.k=k; b.innerHTML=`<small>${BARANG[k].m} kg<br>Rp${BARANG[k].nilai} rb</small><span>${BARANG[k].nama}</span>`;
   b.onclick=()=>{ const a=alasan(k); if(a){ segar(); $("beban").className="salah"; $("beban").firstChild.style.width="100%"; $("beban").lastChild.textContent=a; segar.t=setTimeout(segar,2200); } else { muatan.push(k);suara(.3+BARANG[k].m/90);segar(); } }; $("rak").append(b); }
-$("turun").onclick=()=>{muatan.pop();segar();}; $("kosong").onclick=()=>{muatan=[];segar();}; $("jalan").onclick=mulai; $("ubah").onclick=keMuat; $("akhiri").onclick=akhiriTantangan;
-$("lagi").onclick=()=>{ const a=$("lagi").dataset.a; if(a=="milikku") return akhiriTantangan(); if(tantangan?.menang) tantangan=null; if(a!="ulang") return keMuat(); window.gmulai&&gmulai("ulang"); mulai(); };
+$("turun").onclick=()=>{muatan.pop();segar();}; $("kosong").onclick=()=>{muatan=[];segar();}; $("jalan").onclick=mulai; $("ubah").onclick=()=>$("ubah").dataset.a=="garasi"?bukaGarasi():keMuat(); $("akhiri").onclick=akhiriTantangan;
+$("lagi").onclick=()=>{ const a=$("lagi").dataset.a; if(a=="milikku") return akhiriTantangan(); if(a=="pesanan") return bukaPesanan(); if(tantangan?.menang) tantangan=null; if(a!="ulang") return keMuat(); window.gmulai&&gmulai("ulang"); mulai(); };
 c.addEventListener("pointerdown",e=>{ if(mode=="jalan"&&!jeda){gas=true;try{c.setPointerCapture(e.pointerId)}catch{}} });
 for(const e of ["pointerup","pointercancel"]) addEventListener(e,()=>gas=false);
 addEventListener("blur",()=>gas=false); addEventListener("contextmenu",e=>{ if(e.target.id!="tautan") e.preventDefault(); });
 const TBL=["Space","ArrowRight","ArrowUp","KeyD","KeyW"];
 addEventListener("keydown",e=>{ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||mode!="jalan") return; if(e.code=="KeyP"||e.code=="Escape") aturJeda(!jeda); else if(e.code=="KeyR") ulangi(); });
-addEventListener("keydown",e=>{ if(!TBL.includes(e.code)||e.target.tagName=="INPUT")return; e.preventDefault(); if(e.repeat)return;
-  if(mode=="jalan"){ if(jeda) aturJeda(false); gas=true; } else if(e.code=="Space"){ if(mode=="muat"){if(muatan.length)mulai();} else if(!$("hasil").hidden) $("lagi").click(); } });
+addEventListener("keydown",e=>{ if(!TBL.includes(e.code)||e.target.tagName=="INPUT"||!$("pilih").hidden)return; e.preventDefault(); if(e.repeat)return;
+  if(mode=="jalan"){ if(jeda) aturJeda(false); gas=true; } else if(e.code=="Space"){ if(mode=="muat"){if(!$("jalan").disabled)mulai();} else if(!$("hasil").hidden) $("lagi").click(); } });
 addEventListener("keyup",e=>{ if(TBL.includes(e.code)){e.preventDefault();gas=false;} });
 document.addEventListener("visibilitychange",()=>{lalu=0;gas=false;if(document.hidden)aturJeda(true);});
 
 // ---------- gerak ----------
 // reaksi saat barang membentur jalan; tanpa isian = debu cokelat. cair = percikan yang ikut jatuh
-const JATUH={ galon:{cair:1,vy:4,c:["#9fdcf2"]}, ayam:{vy:2.4,c:["#fff8ea"],bunyi:petok}, sepeda:{bunyi:bel}, telur:{cair:1,vy:3.2,c:["#ffc21f","#fffaf0"]}, kulkas:{bunyi:gedebuk}, monster:{bunyi:geram}, durian:{cair:1,vy:3.4,c:["#7d9a2e","#c8d658"]} };
+const JATUH={ galon:{cair:1,vy:4,c:["#9fdcf2"]}, ayam:{vy:2.4,c:["#fff8ea"],bunyi:petok}, sepeda:{bunyi:bel}, telur:{cair:1,vy:3.2,c:["#ffc21f","#fffaf0"]}, kulkas:{bunyi:gedebuk}, toren:{cair:1,vy:4.5,c:["#9fdcf2","#d8f1fa"],bunyi:gedebuk}, gerobak:{cair:1,vy:3.4,c:["#b98a63","#fff3d1"],bunyi:mangkuk}, peti:{c:["#c98a3e","#e2ab5e"]}, keramik:{vy:3,c:["#f4f8fa","#8fd0ee"],bunyi:mangkuk}, kambing:{vy:2.4,c:["#fff8ea"],bunyi:embek} };
 function susun(){ // posisi gambar tiap barang di dunia
-  let phi=-s.p, x=s.x+.1-Math.sin(s.p)*.95, y=s.y+Math.cos(s.p)*.95; const o=[];
+  let phi=-s.p, x=s.x+KD.rakX-Math.sin(s.p)*KD.rakY, y=s.y+Math.cos(s.p)*KD.rakY; const o=[];
   s.brg.forEach((b,i)=>{ phi+=s.q[i]; y+=Math.min(b.w,i?s.brg[i-1].w:RAK)/2*Math.abs(Math.sin(s.q[i]))*.6;
     o.push({b,phi,x:x+Math.sin(phi)*b.h/2,y:y+Math.cos(phi)*b.h/2}); x+=Math.sin(phi)*b.h; y+=Math.cos(phi)*b.h; });
   return o; }
@@ -354,14 +459,15 @@ function maju(){
   if(mode=="muat") return;
   if(mode=="jalan"){
     if(gas&&(gasTotal+=H)>2&&Hh<=480) $("petunjuk").hidden=true; // layar rebah: petunjuk pergi sebelum jalan menurun
-    langkah(s,gas); catatanGas.push(gas); if(catatanGas.length>240) catatanGas.shift(); if(s.x>10&&s.t%3<H){ if(muatan.includes("ayam")) petok(); if(muatan.includes("monster")) geram(); }
+    langkah(s,gas); catatanGas.push(gas); if(catatanGas.length>240) catatanGas.shift(); if(s.x>10&&s.t%3<H){ if(muatan.includes("ayam")) petok(); if(muatan.includes("kambing")) embek(); }
     if(gas&&s.v>.5&&Math.random()<.06) debu.push({x:s.x-.35,y:tanah(s.x)+.12,vx:-.6,vy:.35,r:.07,u:.6,c:"#e8dccb"});
     if(s.jatuh>=0){ s.sebab=sebabJatuh(s); const o=susun(), i=Math.min(s.jatuh,Math.max(0,o.findIndex(p=>Math.abs(p.phi)>.15))); let w=0; // semua yang sudah miring ikut ambruk
       s.xJatuh=s.x; jatuhTerakhir=Math.round(s.x*100)/100; tulis(kunciBendera(),jatuhTerakhir); $("info").textContent=`Jatuh di ${Math.min(99,Math.floor(s.x/PANJANG*100))}% perjalanan`;
       for(let k=0;k<o.length;k++){ w+=s.w[k]; if(k>=i) serpih.push({...o[k],vx:s.v+Math.cos(o[k].phi)*w*(o[k].y-o[i].y+.3),vy:1+k*.1,vr:w*1.5,bunyi:0}); }
       s.brg=s.brg.slice(0,i); s.q.length=s.w.length=i; mode="jatuh"; gas=false; navigator.vibrate&&navigator.vibrate(60); }
     else if(s.sampai){ s.tAkhir=s.t; s.brgSampai=1; mode="sampai"; gas=false; suara(.8); bendera=jatuhTerakhir=null; tulis(kunciBendera(),null); window.gmulai&&gmulai("sampai"); }
-    else if(s.t>=LINTASAN[lin].batas){ s.telat=true; mode="telat"; gas=false; $("info").textContent=`Waktu habis di ${Math.min(99,Math.floor(s.x/PANJANG*100))}% perjalanan`; nada(440,330,.25,"square",.08); nada(330,200,.45,"square",.08,.28); }
+    else if(!s.lambat&&!tantangan&&s.t>=batasKini()){ s.lambat=true; nada(440,330,.25,"square",.08); }
+    else if(s.t>=batasKini()*(tantangan?1:2)){ s.telat=true; mode="telat"; gas=false; $("info").textContent=`Waktu habis di ${Math.min(99,Math.floor(s.x/PANJANG*100))}% perjalanan`; nada(440,330,.25,"square",.08); nada(330,200,.45,"square",.08,.28); }
     if(mode!="jalan"){ tombolJalan(); sejakAkhir=0; $("petunjuk").hidden=true; }
   } else {
     sejakAkhir+=H;
@@ -405,29 +511,31 @@ const LUKIS={ // digambar di tengah (0,0) memakai ukuran w x h dari BARANG
   kulkas(w,h){ kt(-w/2,-h/2,w,h-.04,.07,"#a9c8d8"); kt(-w/2,-h/2,w-.05,h-.04,.07,"#e4f2f8"); kt(-w/2,-.23,w,.035,0,"#7ea3b5"); kt(-w/2+.05,-h/2+.05,.05,h-.16,.025,"#fafeff"); for(const [y,l] of [[-.45,.16],[-.12,.32]]) kt(w/2-.14,y,.05,l,.025,"#5e8194");
     kt(-.17,-.13,.2,.22,.01,"#fff3a8"); gr("#e0563f",.02,-.13,-.02,-.09,.03,-.05,-.03,-.01,.03); bl(-.07,-.13,.03,"#e63d3d"); bl(-.12,-.45,.05,"#f29d1f"); pg("#2fa84f",-.02,-.38,.08,-.38,.03,-.48); pg("#d2408f",.0,.24,.05,.19,.1,.24,.05,.3); bl(-.13,.25,.045,"#2f7fd0"); kt(-.2,.38,.1,.08,.02,"#8b4fc4");
     kt(-w/2+.05,h/2-.05,.12,.05,.01,"#4a5d69");kt(w/2-.17,h/2-.05,.12,.05,.01,"#4a5d69"); },
-  monster(w,h,o={}){ const g1=o.kepak?Math.sin(o.t*38)*.035:0, ba=-h/2+.16, tg=h/2-.05, cy=(ba+tg)/2, ry=(tg-ba)/2, rx=w/2-.05, bulu=[]; // geliat: badan bergoyang, kaki tetap
-    for(const x of [-.16,.16]) bl(x,h/2-.055,.13,"#5a2f96",.055);
-    for(const q of [-1,1]) pg("#f59a2c",q*.21+g1,ba+.1,q*.25+g1,-h/2,q*.08+g1,ba+.03);
-    for(let i=0;i<44;i++){ const u=i*Math.PI/22, z=i%2?.9:1.09; bulu.push(Math.cos(u)*rx*z*(1+.06*Math.sin(u))+g1*(1-Math.sin(u))*.7, cy+Math.sin(u)*ry*Math.min(z,1.03)); } pg("#8a4fd0",...bulu);
-    bl(g1*.5,cy+.2,.19,"#c9a2f2",.2); for(const [x,y] of [[-.21,.02],[.2,.05],[-.02,-.33],[-.24,-.12],[.24,-.13]]) gr("#6c38ad",.022,x-.035+g1,cy+y,x+g1,cy+y+.05,x+.035+g1,cy+y);
-    for(const q of [-1,1]){ const a=o.jatuh?-.3:.12; gr("#7a42bd",.09,q*.24+g1*.6,cy+.05,q*(w/2-.045),cy+.05+a); }
-    const m=o.jatuh?.165:.125, ey=cy-.15; for(const q of [-1,1]){ const x=q*.135+g1; bl(x,ey,m,"#fff"); bl(x+.02,ey+.015,o.jatuh?.05:.07,"#2a141c"); bl(x+.045,ey-.015,.022,"#fff"); }
-    P.fillStyle="#4a1540";P.beginPath(); if(o.jatuh) P.ellipse(g1,cy+.12,.08,.09,0,0,7); else P.arc(g1,cy+.04,.13,0,Math.PI); P.fill(); if(!o.jatuh) for(const x of [-.07,.05]) pg("#fff",x-.025+g1,cy+.038,x+.045+g1,cy+.038,x+.01+g1,cy+.095);
-    if(!o.jatuh) for(const x of [-.24,.24]) bl(x+g1,cy+.02,.045,"#f08bc0",.03); },
-  durian(w,h){ const cy=.05, rx=w/2-.05, ry=h/2-.1, luar=[]; gr("#7a5230",.085,0,-.2,.0,-h/2+.05); gr("#a87843",.04,-.03,-h/2+.04,.05,-h/2+.04);
-    for(let i=0;i<40;i++){ const u=i*Math.PI/20, z=i%2?.9:0; luar.push(Math.cos(u)*(z?rx*z:w/2), cy+Math.sin(u)*(z?ry*z:h/2-.05)); } pg("#7f972b",...luar); bl(0,cy,rx*.93,"#a5b83a",ry*.93); bl(-.06,cy-.06,rx*.68,"#bccb4c",ry*.68);
-    for(let b=0;b<6;b++) for(let i=0;i<7;i++){ const y=cy-.2+b*.085, x=(i-3+(b%2)*.5)*.11; if((x/rx)**2+((y-cy)/ry)**2>.8) continue; pg("#6f8a24",x-.05,y+.045,x,y-.06,x+.05,y+.045); pg("#dbe57a",x-.05,y+.045,x,y-.06,x-.008,y+.045); } },
+  toren(w,h){ for(const x of [-w/2+.06,-.04,w/2-.14]) kt(x,h/2-.12,.08,.12,.01,"#4a5d69"); kt(-w/2,h/2-.17,w,.06,.02,"#5e7482");
+    kt(-w/2,-h/2+.17,w,h-.34,.09,"#f08a24"); kt(w/2-.2,-h/2+.17,.2,h-.34,.09,"#d06c12"); kt(-w/2+.07,-h/2+.24,.07,h-.5,.03,"#ffc27a"); pg("#f08a24",-w/2+.05,-h/2+.2,-.2,-h/2+.08,.2,-h/2+.08,w/2-.05,-h/2+.2); kt(-.17,-h/2,.34,.1,.04,"#7a3d0c");
+    for(const y of [-.24,-.02,.2]) kt(-w/2,y,w,.03,0,"#b95c0c"); kt(-.25,-.17,.5,.11,.03,"#fff3d1"); pg("#2f86bd",-.05,-.075,.05,-.075,0,-.155); gr("#5e7482",.05,w/2-.03,h/2-.23,w/2+.03,h/2-.23,w/2+.03,h/2-.14); },
+  peti(w,h){ kt(-w/2,-h/2,w,h,.03,"#b9793a"); for(let i=0;i<4;i++){ kt(-w/2+.02,-h/2+.03+i*(h-.04)/4,w-.04,(h-.04)/4-.025,.02,i%2?"#d29a56":"#dba864"); } for(const x of [-w/2,w/2-.1]) kt(x,-h/2,.1,h,.02,"#8a5a24"); gr("#8a5a24",.07,-w/2+.12,h/2-.06,w/2-.12,-h/2+.06); for(const x of [-w/2+.05,w/2-.05]) for(const y of [-h/2+.07,h/2-.07]) bl(x,y,.018,"#f2d28a"); },
+  keramik(w,h){ for(const y of [-h/2,.005]){ kt(-w/2,y,w,h/2-.01,.02,"#d8b07a"); kt(-w/2,y,w,.05,.02,"#c1935a"); kt(-.06,y,.12,h/2-.01,0,"#ead2a4"); for(const x of [-w/2+.07,w/2-.24]){ kt(x,y+.075,.17,.13,.01,"#f4f8fa"); pg("#2f86bd",x+.085,y+.085,x+.14,y+.14,x+.085,y+.195,x+.03,y+.14); } } },
+  kambing(w,h,o={}){ const k=o.kepak?Math.sin(o.t*40)*.04:0; for(const [x,d] of [[-.3,k],[-.2,-k],[.16,k],[.26,-k]]){ gr("#e9dcc6",.07,x,.12,x+d,h/2-.05); kt(x+d-.045,h/2-.06,.09,.06,.01,"#4a3a40"); }
+    bl(-.03,.02,.36,"#fbf3e4",.21); bl(-.2,.05,.16,"#a8683a",.13); pg("#fbf3e4",-.36,-.06,-.47,-.16,-.33,-.13); pg("#fbf3e4",.12,.02,.24,-.3,.4,-.24,.32,.08); bl(.36,-.26,.13,"#fbf3e4",.1); bl(.45,-.22,.06,"#e9c9b4",.055); pg("#a8683a",.27,-.27,.14,-.2,.25,-.19);
+    gr("#6b5a50",.045,.31,-.34,.27,-.43,.18,-.44); gr("#6b5a50",.045,.37,-.35,.35,-.44,.27,-.45); bl(.38,-.28,.022,"#2a141c"); pg("#d9cbb4",.36,-.17,.44,-.17,.39,-.06); gr("#c22f33",.04,.2,-.16,.36,-.1); bl(.3,-.1,.035,"#f2b632"); },
+  gerobak(w,h){ const r=.2,y=h/2-r; for(const x of [-w/2+.27,w/2-.27]){ bl(x,y,r,"#2d2430"); bl(x,y,r-.05,"#d8d3cc"); bl(x,y,.04,"#c22f33"); }
+    kt(-w/2+.03,-.02,w-.06,.42,.04,"#1f6fc0"); kt(-w/2+.03,.3,w-.06,.1,.03,"#174f8c"); kt(-.36,.06,.72,.19,.03,"#fff3d1"); for(const x of [-.22,0,.22]){ bl(x,.155,.06,"#a9714a"); bl(x-.02,.135,.018,"#d8a57f"); }
+    for(const x of [-w/2+.06,w/2-.1]) kt(x,-h/2+.2,.04,h/2-.2,0,"#8a4b2a"); kt(-w/2+.12,-.36,.52,.35,.02,"#cfe9f2"); kt(-w/2+.12,-.2,.52,.02,0,"#8fb7c6"); for(const x of [-.4,-.27,-.14]){ bl(x,-.25,.05,"#f4d06a",.04); bl(x,-.06,.05,"#a9714a"); }
+    kt(.14,-.2,.34,.19,.03,"#aeb4bd"); kt(.12,-.23,.38,.04,.02,"#8d939c"); bl(.31,-.25,.025,"#5e6670"); for(let i=0;i<8;i++) kt(-w/2+i*w/8,-h/2,w/8+.002,.22,0,i%2?"#fff3d1":"#d9302c"); for(let i=0;i<8;i++) bl(-w/2+(i+.5)*w/8,-h/2+.22,w/16,i%2?"#fff3d1":"#d9302c",.04); },
 };
 const JENIS=new Map(Object.keys(BARANG).map(k=>[BARANG[k],k]));
 function lukisMotor(k){
   const rb=(x,y)=>{ P.save();P.translate(x,y);P.rotate(s.x/.3);bl(0,0,.3,"#2d2430");bl(0,0,.2,"#d8d3cc");bl(0,0,.17,"#50424f");for(let i=0;i<3;i++){P.rotate(Math.PI/3);gr("#d8d3cc",.025,-.18,0,.18,0);}bl(0,0,.05,"#f2b632");P.restore(); };
   rb(0,(s.y-tanah(s.x))-.3+0); rb(SUMBU,(s.y-tanah(s.x+SUMBU))-.3);
-  P.save(); P.rotate(-s.p); const panik=mode=="jalan"&&s.parah>.6, kaget=mode=="jatuh";
-  gr("#9c97a0",.07,1.25,-.3,1.06,-.92); gr("#726a78",.06,0,-.3,.5,-.38); gr("#b9b4bb",.07,-.22,-.24,.45,-.24);     // garpu, lengan, knalpot
+  P.save(); P.rotate(-s.p); if(kend=="roda3"){ // bak besi di belakang, bagian depan memakai gambar motor yang sama digeser
+    gr("#594a5a",.1,-.35,-.42,1.5,-.42); kt(-.58,-.86,1.4,.36,.04,"#1f6fc0"); kt(-.62,-.87,1.48,.07,.02,"#174f8c"); for(const x of [-.4,-.12,.16,.44]) kt(x,-.76,.2,.2,.02,"#5fb0f0"); kt(-.62,-.62,.06,.1,.02,"#ff5a3c"); }
+  P.translate(SUMBU-1.25,0); const panik=mode=="jalan"&&s.parah>.6, kaget=mode=="jatuh";
+  gr("#9c97a0",.07,1.25,-.3,1.06,-.92); gr("#726a78",.06,0,-.3,.5,-.38); if(kend=="bebek") gr("#b9b4bb",.07,-.22,-.24,.45,-.24);     // garpu, lengan, knalpot
   kt(.32,-.5,.36,.24,.06,"#645b6b"); pg("#c22f33",.95,-1,1.1,-.92,.98,-.5,.72,-.3,.62,-.42,.82,-.58); pg("#ef5a4c",.98,-.98,1.1,-.92,1.02,-.7,.93,-.72); // mesin, tameng
-  pg("#c22f33",-.28,-.66,.7,-.62,.62,-.42,.1,-.44); kt(-.32,-.7,.1,.1,.03,"#ffb12e"); kt(.28,-.78,.5,.12,.06,"#3a2a38");  // bodi, lampu, jok
+  if(kend=="bebek"){ pg("#c22f33",-.28,-.66,.7,-.62,.62,-.42,.1,-.44); kt(-.32,-.7,.1,.1,.03,"#ffb12e"); } kt(.28,-.78,.5,.12,.06,"#3a2a38");  // bodi, lampu, jok
   kt(1.04,-1.02,.14,.15,.05,"#ffe9a6"); gr("#3a2a38",.05,.93,-1.14,1.07,-1);                                                // lampu depan, setang
-  kt(1.05,-.62,.36,.09,.05,"#c22f33"); kt(-.3,-.87,RAK,.07,.02,"#8a4b2a"); gr("#5f3019",.05,-.2,-.8,-.1,-.6); gr("#5f3019",.05,.4,-.8,.3,-.62);
+  kt(1.05,-.62,.36,.09,.05,"#c22f33"); if(kend=="bebek"){ kt(-.3,-.87,RAK,.07,.02,"#8a4b2a"); gr("#5f3019",.05,-.2,-.8,-.1,-.6); gr("#5f3019",.05,.4,-.8,.3,-.62); }
   // pengemudi: sarung, kaus, helm
   const m=s.a*.03; pg("#176b6b",.5,-.84,.72,-.86,.94,-.58,.86,-.34,.72,-.34,.72,-.55); for(const q of [.6,.7])gr("#f2b632",.02,q,-.82,q+.17,-.45); kt(.7,-.36,.2,.07,.03,"#5f3019");
   P.save();P.translate(.62,-.84);P.rotate(.1+m); pg("#fff3d1",-.15,.03,.15,.03,.17,-.42,.06,-.5,-.1,-.46); pg("#e4cd9f",-.15,.03,-.02,.03,-.03,-.48,-.1,-.46); 
@@ -442,40 +550,56 @@ function kelapa(i){ const t=3+acak(i+9)*1.3,l=(acak(i+3)-.5)*.8; P.strokeStyle="
   for(let q=0;q<7;q++){ const s1=q*.95-.4,dx=Math.cos(s1)*1.15,dy=Math.sin(s1)*.75; P.fillStyle=q%2?"#3e8a53":"#2f7048";P.beginPath();P.moveTo(l,-t);P.quadraticCurveTo(l+dx*.6,-t+dy*.5-.5,l+dx,-t+dy+.15);P.quadraticCurveTo(l+dx*.5,-t+dy*.5-.12,l,-t);P.fill(); } bl(l+.1,-t+.12,.1,"#b9793a");bl(l-.1,-t+.14,.1,"#a5662f"); }
 function pinus(t){ kt(-.09,-.6,.18,1.2,0,"#6b4a38"); for(let q=0;q<4;q++){ const y=-.4-q*t*.21,l=.95-q*.2; pg(q%2?"#2f7355":"#276349",-l,y,0,y-t*.4,l,y); } }
 function pemetik(){ P.save();P.translate(.3,-.62); kt(-.13,-.3,.26,.4,.08,"#d9485f"); kt(.08,-.32,.24,.3,.05,"#b9793a"); bl(0,-.42,.11,"#b9744a"); pg("#f2d28a",-.27,-.45,0,-.68,.27,-.45); P.restore(); }
+function padi(i,c){ for(let b=0;b<3;b++) for(let q=0;q<5;q++){ const x=q*.3+b*.1+acak(i*7+q)*.1,y=-.15+b*.32; gr(c[b],.07,x,y,x-.09,y-.42); gr(c[b],.07,x,y,x+.1,y-.36); } }
+function orangSawah(){ gr("#6d4a3c",.1,0,.3,0,-1.5); gr("#6d4a3c",.08,-.65,-1.05,.65,-1.05); pg("#c9584a",-.6,-1.2,.6,-1.2,.55,-.9,.25,-.9,.3,-.2,-.3,-.2,-.25,-.9,-.55,-.9); bl(0,-1.5,.19,"#e8c98a"); pg("#a9814a",-.42,-1.55,0,-1.95,.42,-1.55); }
+function perahu(i){ pg(["#d9485f","#2f7fb0","#e08a2e"][Math.floor(acak(i)*3)],-1.1,-.35,1.2,-.45,.8,.05,-.8,.05); gr("#7a4a34",.07,0,-.35,0,-2); pg("#fff3d1",.08,-1.95,.95,-.6,.08,-.6); }
+function gedung(i,c,j){ const w=1.9+acak(i)*1.3,h=3+acak(i+20)*3.4; kt(0,-h,w,h+2,.03,c); if(acak(i+5)>.6) kt(w*.4,-h-.6,.07,.6,0,c); for(let y=-h+.35;y<-.5;y+=.62) for(let x=.25;x<w-.35;x+=.48) if(acak(i*13+x*7+y*3)>.35) kt(x,y,.24,.32,0,j); }
+function lampu(){ gr("#5b5470",.09,0,.4,0,-3,.9,-3.15); bl(.95,-3.08,.17,"#ffe9a6",.09); }
+// Suasana tiap lintasan. bukit: [kecepatan geser, tinggi, gelombang, warna, panjang] (tinggi dan gelombang = bagian dari tinggi layar); tepi = warna [bahu, rumput, rumput, rumput, helai]
+const HIJAU=["#c9a56c","#5c9a4c","#467f43","#37693a","#7fb257"], KABUT=[[0,"#fff0d000"],[.45,"#fff0d08c"],[1,"#fff0d0b8"]];
+const TEMA={
+  kampung:{dasar:.35, langit:[[0,"#3f8f96"],[.45,"#f3c684"],[1,"#f58f5b"]], kabut:KABUT, tepi:HIJAU, bukit:[[.04,.17,.055,"#7d7f93",170],[.1,.09,.03,"#5f8f7c",120],[.2,.045,.014,"#86ab5c",90]],
+    isi(d){ d(.4,5.4,i=>{ P.save();P.scale(.85,.85);P.translate(3.9+acak(i),0);kelapa(i);P.restore(); rumah(i); }); d(.4,2.1,i=>{ bl(0,0,.75,"#4f8f4c",.42);bl(.8,.05,.6,"#3f7d47",.34); }); }},
+  sawah:{dasar:.35, langit:[[0,"#5fa8c8"],[.5,"#cfe8d8"],[1,"#fbe8a8"]], kabut:[[0,"#fbf6dc00"],[.45,"#fbf6dc66"],[1,"#fbf6dc99"]], tepi:["#a9845a","#7aa83f","#5f8f38","#4a7a34","#b5cf5a"], bukit:[[.03,.2,.05,"#7fa3b0",210],[.08,.12,.022,"#6fae78",150],[.16,.075,.012,"#95c25a",110],[.24,.035,.008,"#b3d066",90]],
+    isi(d){ d(.32,9,i=>{ P.translate(acak(i)*3,-.3); P.scale(.8,.8); kelapa(i); }); d(.4,11,i=>{ P.translate(4+acak(i)*2,-.2); orangSawah(); }); d(.4,1.5,i=>padi(i,["#6fa83e","#86bd48","#a3cf55"])); }},
+  gunung:{dasar:.1, langit:[[0,"#4f8fc0"],[.5,"#b9dbe4"],[1,"#f3e2bd"]], kabut:[[0,"#eef6f400"],[.45,"#eef6f466"],[1,"#eef6f494"]], tepi:HIJAU, bukit:[[.02,.27,.1,"#7f9fc0",190],[.05,.16,.06,"#5f86a6",140],[.12,.09,.022,"#4f9a6a",150]],
+    isi(d){ // pohon pinus, lalu kebun teh berbaris dengan pemetiknya
+      d(.3,2.7,i=>{ P.translate(acak(i)*1.4,-.3); pinus(2.4+acak(i+7)*1.5); });
+      d(.4,1.5,i=>{ for(let b=0;b<3;b++) bl(b*.5-.2,-.42+b*.3,.85,["#3f8f4c","#57a852","#73bd58"][b],.24); if(i%5==0) pemetik(); }); }},
+  pantai:{dasar:.35, langit:[[0,"#2f9fd0"],[.55,"#a9e2ea"],[1,"#fdf0c4"]], kabut:[[0,"#fffbe600"],[.45,"#fffbe64d"],[1,"#fffbe68c"]], tepi:["#d9b97c","#ecd6a0","#dfc188","#cfae74","#b99a5e"], bukit:[[.02,.17,.045,"#7fb0b8",260]],
+    laut:1, isi(d){ d(.14,9,i=>{ P.translate(acak(i)*4,-1.15); perahu(i); }); d(.4,1.4,()=>bl(.7,.35,1.3,"#ecd6a0",.45)); d(.4,4.6,i=>{ P.translate(acak(i)*2,0); kelapa(i); }); }},
+  kota:{dasar:.2, langit:[[0,"#5a5f9c"],[.5,"#e79a92"],[1,"#ffd08a"]], kabut:[[0,"#ffeadc00"],[.45,"#ffeadc66"],[1,"#ffeadca6"]], tepi:["#b9b2b8","#8f8894","#7a7482","#676170",null], bukit:[],
+    isi(d){ d(.12,2.6,i=>{ P.translate(0,-.8); P.scale(1.25,1.25); gedung(i+40,"#8c83a6","#a89fbe"); }); d(.28,3.3,i=>gedung(i,["#6d6488","#7d6a86","#5f6a8c"][Math.floor(acak(i+2)*3)],"#ffdf94")); d(.4,6.5,()=>lampu()); }},
+};
 function kotakTitik(p,k,SX,SY,kepak,jatuh){ P.save();P.translate(SX(p.x),SY(p.y));P.scale(k,k);P.rotate(p.phi);LUKIS[JENIS.get(p.b)](p.b.w,p.b.h,{kepak,jatuh,t:s.t});P.restore(); }
 function gambar(dt){
-  const tinggi=muatan.reduce((a,k)=>a+BARANG[k].h,0)+1.15, ls=W>Hh, bawah=mode=="muat"&&(!ls||Hh>480)?(ls?.53:Math.min(.6,1-354/Hh)):mode=="jalan"?.8:.74;
+  const tinggi=muatan.reduce((a,k)=>a+BARANG[k].h,0)+1.15, ls=W>Hh, bawah=mode=="muat"&&(!ls||Hh>480)?(ls?.53:Math.min(.6,1-(180+58*barisRak)/Hh)):mode=="jalan"?.8:.74;
   const mau=Math.min(W/(ls?7.6:4),(Hh*bawah-(W<=480?108:78))/tinggi,170,mode=="muat"&&Hh<=480&&ls?(W*.8-20-(W>800?512:Math.min(W*.57,400)))/(SUMBU+.35):170); skala+=(mau-skala)*(TENANG?1:1-Math.exp(-6*dt)); if(!lalu)skala=mau;
   const hal=1-Math.exp(-8*dt), k=skala, pxMau=mode=="muat"&&Hh<=480?.2:mode=="jatuh"||mode=="sampai"||mode=="telat"?(ls?.38:.48):ls?.3:.25, px=gambar.px=(gambar.px??pxMau)+(pxMau-(gambar.px??pxMau))*hal*.7; kx=s.x;
   gambar.ky=(gambar.ky??s.y)+(s.y-(gambar.ky??s.y))*hal; gambar.b=(gambar.b??bawah)+(bawah-(gambar.b??bawah))*hal;
   const gc=!TENANG&&mode=="jatuh"&&sejakAkhir<.35?(.35-sejakAkhir)*18:0, ox=Math.sin(s.t*90)*gc, oy=Math.cos(s.t*70)*gc;
-  const SX=x=>(x-kx)*k+W*px+ox, SY=y=>Hh*gambar.b-(y-gambar.ky)*k+oy, dasar=Hh*gambar.b+gambar.ky*k*(lin=="gunung"?.1:.35), gn=lin=="gunung";
+  const SX=x=>(x-kx)*k+W*px+ox, SY=y=>Hh*gambar.b-(y-gambar.ky)*k+oy, dasar=Hh*gambar.b+gambar.ky*k*TEMA[lin].dasar, tm=TEMA[lin];
   // latar digambar di kanvas kecil yang diperbesar CSS: buram di semua browser (Safari tidak punya ctx.filter) dan ringan
   const KECIL=.2, jw=Math.ceil(W*KECIL), jh=Math.ceil(Hh*KECIL); if(jauh.width!=jw||jauh.height!=jh){jauh.width=jw;jauh.height=jh;}
   P=g=gJauh; g.setTransform(KECIL,0,0,KECIL,0,0);
-  let L=g.createLinearGradient(0,0,0,Hh*gambar.b); for(const [q,w] of gn?[[0,"#4f8fc0"],[.5,"#b9dbe4"],[1,"#f3e2bd"]]:[[0,"#3f8f96"],[.45,"#f3c684"],[1,"#f58f5b"]]) L.addColorStop(q,w); g.fillStyle=L;g.fillRect(0,0,W,Hh);
+  let L=g.createLinearGradient(0,0,0,Hh*gambar.b); for(const [q,w] of tm.langit) L.addColorStop(q,w); g.fillStyle=L;g.fillRect(0,0,W,Hh);
   bl(W*.76,Hh*gambar.b*.5,Math.min(W,Hh)*.17,"#ffe2a033");bl(W*.76,Hh*gambar.b*.5,Math.min(W,Hh)*.11,"#ffedbd");
   // gunung dan bukit sawah: rumus halus dari posisi, jadi tidak pernah melompat
   const bukit=(f,naik,am,c,pj)=>{ g.fillStyle=c;g.beginPath();g.moveTo(-5,Hh);for(let X=-5;X<=W+8;X+=8){const u=(X+kx*k*f)/pj;g.lineTo(X,dasar-naik-am*(Math.sin(u)+.45*Math.sin(u*2.3+1)));}g.lineTo(W+8,Hh);g.fill(); };
-  if(gn){ bukit(.02,Hh*.27,Hh*.1,"#7f9fc0",190); bukit(.05,Hh*.16,Hh*.06,"#5f86a6",140); bukit(.12,Hh*.09,Hh*.022,"#4f9a6a",150); }
-  else { bukit(.04,Hh*.17,Hh*.055,"#7d7f93",170); bukit(.1,Hh*.09,Hh*.03,"#5f8f7c",120); bukit(.2,Hh*.045,Hh*.014,"#86ab5c",90); }
+  for(const [f,n,am,c,pj] of tm.bukit) bukit(f,Hh*n,Hh*am,c,pj);
+  if(tm.laut){ const y=dasar-Hh*.13; L=g.createLinearGradient(0,y,0,dasar); L.addColorStop(0,"#3fa9c4"); L.addColorStop(1,"#8fdcd6"); g.fillStyle=L; g.fillRect(0,y,W,Hh); }
   const deret=(f,jrk,fn)=>{ const kiri=kx*f-W*px/k; for(let i=Math.floor((kiri-5)/jrk);i*jrk<kiri+W/k+3;i++){ P.save();P.translate((i*jrk-kiri)*k,dasar);P.scale(k,k);fn(i);P.restore(); } };
-  if(gn){ // pohon pinus, lalu kebun teh berbaris dengan pemetiknya
-    deret(.3,2.7,i=>{ P.translate(acak(i)*1.4,-.3); pinus(2.4+acak(i+7)*1.5); });
-    deret(.4,1.5,i=>{ for(let b=0;b<3;b++) bl(b*.5-.2,-.42+b*.3,.85,["#3f8f4c","#57a852","#73bd58"][b],.24); if(i%5==0) pemetik(); });
-  } else {
-  deret(.4,5.4,i=>{ P.save();P.scale(.85,.85);P.translate(3.9+acak(i),0);kelapa(i);P.restore(); rumah(i); });
-  deret(.4,2.1,i=>{ bl(0,0,.75,"#4f8f4c",.42);bl(.8,.05,.6,"#3f7d47",.34); }); }
+  tm.isi(deret);
   // kabut terang: warna latar dipudarkan supaya motor dan muatan paling menonjol
-  L=g.createLinearGradient(0,0,0,dasar); for(const [q,w] of gn?[[0,"#eef6f400"],[.45,"#eef6f466"],[1,"#eef6f494"]]:[[0,"#fff0d000"],[.45,"#fff0d08c"],[1,"#fff0d0b8"]]) L.addColorStop(q,w); g.fillStyle=L;g.fillRect(0,0,W,Hh);
+  L=g.createLinearGradient(0,0,0,dasar); for(const [q,w] of tm.kabut) L.addColorStop(q,w); g.fillStyle=L;g.fillRect(0,0,W,Hh);
   P=g=layar; g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,Hh);
   // jalan
   const x0=kx-W*px/k-1, x1=x0+W/k+2, lurus=(d,c)=>{ g.beginPath();g.moveTo(-9,Hh+9);for(let x=x0;x<=x1;x+=.08)g.lineTo(SX(x),SY(tanah(x))+d*k);g.lineTo(W+9,Hh+9);g.fillStyle=c;g.fill(); };
   lurus(0,"#6a5f6b"); lurus(.05,"#544a57"); 
   for(const [j,a,l,t] of JALAN) if(j=="polisi tidur"&&a<x1&&a+l>x0) for(let q=0;q<6;q++){ g.strokeStyle=q%2?"#ffd35c":"#2d2430";g.lineWidth=.07*k;g.beginPath();for(let e=0;e<=4;e++){const x=a+l*(q+e/4)/6;g.lineTo(SX(x),SY(tanah(x))+.03*k);}g.stroke(); }
   g.fillStyle="#f3e6c4"; for(let i=Math.ceil(x0/2);i*2<x1;i++){ g.save();g.translate(SX(i*2),SY(tanah(i*2))+.2*k);g.rotate(-Math.atan((tanah(i*2+.3)-tanah(i*2-.3))/.6));g.fillRect(-.3*k,0,.6*k,.05*k);g.restore(); }
-  lurus(.4,"#c9a56c"); lurus(.48,"#5c9a4c"); lurus(.85,"#467f43"); lurus(1.4,"#37693a");
-  g.strokeStyle="#7fb257";g.lineWidth=Math.max(1.5,.035*k);g.beginPath(); for(let i=Math.floor(x0/.45);i*.45<x1;i++) for(let b=0;b<4;b++){ const x=i*.45+(b%2)*.22,X=SX(x),Y=SY(tanah(x))+(.75+b*.5)*k; if(Y>Hh+20)continue; for(const d of [-.07,0,.07]){g.moveTo(X,Y);g.lineTo(X+d*k,Y-.17*k);} } g.stroke();
+  lurus(.4,tm.tepi[0]); lurus(.48,tm.tepi[1]); lurus(.85,tm.tepi[2]); lurus(1.4,tm.tepi[3]);
+  if(tm.tepi[4]){ g.strokeStyle=tm.tepi[4];g.lineWidth=Math.max(1.5,.035*k);g.beginPath(); for(let i=Math.floor(x0/.45);i*.45<x1;i++) for(let b=0;b<4;b++){ const x=i*.45+(b%2)*.22,X=SX(x),Y=SY(tanah(x))+(.75+b*.5)*k; if(Y>Hh+20)continue; for(const d of [-.07,0,.07]){g.moveTo(X,Y);g.lineTo(X+d*k,Y-.17*k);} } g.stroke(); }
   for(const [,a,l,m] of LERENG) if(m<0&&a<x1&&a+l>x0) for(let x=Math.max(a,Math.ceil(x0));x<Math.min(a+l,x1);x++) kt(SX(x),SY(tanah(x))+.27*k,.5*k,.17*k,.04*k,Math.round(x)%2?"#d9302c":"#fff8ea"); // batu pembatas di turunan
   // rambu kayu bergaya bak truk
   const h1=Math.max(13,.2*k); g.font=`400 ${h1}px "Lilita One",system-ui`; g.textAlign="center"; g.textBaseline="middle";
@@ -486,7 +610,7 @@ function gambar(dt){
   if(bendera!=null&&bendera>x0-1&&bendera<x1+1){ g.save();g.translate(SX(bendera),SY(tanah(bendera)));g.scale(k,k); // tempat jatuh terakhir
     gr("#fff3d1",.05,0,.05,0,-.88); pg("#d9302c",.02,-.9,.46,-.74,.02,-.55); pg("#a81f2a",.02,-.7,.46,-.74,.02,-.55); g.restore(); }
   // bayangan, muatan, motor
-  bl(SX(s.x+.6),SY(tanah(s.x+.6))+.03*k,.95*k,"#2a141c44",.06*k);
+  bl(SX(s.x+SUMBU/2),SY(tanah(s.x+SUMBU/2))+.03*k,(SUMBU/2+.33)*k,"#2a141c44",.06*k);
   const o=susun(), tendang=mode=="jalan"&&s.x>10&&s.t%3<.3; for(const p of o) kotakTitik(p,k,SX,SY,tendang||s.parah>.7&&mode=="jalan");
   if(mode=="jalan"&&s.parah>.5){ g.globalAlpha=Math.min(.75,(s.parah-.5)*1.8); for(const p of o){g.save();g.translate(SX(p.x),SY(p.y));g.rotate(p.phi);g.strokeStyle="#ff2f2f";g.lineWidth=4;g.beginPath();g.rect(-p.b.w*k/2-2,-p.b.h*k/2-1,p.b.w*k+4,p.b.h*k+2);g.stroke();g.restore();} g.globalAlpha=1; }
   g.save();g.translate(SX(s.x),SY(s.y));g.scale(k,k);lukisMotor();g.restore();
@@ -494,7 +618,7 @@ function gambar(dt){
   for(const d of debu){ g.globalAlpha=Math.max(0,d.u); bl(SX(d.x),SY(d.y),d.r*k*(1.6-d.u*.6),d.c); } g.globalAlpha=1;
   if(mode!="muat"&&mode!="sampai"){ const Lb=Math.min(W-130,420),X=(W-Lb)/2,Y=W<=480?90:54; kt(X-3,Y-3,Lb+6,14,7,"#4a1c2ecc"); kt(X,Y,Math.max(8,Math.min(1,s.x/PANJANG)*Lb),8,4,"#f2b632"); for(const [,a,l] of JALAN)kt(X+a/PANJANG*Lb,Y+2,Math.max(3,l/PANJANG*Lb),4,2,"#fff3d199");
     if(bendera!=null){ const b=X+bendera/PANJANG*Lb; kt(b-3.5,Y-6,7,20,3,"#fff3d1"); kt(b-2,Y-4.5,4,17,2,"#d9302c"); }
-    bl(X+Math.min(1,s.x/PANJANG)*Lb,Y+4,9,"#fff3d1");bl(X+Math.min(1,s.x/PANJANG)*Lb,Y+4,5.5,"#c22f33"); if(mode=="jalan")$("info").textContent=`${muatan.length} barang · ${Math.round(s.v*3.6)} km/jam · sisa ${Math.ceil(LINTASAN[lin].batas-s.t)} dtk`; $("info").classList.toggle("mepet",mode=="jalan"&&LINTASAN[lin].batas-s.t<10); }
+    bl(X+Math.min(1,s.x/PANJANG)*Lb,Y+4,9,"#fff3d1");bl(X+Math.min(1,s.x/PANJANG)*Lb,Y+4,5.5,"#c22f33"); if(mode=="jalan")$("info").textContent=`${muatan.length} barang · ${Math.round(s.v*3.6)} km/jam · ${s.lambat?"telat, upah setengah":`sisa ${Math.ceil(batasKini()-s.t)} dtk`}`; $("info").classList.toggle("mepet",mode=="jalan"&&batasKini()-s.t<(batasKini()<40?5:10)); }
   else $("info").classList.remove("mepet");
 }
 for(const tb of $("rak").children){ const n=tb.dataset.k,q=document.createElement("canvas"),b=BARANG[n]; q.width=156;q.height=120;P=q.getContext("2d");P.translate(78,60);const z=Math.min(146/b.w,112/b.h);P.scale(z,z);LUKIS[n](b.w,b.h);tb.prepend(q); } P=g;

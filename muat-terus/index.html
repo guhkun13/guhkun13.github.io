@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muat Terus!</title>
-<meta name="description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat, motor roda tiga, truk yang bisa membawa mobil dan kerbau, tank, sampai gudang sendiri. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta name="description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat, motor roda tiga, truk yang bisa membawa mobil dan kerbau, tank, sampai gudang sendiri. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Ada tantangan harian yang muatannya sama untuk semua orang, dan mode sulit kejar setoran. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Muat Terus!">
-<meta property="og:description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat, motor roda tiga, truk yang bisa membawa mobil dan kerbau, tank, sampai gudang sendiri. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta property="og:description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat, motor roda tiga, truk yang bisa membawa mobil dan kerbau, tank, sampai gudang sendiri. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Ada tantangan harian yang muatannya sama untuk semua orang, dan mode sulit kejar setoran. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta property="og:url" content="https://guhkun13.github.io/muat-terus/">
 <meta property="og:image" content="https://guhkun13.github.io/muat-terus/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muat Terus!">
-<meta name="twitter:description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat, motor roda tiga, truk yang bisa membawa mobil dan kerbau, tank, sampai gudang sendiri. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
+<meta name="twitter:description" content="Tumpuk karung beras, kandang ayam, lemari, toren air, sampai gerobak bakso di motor, lalu antar pesanan sebelum waktunya habis. Uangnya dipakai membeli alat, motor roda tiga, truk yang bisa membawa mobil dan kerbau, tank, sampai gudang sendiri. Ada lima lintasan dari kampung sampai kota, terbuka satu per satu bersama barang baru. Tahan untuk gas, lepas untuk rem. Tiap barang punya berat, dan motor bebek cuma kuat 120 kg. Satu barang jatuh, tidak dibayar. Makin banyak muatan dan makin cepat sampai, makin besar bayarannya. Ada tantangan harian yang muatannya sama untuk semua orang, dan mode sulit kejar setoran. Rekor tersimpan di perangkat. Jalan di HP dan laptop.">
 <meta name="twitter:image" content="https://guhkun13.github.io/muat-terus/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
@@ -285,12 +285,27 @@ if(SEMUA) level=KL.length; // untuk mencoba semua lintasan
 // ---------- usaha: uang (ribu), alat dan kendaraan yang dimiliki, tiga pesanan per kendaraan, dan pesanan yang diambil (-1 = angkut bebas) ----------
 const punyaKunci=(o,k)=>Object.keys(o).includes(k), KENDARAAN_BELI={roda3:1500,truk:5000,tank:8000}, GUDANG=15000;
 let usaha; function bacaUsaha(){ let u=baca("usaha",null); if(!u||typeof u!="object") u={uang:SEMUA?25000:0}; const daftar=(a,o)=>Array.isArray(a)?[...new Set(a)].filter(k=>punyaKunci(o,k)):[];
-  const h={uang:Math.floor(angka(u.uang,9999999)??0), alat:daftar(u.alat,ALAT), kend:[...new Set(["bebek",...daftar(u.kend,KENDARAAN)])], pakai:"bebek", pesanan:{}, aktif:-1, gudang:u.gudang===true, antar:Math.floor(angka(u.antar,1e6)??0), jatuh:Math.floor(angka(u.jatuh,1e6)??0), total:Math.floor(angka(u.total,1e9)??0)};
+  const h={uang:Math.floor(angka(u.uang,9999999)??0), alat:daftar(u.alat,ALAT), kend:[...new Set(["bebek",...daftar(u.kend,KENDARAAN)])], pakai:"bebek", pesanan:{}, aktif:-1, gudang:u.gudang===true, antar:Math.floor(angka(u.antar,1e6)??0), jatuh:Math.floor(angka(u.jatuh,1e6)??0), total:Math.floor(angka(u.total,1e9)??0), rekorSetoran:Math.floor(angka(u.rekorSetoran,9999)??0), setoran:null};
+  const st=u.setoran; if(st&&h.kend.includes(st.kend)&&angka(st.minggu,999)>=1&&angka(st.hari,7)!=null&&angka(st.kas,9999999)!=null) h.setoran={kend:st.kend,minggu:Math.floor(st.minggu),hari:Math.floor(st.hari),kas:Math.floor(st.kas)};
   if(h.kend.includes(u.pakai)) h.pakai=u.pakai;
   for(const k of h.kend){ const p=u.pesanan?.[k]; if(Array.isArray(p)&&p.length==3&&p.every(o=>o&&JENIS_PESANAN[o.j]&&KL.slice(0,level).includes(o.lin)&&Array.isArray(o.isi)&&o.isi.length&&rapikan(o.isi,k).length==o.isi.length&&angka(o.batas,300)&&angka(o.bonus,1e4)!=null)) h.pesanan[k]=p; }
   if([0,1,2].includes(u.aktif)&&h.pesanan[h.pakai]) h.aktif=u.aktif; return usaha=h; }
 const simpanUsaha=()=>tulis("usaha",usaha), JENIS_PESANAN=["Santai","Kilat","Nekat"];
 const pesanan=()=>tantangan||usaha.aktif<0?null:usaha.pesanan[kend]?.[usaha.aktif]??null;
+// kejar setoran: tiap 7 antaran harus terkumpul sejumlah uang; antaran yang jatuh, telat, atau diulang tetap memakan jatah
+const setoran=()=>!tantangan&&usaha.setoran?.kend==kend?usaha.setoran:null, wajibSetor=st=>Math.round(35*RUPA[st.kend].skala*1.2**(st.minggu-1))*10;
+const kabarSetoran=st=>`Setoran ${rp(st.kas)} dari ${rp(wajibSetor(st))} · sisa ${7-st.hari} antaran`;
+function tutupSetoran(){ const st=setoran(); if(!st) return ""; const w=wajibSetor(st); let k="";
+  if(st.kas>=w){ const b=Math.round(w*.2); usaha.uang+=b; usaha.rekorSetoran=Math.max(usaha.rekorSetoran,st.minggu); k=`Setoran minggu ${st.minggu} lunas! Bonus ${rp(b)}`; usaha.setoran={kend:st.kend,minggu:st.minggu+1,hari:0,kas:0}; }
+  else if(st.hari>=7){ k=`Setoran kurang ${rp(w-st.kas)}. Kamu bertahan ${st.minggu-1} minggu`; usaha.setoran=null; }
+  if(k) simpanUsaha(); return k; }
+// tantangan harian: diambil dari daftar menurut tanggal, tanpa server, jadi sama di semua perangkat
+const tanggal=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"), HADIAH_HARIAN=150;
+// dibuat oleh game/tools/muat-terus/harian-daftar.js, semuanya terbukti bisa sampai. Angka = lintasan, huruf = barang dari bawah (KODE_BARANG)
+const HARIAN="5aar 4fkr 4kpg 4lka 3kpsr 5pat 2gpp 3otr 2patr 4orr 2ftr 4mkg 5mrt 4kops 4fmsr 3kmks 3aasr 3fbp 4okr 3kfg 1ort 2paa 5ppr 3kfkg 1sorr 3oss 3sost 5baa 3fkl 3fslr 5orr 1masr 1ggrt 1aatr 5smr 5bat 4kmp 4ksor 1btr 2bart 2sbt 3opsr 1gprt 1ssb 3katr 4msas 4opsr 5oaa 3ksfa 1gsap 4prr 5gkrt 2mor 5lpsr 4kll 3lmart 3oga 3okr 1fgp 2gsgr 1lbg 3sgka 5lpst 1ggat 2fpg 3kkbat 2ostr 4mkrr 2ost 2ogr 2gsps 5mor 2lkb 2kmss 1ffrr 5apa 2ffrt 5prt 5okr 3bsrr 1last 5sarr 5frt 4fmar 1kmrr 2koa 4fka 5aap 2psrr 1baa 4oprt 3bpr 5mar 3gpst 1lsfr 5kfa 1lag 1fmp 3kor 2slr 3lpg 1kppr 5gkp 4fps 4lar 3ort 4latr 4bsrr 4grt 1fpg 2ggrr 2kft 2kksm 4opr 3gsp 5gtr 1bpr 2aap 1mgrr 4btr 3mor 5bpr 2ogtr 3btr 1ostr 3lagr 1fmsr 5ptr 5ort 2aptr 2grr 2oga 2bat 1ffg 4kag 4klk 5llt 3ggr 4ost 4baa 2fmp 4lkkr 5bst 5gps 5bsrr 1opsr 5fgt 4mrr 3orr 4aprt 4fpg 5otr 1mapt 4mskr 1lbpr 3lrr 3slr 3kgrt 5prr 1asrr 2oap 2batr 2brt 4bpr 2fgss 1lfa 2fapa 2opp 1korr 2grt 5mgk 5osr 3gak 5par 1fotr 1fok 1oprr 4fms 3lmg 1brt".split(" ");
+function buatHarian(tgl){ const [y,m,h]=tgl.split("-").map(Number), k=HARIAN[Date.UTC(y,m-1,h)/864e5%HARIAN.length]; return {harian:tgl,isi:[...k.slice(1)].map(x=>KODE_BARANG[x]),bayar:0,lin:KL[k[0]-1],kend:"bebek",alat:[]}; }
+const hasilHarian=tgl=>{ const h=baca("harian",null); return h&&h.tgl===tgl?angka(h.terbaik,999):null; };
+function mulaiHarian(){ if(!tantangan){ const d=simpanan(); milikku=d&&(muatan.length?[...muatan]:d); } tantangan=buatHarian(tanggal()); muatan=[...tantangan.isi]; pasangKendaraan(); gantiLintasan(tantangan.lin); gambar.ky=undefined; keMuat(); }
 const batasKini=()=>pesanan()?.batas??Math.round(LINTASAN[lin].batas*KD.lama);
 const kurang=()=>{ const sisa=[...muatan]; return (pesanan()?.isi??[]).filter(k=>{ const i=sisa.indexOf(k); if(i<0) return true; sisa.splice(i,1); return false; }); }; // barang pesanan yang belum dimuat
 const sebut=d=>ISI_RAK.filter(k=>d.includes(k)).map(k=>`${d.filter(x=>x==k).length} ${BARANG[k].nama.toLowerCase()}`).join(", ");
@@ -355,23 +370,24 @@ const rp=n=>n>=1000?"Rp"+String(n/1000).replace(".",",")+" juta":"Rp"+n+" ribu";
 const alasan=k=>muatan.length>=MAKS?`Tumpukan sudah ${MAKS} barang`:tolak(muatan,k), bisaTambah=()=>ISI_RAK.some(k=>boleh(k)&&!alasan(k));
 const kodeLanjut=()=>KL[KL.indexOf(lin)+1], mengejar=()=>KL.indexOf(lin)==level-1&&level<KL.length; // sedang di lintasan terakhir yang terbuka
 function segar(){
-  s=buatMotor(muatan); $("judul").textContent=tantangan?"Tantangan!":"Muat Terus!";
+  s=buatMotor(muatan); const hr=tantangan?.harian, st=setoran(); $("judul").textContent=hr?"Harian":tantangan?"Tantangan!":"Muat Terus!"; $("akhiri").textContent=hr?"Kembali":"Akhiri tantangan";
   const ps=pesanan(), kr=kurang();
-  $("info").textContent=pesan||(tantangan?`Kalahkan ${rp(tantangan.bayar)} · muatanmu ${rp(hargaMuatan(muatan))}`:`Dompet ${rp(usaha.uang)} · Upah ${rp(hargaMuatan(muatan)+(ps?.bonus??0))}`);
-  $("pangkat").textContent=tantangan?(lin=="kampung"&&kend=="bebek"?"":`${KD.nama} di ${LINTASAN[lin].nama}. `)+"Muatannya boleh kamu ubah":ps?(kr.length?"Muat "+sebut(kr):`${LINTASAN[lin].nama}, ${ps.batas} detik · Lengkap! Boleh ditambah`):`Angkut bebas ke ${LINTASAN[lin].nama}`+(mengejar()?` · Antar ${rp(LINTASAN[lin].syarat)}, buka ${LINTASAN[kodeLanjut()].nama}`:"");
+  $("info").textContent=pesan||(hr?(hasilHarian(hr)?`Terbaikmu hari ini ${hasilHarian(hr).toFixed(1)} detik`:`Hadiah pertama ${rp(HADIAH_HARIAN)}`):st?kabarSetoran(st):tantangan?`Kalahkan ${rp(tantangan.bayar)} · muatanmu ${rp(hargaMuatan(muatan))}`:`Dompet ${rp(usaha.uang)} · Upah ${rp(hargaMuatan(muatan)+(ps?.bonus??0))}`);
+  $("pangkat").textContent=hr?`${LINTASAN[lin].nama}. Muatan sama untuk semua orang, adu cepat!`:tantangan?(lin=="kampung"&&kend=="bebek"?"":`${KD.nama} di ${LINTASAN[lin].nama}. `)+"Muatannya boleh kamu ubah":ps?(kr.length?"Muat "+sebut(kr):`${LINTASAN[lin].nama}, ${ps.batas} detik · Lengkap! Boleh ditambah`):`Angkut bebas ke ${LINTASAN[lin].nama}`+(mengejar()?` · Antar ${rp(LINTASAN[lin].syarat)}, buka ${LINTASAN[kodeLanjut()].nama}`:"");
   $("lintas").hidden=$("garasi").hidden=!!tantangan; $("pangkat").hidden=false; $("akhiri").hidden=!tantangan; $("garasi").classList.toggle("untung",!!bisaBeli());
-  $("turun").disabled=$("kosong").disabled=!muatan.length; $("jalan").disabled=!muatan.length||kr.length>0;
+  $("turun").disabled=$("kosong").disabled=!muatan.length||!!hr; $("jalan").disabled=!muatan.length||kr.length>0;
   const kg=beratMuatan(muatan), mk=KD.maks, bb=$("beban"); clearTimeout(segar.t);
   bb.className=kg>mk*.8?"berat":""; bb.firstChild.style.width=kg/mk*100+"%"; bb.lastChild.textContent=`Beban ${kg} / ${mk} kg`;
-  let n=0; for(const b of $("rak").children){ const k=b.dataset.k; b.hidden=!boleh(k); n+=!b.hidden; b.classList.toggle("tolak",!!alasan(k)); const q=kr.filter(x=>x==k).length; q?b.dataset.perlu=q:delete b.dataset.perlu; b.classList.toggle("baru",level>1&&LINTASAN[KL[level-1]].baru.includes(k)); }
+  let n=0; for(const b of $("rak").children){ const k=b.dataset.k; b.hidden=!!hr||!boleh(k); n+=!b.hidden; b.classList.toggle("tolak",!!alasan(k)); const q=kr.filter(x=>x==k).length; q?b.dataset.perlu=q:delete b.dataset.perlu; b.classList.toggle("baru",level>1&&LINTASAN[KL[level-1]].baru.includes(k)); }
   $("rak").classList.toggle("sedikit",n<=4); barisRak=Math.ceil(n/4);
 }
 function tombolJalan(){ const j=mode=="jalan"; $("henti").hidden=$("reset").hidden=!j||jeda; $("jeda").hidden=!j||!jeda; }
 function aturJeda(v){ if(mode!="jalan"||v==jeda) return; jeda=v; gas=false; tunda=v?0:.8; $("petunjuk").hidden=v; $("judul").textContent=v?"":"Siap..."; tombolJalan(); }
-function ulangi(){ if(mode!="jalan") return; window.gmulai&&gmulai("ulang"); mulai(); }
-function keMuat(){ mode="muat"; jeda=false; tunda=0; tombolJalan(); gas=false; serpih=[]; debu=[]; $("muat").hidden=false; $("pilih").hidden=$("hasil").hidden=$("petunjuk").hidden=true; bendera=jatuhTerakhir; segar(); cekLink(); }
-function cekLink(){ const h=location.hash; if(mode=="jalan"||!h.startsWith("#t=")||h==linkBuntu) return; // sedang jalan: dibaca nanti oleh keMuat
+function ulangi(){ if(mode!="jalan") return; window.gmulai&&gmulai("ulang"); setoran()?.hari>=7?keMuat():mulai(); }
+function keMuat(){ if(setoran()?.hari>=7){ const k=tutupSetoran(); if(k) beriPesan(k); } mode="muat"; jeda=false; tunda=0; tombolJalan(); gas=false; serpih=[]; debu=[]; $("muat").hidden=false; $("pilih").hidden=$("hasil").hidden=$("petunjuk").hidden=true; bendera=jatuhTerakhir; segar(); cekLink(); }
+function cekLink(){ const h=location.hash; if(mode=="jalan"||!(h.startsWith("#t=")||h=="#harian")||h==linkBuntu) return; // sedang jalan: dibaca nanti oleh keMuat
   try{ history.replaceState(null,"",location.pathname+location.search); }catch{ linkBuntu=h; }
+  if(h=="#harian") return mulaiHarian();
   const t=bacaLink(h); hapusPesan(); if(t){ if(!tantangan){ const d=simpanan(); milikku=d&&(muatan.length?[...muatan]:d); } tantangan=t; muatan=[...t.isi]; pasangKendaraan(); gantiLintasan(t.lin); } else beriPesan(/^#t=1-[a-z]+\d*-[a-z]+-[a-z]*[nd]/.test(h)?"Barang di link itu sudah tidak ada":"Link tantangan tidak bisa dibaca");
   keMuat(); }
 function simpanan(){ let d=baca(kunciIsi(),null); d=Array.isArray(d)?sah(d):[]; return d.length?d:null; }
@@ -381,35 +397,38 @@ function akhiriTantangan(){ // muatan pemain sendiri kembali; pemain baru melanj
 function beriPesan(x){ pesan=x; clearTimeout(hapusPesan.t); hapusPesan.t=setTimeout(hapusPesan,3000); }
 function hapusPesan(){ clearTimeout(hapusPesan.t); if(!pesan) return; pesan=""; if(mode=="muat") segar(); }
 addEventListener("hashchange",cekLink); addEventListener("click",hapusPesan,true);
-function mulai(){ clearTimeout(segar.t); hapusPesan(); if(!tantangan){ tulis(kunciIsi(),muatan); simpanUsaha(); } nFrame=jumlahJarak=gasTotal=0; s=buatMotor(muatan); serpih=[]; debu=[]; gas=false; mode="jalan"; jeda=false; tunda=0; tombolJalan(); sejakAkhir=0; sisa=0; catatanGas=[]; $("info").textContent=`${muatan.length} barang`;
-  bendera=jatuhTerakhir; $("muat").hidden=$("hasil").hidden=$("pangkat").hidden=$("akhiri").hidden=true; $("petunjuk").hidden=false; $("petunjuk").innerHTML=KD.tembak?"TAHAN = gas &nbsp;·&nbsp; LEPAS gas sebelum DOR!":"TAHAN layar = gas &nbsp;·&nbsp; LEPAS = rem"; $("judul").textContent=""; window.gmulai&&gmulai("jalan"); if(lin!="kampung") window.gmulai&&gmulai("jalan-"+lin); if(kend!="bebek") window.gmulai&&gmulai("jalan-"+kend); if(tantangan) window.gmulai&&gmulai("tantangan"); }
+function mulai(){ clearTimeout(segar.t); hapusPesan(); if(!tantangan){ tulis(kunciIsi(),muatan); const st=setoran(); if(st) st.hari++; simpanUsaha(); } nFrame=jumlahJarak=gasTotal=0; s=buatMotor(muatan); serpih=[]; debu=[]; gas=false; mode="jalan"; jeda=false; tunda=0; tombolJalan(); sejakAkhir=0; sisa=0; catatanGas=[]; $("info").textContent=`${muatan.length} barang`;
+  bendera=jatuhTerakhir; $("muat").hidden=$("hasil").hidden=$("pangkat").hidden=$("akhiri").hidden=true; $("petunjuk").hidden=false; $("petunjuk").innerHTML=KD.tembak?"TAHAN = gas &nbsp;·&nbsp; LEPAS gas sebelum DOR!":"TAHAN layar = gas &nbsp;·&nbsp; LEPAS = rem"; $("judul").textContent=""; window.gmulai&&gmulai("jalan"); if(lin!="kampung") window.gmulai&&gmulai("jalan-"+lin); if(kend!="bebek") window.gmulai&&gmulai("jalan-"+kend); if(tantangan) window.gmulai&&gmulai(tantangan.harian?"harian":"tantangan"); }
 const KATA={sampai:["Utamakan selamat, muatan belakangan.","Pelan asal sampai, oleng asal selamat.","Rezeki anak sholeh, muatannya setinggi rumah."],gagal:["Pulang malu, tidak pulang rindu.","Rezeki tidak ke mana, muatannya yang ke mana-mana.","Niat hati sekali jalan, apa daya sekali tumpah."]};
 function akhir(){
   const kt2=KATA[s.sampai?"sampai":"gagal"]; $("hs").textContent="\u201c"+kt2[Math.floor(Math.random()*kt2.length)]+"\u201d";
   $("petunjuk").hidden=true; $("hasil").hidden=false; $("hasil").classList.toggle("kalah",!s.sampai); $("tantang").hidden=!s.sampai; $("tautan").hidden=true; clearTimeout(bagikan.t); $("tantang").textContent=ajakan();
   let target=targetPangkat(rekor), buka=""; const ps=pesanan(); $("ubah").textContent="Ubah muatan"; $("ubah").dataset.a="";
-  if(s.sampai){ const b=bonusCepat(s.tAkhir), n=Math.round(hargaMuatan(muatan)*b/(s.lambat?2:1)), baru=n>rekor, dulu=pangkat(rekor); if(baru){rekor=n;tulis(kunciRekor(),n);} const S=LINTASAN[lin].syarat;
+  if(s.sampai){ const b=bonusCepat(s.tAkhir), n=Math.round(hargaMuatan(muatan)*b/(s.lambat?2:1)), baru=n>rekor&&!tantangan?.harian, dulu=pangkat(rekor); if(baru){rekor=n;tulis(kunciRekor(),n);} const S=LINTASAN[lin].syarat;
     if(!tantangan&&mengejar()&&n>=S){ buka=kodeLanjut(); tulis("level",++level); window.gmulai&&gmulai("buka-"+buka); }
     $("hj").textContent=pangkat(rekor)!=dulu?`Naik pangkat: ${pangkat(rekor)}!`:baru?"Sampai! REKOR BARU":"Sampai!"; $("hasil").classList.toggle("naik",!!tantangan||pangkat(rekor)!=dulu); $("saran").hidden=!!tantangan; $("hp").textContent=`${rp(n)} (cepat x${b.toFixed(2)}, ${s.tAkhir.toFixed(1)} detik) · Rekor ${rp(rekor)}`;
     const maks=Math.round(hargaMuatan(muatan)*1.15); target=mengejar()?`Kurang ${rp(S-n)} untuk buka ${LINTASAN[kodeLanjut()].nama}`:targetPangkat(rekor); let a=bisaTambah()?"tambah":n<maks?"ulang":"tukar"; // penuh dan bayaran sudah mentok: mengulang tidak berguna
-    if(tantangan){ const x=n-tantangan.bayar; tantangan.menang=x>0; if(x<=0&&maks>tantangan.bayar) a="ulang"; else if(x<=0&&a=="ulang") a="tukar";
+    if(tantangan?.harian){ const h=tantangan.harian, lama=hasilHarian(h), w=Math.round(s.tAkhir*10)/10, lebih=!lama||w<lama; if(lebih) tulis("harian",{tgl:h,terbaik:w}); a="ulang"; $("hj").textContent=lama&&lebih?"Lebih cepat!":"Sampai!"; $("hp").textContent=`${w.toFixed(1)} detik · Terbaikmu ${Math.min(w,lama??w).toFixed(1)} detik`; target="Bagikan, siapa yang paling cepat?";
+      if(!lama){ bacaUsaha(); usaha.uang=Math.min(9999999,usaha.uang+HADIAH_HARIAN); simpanUsaha(); target=`Hadiah harian ${rp(HADIAH_HARIAN)} masuk dompet`; } }
+    else if(tantangan){ const x=n-tantangan.bayar; tantangan.menang=x>0; if(x<=0&&maks>tantangan.bayar) a="ulang"; else if(x<=0&&a=="ulang") a="tukar";
       $("hj").textContent=x>0?"Tantangan menang!":x?"Belum menang":"Seri!";
       target=x>0?`Lebih ${rp(x)} dari temanmu`:(x?`Kurang ${rp(-x)}. `:`Sama-sama ${rp(n)}. `)+{ulang:"Lebih cepat lagi!",tambah:"Tambah satu barang!",tukar:"Tukar dengan barang lebih mahal!"}[a];
       if(pangkat(rekor)!=dulu) target+=` · Naik pangkat: ${pangkat(rekor)}!`; if(x>0&&(milikku||KL.indexOf(lin)>=level||!muatan.every(milikPemain))) a="milikku"; }
     else { const bonus=ps?Math.round(ps.bonus/(s.lambat?2:1)):0, dapat=n+bonus; bacaUsaha(); usaha.uang=Math.min(9999999,usaha.uang+dapat); usaha.antar++; usaha.total+=dapat; if(ps){ usaha.pesanan[kend]=null; usaha.aktif=-1; a="pesanan"; setTimeout(()=>{ if(!$("hasil").hidden) siapkanPesanan(); },600); } simpanUsaha(); // dibaca ulang dulu: mungkin ada tab lain
       if(pangkat(rekor)==dulu) $("hj").textContent=`Dapat ${rp(dapat)}!`; $("hp").textContent=(ps?`Muatan ${rp(n)} + pesanan ${rp(bonus)}`:`${rp(n)} (cepat x${b.toFixed(2)})`)+(s.lambat?". Telat, dibayar setengah":` · ${s.tAkhir.toFixed(1)} detik`);
-      $("saran").textContent=`Dompet ${rp(usaha.uang)}. ${targetBeli()}`; if(!mengejar()) target=baru?"Rekor muatan baru di "+LINTASAN[lin].nama:targetPangkat(rekor); $("ubah").textContent="Garasi"; $("ubah").dataset.a="garasi"; }
+      $("saran").textContent=`Dompet ${rp(usaha.uang)}. ${targetBeli()}`; { const st=setoran(); if(st){ st.kas+=dapat; simpanUsaha(); $("saran").textContent=tutupSetoran()||kabarSetoran(st); } } if(!mengejar()) target=baru?"Rekor muatan baru di "+LINTASAN[lin].nama:targetPangkat(rekor); $("ubah").textContent="Garasi"; $("ubah").dataset.a="garasi"; }
     if(buka&&!tantangan){ a="pesanan"; $("hj").textContent=LINTASAN[buka].nama+" terbuka!"; $("hasil").classList.add("naik"); target="Barang baru: "+LINTASAN[buka].baru.map(k=>BARANG[k].nama).join(" dan "); }
-    hasilku={isi:[...muatan],n,menang:!!tantangan?.menang};
+    hasilku={isi:[...muatan],n,harian:tantangan?.harian,detik:s.tAkhir,menang:!!tantangan?.menang};
     $("lagi").textContent={tambah:"Tambah satu lagi?",ulang:"Jalan lagi",tukar:"Tukar barang",milikku:milikku?"Muatanku lagi":"Main sendiri",pesanan:"Pesanan baru"}[a]; $("lagi").dataset.a=a;
   } else { $("hj").textContent=s.telat?"Terlambat!":BARANG[muatan[s.jatuh]].nama+" jatuh!"; let rugi=0; if(!tantangan&&!s.telat){ bacaUsaha(); rugi=Math.min(usaha.uang,Math.round(muatan.slice(s.jatuh).reduce((a,k)=>a+BARANG[k].nilai,0)/2)); usaha.uang-=rugi; usaha.jatuh++; simpanUsaha(); }
     $("hp").textContent=s.telat?`Barang harus sampai dalam ${batasKini()} detik`:s.meriam?"Kena hentakan meriam":`Condong ke ${s.sebab.arah} ${s.sebab.tempat}`; if(!tantangan) target=(rugi?`Ganti rugi ${rp(rugi)}. `:"")+`Dompet ${rp(usaha.uang)}`;
     $("saran").hidden=false; $("saran").textContent=s.telat?"Tahan gas lebih lama di jalan yang rata.":s.meriam?"Lepas gas saat hitungan 1.":saran(s.xJatuh,s.sebab.arah,gasLama(),s.sebab.sisiTurun,s.sebab.lerengTurun);
-    $("lagi").textContent="Coba lagi"; $("lagi").dataset.a="ulang"; if(tantangan){ tantangan.menang=false; target=`Tantangan ${rp(tantangan.bayar)} belum kalah`; } }
+    $("lagi").textContent="Coba lagi"; $("lagi").dataset.a="ulang"; if(!tantangan&&setoran()){ const st=setoran(); $("saran").textContent=tutupSetoran()||kabarSetoran(st); }
+    if(tantangan?.harian) target="Coba lagi sepuasnya, gratis"; else if(tantangan){ tantangan.menang=false; target=`Tantangan ${rp(tantangan.bayar)} belum kalah`; } }
   $("target").textContent=target;
 }
-const ajakan=()=>tantangan?"Tantang balik":"Tantang teman";
-async function bagikan(){ window.gmulai&&gmulai("bagikan"); const {isi,n,menang}=hasilku, link=buatLink(isi,n), teks=(menang?`Tantanganmu kalah! Aku dapat ${rp(n)} di Muat Terus. Balas? `:`Aku sampai bawa ${isi.length} barang, dapat ${rp(n)} di Muat Terus! Bisa lebih? `)+link;
+const ajakan=()=>tantangan?.harian?"Bagikan hasil":tantangan?"Tantang balik":"Tantang teman";
+async function bagikan(){ window.gmulai&&gmulai("bagikan"); const {isi,n,menang,harian,detik}=hasilku, link=harian?buatLink(isi,1).split("#")[0]+"#harian":buatLink(isi,n), teks=harian?`Tantangan harian Muat Terus ${harian.split("-").reverse().join("/")}: aku sampai dalam ${detik.toFixed(1)} detik! Bisa lebih cepat? ${link}`:(menang?`Tantanganmu kalah! Aku dapat ${rp(n)} di Muat Terus. Balas? `:`Aku sampai bawa ${isi.length} barang, dapat ${rp(n)} di Muat Terus! Bisa lebih? `)+link;
   if(navigator.share) try{ return await navigator.share({text:teks}); }catch(e){ if(e.name=="AbortError"||e.name=="InvalidStateError") return; } // dibatalkan, atau layar berbagi masih terbuka
   try{ await navigator.clipboard.writeText(teks); $("tautan").hidden=true; $("tantang").textContent="Link tersalin"; clearTimeout(bagikan.t); bagikan.t=setTimeout(()=>$("tantang").textContent=ajakan(),2000); }
   catch{ clearTimeout(bagikan.t); $("tantang").textContent=ajakan(); const i=$("tautan"); i.value=link; i.hidden=false; i.focus(); i.select(); } }
@@ -425,7 +444,9 @@ function bukaPilihan(){ panel("Angkut bebas","Bawa apa saja, tanpa bonus pesanan
   return {html:`<b>${i+1}. ${LINTASAN[k].nama}</b><small>${i>=level?`Terkunci. Antar ${rp(p.syarat)} di ${p.nama}`:r?"Rekor "+rp(r):"Belum pernah sampai"}</small>`,kelas:k==lin&&usaha.aktif<0?"kini":"",mati:i>=level,tekan:()=>pilihLintasan(k)}; })); }
 function bukaPesanan(){ keMuat(); siapkanPesanan(); panel("Pilih pesanan","Dompet "+rp(usaha.uang),[...usaha.pesanan[kend].map((o,i)=>({kelas:usaha.aktif==i?"kini":"",tekan:()=>ambilPesanan(i),
     html:`<b>${JENIS_PESANAN[o.j]} · ${LINTASAN[o.lin].nama}<small>${sebut(o.isi)}</small></b><em>${rp(hargaMuatan(o.isi)+o.bonus)}<small>${o.batas} detik</small></em>`})),
-  {html:"<b>Angkut bebas</b><small>Pilih lintasan sendiri</small>",tekan:bukaPilihan}]); }
+  {html:"<b>Angkut bebas</b><small>Pilih lintasan sendiri</small>",tekan:bukaPilihan},
+  {html:`<b>Tantangan harian<small>Muatan sama untuk semua orang</small></b><em>${hasilHarian(tanggal())?hasilHarian(tanggal()).toFixed(1)+" detik":"Hadiah "+rp(HADIAH_HARIAN)}</em>`,kelas:hasilHarian(tanggal())?"":"untung",tekan:mulaiHarian},
+  {html:setoran()?`<b>Setoran minggu ${setoran().minggu}<small>${kabarSetoran(setoran())}</small></b><em>Berhenti</em>`:`<b>Kejar setoran<small>Mode sulit: wajib setor tiap 7 antaran${usaha.rekorSetoran?`. Rekor ${usaha.rekorSetoran} minggu`:""}</small></b><em>Mulai</em>`,kelas:setoran()?"kini":"",tekan:()=>{ usaha.setoran=setoran()?null:{kend,minggu:1,hari:0,kas:0}; simpanUsaha(); bukaPesanan(); }}]); }
 function ambilPesanan(i){ if(i!=usaha.aktif) muatan=[]; usaha.aktif=i; simpanUsaha(); const l=pesanan().lin; gantiLintasan(l); tulis("lintasan",l); gambar.ky=undefined; keMuat(); }
 function bukaGarasi(){ keMuat(); panel("Garasi",`Dompet ${rp(usaha.uang)}`,[...usaha.kend.map(k=>{ const p=usaha.pakai==k; return {html:`<b>${KENDARAAN[k].nama}<small>Kuat ${KENDARAAN[k].maks} kg</small></b><em>${p?"Dipakai":"Pakai"}</em>`,kelas:p?"kini":"",tekan:()=>{ if(!p) gantiKendaraan(k); bukaGarasi(); }}; }),
   ...TOKO.filter(b=>!usaha.kend.includes(b.k)).map(({k,harga,nama})=>{ const ada=punyaku(k), kr=harga-usaha.uang; return {html:`<b>${nama}<small>${ALAT[k]?.guna??(k=="gudang"?"Jadi juragan ekspedisi":k=="truk"?"Kuat 850 kg, bisa bawa mobil":k=="tank"?"Meriamnya menghentak, bonus pesanan 1,5x":`Kuat ${KENDARAAN[k].maks} kg, muatan mahal`)}</small></b><em>${ada?(k=="gudang"?"Milikmu":"Terpasang"):rp(harga)}${!ada&&kr>0?`<small>Kurang ${rp(kr)}</small>`:""}</em>`,mati:ada||kr>0,kelas:ada?"":"untung",tekan:()=>beli(k,harga)}; })]); }

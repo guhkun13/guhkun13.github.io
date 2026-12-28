@@ -1,0 +1,1 @@
+window.LAUT_TUTUP = [];

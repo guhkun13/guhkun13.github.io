@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Admin How Deep</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f6;color:#04203a;font:16px/1.45 system-ui,sans-serif}main{max-width:560px;margin:auto;padding:24px 16px 130px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:28px 0 8px}p{margin:4px 0 12px}a{color:#075a75}
+ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #c7d5da;border-radius:12px;overflow:hidden}li+li{border-top:1px solid #dde6e9}
+li label{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;cursor:pointer}li span{flex:1}li b,li small{display:block}li small{color:#4d626d}
+li.off{background:#e3e7e9}li.off b{color:#55636b}
+li input{appearance:none;flex:none;width:52px;height:30px;margin:0;border-radius:15px;background:#75858d;position:relative;cursor:pointer}li input::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}li input:checked{background:#0b7a5c}li input:checked::after{left:25px}
+:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
+input[type=password]{width:100%;min-height:46px;padding:8px 12px;font:inherit;border:1px solid #75858d;border-radius:10px}.ck{display:flex;gap:8px;align-items:center;min-height:44px}
+button{min-height:46px;padding:8px 20px;border:0;border-radius:10px;background:#075a75;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}button:disabled{background:#8b9aa2;cursor:default}button.t{background:none;color:#075a75;padding:8px 0;text-decoration:underline}
+footer{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #c7d5da;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}footer div{max-width:528px;margin:auto;display:flex;align-items:center;gap:14px}#st{flex:1;margin:0;font-size:15px}#st.e{color:#a3231a;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Admin How Deep</h1>
+  <p>Laut yang dimatikan tampil abu di peta dan tidak bisa diselami. Temuan pemain tetap tersimpan.</p>
+  <h2>Laut yang bisa diselami</h2>
+  <ul id="daftar"></ul>
+  <h2>Token GitHub</h2>
+  <div id="masuk">
+    <p>Diperlukan untuk menyimpan. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Buat token fine-grained</a>, pilih hanya repo <b>guhkun13.github.io</b>, lalu beri izin <b>Contents: Read and write</b>.</p>
+    <label for="tok">Token</label>
+    <input type="password" id="tok" autocomplete="off" spellcheck="false">
+    <label class="ck"><input type="checkbox" id="ingat"> Ingat di perangkat ini</label>
+    <button id="pakai">Pakai token</button>
+  </div>
+  <div id="sudah" hidden><p>Token siap dipakai di perangkat ini.</p><button class="t" id="lupa">Hapus token dari perangkat</button></div>
+</main>
+<footer><div><p id="st" role="status">Memuat daftar laut</p><button id="simpan" disabled>Simpan</button></div></footer>
+<script>
+'use strict';
+const API = 'https://api.github.com/repos/guhkun13/guhkun13.github.io/contents/how-deep/laut-status.js', KUNCI = 'howdeep-admin.token';
+const $ = id => document.getElementById(id);
+let laut = [], awal = new Set(), tutup = new Set(), sibuk = false, token = '';
+for (const s of ['sessionStorage', 'localStorage']) try { token = token || window[s].getItem(KUNCI) || ''; } catch (e) { /* penyimpanan tertutup */ }
+
+const kabar = (t, galat) => { $('st').textContent = t; $('st').className = galat ? 'e' : ''; };
+const baca = t => { const m = /\[[^\]]*\]/.exec(t); if (!m) throw Error('Isi laut-status.js tidak dikenali.'); return new Set(JSON.parse(m[0])); };
+const isi = s => 'window.LAUT_TUTUP = ' + JSON.stringify([...s]) + ';\n';
+const sama = (a, b) => a.size === b.size && [...a].every(k => b.has(k));
+const segarkan = () => { $('simpan').disabled = sibuk || !token || !laut.length || sama(awal, tutup); $('masuk').hidden = !!token; $('sudah').hidden = !token; for (const e of document.querySelectorAll('#daftar input')) e.disabled = sibuk; };
+
+function gambar() {
+  $('daftar').textContent = '';
+  for (const l of laut) {
+    const li = document.createElement('li'), lb = document.createElement('label'), sp = document.createElement('span'), b = document.createElement('b'), k = document.createElement('small'), c = document.createElement('input');
+    const tampil = () => { li.className = tutup.has(l.id) ? 'off' : ''; k.textContent = tutup.has(l.id) ? 'Ditutup' : 'Dibuka'; c.checked = !tutup.has(l.id); };
+    c.type = 'checkbox'; c.setAttribute('role', 'switch'); b.textContent = l.nama; sp.append(b, k); lb.append(sp, c); li.append(lb); $('daftar').append(li); tampil();
+    c.onchange = () => {
+      if (!c.checked && laut.filter(q => !tutup.has(q.id)).length === 1) { tampil(); return kabar('Minimal satu laut harus tetap dibuka.', true); }
+      c.checked ? tutup.delete(l.id) : tutup.add(l.id); tampil(); segarkan();
+      kabar(sama(awal, tutup) ? 'Tidak ada perubahan.' : token ? 'Perubahan belum disimpan.' : 'Masukkan token untuk menyimpan.');
+    };
+  }
+  segarkan();
+}
+async function gh(opsi = {}) {
+  const r = await fetch(API + (opsi.method ? '' : '?ref=main'), { cache: 'no-store', ...opsi, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token } });
+  if (r.ok) return r.json();
+  throw Error({ 401: 'Token salah atau kedaluwarsa.', 403: 'Token tidak punya izin menulis ke repo ini.', 404: 'Berkas tidak terlihat. Periksa repo dan izin token.', 409: 'Berkas baru saja berubah. Coba simpan lagi.' }[r.status] || 'GitHub menjawab galat ' + r.status + '.');
+}
+async function muat() {
+  try {
+    const amb = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw Error('Gagal memuat ' + u); return r.text(); };
+    const [g, s] = await Promise.all([amb('../index.html'), token ? gh().then(j => atob(j.content)) : amb('../laut-status.js?d=' + Date.now())]);
+    laut = [...g.matchAll(/\{ id: '([a-z0-9]+)', n: \['([^']+)', '[^']+'\], peta:/g)].map(m => ({ id: m[1], nama: m[2] })); // daftar diambil dari game, jadi laut baru ikut muncul
+    if (!laut.length) throw Error('Daftar laut tidak ditemukan di game.');
+    awal = new Set([...baca(s)].filter(id => laut.some(l => l.id === id))); tutup = new Set(awal); gambar(); kabar(token ? 'Siap.' : 'Masukkan token untuk menyimpan.');
+  } catch (e) { kabar(e.message, true); segarkan(); }
+}
+async function simpan() {
+  sibuk = true; segarkan(); kabar('Menyimpan');
+  const teks = isi(tutup);
+  try {
+    const { sha } = await gh();
+    await gh({ method: 'PUT', body: JSON.stringify({ message: 'How Deep: atur laut yang dibuka', content: btoa(teks), sha, branch: 'main' }) });
+    awal = new Set(tutup); kabar('Tersimpan. Menunggu situs diperbarui, biasanya 1 sampai 2 menit.'); tunggu(teks);
+  } catch (e) { kabar(e instanceof TypeError ? 'Tidak ada sambungan. Belum tersimpan.' : e.message, true); }
+  sibuk = false; segarkan();
+}
+async function tunggu(teks) {
+  for (let i = 0; i < 30; i++) {
+    await new Promise(r => setTimeout(r, 8000)); if (isi(awal) !== teks || !sama(awal, tutup) || sibuk) return;
+    try { if (await (await fetch('../laut-status.js?d=' + Date.now(), { cache: 'no-store' })).text() === teks) return kabar('Sudah tayang untuk pemain.'); } catch (e) { /* coba lagi */ }
+  }
+  kabar('Tersimpan, tetapi situs belum berubah. Periksa lagi beberapa menit lagi.');
+}
+$('simpan').onclick = simpan;
+$('pakai').onclick = () => { token = $('tok').value.trim(); if (!token) return kabar('Token masih kosong.', true); try { ($('ingat').checked ? localStorage : sessionStorage).setItem(KUNCI, token); } catch (e) { /* dipakai sampai halaman ditutup */ } $('tok').value = ''; const mau = new Set(tutup), ubah = !sama(awal, tutup); muat().then(() => { if (ubah && laut.length) { tutup = mau; gambar(); if (!$('st').className) kabar('Perubahan belum disimpan.'); } }); };
+$('lupa').onclick = () => { token = ''; for (const s of ['sessionStorage', 'localStorage']) try { window[s].removeItem(KUNCI); } catch (e) { /* tidak ada */ } segarkan(); kabar('Token dihapus dari perangkat ini.'); };
+muat();
+</script>
+</body>
+</html>

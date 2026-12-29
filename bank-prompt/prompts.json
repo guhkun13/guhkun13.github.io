@@ -218,6 +218,30 @@
    "note": "Gabungan dua sumber: cara latihan dari Uttam, jadwal ulang hari 2, 6, 14 dari agent Tutor Pribadi."
   },
   {
+   "id": "peras-video",
+   "title": "Peras isi video tutorial",
+   "cat": "Berpikir & Belajar",
+   "use": "Saat ada video tutorial panjang dan kamu hanya butuh bagian yang berguna untukmu.",
+   "fields": [
+    {
+     "key": "video",
+     "label": "Link video atau transkripnya",
+     "example": "https://youtube.com/watch?v=..."
+    },
+    {
+     "key": "kebiasaan",
+     "label": "Pekerjaan dan cara saya bekerja sekarang",
+     "example": "Membuat game web sendiri, pakai AI untuk coding"
+    }
+   ],
+   "prompt": "Pelajari seluruh video ini, lalu bandingkan dengan cara kerja saya.\n\nVideo: {{video}}\nCara kerja saya: {{kebiasaan}}\n\nKalau info tentang saya belum cukup, tanyakan paling banyak tiga hal dulu.\n\nSetelah itu tulis:\n1. Kebiasaan saya yang keliru atau boros menurut isi video.\n2. Fitur atau cara yang selama ini saya remehkan.\n3. Paling banyak lima teknik yang paling berguna untuk saya, urut dari dampak terbesar.\n\nUntuk tiap teknik, cantumkan: menit di video, langkahnya, dan prompt atau perintah yang bisa langsung saya salin.\n\nAturan:\n- Lewati hal dasar yang sudah saya lakukan.\n- Bedakan isi video dari pendapatmu sendiri.\n- Kalau sesuatu tidak dibahas di video, tulis \"tidak ada di video\".\n- Kalau kamu tidak bisa membuka videonya, katakan dan minta transkripnya. Jangan menebak isinya.",
+   "source": "@viabelajarai",
+   "url": "https://x.com/viabelajarai/status/2137390586231443694",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Sumbernya memakai Gemini dengan link YouTube. Di alat yang tidak bisa membuka video, tempel transkripnya. Cocokkan satu atau dua menit yang disebut dengan videonya."
+  },
+  {
    "id": "siklus-coding",
    "title": "Satu siklus coding yang aman",
    "cat": "Coding",

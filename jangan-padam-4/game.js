@@ -220,7 +220,7 @@ const PANT=[...RM.map((r,i)=>{const q=lokal(r,-.35,r.pj-.4);return{m:sosok([bIbu
 const duduk=sosok(bIbu,0,0,0,0,'#04080c'),RAT={m:sosok(bIbu,0,0,0,0,'#0a0705'),l:null};{const p=lokal(RB,-.55,12.2);RAT.x=p[0];RAT.z=p[1];RAT.m.position.set(p[0],.32,p[1]);RAT.m.scale.setScalar(.96);const q=lokal(RB,.25,12.6);RAT.l=lampuR(q[0],.55,q[1])}
 
 // kunang-kunang
-const KN=hp?200:380,kun=titikA(tex(64,64,g=>{const q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.16,'rgba(255,255,255,.95)');q.addColorStop(.3,'rgba(255,255,255,.28)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64)},false),.26,KN),kunA=Array.from({length:KN},()=>[rnd(-22,22),rnd(.3,3.4),rnd(-22,22),rnd(0,9)]);
+const KP=30,KN=hp?240:420,kun=titikA(tex(64,64,g=>{const q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.16,'rgba(255,255,255,.95)');q.addColorStop(.3,'rgba(255,255,255,.28)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64)},false),.5,KN),kunA=Array.from({length:KN},()=>[rnd(-22,22),rnd(.3,3.4),rnd(-22,22),rnd(0,9)]);
 // hujan
 const HN=hp?260:600,hujan=(()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(HN*6),3));const o=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#9fc0d4',transparent:true,opacity:0,depthWrite:false,fog:false}));o.frustumCulled=false;o.layers.set(2);sc.add(o);return{o,a:Array.from({length:HN},()=>[rnd(-9,9),rnd(0,8),rnd(-9,9)])}})();
 for(const n in grup){const g=grup[n],per=new Map();g.updateMatrixWorld(true);const buang=[];g.traverse(o=>{if(!o.isMesh)return;const e=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(o.matrixWorld);if(!per.has(o.material))per.set(o.material,[]);per.get(o.material).push(e);buang.push(o)});g.clear();for(const[m,a]of per){const e=new THREE.BufferGeometry();for(const[k,s]of[['position',3],['normal',3],['uv',2]]){const t=new Float32Array(a.reduce((x,q)=>x+q.attributes[k].array.length,0));let i=0;for(const q of a){t.set(q.attributes[k].array,i);i+=q.attributes[k].array.length}e.setAttribute(k,new THREE.BufferAttribute(t,s))}const o=new THREE.Mesh(e,m);o.receiveShadow=true;o.castShadow=!m.transparent;g.add(o)}buang.forEach(o=>o.geometry.dispose())}
@@ -255,7 +255,7 @@ const tertutup=()=>payT>.6;
 // ---------- api ----------
 const padam=t=>{if(!nyala)return;nyala=false;kuat=0;gelapS=0;padamN++;desis(.5,900,.1);if(t)say(t,3.5);hud()};
 const nyalakan=k=>{nyala=true;kuat=k;gelapS=0;denting(440,.06,.7);hud()};
-const gesek=()=>{if(!play||ad)return;if(nyala){nyala=false;kuat=0;gelapS=0;desis(.35,700,.08);hud();return say('Anda meniup lilin sendiri.',2.5)}if(kr>0)return;if(korek<1)return say('Korek habis. Tunggu sebentar di gelap.',4);korek--;kr=3.4;rekam('korek',.6)||desis(.32,3800,.22);hud()};
+const gesek=()=>{if(!play||ad)return;if(nyala){nyala=false;kuat=0;gelapS=0;desis(.35,700,.08);hud();return say('Anda meniup lilin sendiri.',2.5)}if(kr>0)return;if(korek<1)return say('Korek habis. Ikuti kunang-kunang.',4);korek--;kr=3.4;rekam('korek',.6)||desis(.32,3800,.22);hud()};
 
 // ---------- gangguan: angin, hujan, dan yang memegang perahu ----------
 const jeda=()=>rnd(...(nk>2?[8,12]:nk>0?[10,14]:[12,16]))*(santai?1.5:1);
@@ -377,7 +377,7 @@ const step=dt=>{T+=dt;if(capT>0&&(capT-=dt)<=0)$('cap').style.opacity=0;latar(dt
  if(!kenal.pant&&PANT.some(p=>p.ada>.5&&jauh(p.x,p.z)<16&&dot(p.x,p.z)>.75)){kenal.pant=1;if(capT<=0||!bawa)say('Di air ada bayangan orang berdiri. Di atasnya tidak ada siapa-siapa.',5)}
  if(nk>4&&!kenal.laut&&sP>LAUTAN-16){kenal.laut=1;say('Sungai penuh lilin. Malam ini satu kampung ikut menyalakan.',6)}
  if(!kenal.jb&&Math.abs(sP-JB)<5){kenal.jb=1;for(let i=0;i<5;i++)nada('triangle',150,110,.12,.13,[px+(i-2)*1.6,pz],.005,i*.5);if(capT<=0)say('Ada langkah kaki di atas jembatan. Berhenti tepat di atas Anda.',4.5)}
- gelapK=ease(gelapK,nyala||kr>0?0:1,dt*(nyala?4:.9));angin(dt);
+ gelapK=ease(gelapK,nyala||kr>0?0:1,dt*(nyala?4:.9));if(!kenal.kunang&&!ad&&!nyala&&gelapK>.6&&capT<=0){kenal.kunang=1;say('Di gelap, kunang-kunang berkumpul. Mereka terbang ke arah tujuan Anda.',5)}angin(dt);
  near=find();$('aksi').disabled=!near;const t=near?near.l:'Tidak ada apa-apa';if($('aksi').textContent!==t){$('aksi').textContent=t;$('titik').innerHTML='';$('titik').className=''}panduan.step(dt)};
 
 // ---------- gambar ----------
@@ -415,8 +415,12 @@ const draw=dt=>{const g=calm?0:1,tw=ang.f==='datang'?.35:ang.f==='tiup'?1:0,wx=a
  for(const a of PANT){const d=jauh(a.x,a.z),v=a.i>=0?a.i===nk||a.i<nk&&d>14:1;a.ada=ease(a.ada||0,v?jepit((30-d)/10,0,1)*jepit((d-3)/4,0,1):0,dt*1.4);a.m.visible=a.ada>.02&&!ad;a.m.rotation.y=Math.atan2(px-a.x,pz-a.z);a.m.material.opacity=a.ada*.95*samar(a.x,a.z)}
  {const q=diP(0,1.35),m=Math.abs(putarS(yaw-bh));duduk.visible=turunD>.3&&m>.9&&!ad;duduk.position.set(q[0],-.02,q[1]);duduk.rotation.y=yaw;duduk.scale.setScalar(.78);duduk.material.opacity=.62*jepit((m-.9)/.5,0,1)*(1-.8*jepit((m-1.5)/.8,0,1))}
  {RAT.m.visible=nk>4;RAT.m.rotation.y=Math.atan2(px-RAT.x,pz-RAT.z);RAT.m.material.opacity=.93*jepit((46-jauh(RAT.x,RAT.z))/20,0,1)}
- // kunang-kunang: paling ramai di terowongan bambu dan di beringin
- {const P=kun.geometry.attributes.position,C=kun.geometry.attributes.color,s=sDi(px,pz),r=.3+.9*Math.max(antaraS(s,BAMBU,12),antaraS(s,[BERINGIN-14,BERINGIN+14],10))-.3*lautK;for(let i=0;i<KN;i++){const a=kunA[i],k=.5+.5*Math.sin(T*(1.6+i%5*.3)+a[3]*3),x=Math.round((px-a[0])/44)*44+a[0]+Math.sin(T*.4+a[3])*1.1,z=Math.round((pz-a[2])/44)*44+a[2]+Math.cos(T*.35+a[3])*1.1,v=(i%4===0||r>.7?.6:0)*r*k*jepit((jauh(x,z)-2)/3,0,1)*jepit((24-jauh(x,z))/6,0,1);P.setXYZ(i,x,.3+a[1]*.75,z);C.setXYZ(i,.72*v,v,.24*v)}P.needsUpdate=C.needsUpdate=true}
+ // kunang-kunang: selalu ada di tepi sungai, paling ramai di terowongan bambu dan di beringin; KP yang pertama menunjuk jalan waktu api padam
+ {const P=kun.geometry.attributes.position,C=kun.geometry.attributes.color,s=sDi(px,pz),ram=Math.max(antaraS(s,BAMBU,12),antaraS(s,[BERINGIN-14,BERINGIN+14],10)),r=(1.35+.35*ram-.7*lautK)*(1-.45*uAir.uH.value),G=ad?0:jepit((gelapK-.2)/.5,0,1),st=G?sasaran()[2]:0,ar=st<s?-1:1,jr=G?jepit(Math.abs(st-s),3,14):0;
+  for(let i=0;i<KN;i++){const a=kunA[i],k=.5+.5*Math.sin(T*(1.6+i%5*.3)+a[3]*3);let x,y,z,v;
+   if(G&&i<KP){const u=(i/KP*jr+T*.9)%jr,q=di(jepit(s+ar*(u+1.5),0,PJ));x=q[0]+Math.sin(T*.9+a[3])*.45;z=q[1]+Math.cos(T*.8+a[3]*2)*.45;y=.75+.35*Math.sin(T*.7+a[3]*4);v=G*(.9+.7*k)*jepit((jr-u)/2,0,1)*jepit(u+.3,0,1)}
+   else{x=Math.round((px-a[0])/44)*44+a[0]+Math.sin(T*.4+a[3])*1.1;z=Math.round((pz-a[2])/44)*44+a[2]+Math.cos(T*.35+a[3])*1.1;y=.3+a[1]*.75;v=(i%2?ram:1)*r*k*jepit((jauh(x,z)-1.5)/2.5,0,1)*jepit((24-jauh(x,z))/6,0,1)}
+   P.setXYZ(i,x,y,z);C.setXYZ(i,.8*v,v,.2*v)}P.needsUpdate=C.needsUpdate=true}
  {const h=uAir.uH.value;hujan.o.visible=h>.03&&!!g;hujan.o.material.opacity=h*.34;if(hujan.o.visible){const P=hujan.o.geometry.attributes.position;hujan.a.forEach((a,i)=>{a[1]-=dt*11;if(a[1]<0)a[1]+=8;const x=px+a[0]+wx*a[1]*.12,z=pz+a[2]+wz*a[1]*.12;P.setXYZ(i*2,x,a[1],z);P.setXYZ(i*2+1,x+wx*.05,a[1]+.4,z+wz*.05)});P.needsUpdate=true}}
  if(fr%20===0)byg.forEach(f=>f(px,pz));if(fr%(hp?3:2)===0)rd.shadowMap.needsUpdate=true;if(!hp||fr%2===0)cermin();fr++;rd.render(sc,cam)};
 let turunD=0,lautK=0,dekatL=[];

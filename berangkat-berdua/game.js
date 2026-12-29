@@ -10,16 +10,18 @@ const ATUR = {
   muncul: [1, 2],         // setelah duren ke berapa bayangan pertama dan kedua mulai ada
   intip: [.2, .34],       // meter, bagian badan yang kelihatan di samping batang
   lebar: .2,              // radian, setengah lebar sorot yang dihitung mengenai badan
-  jangkau: 12,            // meter, sejauh ini sorotmu mengenai sosok
-  sadar: .9,              // detik kena sorot sampai dia sadar (tidak ada tanda apa pun)
-  ikut: 18,               // detik dia ada di belakangmu
-  balik: 2,               // radian, berbalik sejauh ini dengan cepat = jump scare
-  pelan: 1.6,             // detik, makin besar makin pelan kamu harus memutar supaya aman
+  jangkau: 10,            // meter, sejauh ini sorotmu mengenai sosok
+  sadar: .9,              // detik kena sorot sampai dia menyelinap pergi, lalu ada di belakangmu
+  ikut: 15,               // detik dia ada di belakangmu
+  balik: [1.1, 1.9],      // radian dari arah hadap saat dia datang: jarinya mulai kelihatan, lalu kamu ditangkap (pelan atau cepat sama saja)
+  goda: [2.2, 3.2],       // detik sampai godaan pertama, lalu jeda antar godaan
   ubah: [.45, .9],        // peluang dia berubah setelah kamu berpaling, dari duren 0 sampai duren terakhir
   caranya: [.5, .8],      // di bawah angka pertama: ganti sisi di pohon yang sama; di bawah angka kedua: pindah pohon; sisanya: hilang
   berpaling: [.8, 2.2],   // detik di luar pandangan sebelum dia berubah
   kembali: [[8, 14], [3, 6]], // detik sampai yang hilang muncul lagi, dari duren 0 sampai duren terakhir
   dekat: [11, 6],         // meter, sedekat ini dia berani pindah, dari duren 0 sampai duren terakhir
+  takutUdin: 4.5,         // meter, bayangan pergi kalau Udin sedekat ini
+  condong: [8, 3],        // meter, mulai condong keluar sampai condong penuh saat kamu mendekat
   buah: 3,                // duren yang tergeletak bersamaan
   umpan: .65,             // peluang duren yang baru jatuh ditunggui bayangan
   janji: 12,              // detik duren yang ditunjuk Udin dijamin aman
@@ -31,20 +33,20 @@ const ATUR = {
 };
 const T = {
   id: { judul: 'Berangkat Berdua', menu: 'Menu', a1: 'Kamu dan Udin mencari duren jatuh malam-malam. Dengarkan bunyinya, lalu cari di rumput pakai senter. Kalau bingung, senter Udin.',
-    a2: '<b>Sebelum mendekat, periksa pohon di dekat durennya.</b> Kalau ada yang mengintip dari baliknya, cari duren lain.', a3: '<b>Jangan menyenter dia.</b> Periksa dengan senter mati, atau arahkan ke tanah. Kalau jangkriknya mendadak diam, jangan berbalik cepat.',
-    mulai: 'Masuk kebun', semua: 'Semua game horor', kPc: 'W A S D berjalan, tetikus menoleh, klik atau F untuk senter, P jeda.', kHp: 'Geser sisi kiri layar untuk berjalan, sisi kanan untuk menoleh.', awas: 'Game ini bisa mengagetkan. Pilih kejutan lembut kalau tidak suka.',
-    jeda: 'Jeda', peka: 'Kepekaan', volume: 'Volume', terang: 'Kecerahan', lanjut: 'Lanjut', keluar: 'Ke layar awal', bahasa: 'English', kejut: ['Kejutan: penuh', 'Kejutan: lembut'], mutu: ['Gambar: ringan', 'Gambar: bagus'], senter: 'Senter',
+    a2: '<b>Sebelum mendekat, periksa pohon di dekat durennya.</b> Kalau ada yang mengintip dari baliknya, cari duren lain atau usir dia.', a3: '<b>Senter bisa mengusir dia,</b> tapi sesudah itu dia ada di belakangmu. Apa pun yang kamu dengar, jangan menoleh ke belakang sampai jangkriknya bunyi lagi. Di dekat Udin dia tidak berani.',
+    mulai: 'Masuk kebun', semua: 'Semua game horor', kPc: 'W A S D berjalan, tetikus menoleh, klik atau F untuk senter, P jeda.', kHp: 'Geser sisi kiri layar untuk berjalan, sisi kanan untuk menoleh.', awas: 'Tanpa jump scare. Paling terasa malam hari, pakai earphone.',
+    jeda: 'Jeda', peka: 'Kepekaan', volume: 'Volume', terang: 'Kecerahan', lanjut: 'Lanjut', keluar: 'Ke layar awal', bahasa: 'English', mutu: ['Gambar: ringan', 'Gambar: bagus'], senter: 'Senter',
     arah: ['di depanmu', 'di belakangmu', 'di depan kirimu', 'di depan kananmu', 'di kirimu', 'di kananmu', 'di belakang kirimu', 'di belakang kananmu'],
-    tunggu: 'Tunggu ada yang jatuh.', jatuh: 'Gedebuk, @.', diam: 'Jangkriknya mendadak diam.', sunyi: 'Jangkrik diam', ayo: 'Udin: “Ayo pulang.”', silau: 'Udin: “Silau, woi!”', silauDuren: 'Udin: “Silau, woi! Itu ada duren @.”',
-    dapat1: 'Dapat satu. Mulai sekarang, periksa dulu pohonnya.', dapat: 'Dapat #.', cukup: 'Cukup. Kembali ke gerobak.', kembali: 'Kembali ke gerobak, @.', terdekat: 'Yang paling dekat @.', kurang: 'Durenmu berkurang satu.', pergi: 'Dia sudah pergi.', pagar: 'Pagar kebun. Jangan lebih jauh.',
+    tunggu: 'Tunggu ada yang jatuh.', jatuh: 'Gedebuk, @.', diam: 'Dia di belakangmu. Jangan menoleh ke belakang.', tetap: 'Yang ini tidak mau pergi.', sunyi: 'Jangan menoleh', ayo: 'Udin: “Ayo pulang.”', silau: 'Udin: “Silau, woi!”', silauDuren: 'Udin: “Silau, woi! Itu ada duren @.”',
+    dapat1: 'Dapat satu. Mulai sekarang, periksa dulu pohonnya.', dapat: 'Dapat #.', cukup: 'Cukup. Kembali ke gerobak.', kembali: 'Kembali ke gerobak, @.', terdekat: 'Yang paling dekat @.', goda: { langkah: 'Ada langkah kaki di belakangmu.', siul: 'Ada yang bersiul, dekat sekali.', panggil: 'Dari belakang: “Eh, tunggu aku!”', bahu: 'Ada yang menepuk bahumu.' }, menoleh: 'Kamu menoleh.', pergi: 'Dia sudah pergi.', pagar: 'Pagar kebun. Jangan lebih jauh.',
     udinBerdua: 'Udin pulang berdua.', duluan: 'Udin jalan duluan.', hilang: 'Kamu hilang.', masih: 'Kamu masih di kebun.', kKalah: 'Udin tidak mencarimu. Menurut dia, kamu berjalan di sebelahnya sampai rumah.', menang: 'Pulang berdua.', kMenang: 'Tujuh duren dan satu teman. Yang di balik pohon tidak ikut. Belum.', ulang: 'Coba lagi', lagi: 'Main lagi', jml: 'duren' },
   en: { judul: 'Two Went Out', menu: 'Menu', a1: 'You and Udin are out at night, looking for fallen durians. Listen for the thud, then search the grass with your flashlight. If you get lost, shine it on Udin.',
-    a2: '<b>Before you get close, check the tree next to the durian.</b> If someone is peeking from behind it, find another one.', a3: '<b>Do not shine your light on it.</b> Check with your flashlight off, or pointed at the ground. If the crickets suddenly stop, do not turn around fast.',
-    mulai: 'Enter the orchard', semua: 'All horror games', kPc: 'W A S D to walk, mouse to look, click or F for the flashlight, P to pause.', kHp: 'Drag the left side of the screen to walk, the right side to look.', awas: 'This game has jump scares. Choose gentle scares if you prefer.',
-    jeda: 'Paused', peka: 'Sensitivity', volume: 'Volume', terang: 'Brightness', lanjut: 'Continue', keluar: 'Back to title', bahasa: 'Bahasa Indonesia', kejut: ['Scares: full', 'Scares: gentle'], mutu: ['Graphics: light', 'Graphics: high'], senter: 'Light',
+    a2: '<b>Before you get close, check the tree next to the durian.</b> If someone is peeking from behind it, find another one or drive it off.', a3: '<b>Your light can drive it away,</b> but then it will be right behind you. Whatever you hear, do not look back until the crickets start again. It does not dare come near Udin.',
+    mulai: 'Enter the orchard', semua: 'All horror games', kPc: 'W A S D to walk, mouse to look, click or F for the flashlight, P to pause.', kHp: 'Drag the left side of the screen to walk, the right side to look.', awas: 'No jump scares. Best at night, with earphones.',
+    jeda: 'Paused', peka: 'Sensitivity', volume: 'Volume', terang: 'Brightness', lanjut: 'Continue', keluar: 'Back to title', bahasa: 'Bahasa Indonesia', mutu: ['Graphics: light', 'Graphics: high'], senter: 'Light',
     arah: ['ahead of you', 'behind you', 'ahead, to your left', 'ahead, to your right', 'to your left', 'to your right', 'behind you, to the left', 'behind you, to the right'],
-    tunggu: 'Wait for one to fall.', jatuh: 'Thud, @.', diam: 'The crickets suddenly stop.', sunyi: 'No crickets', ayo: 'Udin: “Let’s go home.”', silau: 'Udin: “Hey, my eyes!”', silauDuren: 'Udin: “Hey, my eyes! There’s a durian @.”',
-    dapat1: 'Got one. From now on, check the tree first.', dapat: 'That makes #.', cukup: 'That is enough. Back to the cart.', kembali: 'Back to the cart, @.', terdekat: 'The nearest one is @.', kurang: 'One of your durians is gone.', pergi: 'It is gone.', pagar: 'The orchard fence. No further.',
+    tunggu: 'Wait for one to fall.', jatuh: 'Thud, @.', diam: 'It is behind you. Do not look back.', tetap: 'This one will not leave.', sunyi: 'Don’t look back', ayo: 'Udin: “Let’s go home.”', silau: 'Udin: “Hey, my eyes!”', silauDuren: 'Udin: “Hey, my eyes! There’s a durian @.”',
+    dapat1: 'Got one. From now on, check the tree first.', dapat: 'That makes #.', cukup: 'That is enough. Back to the cart.', kembali: 'Back to the cart, @.', terdekat: 'The nearest one is @.', goda: { langkah: 'There are footsteps behind you.', siul: 'Someone is whistling, very close.', panggil: 'From behind: “Hey, wait for me!”', bahu: 'Something taps your shoulder.' }, menoleh: 'You looked back.', pergi: 'It is gone.', pagar: 'The orchard fence. No further.',
     udinBerdua: 'Udin is not walking home alone.', duluan: 'Udin goes on ahead.', hilang: 'You are gone.', masih: 'You are still in the orchard.', kKalah: 'Udin never came looking. He says you walked beside him all the way home.', menang: 'Two went home.', kMenang: 'Seven durians and one friend. The one behind the tree did not come along. Not yet.', ulang: 'Try again', lagi: 'Play again', jml: 'durians' },
 };
 const R = 28, $ = id => document.getElementById(id), hp = matchMedia('(pointer:coarse)').matches;
@@ -52,7 +54,7 @@ const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max
 const acak = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const benih = b => () => (b = b * 16807 % 2147483647) / 2147483647;
 // ===== Pengaturan tersimpan =====
-const P = { peka: 1, vol: 1, terang: 1, mutu: hp ? 0 : 1, lembut: 0, bhs: /^(id|ms|jv|su)/i.test(navigator.language) ? 'id' : 'en' };
+const P = { peka: 1, vol: 1, terang: 1, mutu: hp ? 0 : 1, bhs: /^(id|ms|jv|su)/i.test(navigator.language) ? 'id' : 'en' };
 try { const s = JSON.parse(localStorage.getItem('berangkat_berdua') || '{}'); for (const k in P) if (typeof s[k] === typeof P[k]) P[k] = s[k]; } catch (e) {}
 try { const b = localStorage.getItem('bahasa_horor'); if (T[b]) P.bhs = b; } catch (e) {} // pilihan bahasa bersama halaman horor
 if (!T[P.bhs]) P.bhs = 'id'; let L = T[P.bhs];
@@ -115,7 +117,7 @@ const buatDuren = (n, k) => { const b = new Bentuk(), r = benih(8), a = W('#6f7a
 // Pohon duren: batang lurus tinggi. r = jari-jari, dipakai juga untuk tabrakan dan untuk menghitung siapa yang tertutup
 const POHON = []; for (let i = 0; i < 4000 && POHON.length < 150; i++) { const x = rnd(-40, 40), z = rnd(-40, 40); if (Math.hypot(x, z) < 7.5 || Math.abs(x) < 2.8 && z < 0 || POHON.some(p => Math.hypot(p.x - x, p.z - z) < 4.6)) continue; POHON.push({ x, z, r: rnd(.28, .5) }); }
 const o3 = new THREE.Object3D(), banyak = (geo, b, arr, atur, bayang) => { const m = new THREE.InstancedMesh(geo, b, arr.length); arr.forEach((a, i) => { o3.position.set(0, 0, 0); o3.rotation.set(0, 0, 0); o3.scale.set(1, 1, 1); atur(o3, a, i); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); }); m.frustumCulled = false; m.castShadow = bayang; m.receiveShadow = true; sc.add(m); return m; };
-{ const r = benih(12), k = [W('#5a4a3a'), W('#524335'), W('#604f3f'), W('#544a3a')], b = new Bentuk(); b.tabung([[0, -.1, 0, 1.6], [0, .22, 0, 1.24], [0, .7, 0, 1.13], [0, 1.6, 0, 1.08], [0, 3, 0, 1.02], [0, 5.5, 0, .92], [0, 9, 0, .78], [0, 14, 0, .5]], 14, (j, i) => campur(k[(j * 5 + i * 3) % 4], W('#26301c'), j ? .12 * (i % 3) : .5));
+{ const r = benih(12), k = [W('#5a4a3a'), W('#524335'), W('#604f3f'), W('#544a3a')], b = new Bentuk(); b.tabung([[0, -.1, 0, 1.6], [0, .22, 0, 1.24], [0, .7, 0, 1.13], [0, 1.6, 0, 1.08], [0, 3, 0, 1.02], [0, 5.5, 0, .92], [0, 9, 0, .78], [0, 14, 0, .5]], 14, (j, i) => campur(k[i * 3 % 4], W('#26301c'), j ? .1 * (i % 3) : .5));
   banyak(b.geo(true), bahanWarna(), POHON, (o, p, i) => { o.position.set(p.x, 0, p.z); o.rotation.y = i * 2.4; o.scale.set(p.r, 1, p.r); }, true);
   const g = new THREE.IcosahedronGeometry(1, 1), q = g.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), s = .8 + .32 * Math.abs(Math.sin(x * 9.1 + y * 5.3) * Math.cos(z * 8.7 - y * 6.1)); q.setXYZ(i, x * s, y * s, z * s); } g.computeVertexNormals();
   banyak(g, new THREE.MeshLambertMaterial({ color: '#17231a', flatShading: true }), [...POHON, ...POHON, ...POHON], (o, p) => { const s = 1.4 + r() * 1.5; o.position.set(p.x + (r() - .5) * 3.2, 7.6 + r() * 5, p.z + (r() - .5) * 3.2); o.rotation.set(r() * 6, r() * 6, 0); o.scale.set(s, s * .6, s); }, false);
@@ -136,18 +138,11 @@ const lampuG = new THREE.PointLight('#ffb765', 9, 9, 1.6); { const b = new Bentu
   for (const s of [-1, 1]) { const g = new THREE.Group(); g.position.set(s * .88, .5, 0); g.rotation.y = Math.PI / 2; const bn = new THREE.MeshLambertMaterial({ color: '#3a2c1c' }); const t = new THREE.Mesh(new THREE.TorusGeometry(.46, .04, 8, 28), bn); t.castShadow = true; g.add(t); for (let i = 0; i < 6; i++) { const j = new THREE.Mesh(new THREE.BoxGeometry(.9, .035, .035), bn); j.rotation.z = i * Math.PI / 6; g.add(j); } sc.add(g); }
   const l = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, .16, 10), new THREE.MeshBasicMaterial({ color: '#ffe2a8', fog: false })); l.position.set(0, 1.92, -.76); const tp = new THREE.Mesh(new THREE.ConeGeometry(.12, .08, 12), new THREE.MeshLambertMaterial({ color: '#3c4648' })); tp.position.set(0, 2.05, -.76); const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: bulat(128, [[0, '#ffc47a70'], [.12, '#ffa85030'], [.3, '#ff963a10'], [.6, '#ff8a2a04'], [1, '#ff8a2a00']]), blending: THREE.AdditiveBlending, fog: false, depthWrite: false })); h.scale.set(2.2, 2.2, 1); h.position.copy(l.position); lampuG.position.set(0, 1.9, -.76); sc.add(l, tp, h, lampuG); }
 // ===== Sosok =====
-const BAYANG = new THREE.MeshBasicMaterial({ color: '#010203' }), KULIT = bahanWarna(), SOROT = kanvas(8, 128, q => { const l = q.createLinearGradient(0, 0, 0, 128); l.addColorStop(0, '#ffffff'); l.addColorStop(.35, '#6a6a6a'); l.addColorStop(1, '#000000'); q.fillStyle = l; q.fillRect(0, 0, 8, 128); });
+const PUCAT = W('#a39a8c'), GELAP = W('#010203'), KULIT = bahanWarna(), SOROT = kanvas(8, 128, q => { const l = q.createLinearGradient(0, 0, 0, 128); l.addColorStop(0, '#ffffff'); l.addColorStop(.35, '#6a6a6a'); l.addColorStop(1, '#000000'); q.fillStyle = l; q.fillRect(0, 0, 8, 128); });
 const GSOROT = new THREE.ConeGeometry(.95, 4.12, 28, 1, true); GSOROT.translate(0, -2.06, 0); GSOROT.rotateX(-Math.PI / 2);
 const bSorot = o => new THREE.MeshBasicMaterial({ color: '#ffe3b4', map: SOROT, transparent: true, opacity: o, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false }), KOLAM = bulat(64, [[0, '#ffe6bc'], [.5, '#8a7a60'], [1, '#000000']]), TITIK = new THREE.MeshBasicMaterial({ color: '#fff3d8', fog: false }), KILAU = bulat(64, [[0, '#ffeec8cc'], [.2, '#ffd89a50'], [1, '#ffc87000']]);
-// Muka jump scare: dilukis ke kanvas, ditempel melengkung di depan kepala
-const MUKA = kanvas(1024, 1024, q => { const r = benih(21); q.translate(512, 512); const k = q.createRadialGradient(0, -40, 40, 0, 0, 500); k.addColorStop(0, '#5d5a55'); k.addColorStop(.5, '#34322f'); k.addColorStop(.85, '#0c0c0c'); k.addColorStop(1, '#00000000'); q.fillStyle = k; q.fillRect(-512, -512, 1024, 1024);
-  for (let i = 0; i < 420; i++) { const x = -420 + r() * 840, y = -430 + r() * 820; q.strokeStyle = r() < .6 ? '#00000050' : '#a39c9022'; q.lineWidth = 1 + r() * 3; q.beginPath(); q.moveTo(x, y); q.bezierCurveTo(x * 1.03, y + 30, x * .98, y + 60, x * .95, y + 60 + r() * 60); q.stroke(); }
-  for (const s of [-1, 1]) { const x = s * 165, y = -115, h = q.createRadialGradient(x, y, 20, x, y, 165); h.addColorStop(0, '#000'); h.addColorStop(.6, '#000000f2'); h.addColorStop(1, '#00000000'); q.fillStyle = h; q.beginPath(); q.ellipse(x, y, 165, 175, 0, 0, 7); q.fill(); const m = q.createRadialGradient(x, y, 0, x, y, 62); m.addColorStop(0, '#ffffff'); m.addColorStop(.26, '#fff4d8'); m.addColorStop(.36, '#d8c8a055'); m.addColorStop(1, '#d8c8a000'); q.fillStyle = m; q.beginPath(); q.arc(x, y, 62, 0, 7); q.fill(); q.fillStyle = '#000'; q.beginPath(); q.arc(x, y, 5, 0, 7); q.fill(); }
-  q.fillStyle = '#000'; for (const s of [-1, 1]) { q.beginPath(); q.ellipse(s * 26, 75, 11, 28, s * .3, 0, 7); q.fill(); }
-  const tepi = (x, a) => a + (1 - (x / 360) ** 2) * 175 - 0, l = 360; q.fillStyle = '#120202'; q.beginPath(); for (let x = -l; x <= l; x += 20) q.lineTo(x, tepi(x, 95)); for (let x = l; x >= -l; x -= 20) q.lineTo(x, tepi(x, 95) + 150 * Math.sqrt(1 - (x / l) ** 2)); q.fill(); q.save(); q.clip();
-  for (let i = -10; i <= 10; i++) { const x = i * 35, h = 150 * Math.sqrt(Math.max(0, 1 - (x / l) ** 2)), y = tepi(x, 95); for (const b of [0, 1]) { const e = y + h / 2 + (b ? 5 : -5), a = b ? y + h + 30 : y - 30; q.fillStyle = ['#cfc3a0', '#b8aa84', '#ddd2b0'][(i + 30 + b) % 3]; q.beginPath(); q.moveTo(x - 16, a); q.lineTo(x + 16, a); q.quadraticCurveTo(x + 17, e, x + 9, e + r() * 5); q.lineTo(x - 9, e + r() * 5); q.quadraticCurveTo(x - 17, e, x - 16, a); q.fill(); } } q.restore(); });
 function sosok(palsu) {
-  const o = new THREE.Group(), kain = palsu ? BAYANG : KULIT, ks = W('#a8763f'), kulit = W('#b07a4e'), baju = [W('#b8b09a'), W('#a49c86')], srg = [W('#5a2e2a'), W('#2e3a4c'), W('#6d3a30')], tb = (ke, ti, n, w, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new Bentuk().tabung(ti, n, w).geo(true), kain); m.position.set(x, y, z); m.castShadow = true; ke.add(m); return m; };
+  const o = new THREE.Group(), kain = palsu ? new THREE.MeshLambertMaterial({ color: '#010203', side: THREE.DoubleSide }) : KULIT, ks = W('#a8763f'), kulit = W('#b07a4e'), baju = [W('#b8b09a'), W('#a49c86')], srg = [W('#5a2e2a'), W('#2e3a4c'), W('#6d3a30')], tb = (ke, ti, n, w, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new Bentuk().tabung(ti, n, w).geo(true), kain); m.position.set(x, y, z); m.castShadow = true; ke.add(m); return m; };
   const kaki = [-1, 1].map(a => { const k = new THREE.Group(); k.position.set(a * .1, .8, 0); tb(k, palsu ? [[0, -.8, .05, .05], [0, -.74, 0, .045], [0, -.4, 0, .05], [0, .05, 0, .09]] : [[0, -.8, .06, .07], [0, -.72, .01, .05], [0, -.4, 0, .06], [0, 0, 0, .1]], 8, () => kulit); if (!palsu) { const s = tb(k, [[0, -.8, .05, .085, 1.6], [0, -.765, .05, .08, 1.6]], 10, () => W('#24302a')); s.castShadow = false; } o.add(k); return k; });
   const atas = new THREE.Group(); atas.position.y = .8; o.add(atas);
   if (palsu) tb(atas, [[0, -.08, 0, .14, .8], [0, .15, 0, .12, .75], [0, .42, 0, .19, .6], [0, .56, 0, .2, .55], [0, .62, 0, .08], [0, .72, 0, .055]], 12, () => ks);
@@ -155,10 +150,10 @@ function sosok(palsu) {
   const tangan = [-1, 1].map(a => { const t = new THREE.Group(); t.position.set(a * .235, .52, 0); tb(t, palsu ? [[0, -.86, 0, .012], [0, -.7, 0, .035], [0, -.36, 0, .036], [0, .03, 0, .05]] : [[0, -.6, 0, .03], [0, -.5, 0, .042], [0, -.26, 0, .046], [0, -.22, 0, .068], [0, .04, 0, .072]], 8, j => !palsu && j > 2 ? baju[0] : kulit); atas.add(t); return t; });
   tb(atas, palsu ? [[0, .64, .01, .03], [0, .7, .01, .095], [0, .8, 0, .135], [0, .92, 0, .14], [0, 1, 0, .09], [0, 1.03, 0, .01]] : [[0, .66, .01, .05], [0, .7, .015, .1], [0, .78, .01, .135], [0, .88, 0, .142], [0, .96, 0, .1], [0, .99, 0, .01]], 14, () => kulit);
   const mata = []; if (!palsu) { tb(atas, [[0, .86, -.005, .149], [0, .93, 0, .14], [0, 1, -.01, .09], [0, 1.03, -.01, .01]], 14, (j, i) => W(i % 2 ? '#2c4a3c' : '#38594a')); for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(.014, 8, 6), new THREE.MeshBasicMaterial({ color: '#0c0806' })); m.position.set(s * .048, .81, .135); atas.add(m); } const n = new THREE.Mesh(new THREE.SphereGeometry(.02, 8, 6), new THREE.MeshLambertMaterial({ color: '#a87248' })); n.position.set(0, .775, .148); atas.add(n); }
-  const muka = new THREE.Group(); if (palsu) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.146, .13, .34, 24, 1, true, -1.2, 2.4), new THREE.MeshBasicMaterial({ map: MUKA, transparent: true, fog: false })); m.position.set(0, .835, .006); muka.add(m); muka.visible = false; atas.add(muka); }
+  if (palsu) { for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(.017, 8, 6), new THREE.MeshBasicMaterial({ color: '#fff6dc', fog: false })); m.position.set(s * .05, .85, .13); m.visible = false; atas.add(m); mata.push(m); } }
   const l = new THREE.Group(); l.position.set(.3, 1.03, .28); o.add(l); const s = new THREE.Mesh(GSOROT, bSorot(.2)); s.rotation.x = Math.atan(1 / 4); l.add(s); const kol = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: KOLAM, transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); kol.rotation.x = -Math.PI / 2; kol.scale.set(1.2, 2.3, 1); kol.position.set(0, -.96, 4); l.add(kol);
   l.add(new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8), TITIK)); const kl = new THREE.Sprite(new THREE.SpriteMaterial({ map: KILAU, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); kl.scale.set(.5, .5, 1); l.add(kl);
-  sc.add(o); return { nama: 'Udin', palsu, o, kaki, atas, tangan, mata, muka, l, x: 0, z: 0, ry: 0, tx: 0, tz: 0, diam: 0, m: 0, bungkuk: 0, fase: rnd(0, 9), ada: !palsu, kena: 0, jeda: 0, tunjuk: 0, tapak: 0 };
+  sc.add(o); return { nama: 'Udin', palsu, kain, terang: 0, ulur: 0, pergi: '', o, kaki, atas, tangan, mata, l, x: 0, z: 0, ry: 0, tx: 0, tz: 0, diam: 0, m: 0, bungkuk: 0, fase: rnd(0, 9), ada: !palsu, kena: 0, jeda: 0, tunjuk: 0, tapak: 0 };
 }
 const TEMAN = [sosok(false)], BUKAN = [sosok(true), sosok(true)], SEMUA = [...TEMAN, ...BUKAN]; for (const o of BUKAN) o.l.visible = false;
 const bikinDuren = () => { const m = new THREE.Mesh(GDUREN, KULIT); m.castShadow = true; m.receiveShadow = true; sc.add(m); return m; };
@@ -178,17 +173,17 @@ function cari(x, z, a, b, r = .6) { for (let k = 0; k < 200; k++) { const u = rn
 function letak(o, x, z) { o.x = o.tx = x; o.z = o.tz = z; }
 function baru() {
   px = 0; pz = 4.4; yaw = 0; pit = -.15; keys.clear();
-  S = { mode: 'awal', w: 0, tm: 0, sisa: ATUR.lama, dapat: 0, nyala: true, tTeks: 0, langkah: 0, tapak: 0, tCari: 0, tinggi: 1.55, miring: 0, gelap: 0, ikut: 0, acuan: 0, kejut: 0, pulang: false, kenaTotal: 0 };
-  SEMUA.forEach(o => { o.ada = !o.palsu; o.diam = rnd(0, 2); o.tatap = o.kena = o.jeda = o.tunjuk = o.bungkuk = 0; o.o.rotation.z = 0; o.sadar = o.pernah = false; o.tLuar = o.tKembali = o.tGeser = 0; o.muka.visible = false; if (o.palsu) { o.l.visible = false; o.kaki[0].rotation.x = o.kaki[1].rotation.x = 0; } else { const p = cari(0, 0, 5, 9); letak(o, p.x, p.z); } });
+  S = { mode: 'awal', w: 0, tm: 0, sisa: ATUR.lama, dapat: 0, nyala: true, tTeks: 0, langkah: 0, tapak: 0, tCari: 0, tinggi: 1.55, miring: 0, gelap: 0, ikut: 0, acuan: 0, kejut: 0, tutupan: 0, tGoda: 0, nGoda: 0, goda: [], langkahL: 0, tapakL: 0, colek: 0, pulang: false, kenaTotal: 0 };
+  SEMUA.forEach(o => { o.ada = !o.palsu; o.diam = rnd(0, 2); o.tatap = o.kena = o.jeda = o.tunjuk = o.bungkuk = 0; o.o.rotation.z = 0; o.sadar = o.pernah = false; if (o.palsu) sinari(o, 0); o.pergi = ''; o.tLuar = o.tKembali = o.tGeser = 0; if (o.palsu) { o.l.visible = false; o.kaki[0].rotation.x = o.kaki[1].rotation.x = 0; } else { const p = cari(0, 0, 5, 9); letak(o, p.x, p.z); } });
   BUAH.forEach((b, i) => { b.ada = false; b.tJatuh = 2.5 + i * 4; }); MUATAN.forEach(m => m.visible = false); pegangSenter();
 }
 function pegangSenter() { cam.add(senter, senter.target); senter.position.set(.2, -.2, -.68); senter.target.position.set(0, 0, -10); }
 const dekatDuren = (o, b) => Math.hypot(o.x - b.x, o.z - b.z);
-const penunggu = b => BUKAN.find(o => o.ada && dekatDuren(o, b) < ATUR.jebak);
+const penunggu = b => BUKAN.find(o => o.ada && !o.pergi && dekatDuren(o, b) < ATUR.jebak);
 const jebakan = b => b.ada && !!penunggu(b);
 const terdekat = arr => arr.reduce((a, b) => !a || jarak(b) < jarak(a) ? b : a, null);
 const fr = new THREE.Frustum(), mat = new THREE.Matrix4(), bola = new THREE.Sphere(new THREE.Vector3(), 1.1), maju = new THREE.Vector3(), v3 = new THREE.Vector3();
-function pasangKamera() { cam.position.set(px, S.tinggi + Math.sin(S.langkah * 8) * .03, pz); cam.rotation.set(pit, yaw, S.miring); cam.updateMatrixWorld(); mat.copy(cam.matrixWorld).invert().premultiply(cam.projectionMatrix); fr.setFromProjectionMatrix(mat); cam.getWorldDirection(maju); }
+function pasangKamera() { cam.position.set(px, S.tinggi + Math.sin(S.langkah * 8) * .03, pz); const c = S.colek > 0 ? Math.sin(S.colek * 25) * S.colek * .05 : 0; S.colek = Math.max(0, S.colek - (S.dt || 0)); cam.rotation.set(pit - c, yaw, S.miring + c); cam.updateMatrixWorld(); mat.copy(cam.matrixWorld).invert().premultiply(cam.projectionMatrix); fr.setFromProjectionMatrix(mat); cam.getWorldDirection(maju); }
 const nampak = (x, z) => { bola.center.set(x, .9, z); return fr.intersectsSphere(bola) && !terhalang(x, z); };
 const kerucut = (x, y, z) => { v3.set(x, y, z).sub(cam.position); return v3.angleTo(maju); };
 const tampak = (x, z) => { bola.center.set(x, .9, z); return fr.intersectsSphere(bola); };
@@ -199,12 +194,29 @@ const tersorot = o => S.nyala && jarak(o) < ATUR.jangkau && Math.min(kerucut(o.x
 function kata(t, lama = 3) { $('teks').textContent = t; S.tTeks = lama; }
 function mode(m) { S.mode = m; S.tm = 0; }
 function arah(x, z) { const q = sudut(Math.atan2(px - x, pz - z) - yaw), a = Math.abs(q), k = q > 0 ? 0 : 1; return L.arah[a < .5 ? 0 : a > 2.5 ? 1 : (a < 1.2 ? 2 : a > 1.9 ? 6 : 4) + k]; }
-// Berdiri diam di balik batang, dilihat dari tempatmu saat itu, sebagian badannya mengintip ke samping
+const sinari = (o, t) => { o.terang = t; o.kain.color.copy(GELAP).lerp(PUCAT, t); for (const m of o.mata) { m.visible = t > .25; m.scale.setScalar(.5 + t * .5); } };
+const jauhUdin = (p, d) => TEMAN.every(t => !t.ada || Math.hypot(t.x - p.x, t.z - p.z) > d);
+// Berdiri di balik batang, dilihat dari tempatmu saat itu, sebagian badannya mengintip ke samping
 function sembunyi(o, p, mau) {
   const d = Math.hypot(p.x - px, p.z - pz) || 1, a = (p.x - px) / d, b = (p.z - pz) / d, sisi = mau || (Math.random() < .5 ? -1 : 1), bl = p.r + .42, sm = (p.r * 1.1 - .35 + rnd(...ATUR.intip)) * sisi;
-  o.ada = true; o.kena = o.tLuar = 0; o.sadar = o.pernah = o.bunyi = false; o.sempat = 0; o.batas = rnd(...ATUR.berpaling); o.pohon = p; o.sisi = sisi; letak(o, p.x + a * bl + b * sm, p.z + b * bl - a * sm); o.ry = Math.atan2(px - o.x, pz - o.z);
+  o.ada = true; o.kena = o.tLuar = 0; o.sadar = o.pernah = o.bunyi = false; o.sempat = 0; o.ulur = 0; o.pergi = ''; sinari(o, 0); o.a = a; o.b = b; o.bl = bl; o.sm = sm; o.batas = rnd(...ATUR.berpaling); o.pohon = p; o.sisi = sisi; letak(o, p.x + a * bl + b * sm, p.z + b * bl - a * sm); o.ry = Math.atan2(px - o.x, pz - o.z);
   o.o.position.set(o.x, 0, o.z); o.o.rotation.set(0, o.ry, 0); o.o.rotateZ(sisi * .1); o.atas.rotation.x = 0; for (const t of o.tangan) t.rotation.x = 0; o.l.visible = false;
 }
+// Dia melihatmu: menoleh, makin dekat kamu makin condong keluar, lalu tangannya terulur
+function bereaksi(o, dt) {
+  const d = jarak(o), n = tampak(o.x, o.z) && kelihatan(o) ? clamp((ATUR.condong[0] - d) / (ATUR.condong[0] - ATUR.condong[1]), 0, 1) : 0, p = o.pohon; o.ulur += (n - o.ulur) * Math.min(1, dt * 1.6); sinari(o, clamp(o.terang + (tersorot(o) ? 5 : -3) * dt, 0, 1));
+  const sm = o.sm + o.sisi * .3 * o.ulur; letak(o, p.x + o.a * o.bl + o.b * sm, p.z + o.b * o.bl - o.a * sm); o.ry += sudut(Math.atan2(px - o.x, pz - o.z) - o.ry) * Math.min(1, dt * 2.5);
+  o.o.position.set(o.x, 0, o.z); o.o.rotation.set(0, o.ry, 0); o.o.rotateZ(o.sisi * (.1 + .13 * o.ulur)); o.atas.rotation.x = .12 * o.ulur; const t = Math.max(0, o.ulur - .3) / .7; o.tangan[0].rotation.x = o.tangan[1].rotation.x = -1.25 * t;
+}
+// Menyelinap ke balik batang sambil memiringkan badan, lalu tidak ada lagi di situ
+function mundur(o, dt) {
+  const p = o.pohon, q = Math.atan2(o.x - p.x, o.z - p.z), s = sudut(Math.atan2(p.x - px, p.z - pz) - q), k = clamp(s, -1.5 * dt, 1.5 * dt); o.tPergi += dt; o.pernah = false;
+  const l = Math.hypot(o.x - p.x, o.z - p.z), e = l + (o.bl - l) * Math.min(1, dt * 4); letak(o, p.x + Math.sin(q + k) * e, p.z + Math.cos(q + k) * e); o.ry += sudut(Math.atan2(px - o.x, pz - o.z) + o.sisi * 1.5 - o.ry) * Math.min(1, dt * 6); o.o.position.set(o.x, 0, o.z); o.o.rotation.set(0, o.ry, 0); for (const t of o.tangan) t.rotation.x *= 1 - Math.min(1, dt * 6);
+  if (Math.abs(s) > .05 && tampak(o.x, o.z) && o.tPergi < 2.5) return;
+  const kena = o.pergi === 'senter' && !S.pengikut; for (const b of BUAH) if (b.ada && b.pohon === p) b.janji = S.w + ATUR.janji; hilang(o); // durennya aman sebentar
+  if (kena) { S.pengikut = o; S.ikut = ATUR.ikut; S.acuan = yaw; S.goda = acak(['langkah', 'siul', 'panggil', 'bahu']); S.tGoda = ATUR.goda[0] + 1; S.langkahL = S.langkah; S.kenaTotal++; kata(L.diam, 4); }
+}
+const usir = (o, sebab) => { if (!o.pergi) { o.pergi = sebab; o.tPergi = 0; } };
 function tujuan(o) {
   let p; const b = acak(BUAH.filter(b => b.ada && !jebakan(b)))[0]; // Udin tidak pernah mendekati duren yang ditunggui
   if (S.pulang) p = { x: 2.2, z: 1.6 }; else if (b && Math.random() < ATUR.temanDekat) p = cari(b.x, b.z, 1.2, 2.4, .4);
@@ -237,43 +249,48 @@ function jatuhkan(b) {
   const p = cari(ph.x, ph.z, ph.r + 1, ph.r + 1.7, .35); b.x = p.x; b.z = p.z; b.pohon = ph; b.janji = 0; b.ada = true; b.m.position.set(p.x, 0, p.z); b.m.rotation.y = rnd(0, 6);
   // Hanya berpindah kalau tempat lamanya sedang di luar pandangan. Batangnya sendiri menutupi tempat barunya.
   const o = acak(BUKAN.filter((o, i) => S.dapat >= ATUR.muncul[i] && !o.sadar && S.pengikut !== o && (!o.ada || !tampak(o.x, o.z) && jarak(o) > 6)))[0];
-  if (o && jauh(p, 7) && Math.random() < ATUR.umpan) sembunyi(o, ph);
+  if (o && !o.pergi && jauhUdin(ph, ATUR.takutUdin + 1.5) && jauh(p, 7) && Math.random() < ATUR.umpan) sembunyi(o, ph);
   gedebuk(p.x, p.z); kata(isi(L.jatuh, '', arah(p.x, p.z)), 3.5); if (TEMAN[0].diam > 0) TEMAN[0].diam = .1;
 }
-// Selama dilihat dia diam. Begitu kamu berpaling: hilang, pindah pohon, atau (kalau tadi kesenter) ikut di belakangmu.
+// Dia tidak berpindah pohon selama dilihat, hanya bereaksi. Begitu kamu berpaling: ganti sisi, pindah pohon, atau hilang.
 const maju01 = a => a[0] + (a[1] - a[0]) * Math.min(1, S.dapat / (ATUR.duren - 1));
 const luar = p => { bola.radius = 2.6; const t = tampak(p.x, p.z); bola.radius = 1.1; return !t; }; // seluruh pohon dan sekitarnya di luar pandangan
-const kosong = p => BUKAN.every(q => !q.ada || q.pohon !== p) && luar(p);
+const kosong = p => BUKAN.every(q => !q.ada || q.pohon !== p) && luar(p) && jauhUdin(p, ATUR.takutUdin + 1.5);
 function pindah(o) { // ke duren lain yang tidak sedang kamu dekati, atau ke pohon yang lebih dekat denganmu
   const b = acak(BUAH.filter(b => b.ada && !jebakan(b) && !(b.janji > S.w) && jarak(b) > 7 && b.pohon !== o.pohon && kosong(b.pohon)))[0], d = maju01(ATUR.dekat);
   const p = b && Math.random() < .65 ? b.pohon : acak(POHON.filter(p => jarak(p) > d && jarak(p) < d + 4 && kosong(p) && BUAH.every(b => !b.ada || Math.hypot(b.x - p.x, b.z - p.z) > ATUR.jebak + 1.2)))[0];
   if (p) sembunyi(o, p); else hilang(o);
 }
-function hilang(o) { o.ada = o.sadar = o.pernah = false; o.tKembali = rnd(maju01([ATUR.kembali[0][0], ATUR.kembali[1][0]]), maju01([ATUR.kembali[0][1], ATUR.kembali[1][1]])); }
+function hilang(o) { o.ada = o.sadar = o.pernah = false; o.pergi = ''; sinari(o, 0); o.tKembali = rnd(maju01([ATUR.kembali[0][0], ATUR.kembali[1][0]]), maju01([ATUR.kembali[0][1], ATUR.kembali[1][1]])); }
 function hidupkan(dt) {
   BUKAN.forEach((o, i) => {
     if (S.pengikut === o || S.dapat < ATUR.muncul[i]) return;
     if (!o.ada) { if ((o.tKembali -= dt) <= 0) pindah(o); return; }
+    if (!o.pergi && !jauhUdin(o, ATUR.takutUdin)) usir(o, 'udin');
+    if (o.pergi) return mundur(o, dt); bereaksi(o, dt);
     if (tampak(o.x, o.z)) { o.tLuar = 0; if (jarak(o) < 16 && kelihatan(o)) { o.pernah = true; if (jarak(o) > 3) o.sempat += dt; } return; }
     if (!luar(o.pohon)) return;
     if (!kelihatan(o) && jarak(o) > 5 && S.w > (o.tGeser || 0)) { const { sadar, pernah, tLuar } = o; sembunyi(o, o.pohon); Object.assign(o, { sadar, pernah, tLuar, tGeser: S.w + 1.5 }); } // tertutup batang dari arahmu: geser supaya tetap mengintip
     if (!o.pernah || (o.tLuar += dt) < o.batas) return; o.pernah = false;
-    if (o.sadar && !S.pengikut) { o.ada = o.sadar = false; S.pengikut = o; S.ikut = ATUR.ikut; S.acuan = yaw; S.kenaTotal++; kata(L.diam, 3); return; }
     if (Math.random() < maju01(ATUR.ubah)) { const u = Math.random(); u < ATUR.caranya[0] ? sembunyi(o, o.pohon, -o.sisi) : u < ATUR.caranya[1] ? pindah(o) : hilang(o); } else o.tLuar = 0;
   });
   if (!S.pengikut) return;
-  // acuan mengejar arah pandangmu pelan-pelan: memutar pelan aman, berbalik mendadak tidak
-  S.acuan += (yaw - S.acuan) * Math.min(1, dt / ATUR.pelan);
-  if (Math.abs(yaw - S.acuan) > ATUR.balik && bebas(px - Math.sin(yaw) * 1.1, pz - Math.cos(yaw) * 1.1, .2)) return kejutkan();
-  if ((S.ikut -= dt) <= 0) { hilang(S.pengikut); S.pengikut = null; }
+  const toleh = Math.abs(yaw - S.acuan), [a, b] = ATUR.balik; S.tutupan = clamp((toleh - a) / (b - a), 0, 1) * .3; if (toleh > b) return tangkap();
+  godaan(dt); if (S.langkah > S.langkahL + .5) { S.langkahL = S.langkah; S.tapakL = .24; } if (S.tapakL > 0 && (S.tapakL -= dt) <= 0) daun(.12, rnd(-.2, .2)); // langkahnya menyusul langkahmu
+  if ((S.ikut -= jauhUdin({ x: px, z: pz }, ATUR.takutUdin) ? dt : dt * 3) <= 0) { hilang(S.pengikut); S.pengikut = null; S.tutupan = 0; kata(L.pergi, 2.5); }
 }
-function kejutkan() {
-  const o = S.pengikut; mode('kejut'); lepas(); S.kejut++; S.pit0 = pit; $('teks').textContent = ''; o.ada = true; o.muka.visible = true; for (const q of TEMAN) if (jarak(q) < 2.2) q.ada = false;
-  if (!P.lembut) { let l = 0; bunyi(.9, t => { l += (Math.random() * 2 - 1 - l) * .5; return (Math.sin(6.2832 * (70 * t - 25 * t * t)) * 1.2 + l * 1.3) * Math.exp(-t * 4.5); }, 1); }
+// Godaan supaya kamu ingin berbalik. Semuanya bohong: tidak ada apa-apa di situ selain dia.
+function godaan(dt) {
+  if ((S.tGoda -= dt) > 0 || !S.goda.length) return; const g = S.goda.shift(); S.tGoda = ATUR.goda[1]; S.nGoda++; kata(L.goda[g], 2.6);
+  if (g === 'langkah') for (let i = 0; i < 4; i++) setTimeout(() => { if (S.pengikut && !jeda) daun(.3 + i * .09, rnd(-.25, .25)); }, i * 430);
+  else if (g === 'siul') bunyi(1.7, t => { const f = t < .7 ? 880 + t * 260 : 1080 - (t - .8) * 330, k = t < .7 ? Math.sin(t / .7 * Math.PI) : t < .8 ? 0 : Math.sin((t - .8) / .9 * Math.PI); S.fSiul = (t ? S.fSiul : 0) + 6.2832 * (f + Math.sin(t * 34) * 9) / ac.sampleRate; return (Math.sin(S.fSiul) + (Math.random() - .5) * .12) * k; }, .16, rnd(-.3, .3));
+  else if (g === 'bahu') { S.colek = .5; bunyi(.16, t => Math.sin(t * 95 * 6.2832) * Math.exp(-t * 30) + (Math.random() - .5) * .3 * Math.exp(-t * 40), .7, .5); }
+  else ranting(rnd(-.3, .3));
 }
+function tangkap() { S.sebab = 'toleh'; tutup('ditangkap'); S.kejut++; S.tutup0 = S.tutupan; let l = 0; bunyi(3, t => { l += (Math.random() * 2 - 1 - l) * .06; return (l * 1.6 + Math.sin(t * 46 * 6.2832) * .5) * Math.min(1, t / 1.8) * Math.min(1, (3 - t) * 2); }, .8); }
 function periksaSorot(dt) {
   for (const o of SEMUA) { if (!o.ada) continue; if (!tersorot(o)) { o.kena = Math.max(0, o.kena - dt); continue; }
-    if (o.palsu) { o.kena += dt; if (o.kena >= ATUR.sadar) o.sadar = true; }
+    if (o.palsu) { o.kena += dt; if (o.kena >= ATUR.sadar && !o.sadar) { o.sadar = true; if (S.pengikut) kata(L.tetap, 2.5); } if (o.sadar && !S.pengikut) usir(o, 'senter'); }
     else { o.kena += dt; if (o.kena < .35 || o.jeda > 0) continue;
       if (S.pulang) { o.jeda = 9; o.tunjuk = 2; o.arahkan = null; kata(L.ayo, 2.5); }
       else { o.jeda = 9; o.tunjuk = 3; const b = o.arahkan = terdekat(BUAH.filter(b => b.ada && !jebakan(b))); if (b) b.janji = S.w + ATUR.janji; kata(b ? isi(L.silauDuren, '', arah(b.x, b.z)) : L.silau, 3.5); } } }
@@ -303,12 +320,8 @@ function rombongan(o, i, dt) { o.x = [-.6, .6][i]; o.z = -4.5 - S.tr * 1.1; o.m 
 function siapkanAkhir() { px = 0; pz = -2.4; yaw = 0; pit = -.05; S.tr = 0; S.nyala = false; S.tinggi = 1.55; S.miring = 0; for (const b of BUAH) b.ada = false; for (const o of SEMUA) { o.ada = false; o.tatap = 0; } }
 const lewat = a => S.tm - S.dt < a && S.tm >= a;
 const ADEGAN = {
-  kejut(dt) { // tepat di depan muka, lalu gelap, lalu kamu masih di tempat yang sama
-    const o = S.pengikut, lembut = !!P.lembut;
-    if (S.tm < 1.1) { const d = (lembut ? 1.5 : .95) - (lembut ? .2 : .36) * clamp(S.tm / .5, 0, 1); pit = S.pit0 * Math.max(0, 1 - S.tm / .12); letak(o, px - Math.sin(yaw) * d, pz - Math.cos(yaw) * d); o.ry = Math.atan2(px - o.x, pz - o.z); o.o.position.set(o.x, -.08, o.z); o.o.rotation.set(0, o.ry, lembut ? 0 : Math.sin(S.tm * 70) * .03); o.atas.rotation.x = .12; }
-    S.gelap = lembut && S.tm < .5 ? 1 - S.tm * 2 : S.tm < 1.1 ? 0 : S.tm < 2.4 ? 1 : clamp(1 - (S.tm - 2.4) / .8, 0, 1);
-    if (lewat(1.2)) { o.muka.visible = false; for (const q of TEMAN) q.ada = true; S.pengikut = null; hilang(o); if (S.dapat && !S.pulang) { S.dapat--; MUATAN[S.dapat].visible = false; S.kurang = true; } }
-    if (S.tm > 3.2) { S.gelap = 0; mode('main'); kata(S.kurang ? L.kurang : L.pergi, 3); S.kurang = false; } },
+  ditangkap() { // dua tangan menutup matamu pelan-pelan dari belakang
+    const t = clamp(S.tm / 2.6, 0, 1); S.tutupan = S.tutup0 + (1 - S.tutup0) * t * t * (3 - 2 * t); S.gelap = clamp((S.tm - 2.3) / .9, 0, 1); if (S.tm > 3.8) { S.tutupan = 0; mode('kalah'); S.tm = 1.6; } },
   ditarik(dt) {
     const h = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, a = h(S.tm / .9), u = clamp((S.tm - 1) / 4, 0, 1);
     senter.position.lerpVectors(S.lampu0, v3.set(S.x0, .16, S.z0), a); senter.target.position.lerpVectors(S.bidik0, S.bidik1, a);
@@ -319,7 +332,7 @@ const ADEGAN = {
     S.gelap = clamp((S.tm - 4.4) / 1, 0, 1); if (S.tm > 5.8) { mode('kalah'); S.tm = 1.6; } },
   kalah(dt) { S.gelap = S.tm < 2.5 ? clamp(S.tm / 1.5, 0, 1) : S.tm < 9.5 ? 1 - clamp((S.tm - 3) / 1.5, 0, 1) : clamp((S.tm - 9.5) / 1.5, 0, 1); if (lewat(2.4)) siapkanAkhir();
     if (S.tm > 2.5) { S.tr += dt; [TEMAN[0], BUKAN[0]].forEach((o, i) => { o.ada = true; rombongan(o, i, dt); }); }
-    if (lewat(5)) kata(L.udinBerdua, 4); if (S.tm > 11.5) akhir(S.sebab ? L.hilang : L.masih, L.kKalah); },
+    if (lewat(5)) kata(L.udinBerdua, 4); if (S.tm > 11.5) akhir(S.sebab === 'toleh' ? L.menoleh : S.sebab ? L.hilang : L.masih, L.kKalah); },
   menang(dt) { S.gelap = S.tm < 2.5 ? clamp(S.tm / 1.5, 0, 1) : S.tm < 13 ? 1 - clamp((S.tm - 3) / 1.5, 0, 1) : clamp((S.tm - 13) / 1.5, 0, 1);
     if (lewat(2.4)) { siapkanAkhir(); px = 2.4; pz = -2.2; const P = POHON.filter(p => p.z > 2 && !terhalang(p.x + (p.z - pz) * .06, p.z - (p.x - px) * .06) && Math.atan2(p.x - px, p.z - pz) > -.1).sort((a, b) => jarak(a) - jarak(b))[0] || POHON[0]; sembunyi(BUKAN[0], P); S.yawT = Math.atan2(px - P.x, pz - P.z); if (S.yawT < 0) S.yawT += 6.2832; }
     if (S.tm > 2.5) { S.tr += dt; TEMAN.forEach((o, i) => { o.ada = true; rombongan(o, i, dt); }); }
@@ -328,7 +341,7 @@ const ADEGAN = {
 };
 function akhir(j, c) { S.hasil = S.mode; mode('selesai'); S.gelap = 1; $('teks').textContent = ''; $('judul').textContent = j; $('cerita').textContent = c; $('ulang').textContent = S.hasil === 'menang' ? L.lagi : L.ulang; $('akhir').hidden = false; $('ulang').focus({ preventScroll: true });
   if (S.hasil === 'menang') { try { const h = JSON.parse(localStorage.getItem('horor_tamat') || '[]'); if (!h.includes('berangkat-berdua')) localStorage.setItem('horor_tamat', JSON.stringify([...h, 'berangkat-berdua'])); } catch (e) {} if (window.gcount) gcount('berangkat-berdua/tamat', true); } if (document.pointerLockElement) document.exitPointerLock(); }
-function tutup(m) { mode(m); lepas(); S.pengikut = null; for (const o of BUKAN) o.muka.visible = false; $('atas').hidden = $('senter').hidden = $('menu').hidden = true; $('teks').textContent = ''; }
+function tutup(m) { mode(m); lepas(); S.pengikut = null; $('atas').hidden = $('senter').hidden = $('menu').hidden = true; $('teks').textContent = ''; }
 function update(dt) {
   S.dt = dt; S.w += dt; S.tm += dt; if (S.tTeks > 0 && (S.tTeks -= dt) <= 0) $('teks').textContent = '';
   if (S.mode === 'main') main(dt); else if (S.mode === 'awal') { pasangKamera(); gerakSosok(TEMAN[0], dt); } else if (ADEGAN[S.mode]) ADEGAN[S.mode](dt);
@@ -344,19 +357,29 @@ function gerak(dt) {
   if (Math.hypot(px + dx, pz + dz) > R - .4) { kata(L.pagar, 1.5); return; }
   if (jepit || !tabrak(px + dx, pz)) px += dx; if (jepit || !tabrak(px, pz + dz)) pz += dz; S.langkah += dt; if ((S.tapak -= dt) <= 0) { S.tapak = .5; daun(.22, 0); }
 }
+// ===== Tangan yang menutup mata: dilukis sekali, digeser dari kiri dan kanan =====
+const lukisTangan = q => { // sisi telapak, hampir hitam, hanya tepinya kena cahaya
+  const jari = [[190, 800, 92, -26], [385, 905, 98, -8], [580, 870, 96, 10], [765, 730, 84, 30]], warna = '#15100e';
+  const bentuk = (y, p, t, m) => { q.beginPath(); q.moveTo(120, y - t * 1.05); q.bezierCurveTo(330, y - t * 1.05, 420, y - t * .9 + m * .3, 500, y - t * .95 + m * .4); q.bezierCurveTo(600, y - t * .98 + m * .6, 660, y - t * .78 + m * .8, p - 50, y - t * .66 + m); q.bezierCurveTo(p + 22, y - t * .6 + m, p + 22, y + t * .6 + m, p - 50, y + t * .66 + m); q.bezierCurveTo(660, y + t * .8 + m * .8, 600, y + t + m * .6, 500, y + t * .95 + m * .4); q.bezierCurveTo(420, y + t * .9 + m * .3, 330, y + t * 1.05, 120, y + t * 1.05); q.closePath(); };
+  q.fillStyle = warna; q.fillRect(0, 60, 330, 860);
+  for (const [y, p, t, m] of jari) { q.save(); bentuk(y, p, t, m); q.fillStyle = warna; q.fill(); q.clip(); q.filter = 'blur(12px)'; q.lineWidth = 20; const l = q.createLinearGradient(330, 0, p, 0); l.addColorStop(0, '#6b3a2800'); l.addColorStop(.5, '#7a4632aa'); l.addColorStop(1, '#a8654aee'); q.strokeStyle = l; bentuk(y, p, t, m); q.stroke();
+    q.filter = 'blur(16px)'; q.fillStyle = '#4a2c2240'; for (const [a, b] of [[430, 590], [625, p - 130], [p - 105, p - 5]]) { q.beginPath(); q.ellipse((a + b) / 2, y + m * .7, Math.max(10, (b - a) / 2), t * .5, 0, 0, 7); q.fill(); } q.restore(); }
+  q.globalCompositeOperation = 'destination-out'; for (const y of [0, 1000]) { const l = q.createLinearGradient(0, y, 0, y ? 900 : 90); l.addColorStop(0, '#000'); l.addColorStop(1, '#0000'); q.fillStyle = l; q.fillRect(0, y ? 900 : 0, 920, 100); } };
+const TUTUP = ['kiri', 'kanan'].map(n => { const c = $(n); c.width = 920; c.height = 1000; lukisTangan(c.getContext('2d')); return c; });
+function tanganTutup() { const p = S.tutupan, l = innerWidth, t = innerHeight * 1.12, w = Math.max(l * .66, t * .92), x = p * l * .63 - w, g = Math.sin(S.w * 9) * p * 2; TUTUP.forEach((c, i) => { c.style.display = p > .002 ? 'block' : 'none'; c.style.width = w + 'px'; c.style.height = t + 'px'; c.style.transform = i ? `translate(${-x}px,${g + t * .04}px) scaleX(-1)` : `translate(${x}px,${-g}px)`; }); }
 // ===== Gambar =====
 let komp = null, bloom, skala = 1, perluPanggang = true;
 function susunMutu() { if (P.mutu && !komp) { komp = new THREE.EffectComposer(rd); komp.renderTarget1.samples = komp.renderTarget2.samples = 2; komp.addPass(new THREE.RenderPass(sc, cam)); bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), .3, .45, .9); komp.addPass(bloom); komp.addPass(new THREE.OutputPass()); } bulanL.castShadow = !!P.mutu; perluPanggang = true; ukur(); }
 function ukur() { const l = innerWidth, t = innerHeight, d = Math.min(devicePixelRatio || 1, 1.5) * skala; rd.setPixelRatio(d); rd.setSize(l, t, false); if (komp) { komp.setPixelRatio(d); komp.setSize(l, t); bloom.setSize(l * d / 4, t * d / 4); } cam.aspect = l / t; cam.fov = l < t ? 78 : 68; cam.updateProjectionMatrix(); PEGANG.position.set(l < t ? .13 : .25, -.25, -.42); PEGANG.rotation.set(.1, .12, 0); }
 addEventListener('resize', ukur);
 function gambar() {
-  pasangKamera(); const main = S.mode === 'main' || S.mode === 'kejut', aw = S.mode === 'awal';
+  pasangKamera(); const main = S.mode === 'main' || S.mode === 'ditangkap', aw = S.mode === 'awal';
   if (aw) { cam.position.set(Math.sin(S.w * .1) * .3 + 2.4, 1.5, 6.2); cam.rotation.set(.03, .28 + Math.sin(S.w * .07) * .05, 0); }
   senter.intensity = (main || S.mode === 'ditarik') && S.nyala ? 24 : 0; PEGANG.visible = main; PEGANG.userData.kl.visible = S.nyala; PEGANG.position.y = -.25 + Math.abs(Math.sin(S.langkah * 8)) * .008;
   langit.position.copy(cam.position); bulanM.position.copy(cam.position).add(v3.set(26, 26, -72)); bulanM.lookAt(cam.position); lampuG.intensity = 9 * (1 + Math.sin(S.w * 13) * .03 + Math.sin(S.w * 31) * .02);
   for (const o of SEMUA) o.o.visible = o.ada; for (const b of BUAH) b.m.visible = b.ada; TINGGAL.visible = S.mode === 'ditarik' && S.tm > .9;
   kAcak.forEach(([x, y, z, f], i) => { kPos[i * 3] = x + Math.sin(S.w * .4 + f) * 1.2; kPos[i * 3 + 1] = Math.sin(S.w * .9 + f * 3) > -.2 ? y + Math.sin(S.w * .7 + f) * .3 : -5; kPos[i * 3 + 2] = z + Math.cos(S.w * .3 + f) * 1.2; if (Math.hypot(kPos[i * 3] - cam.position.x, kPos[i * 3 + 2] - cam.position.z) < 3.5) kPos[i * 3 + 1] = -5; }); kGeo.attributes.position.needsUpdate = true;
-  $('gelap').style.opacity = S.gelap; rd.toneMappingExposure = 1.25 * P.terang;
+  $('gelap').style.opacity = S.gelap; tanganTutup(); rd.toneMappingExposure = 1.25 * P.terang;
   if (perluPanggang) { perluPanggang = false; const sm = [...SEMUA.map(o => o.o), ...BUAH.map(b => b.m), PEGANG], v = sm.map(m => m.visible); sm.forEach(m => m.visible = false); bulanL.shadow.needsUpdate = true; rd.render(sc, cam); sm.forEach((m, i) => m.visible = v[i]); } // bayangan bulan dihitung sekali, hanya dari benda yang diam
   if (++bingkai % 2 === 0 || !main) senter.shadow.needsUpdate = true; if (P.mutu && komp) komp.render(); else rd.render(sc, cam);
 }
@@ -377,17 +400,17 @@ $('senter').addEventListener('pointerdown', e => { e.preventDefault(); saklar();
 const KEY = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', KeyD: 'r', ArrowLeft: 'tl', ArrowRight: 'tr' };
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey) return; if ((e.code === 'KeyP' || e.code === 'Escape') && !e.repeat) { if (jeda) lanjut(); else jedakan(); return; } if (!bisa()) return; if (e.code === 'KeyF') { if (!e.repeat) saklar(); return; } if (!KEY[e.code]) return; keys.add(KEY[e.code]); e.preventDefault(); });
 addEventListener('keyup', e => { if (KEY[e.code]) keys.delete(KEY[e.code]); }); addEventListener('blur', lepas); addEventListener('contextmenu', e => e.preventDefault());
-const bermain = () => ['main', 'kejut', 'ditarik'].includes(S.mode);
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) { if (S.mode !== 'ditarik') jedakan(); } else if (!bermain() || jeda) document.exitPointerLock(); });
+const bermain = () => ['main', 'ditangkap', 'ditarik'].includes(S.mode);
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) { if (S.mode === 'main') jedakan(); } else if (!bermain() || jeda) document.exitPointerLock(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { jedakan(); if (ac) ac.suspend(); } else if (ac && !jeda) ac.resume(); });
 // ===== Menu =====
 function jedakan() { if (jeda || !bermain()) return; jeda = true; lepas(); if (ac) ac.suspend(); $('jeda').hidden = false; $('menu').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); $('lanjut').focus({ preventScroll: true }); }
-function lanjut() { if (!jeda) return; jeda = false; $('jeda').hidden = true; $('menu').hidden = S.mode === 'ditarik'; if (ac) ac.resume(); document.activeElement.blur(); if (S.mode !== 'ditarik') kunci(); }
+function lanjut() { if (!jeda) return; jeda = false; $('jeda').hidden = true; $('menu').hidden = S.mode !== 'main'; if (ac) ac.resume(); document.activeElement.blur(); if (S.mode === 'main') kunci(); }
 function awal() { jeda = false; if (ac) ac.resume(); baru(); { const [x, z] = [px, pz]; px = 2.4; pz = 6.2; const p = POHON.filter(p => p.z < 0 && Math.abs(Math.atan2(px - p.x, pz - p.z) - .3) < .3 && !terhalang(p.x + .5, p.z)).sort((a, b) => jarak(a) - jarak(b))[0]; if (p) sembunyi(BUKAN[0], p); px = x; pz = z; } $('jeda').hidden = $('akhir').hidden = $('atas').hidden = $('menu').hidden = $('senter').hidden = true; $('teks').textContent = ''; $('awal').hidden = false; tulis(); }
 function mulai() { siapkanSuara(); if (window.gmulai) gmulai('kebun'); jeda = false; baru(); mode('main'); jmlLalu = ''; $('awal').hidden = $('akhir').hidden = true; $('atas').hidden = $('menu').hidden = false; $('senter').hidden = !hp; document.activeElement.blur(); kata(L.tunggu, 2.5); kunci(); }
-function tulis() { document.documentElement.lang = P.bhs; document.title = L.judul; for (const e of document.querySelectorAll('[data-t]')) e.textContent = L[e.dataset.t]; for (const e of document.querySelectorAll('[data-h]')) e.innerHTML = L[e.dataset.h]; $('bahasa').textContent = L.bahasa; $('kejut').textContent = L.kejut[P.lembut]; $('mutu').textContent = L.mutu[P.mutu]; c3.setAttribute('aria-label', L.kPc); $('semua').hidden = location.protocol === 'file:'; $('semua').href = P.bhs === 'en' ? '../horor/en/' : '../horor/'; }
+function tulis() { document.documentElement.lang = P.bhs; document.title = L.judul; for (const e of document.querySelectorAll('[data-t]')) e.textContent = L[e.dataset.t]; for (const e of document.querySelectorAll('[data-h]')) e.innerHTML = L[e.dataset.h]; $('bahasa').textContent = L.bahasa; $('mutu').textContent = L.mutu[P.mutu]; c3.setAttribute('aria-label', L.kPc); $('semua').hidden = location.protocol === 'file:'; $('semua').href = P.bhs === 'en' ? '../horor/en/' : '../horor/'; }
 $('mulai').onclick = $('ulang').onclick = mulai; $('pulang').onclick = $('keluar').onclick = awal; $('lanjut').onclick = lanjut; $('menu').onclick = jedakan;
-$('bahasa').onclick = () => { P.bhs = P.bhs === 'id' ? 'en' : 'id'; L = T[P.bhs]; simpan(); try { localStorage.setItem('bahasa_horor', P.bhs); } catch (e) {} tulis(); }; $('kejut').onclick = () => { P.lembut = 1 - P.lembut; simpan(); tulis(); }; $('mutu').onclick = () => { P.mutu = 1 - P.mutu; skala = 1; simpan(); susunMutu(); tulis(); };
+$('bahasa').onclick = () => { P.bhs = P.bhs === 'id' ? 'en' : 'id'; L = T[P.bhs]; simpan(); try { localStorage.setItem('bahasa_horor', P.bhs); } catch (e) {} tulis(); }; $('mutu').onclick = () => { P.mutu = 1 - P.mutu; skala = 1; simpan(); susunMutu(); tulis(); };
 for (const [id, k] of [['aPeka', 'peka'], ['aVol', 'vol'], ['aTerang', 'terang']]) { $(id).value = P[k]; $(id).oninput = e => { P[k] = +e.target.value; simpan(); if (k === 'vol' && ac) induk.gain.value = P.vol * .8; }; }
 // ===== Putaran. Kalau perangkat keteteran, ketajaman turun dulu, lalu bloom dan bayangan bulan dimatikan =====
 let lalu = 0, hidup = true, lambat = 0, hitung = 0;

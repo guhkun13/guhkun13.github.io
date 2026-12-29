@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1420">
 <title>Berangkat Berdua</title>
-<meta name="description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Jangan menyenter dia, dan jangan berbalik mendadak kalau jangkriknya diam. Dalam bahasa Indonesia dan Inggris. Ada jump scare, bisa dibuat lembut.">
+<meta name="description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Senter bisa mengusirnya, tapi sesudah itu jangan menoleh ke belakang, apa pun yang kamu dengar. Dalam bahasa Indonesia dan Inggris. Tanpa jump scare.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Berangkat Berdua">
-<meta property="og:description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Jangan menyenter dia, dan jangan berbalik mendadak kalau jangkriknya diam. Dalam bahasa Indonesia dan Inggris. Ada jump scare, bisa dibuat lembut.">
+<meta property="og:description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Senter bisa mengusirnya, tapi sesudah itu jangan menoleh ke belakang, apa pun yang kamu dengar. Dalam bahasa Indonesia dan Inggris. Tanpa jump scare.">
 <meta property="og:url" content="https://guhkun13.github.io/berangkat-berdua/">
 <meta property="og:image" content="https://guhkun13.github.io/berangkat-berdua/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Berangkat Berdua">
-<meta name="twitter:description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Jangan menyenter dia, dan jangan berbalik mendadak kalau jangkriknya diam. Dalam bahasa Indonesia dan Inggris. Ada jump scare, bisa dibuat lembut.">
+<meta name="twitter:description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Senter bisa mengusirnya, tapi sesudah itu jangan menoleh ke belakang, apa pun yang kamu dengar. Dalam bahasa Indonesia dan Inggris. Tanpa jump scare.">
 <meta name="twitter:image" content="https://guhkun13.github.io/berangkat-berdua/og.png">
 <style>
 :root{--api:#e2c65a;--teks:#f3ead8;--pudar:#b9c2c9}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#0b1420;color:var(--teks);font:17px/1.5 system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.tutup{position:fixed;inset:auto;top:-6vh;display:none;pointer-events:none;filter:blur(1.5px)}#kiri{left:0}#kanan{left:auto;right:0}
 #gelap{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
 #senter{position:fixed;right:20px;bottom:max(28px,env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;padding:0}
 button,select{font:inherit;font-weight:600;color:var(--teks);background:#14202dcc;border:1px solid #6d7f8d;border-radius:12px;min-height:48px;padding:8px 18px;cursor:pointer;touch-action:manipulation}
@@ -59,6 +60,7 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
 </head>
 <body>
 <canvas id="c3"></canvas>
+<canvas id="kiri" class="tutup"></canvas><canvas id="kanan" class="tutup"></canvas>
 <div id="gelap"></div>
 <div id="stik" hidden><i></i></div>
 <div id="atas" hidden><div id="jml" role="img"></div><div><span id="jam" style="display:inline-block"></span><span id="sunyi" class="sunyi"></span></div></div>
@@ -69,7 +71,7 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
   <h1 data-t="judul">Berangkat Berdua</h1>
   <p data-t="a1"></p><p data-h="a2"></p><p data-h="a3"></p>
   <button class="utama" id="mulai" data-t="mulai" disabled>Memuat... / Loading...</button>
-  <div class="dua"><button id="bahasa"></button><button id="kejut"></button></div>
+  <div class="dua"><button id="bahasa"></button></div>
   <p class="kecil"><span class="pc" data-t="kPc"></span><span class="hp" data-t="kHp"></span></p>
   <p class="kecil" data-t="awas"></p>
   <a id="semua" data-t="semua" hidden></a>
@@ -86,6 +88,6 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
   <button id="keluar" data-t="keluar"></button>
 </div></div>
 <div class="layar" id="akhir" hidden><div><h2 id="judul"></h2><p id="cerita"></p><button class="utama" id="ulang"></button><button id="pulang" data-t="keluar" style="margin:0"></button></div></div>
-<script src="three-bloom.global.js"></script><script src="suara.js"></script><script src="game.js?v=1798540050"></script>
+<script src="three-bloom.global.js"></script><script src="suara.js"></script><script src="game.js?v=1798547044"></script>
 </body>
 </html>

@@ -199,14 +199,15 @@ const keys=new Set();let tahan=false,gerak=null,lihat=null;
 const say=(s,t=3.2)=>{S.teks=s;S.tt=t};
 function mode(m){S.mode=m;S.tm=0}
 function mulai(){Object.assign(S,{ronde:0,curiga:0,dipakai:[],gagal:0,totalGagal:0});Object.assign(P,{x:0,z:3.6,yaw:0,pitch:0,senter:true,di:null,napas:ATUR.napas,sesak:false});$('#awal').hidden=$('#akhir').hidden=true;$('#main').hidden=false;$('#gelap').style.opacity=0;amb.intensity=.05;amb.color.set("#7fb0a6");amb.groundColor.set("#1a130d");for(const l of bulan){l.color.set("#6fb3a8");l.intensity=.34}hitungLagi()}
-function hitungLagi(){mode('hitung');S.n=0;S.t=S.ronde?1.5:4;S.curiga=0;S.bisik=false;Object.assign(D,{x:TIANG[0],z:TIANG[1],antre:[],diam:0,s:null});
- const b=T.filter(t=>!S.dipakai.includes(t)&&t!==P.di),rapat=b.filter(t=>t.k===2);S.isi=S.ronde>=2&&b.length>2?acak(rapat.length&&Math.random()<.6?rapat:b):null;
- say(S.ronde?'Dia menghitung lagi. Pindah tempat.':'Dari ujung lorong, ada yang mulai menghitung.')}
+function hitungLagi(){if(P.di)keluar();tahan=false;mode('hitung');S.n=0;S.t=S.ronde?1.5:4;S.curiga=0;S.bisik=false;Object.assign(D,{x:TIANG[0],z:TIANG[1],antre:[],diam:0,s:null});
+ const b=T.filter(t=>!S.dipakai.includes(t)),rapat=b.filter(t=>t.k===2);S.isi=S.ronde>=2&&b.length>2?acak(rapat.length&&Math.random()<.6?rapat:b):null;
+ say(S.ronde?'Dia menghitung lagi. Kamu keluar. Cari tempat lain.':'Dari ujung lorong, ada yang mulai menghitung.')}
 const bisa=t=>!S.dipakai.includes(t);
 function dekat(){if(P.di)return null;let b=null,j=1.75;for(const t of T){if(t.r!==ruang(P.x,P.z))continue;const d=Math.min(H(P.x-t.m[0],P.z-t.m[2]),H(P.x-t.d[0],P.z-t.d[1])+.5);if(d<j){j=d;b=t}}return b}
+function keluar(){const t=P.di;P.di=null;P.x=t.d[0];P.z=t.d[1];P.y=1.6;P.yaw=t.a;P.pitch=0;rekam('buka',.35)||des(.12,700,.25)}
 function aksi(){
  if(S.mode!=='hitung')return P.di&&S.mode==='cari'?say('Jangan keluar dulu.',1.5):0;
- if(P.di){const t=P.di;P.di=null;P.x=t.d[0];P.z=t.d[1];P.y=1.6;P.yaw=t.a;P.pitch=0;rekam('buka',.35)||des(.12,700,.25);return}
+ if(P.di){keluar();return}
  const t=dekat();if(!t)return;
  if(!bisa(t))return say('Tempat ini sudah kamu pakai.',2);
  if(t===S.isi){des(.12,900,1.4,0,3,.6);return say('Sudah ada yang bersembunyi di sini. Cari yang lain.',3)}
@@ -279,9 +280,8 @@ function gambar(){cam.position.set(P.x,P.y,P.z);cam.rotation.set(P.pitch,P.yaw,0
  if(S.curiga>0&&S.mode==='cari'){const q=g.createRadialGradient(W/2,Hh/2,Math.min(W,Hh)*.1,W/2,Hh/2,H(W,Hh)*.5);q.addColorStop(0,'#0000');q.addColorStop(1,`rgba(0,0,0,${lim(S.curiga*1.3,0,1)})`);g.fillStyle=q;g.fillRect(0,0,W,Hh)}}
 const isi=(q,s)=>{const e=$(q);if(e.textContent!==s)e.textContent=s};
 function hud(){const t=dekat(),di=!!P.di,c=S.mode==='cari',h=S.mode==='hitung';let a='',b='',j='';
- if(h&&!di){a='Cari tempat sembunyi';b='Dekati salah satu tempat sebelum hitungan sembilan selesai.';if(t)j=!bisa(t)?'Sudah dipakai':HP?'Ketuk Sembunyi: '+t.n:'[E] Sembunyi: '+t.n}
- else if(h&&bisa(P.di)){a=P.senter?'Matikan senter':'Tunggu di sini';b=P.senter?(HP?'Ketuk Senter.':'Tekan F.'):(HP?'Ketuk Keluar':'Tekan E')+' kalau mau pindah.'}
- else if(h){a='Pindah tempat';b=(HP?'Ketuk Keluar':'Tekan E untuk keluar')+', lalu cari tempat yang belum dipakai.'}
+ if(h&&!di){a='Cari tempat sembunyi';b=P.senter?'Dekati salah satu tempat sebelum hitungan sembilan selesai.':HP?'Ketuk Senter untuk menyalakan senter.':'Tekan F untuk menyalakan senter.';if(t)j=!bisa(t)?'Sudah dipakai':HP?'Ketuk Sembunyi: '+t.n:'[E] Sembunyi: '+t.n}
+ else if(h){a=P.senter?'Matikan senter':'Tunggu di sini';b=P.senter?(HP?'Ketuk Senter.':'Tekan F.'):(HP?'Ketuk Keluar':'Tekan E')+' kalau mau pindah.'}
  else if(c){a=P.senter?'Matikan senter!':'Jangan ketahuan';b=P.senter?(HP?'Ketuk Senter.':'Tekan F.'):'Tahan napas hanya saat langkahnya berhenti di depanmu.';if(D.s===P.di&&S.ronde<2&&!S.menahan&&!P.sesak)j=HP?'Tahan tombol Tahan napas':'Tahan [Spasi]';else if(S.curiga>.35)j='Dia curiga'}
  isi('#tugas b',a);isi('#tugas span',b);isi('#hitung',h&&S.n?String(S.n):'');isi('#ronde',`Ronde ${Math.min(S.ronde+1,ATUR.ronde)} dari ${ATUR.ronde}`);isi('#teks',S.teks);isi('#ajak',j);
  $('#napas').hidden=!(c&&di);$('#napas i').style.width=P.napas/ATUR.napas*100+'%';$('#napas i').style.background=P.sesak?'#777':'#eee';

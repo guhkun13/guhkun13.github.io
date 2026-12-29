@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id" class="memuat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1420">
+<title>Berangkat Berdua</title>
+<meta name="description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Jangan menyenter dia, dan jangan berbalik mendadak kalau jangkriknya diam. Dalam bahasa Indonesia dan Inggris. Ada jump scare, bisa dibuat lembut.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Berangkat Berdua">
+<meta property="og:description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Jangan menyenter dia, dan jangan berbalik mendadak kalau jangkriknya diam. Dalam bahasa Indonesia dan Inggris. Ada jump scare, bisa dibuat lembut.">
+<meta property="og:url" content="https://guhkun13.github.io/berangkat-berdua/">
+<meta property="og:image" content="https://guhkun13.github.io/berangkat-berdua/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Berangkat Berdua">
+<meta name="twitter:description" content="Horor kebun duren malam hari. Kamu dan Udin mencari duren jatuh pakai senter, tapi durennya bisa jadi umpan. Periksa dulu pohon di dekatnya, siapa tahu ada yang mengintip. Jangan menyenter dia, dan jangan berbalik mendadak kalau jangkriknya diam. Dalam bahasa Indonesia dan Inggris. Ada jump scare, bisa dibuat lembut.">
+<meta name="twitter:image" content="https://guhkun13.github.io/berangkat-berdua/og.png">
+<style>
+:root{--api:#e2c65a;--teks:#f3ead8;--pudar:#b9c2c9}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#0b1420;color:var(--teks);font:17px/1.5 system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#gelap{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
+#senter{position:fixed;right:20px;bottom:max(28px,env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;padding:0}
+button,select{font:inherit;font-weight:600;color:var(--teks);background:#14202dcc;border:1px solid #6d7f8d;border-radius:12px;min-height:48px;padding:8px 18px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--api);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+#stik{position:fixed;width:112px;height:112px;margin:-56px;border:2px solid #ffffff55;border-radius:50%;pointer-events:none}#stik i{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:#ffffff55}
+.hp{display:none}@media(pointer:coarse){.pc{display:none}.hp{display:inline}}
+#atas{position:fixed;top:max(12px,env(safe-area-inset-top));left:16px;right:112px;max-width:380px;pointer-events:none}
+#jml{display:flex;gap:3px;height:26px}#jml svg{width:24px;height:26px;fill:#ffffff38}#jml svg.ada{fill:var(--api);filter:drop-shadow(0 0 4px #ff9a3c88)}
+#jam{font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000,0 0 8px #000;margin-top:2px}#sunyi{margin-left:14px;font-weight:700;color:var(--api);text-shadow:0 1px 3px #000,0 0 8px #000}
+#menu{position:fixed;top:max(10px,env(safe-area-inset-top));right:14px;min-width:56px;padding:6px 12px}
+#teks{position:fixed;top:88px;left:0;right:0;margin:0 auto;max-width:640px;box-sizing:border-box;padding:0 18px;text-align:center;font-size:20px;font-weight:600;pointer-events:none;text-shadow:0 1px 3px #000,0 0 10px #000,0 0 18px #000;transition:opacity .35s}
+.layar{position:fixed;inset:0;display:flex;padding:20px;overflow:auto;background:linear-gradient(#0b1420dd,#0b142099 55%,#0b1420ee)}
+.layar>div{max-width:430px;margin:auto;width:100%}
+h1{margin:0 0 10px;font:700 clamp(38px,10vw,54px)/1 Georgia,'Times New Roman',serif;color:var(--api);text-wrap:balance}
+h2{margin:0 0 8px;font:700 30px/1.15 Georgia,'Times New Roman',serif;color:var(--api);text-wrap:balance}
+.layar p{margin:0 0 14px;color:var(--teks)}.kecil{font-size:14px;color:var(--pudar)!important}
+.layar button{width:100%;margin-bottom:10px}
+.utama{background:var(--api);border-color:var(--api);color:#241300;font-weight:700}
+.dua{display:flex;gap:10px}
+#akhir{background:none}#akhir>div{background:#0b1420ee;padding:18px;border-radius:16px;box-sizing:border-box}
+.atur{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;margin-bottom:14px}.atur input{width:100%;height:44px;margin:0;accent-color:var(--api)}
+#semua{display:inline-block;padding:12px 0;color:var(--pudar);text-underline-offset:4px}
+.memuat .dua,.memuat .kecil{display:none}
+[hidden]{display:none!important}
+@media(max-height:480px){.layar p{margin-bottom:8px;font-size:15px}h1{font-size:34px}#teks{top:62px}}
+</style>
+<script>(()=>{const H='https://guhkun.goatcounter.com/count';
+try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
+let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
+window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+if(asal){if(ev)q.set('r',asal);else q.set('q','?ref='+asal)}else if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
+const asal={fb:'facebook',ig:'instagram',th:'threads',x:'x',wa:'whatsapp'}[new URLSearchParams(location.search).get('ref')],sudah={};
+window.gmulai=m=>{for(const k of['main',m])if(k&&!sudah[k]){sudah[k]=1;gcount(location.pathname.split('/')[1]+'/mulai-'+k,true)}};
+addEventListener('load',()=>gcount(location.pathname))})()</script>
+</head>
+<body>
+<canvas id="c3"></canvas>
+<div id="gelap"></div>
+<div id="stik" hidden><i></i></div>
+<div id="atas" hidden><div id="jml" role="img"></div><div><span id="jam" style="display:inline-block"></span><span id="sunyi" class="sunyi"></span></div></div>
+<button id="menu" hidden data-t="menu"></button>
+<div id="teks" aria-live="polite"></div>
+<button id="senter" hidden data-t="senter"></button>
+<div class="layar" id="awal"><div>
+  <h1 data-t="judul">Berangkat Berdua</h1>
+  <p data-t="a1"></p><p data-h="a2"></p><p data-h="a3"></p>
+  <button class="utama" id="mulai" data-t="mulai" disabled>Memuat... / Loading...</button>
+  <div class="dua"><button id="bahasa"></button><button id="kejut"></button></div>
+  <p class="kecil"><span class="pc" data-t="kPc"></span><span class="hp" data-t="kHp"></span></p>
+  <p class="kecil" data-t="awas"></p>
+  <a id="semua" data-t="semua" hidden></a>
+</div></div>
+<div class="layar" id="jeda" hidden><div>
+  <h2 data-t="jeda"></h2>
+  <div class="atur">
+    <label for="aPeka" data-t="peka"></label><input id="aPeka" type="range" min=".3" max="2.5" step=".05">
+    <label for="aVol" data-t="volume"></label><input id="aVol" type="range" min="0" max="1.5" step=".05">
+    <label for="aTerang" data-t="terang"></label><input id="aTerang" type="range" min=".6" max="2" step=".05">
+  </div>
+  <button id="mutu"></button>
+  <button class="utama" id="lanjut" data-t="lanjut"></button>
+  <button id="keluar" data-t="keluar"></button>
+</div></div>
+<div class="layar" id="akhir" hidden><div><h2 id="judul"></h2><p id="cerita"></p><button class="utama" id="ulang"></button><button id="pulang" data-t="keluar" style="margin:0"></button></div></div>
+<script src="three-bloom.global.js"></script><script src="suara.js"></script><script src="game.js?v=1798540050"></script>
+</body>
+</html>

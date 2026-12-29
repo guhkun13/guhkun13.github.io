@@ -72,7 +72,7 @@ kbd{display:inline-block;min-width:1.75em;padding:1px 8px 2px;border:2px solid c
 
 <section class="band"><div class="two"><div><h2>Eyang selalu berhenti di angka sembilan</h2>
 <p>Nara, 34 tahun, mewarisi rumah yang tidak diinginkan siapa pun di keluarganya. Ia hanya berniat menginap semalam untuk membereskan barang.</p>
-<p>Lampu padam. Sekringnya bukan putus, melainkan dicabut. Untuk mencari gantinya, Nara harus bolak-balik melewati ruangan yang sama, dan setiap kali kembali, ada yang tidak lagi di tempatnya.</p></div>
+<p>Malam itu listrik padam. Untuk menyalakannya lagi, Nara harus bolak-balik melewati ruangan yang sama, dan setiap kali kembali, ada yang tidak lagi di tempatnya.</p></div>
 <div><h2>Seramnya dari ruangan yang ditinggalkan</h2><p>Tidak ada yang bergeser selama Anda menatapnya. Benda baru berpindah saat Anda membelakanginya, jadi menoleh ke belakang selalu terasa salah.</p><p>Sebagian hal hanya muncul di luar cahaya. Coba matikan senter sesekali.</p></div></div></section>
 
 <section class="band up"><h2>Denah rumah, semuanya tersambung</h2><div class="den"><div><h3>Ruang tamu</h3><p>Tempat mulai, di ujung selatan. Ada surat, foto keluarga, jam yang mati, dan kursi kecil.</p></div><div><h3>Lorong</h3><p>Menghubungkan semua ruangan. Di ujungnya ada pintu yang tidak pernah dibuka Eyang.</p></div><div><h3>Kamar Eyang</h3><p>Sisi kiri lorong. Ada kursi goyang dan lemari yang terkunci.</p></div><div><h3>Dapur</h3><p>Sisi kanan lorong. Ada kotak sekring dan ceruk yang selalu gelap.</p></div><div style="grid-column:1/-1;background:#33241c;min-height:0"><h3>Loteng</h3><p>Lewat pintu kiri kedua di lorong, lalu naik tangga. Ada peti, cermin, dan kursi yang ditutup kain.</p></div></div></section>
@@ -82,7 +82,7 @@ kbd{display:inline-block;min-width:1.75em;padding:1px 8px 2px;border:2px solid c
 
 <section class="band up"><h2>Cerita selanjutnya</h2><p><a style="color:var(--sen)" href="https://guhkun13.github.io/mati-lampu-2/">Mati Lampu 2: Lantai Sembilan</a>, lalu <a style="color:var(--sen)" href="https://guhkun13.github.io/mati-lampu-3/">Mati Lampu 3: Hitungan Terakhir</a>.</p></section>
 </main>
-<script src="three.min.js"></script>
+<script src="three.min.js"></script><script src="../horor/panel.js"></script>
 <script>{
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hp=matchMedia('(pointer:coarse)').matches;
 if(!window.THREE)$('muat').textContent='Mesin 3D gagal dimuat. Periksa koneksi, lalu muat ulang halaman.';
@@ -196,7 +196,7 @@ const sync=(f,dt=0)=>{if((q<3)!==gA&&(f||!lihat(-2.2,-1.75)&&!lihat(-3.75,-4.3))
  if((q>=3)!==tudBuka&&(f||!lihat(3.9,-3.3)))tudBuka=q>=3;tudung.position.set(tudBuka?3.45:3.9,tudBuka?.84:.79,tudBuka?-3.2:-3.3);tudung.rotation.z=tudBuka?1.1:0;
  if((q>=4)!==tamu2&&(f||[-3,0,2.9].every(x=>!lihat(x,.3)))){tamu2=q>=4;pigura.forEach(p=>p[0].material=tamu2?blk:p[1]);kecil.rotation.y=tamu2?Math.PI:0;jam.material=tamu2?jam10:jam0}
  const R=RUTE[q];if(f&&!R){taruh(-12.1,-6.5,0);ki=0;kq=0}if(R){if(kq!==q){const p=R[0];if(f||!lihat(kain.position.x,kain.position.z)&&!lihat(...p)&&Math.hypot(p[0]-px,p[1]-pz)>1.6){kq=q;ki=0;unseen=0;taruh(...p,q===6?1:0)}}
-  else if(R[ki+1]){const p=R[ki+1];unseen=lihat(kain.position.x,kain.position.z)||lihat(...p)?0:unseen+dt;if(unseen>2.5&&Math.hypot(p[0]-px,p[1]-pz)>1.9&&(q!==5||px>1.3)){ki++;unseen=0;taruh(...p,0);sfx(70,.35,.07,p)}}}};
+  else if(R[ki+1]){const p=R[ki+1];unseen=lihat(kain.position.x,kain.position.z)||lihat(...p)?0:unseen+dt;if(unseen>2.5&&Math.hypot(p[0]-px,p[1]-pz)>1.9&&(q!==5||px>1.3)){ki++;unseen=0;taruh(...p,0);rekam('derit',.35,[p[0],p[p.length-1]])||sfx(70,.35,.07,p)}}}};
 const jam0=jam.material;
 const A=(p,l,c,f)=>({p,l,c,f});
 const ACT=[
@@ -208,7 +208,7 @@ A([2.7,1.5,-1.15],'Periksa sekring',()=>q===1,()=>{setQ(2);sfx(90,.5,.1);say('Se
 A([2.7,1.5,-1.15],'Pasang sekring',()=>q===5,()=>{lamp=5;sfx(60,1.6,.16);setQ(6);say('Lampu menyala. Ada jejak kaki dari ceruk dapur, menuju ke Anda.',4.5)}),
 A([3.9,.8,-3.3],'Lihat meja',()=>1,()=>say(tudBuka?'Tudung sajinya terbuka. Tadi tertutup.':'Kue untuk tahlilan, ditutup rapat.')),
 A([-2.6,1.1,-5.3],'Buka lemari',()=>q<4,()=>{if(q===2)setQ(3);say(q===3?'Terkunci. Eyang menyimpan anak kuncinya di peti loteng.':'Terkunci.')}),
-A([-2.6,1.1,-5.3],'Buka lemari',()=>q===4,()=>surat('Sekring cadangan, terselip di buku tulis tua. Setiap halaman berisi tanggal mati lampu dan <b>sembilan garis</b>.<br><br>Halaman pertama, 1962: “Aku berhenti di sembilan. Dia belum boleh keluar.”<br><br>Halaman terakhir, malam ini. Garisnya baru satu.',()=>{setQ(5);doors.forEach(d=>{if(!lihat(d.p[0],d.p[2]))d.o=false});sfx(70,.6,.14);say('Terdengar pintu menutup, satu per satu.')},'Ambil sekring')),
+A([-2.6,1.1,-5.3],'Buka lemari',()=>q===4,()=>surat('Sekring cadangan, terselip di buku tulis tua. Setiap halaman berisi tanggal mati lampu dan <b>sembilan garis</b>.<br><br>Halaman pertama, 1962: “Aku berhenti di sembilan. Dia belum boleh keluar.”<br><br>Halaman terakhir, malam ini. Garisnya baru satu.',()=>{setQ(5);doors.forEach(d=>{if(!lihat(d.p[0],d.p[2]))d.o=false});rekam('tutup',.6)||sfx(70,.6,.14);say('Terdengar pintu menutup, satu per satu.')},'Ambil sekring')),
 A(()=>[goyang.position.x,.7,goyang.position.z],'Sentuh kursi goyang',()=>1,()=>say(gA?'Kursi goyang Eyang. Dudukannya masih hangat.':'Kursinya pindah, menghadap kasur.')),
 A([-11.6,3.8,-11.5],'Buka peti',()=>q===3,()=>surat('Anak kunci lemari, dan selembar foto dari 1962.<br><br>Eyang kecil berdiri sendirian di lorong, menutup mata, sedang menghitung.<br><br>Di baliknya tertulis: <b>“Kami berdua.”</b>',()=>{setQ(4);flick=1.8;sfx(110,.7,.1);say('Di bawah, ada yang menggeser sesuatu yang berat.')})),
 A([-9.4,4.4,-5.8],'Lihat cermin',()=>1,()=>say(q>3?'Debunya ada di sisi dalam kaca.':'Cermin berdebu. Ada garis lengkung bekas jari.')),
@@ -216,19 +216,19 @@ A(()=>[kain.position.x,kain.position.y+(kain.userData.f?.1:1),kain.position.z],'
 A([0,1.1,-12],'Coba pintu',()=>q<6,()=>say(q<4?'Dipaku dari luar. Eyang tidak pernah mau bilang isinya apa.':'Pakunya sudah tercabut, tetapi pintunya ditahan dari dalam.')),
 A([0,1.1,-12],'Masuk',()=>q===6&&lamp<=0,()=>{count=9;doors[4].o=true;akhir()})];
 function akhir(){doc('<p style="font:700 clamp(30px,5vw,48px)/1.2 \'Averia Serif Libre\',Georgia,serif;margin-bottom:12px">“…delapan. Sembilan.”</p><p>Lalu hening. Ada yang menunggu Anda melanjutkan.</p>',[['Sebut “sepuluh”',()=>tamat('Lampu menyala. Ruangan di balik pintu itu kosong, hanya ada kursi kecil.<br><br>Tepat di belakang Anda, ada yang berbisik lega: <b>“Ketemu.”</b><br><br>Di buku Eyang, garis kesepuluh sudah ada. Tulisan tangannya milik Anda.',999)],['Diam',()=>tamat('Anda menutup pintu itu pelan-pelan dan memakunya lagi.<br><br>Rumah itu tidak pernah terjual. Setiap mati lampu, Anda duduk di kursi Eyang, menghitung, dan berhenti di <b>sembilan</b>.<br><br>Selalu ada yang menghela napas kecewa.',0)]])}
-const tamat=(t,l)=>{lamp=l;$('obj').textContent='';try{localStorage.removeItem('matilampu3')}catch{}doc(`<div class="surat">${t}</div>`,[['Main lagi',()=>mulai()]])};
+const tamat=(t,l)=>{lamp=l;$('obj').textContent='';try{localStorage.removeItem('matilampu3')}catch{}doc(`<div class="surat">${t}</div>`,[['Main lagi',()=>mulai()]]);Horor.tamat()};
 const mulai=o=>{o=o||{};q=o.q||0;px=o.px??.8;pz=o.pz??6;yaw=sy=o.yaw||0;pit=sp=-.04;lamp=0;count=-1;on=true;flick=0;ran.clear();run=null;pelari.visible=false;srt.visible=q<1;doors.forEach((d,i)=>{d.o=!!(o.d&&o.d[i]);d.a=d.o?1:0});sync(true);$('ov').hidden=true;play=true;setQ(q);$('senter').setAttribute('aria-pressed',true);audio();kunci();$('c').focus({preventScroll:true});if(!q)say('Listrik padam. Untung ada senter di laci.')};
 // ---------- interaksi ----------
 let near=null;const find=()=>{let b=null,m=.8;const fx=-Math.sin(yaw)*Math.cos(pit),fy=Math.sin(pit),fz=-Math.cos(yaw)*Math.cos(pit);
  const uji=(p,o,r=2.1)=>{const dx=p[0]-px,dy=p[1]-cam.position.y,dz=p[2]-pz,h=Math.hypot(dx,dz),d=Math.hypot(dx,dy,dz);if(h>r)return;const c=(dx*fx+dy*fy+dz*fz)/d;if(c>m&&(o.pintu||los(p[0]-dx/h*.25,p[2]-dz/h*.25))){m=c;b=o}};
- for(const d of doors)if(d.i<4)uji(d.p,{pintu:1,l:d.o?'Tutup pintu':'Buka pintu',f:()=>{d.o=!d.o;sfx(85,.8,.12)}},d.o?1.3:1.9);for(const a of ACT)if(a.c())uji(typeof a.p==='function'?a.p():a.p,{pintu:a.l==='Masuk'||a.l==='Coba pintu',l:a.l,f:a.f});return b};
+ for(const d of doors)if(d.i<4)uji(d.p,{pintu:1,l:d.o?'Tutup pintu':'Buka pintu',f:()=>{d.o=!d.o;rekam(d.o?'buka':'tutup',.4)||sfx(85,.8,.12)}},d.o?1.3:1.9);for(const a of ACT)if(a.c())uji(typeof a.p==='function'?a.p():a.p,{pintu:a.l==='Masuk'||a.l==='Coba pintu',l:a.l,f:a.f});return b};
 const act=()=>{if(play&&near){const n=near;near=null;n.f()}};
 const keys=new Set(),KEY={w:'u',arrowup:'u',s:'d',arrowdown:'d',a:'l',d:'r',arrowleft:'tl',arrowright:'tr',shift:'lari'};
 addEventListener('keydown',e=>{if(!play||e.ctrlKey||e.metaKey||e.altKey||(e.target!==$('c')&&e.target!==document.body&&!$('pad').contains(e.target)))return;const k=e.key.toLowerCase();if(KEY[k])keys.add(KEY[k]);else if(k==='e'){if(!e.repeat)act()}else if(k==='f'){if(!e.repeat)toggle()}else return;e.preventDefault()});
 addEventListener('keyup',e=>keys.delete(KEY[e.key.toLowerCase()]));addEventListener('blur',()=>keys.clear());
-const toggle=()=>{on=!on;$('senter').setAttribute('aria-pressed',on);sfx(420,.05,.05)};$('aksi').onclick=act;$('senter').onclick=()=>play&&toggle();
+const toggle=()=>{on=!on;$('senter').setAttribute('aria-pressed',on);rekam('senter',.25)||sfx(420,.05,.05)};$('aksi').onclick=act;$('senter').onclick=()=>play&&toggle();
 // HP: sentuh di mana saja. Sisi kiri untuk berjalan, sisi kanan untuk menoleh, ketuk untuk berinteraksi
-const cv=$('c');let stick=null,look=null;const toleh=(dx,dy,k)=>{yaw-=dx*k;pit=Math.max(-1.2,Math.min(1.2,pit-dy*k))};
+const cv=$('c');let stick=null,look=null;const toleh=(dx,dy,k)=>{k*=Horor.peka;yaw-=dx*k;pit=Math.max(-1.2,Math.min(1.2,pit-dy*k))};
 cv.addEventListener('pointerdown',e=>{if(!play)return;if(e.pointerType==='mouse'){if(document.pointerLockElement)act();else{look={id:e.pointerId,x:e.clientX,y:e.clientY};kunci()}return}e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch{}const b=cv.getBoundingClientRect(),o={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,dx:0,dy:0,t:performance.now(),far:0};if(e.clientX-b.left<b.width*.45&&!stick){stick=o;const s=$('stik').style;s.display='block';s.left=e.clientX-b.left+'px';s.top=e.clientY-b.top+'px';$('stik').firstChild.style.transform=''}else if(!look)look=o});
 document.addEventListener('pointermove',e=>{if(!play)return;if(document.pointerLockElement===cv){if(Math.abs(e.movementX)<300)toleh(e.movementX,e.movementY,.0022);return}if(stick&&e.pointerId===stick.id){let x=e.clientX-stick.x0,y=e.clientY-stick.y0;const l=Math.hypot(x,y);stick.far=Math.max(stick.far,l);if(l>56){x*=56/l;y*=56/l}stick.dx=x/56;stick.dy=y/56;$('stik').firstChild.style.transform=`translate(${x}px,${y}px)`}else if(look&&e.pointerId===look.id){toleh(e.clientX-look.x,e.clientY-look.y,.0052);look.far=Math.max(look.far||0,Math.hypot(e.clientX-look.x0,e.clientY-look.y0)||0);look.x=e.clientX;look.y=e.clientY}});
 const up=e=>{for(const o of[stick,look])if(o&&o.id===e.pointerId&&o.t&&e.type==='pointerup'&&performance.now()-o.t<260&&o.far<9)act();if(stick&&stick.id===e.pointerId){stick=null;$('stik').style.display='none'}if(look&&look.id===e.pointerId)look=null};document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
@@ -236,9 +236,10 @@ $('penuh').onclick=()=>{const p=$('game').classList.toggle('penuh');$('penuh').t
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){$('game').classList.remove('penuh');$('penuh').textContent='Penuh'}});
 let dirty=true;const ro=new ResizeObserver(()=>dirty=true);ro.observe($('view'));const size=()=>{const w=$('view').clientWidth,h=$('view').clientHeight;if(!w||!h)return;dirty=false;rd.setPixelRatio(Math.min(devicePixelRatio||1,hp?1.25:1.5));rd.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?80:68;cam.updateProjectionMatrix()};
 // ---------- suara ----------
-let ac,master;const audio=()=>{try{if(ac)return ac.resume();ac=new AudioContext();master=ac.createGain();master.gain.value=$('suara').getAttribute('aria-pressed')==='true'?1:0;master.connect(ac.destination);const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=v*.97+(Math.random()*2-1)*.06;d[i]=v}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),n=ac.createGain(),o=ac.createOscillator(),m=ac.createGain();s.buffer=b;s.loop=true;f.frequency.value=700;n.gain.value=.16;s.connect(f).connect(n).connect(master);s.start();o.frequency.value=48;m.gain.value=.05;o.connect(m).connect(master);o.start()}catch{ac=null}};
+let ac,master;const audio=()=>{try{if(ac)return ac.resume();ac=new AudioContext();master=ac.createGain();master.gain.value=$('suara').getAttribute('aria-pressed')==='true'?1:0;master.connect(ac.destination);const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=v*.97+(Math.random()*2-1)*.06;d[i]=v}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),n=ac.createGain(),o=ac.createOscillator(),m=ac.createGain();s.buffer=b;s.loop=true;f.frequency.value=700;n.gain.value=.16;s.connect(f).connect(n).connect(master);s.start();Horor.suara(ac,master,n);o.frequency.value=48;m.gain.value=.05;o.connect(m).connect(master);o.start()}catch{ac=null}};
+const rekam=(n,v,at,r)=>Horor.bunyi(n,v,at&&[at[0]-px,at[1]-pz,yaw],r);
 const sfx=(fr,len,vol,at)=>{if(!ac)return;const o=ac.createOscillator(),n=ac.createGain(),p=ac.createStereoPanner(),t=ac.currentTime;if(at){const d=Math.hypot(at[0]-px,at[1]-pz)||1;p.pan.value=((at[0]-px)*Math.cos(yaw)-(at[1]-pz)*Math.sin(yaw))/d*.9;vol*=Math.max(.3,1-d/16)}o.type='triangle';o.frequency.setValueAtTime(fr,t);o.frequency.linearRampToValueAtTime(fr*.6,t+len);n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(vol,t+Math.min(.12,len*.25));n.gain.linearRampToValueAtTime(0,t+len);o.connect(n).connect(p).connect(master);o.start();o.stop(t+len+.05)};
-$('suara').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);if(master)master.gain.value=v?1:0};
+$('suara').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);if(master)master.gain.value=v?Horor.vol:0};
 // ---------- panduan: tugas sekarang, arah, dan tombol yang harus ditekan ----------
 const tombol=s=>(hp?s.replace(/\[E\]/g,'tombol kuning').replace(/tekan \[Q\]/,'ketuk Dengar'):s).replace(/\[(.+?)\]/g,'<kbd>$1</kbd>'),isi=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
 const KENDALI=[['W A S D','berjalan'],['Tetikus','menoleh'],['E','mengambil, memeriksa, membuka pintu'],['F','senter nyala atau mati'],['Shift','berjalan cepat'],['H','bantuan'],['Esc','melepas tetikus']];
@@ -267,7 +268,7 @@ const tabrak=(x,z)=>{const r=.26;for(const s of solids)if(x>s.x0-r&&x<s.x1+r&&z>
 const step=dt=>{T+=dt;if(capT>0&&(capT-=dt)<=0)$('cap').style.opacity=0;
  if(keys.has('tl'))yaw+=dt*1.9;if(keys.has('tr'))yaw-=dt*1.9;let f=(keys.has('u')?1:0)-(keys.has('d')?1:0),s=(keys.has('r')?1:0)-(keys.has('l')?1:0);if(stick){f-=stick.dy;s+=stick.dx}const l=Math.hypot(f,s);let m=false;
  if(l>.12){const v=(keys.has('lari')?3.1:2.1)*dt/Math.max(1,l),dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*v,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*v,diam=tabrak(px,pz);if(diam||!tabrak(px+dx,pz)){px+=dx;m=true}if(diam||!tabrak(px,pz+dz)){pz+=dz;m=true}}
- if(m){walk+=dt*Math.min(1,l)*(keys.has('lari')?8.5:6);const p=Math.floor(walk/Math.PI);if(p!==phase){phase=p;sfx(92+Math.random()*20,.11,.1)}late=1}else if(late>0&&(late-=dt*1.6)<=0&&q>=3){const b=[px+Math.sin(yaw),pz+Math.cos(yaw)];sfx(78,.14,.1,b);if(!lateSaid){lateSaid=true;say('(satu langkah lagi di belakang, bukan langkah Anda)')}}
+ if(m){walk+=dt*Math.min(1,l)*(keys.has('lari')?8.5:6);const p=Math.floor(walk/Math.PI);if(p!==phase){phase=p;rekam('kayu',.22)||sfx(92+Math.random()*20,.11,.1)}late=1}else if(late>0&&(late-=dt*1.6)<=0&&q>=3){const b=[px+Math.sin(yaw),pz+Math.cos(yaw)];rekam('kayu',.3,b,.85)||sfx(78,.14,.1,b);if(!lateSaid){lateSaid=true;say('(satu langkah lagi di belakang, bukan langkah Anda)')}}
  doors.forEach(d=>{d.a=ease(d.a,d.o?1:0,dt*3.2);d.g.rotation.y=d.ry+(d.i===1||d.i===3?-1:1)*(d.i===4?1:1)*d.a*1.65});sync(false,dt);
  const lor=Math.abs(px)<1.2&&pz<0&&pz>-12;if(lor&&(q===3||q===4||q===6)&&!ran.has(q)&&pz<-5.6&&(lihat(1,-8.2)||lihat(1,-10.4))&&lamp<=0){ran.add(q);run={z:-12.6,d:1};sfx(140,.5,.05,[2,-10])}if(run){run.z+=dt*3.6;pelari.visible=true;pelari.position.set(1.6,.72+Math.abs(Math.sin(T*8))*.05,run.z);if(run.z>-6.2){run=null;pelari.visible=false}}
  const e=q>=2&&px>1.2&&pz>-6&&pz<-1&&Math.hypot(7.2-px,-4.3-pz)>2.4&&!lit(7.2,-4.3);mataA=ease(mataA,e?1:0,dt*(e?.5:8));mataM.opacity=mataA*.75*samar(7.2,-4.3);mata.visible=mataA>.02;mata.scale.y=!calm&&T%5.3<.15?.1:1;
@@ -283,5 +284,6 @@ const draw=dt=>{const h=tinggi()+1.58;eyeY=Math.abs(h-eyeY)>1?h:ease(eyeY,h,dt*9
 let last=0;const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;if(dirty)size();if(play)step(dt);else T+=dt;if(cv.getBoundingClientRect().bottom>0)draw(dt);requestAnimationFrame(loop)};
 kursiG(true);sync(true);$('muat').textContent='';$('mulai').disabled=false;$('mulai').onclick=()=>mulai();
 try{const s=JSON.parse(localStorage.getItem('matilampu3'));if(s&&s.q>0&&s.q<7){$('lanjut').hidden=false;$('lanjut').onclick=()=>mulai(s)}}catch{}
+Horor.siap({main:()=>play,doc,rd});
 requestAnimationFrame(loop);
 }</script></body></html>

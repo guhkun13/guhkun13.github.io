@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Admin Games</title>
+<style>
+:root{--paper:#F4EFE3;--ink:#111;--mus:#FFC93C;--blue:#2F5BFF;--red:#b3260b;--abu:#57534a}
+html{scroll-padding:16px 0 120px}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 140px}h1{font-size:30px;line-height:1.1;margin:0 0 6px}h2{font-size:19px;margin:32px 0 8px}p{margin:4px 0 12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}li{background:#fff;border:2px solid var(--ink);margin-bottom:8px}
+li.off{background:#e6e1d5}li.off img{opacity:.45}li.angkat{box-shadow:5px 5px 0 var(--ink);position:relative;z-index:2}
+.brs{display:flex;align-items:center;gap:10px;padding:8px}
+.peg{width:40px;height:48px;flex:none;border:0;background:none;color:var(--abu);font-size:22px;padding:0;cursor:grab;touch-action:none}
+.brs img{width:80px;height:42px;object-fit:cover;border:1px solid var(--ink);flex:none}
+.nm{flex:1}.nm b,.nm small{display:block;overflow-wrap:anywhere}.nm b{line-height:1.25}.nm small{color:var(--abu)}
+.sw{appearance:none;flex:none;width:52px;height:30px;margin:0;border-radius:15px;background:#77736a;position:relative;cursor:pointer}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.sw:checked{background:#1d7a3a}.sw:checked::after{left:25px}
+.sw:disabled{opacity:.5;cursor:default}
+button{font:600 16px system-ui,sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}.ubah{flex:none}.kuat{background:var(--mus)}
+.isi{border-top:2px solid var(--ink);padding:14px;display:grid;gap:14px}.isi[hidden]{display:none}
+.isi label,.fl{display:block;font-weight:600}.isi input[type=text],.isi textarea,.isi select,#tok{width:100%;min-height:44px;margin-top:4px;padding:8px 10px;font:inherit;font-weight:400;border:2px solid var(--ink);background:#fff;color:inherit;border-radius:0}
+.isi textarea{min-height:110px;resize:vertical}.ck{display:flex!important;gap:10px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;margin:0}
+.tmb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tmb a{padding:10px 4px}a{color:#1d3fc4}
+footer{position:fixed;inset:auto 0 0;z-index:5;background:#fff;border-top:3px solid var(--ink);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}footer div{max-width:728px;margin:auto;display:flex;align-items:center;gap:12px}
+#st{flex:1;margin:0;font-size:15px}#st.e{color:var(--red);font-weight:600}
+@media(max-width:480px){.brs{gap:6px;padding:8px 6px}.peg{width:30px}.brs img{width:52px;height:34px}.ubah{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Admin Games</h1>
+  <p>Mengatur halaman <a href="../index.html">daftar game</a>. Game yang disembunyikan hilang dari daftar, tetapi link langsungnya tetap bisa dimainkan.</p>
+  <h2>Daftar game <span id="jml"></span></h2>
+  <p>Seret pegangan di kiri untuk mengubah urutan. Game unggulan selalu di atas.</p>
+  <ul id="daftar"></ul>
+  <h2>Token GitHub</h2>
+  <div id="masuk">
+    <p>Diperlukan untuk menyimpan. Token admin How Deep juga bisa dipakai di sini. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Buat token fine-grained</a>, pilih hanya repo <b>guhkun13.github.io</b>, lalu beri izin <b>Contents: Read and write</b>.</p>
+    <label class="fl" for="tok">Token</label>
+    <input type="password" id="tok" autocomplete="off" spellcheck="false">
+    <label class="ck"><input type="checkbox" id="ingat"> Ingat di perangkat ini</label>
+    <button id="pakai" class="kuat">Pakai token</button>
+  </div>
+  <div id="sudah" hidden><p>Token siap dipakai di perangkat ini, juga untuk admin How Deep.</p><button id="lupa">Hapus token dari perangkat</button></div>
+</main>
+<footer><div><p id="st" role="status">Memuat daftar game</p><button id="batal" disabled>Batalkan</button><button id="simpan" class="kuat" disabled>Simpan</button></div></footer>
+<script>
+'use strict';
+const API = 'https://api.github.com/repos/guhkun13/guhkun13.github.io/contents/games/atur.js', KUNCI = 'howdeep-admin.token'; // kunci sama dengan admin How Deep: repo dan izinnya sama
+const ADMIN = { 'how-deep': '/how-deep/admin/' }, LABEL = { '': 'Tanpa label', baru: 'Baru', segera: 'Segera' };
+const $ = id => document.getElementById(id);
+const el = (t, p = {}, ...anak) => { const n = Object.assign(document.createElement(t), p); n.append(...anak); return n; };
+let game = [], awal = '', mentah = '', sha = '', sibuk = false, token = '', terbuka = new Set();
+for (const s of ['sessionStorage', 'localStorage']) try { token = token || window[s].getItem(KUNCI) || ''; } catch (e) { /* penyimpanan tertutup */ }
+
+const kabar = (t, galat) => { $('st').textContent = t; $('st').className = galat ? 'e' : ''; };
+const keB64 = t => btoa(Array.from(new TextEncoder().encode(t), b => String.fromCharCode(b)).join(''));
+const dariB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const baca = t => { const m = /=\s*(\{[\s\S]*\})\s*;?\s*$/.exec(t); if (!m) throw Error('Isi atur.js tidak dikenali.'); return JSON.parse(m[1]); };
+const susun = () => {
+  const a = { urutan: game.map(g => g.id), sembunyi: game.filter(g => !g.tampil).map(g => g.id), unggulan: game.filter(g => g.utama).map(g => g.id), label: {}, teks: {} };
+  for (const g of game) {
+    if (g.label) a.label[g.id] = g.label;
+    const t = {}, j = g.judul.trim(), d = g.desk.trim();
+    if (j && j !== g.judul0) t.judul = j; if (d && d !== g.desk0) t.deskripsi = d;
+    if (Object.keys(t).length) a.teks[g.id] = t;
+  }
+  return 'window.GAMES_ATUR = ' + JSON.stringify(a, null, 1) + ';\n';
+};
+const berubah = () => game.length > 0 && susun() !== awal;
+const rapikan = () => { game = [...game.filter(g => g.utama), ...game.filter(g => !g.utama)]; };
+function segarkan() {
+  const b = berubah();
+  $('simpan').disabled = sibuk || !token || !b; $('batal').disabled = sibuk || !b;
+  $('masuk').hidden = !!token; $('sudah').hidden = !token;
+  $('daftar').inert = sibuk; $('jml').textContent = game.length ? `(${game.filter(g => g.tampil).length} dari ${game.length} tampil)` : '';
+}
+function ubahan() { segarkan(); kabar(!berubah() ? 'Tidak ada perubahan.' : token ? 'Perubahan belum disimpan.' : 'Masukkan token di bawah untuk menyimpan.'); }
+
+function baris(g) {
+  const li = el('li'), nama = el('b'), ket = el('small');
+  const tampil = () => { li.className = g.tampil ? '' : 'off'; nama.textContent = g.judul.trim() || g.judul0; ket.textContent = [g.tampil ? '' : 'Disembunyikan', g.utama && 'Unggulan', g.label && LABEL[g.label], g.untuk].filter(Boolean).join(' · '); };
+  li.dataset.id = g.id;
+  const sw = el('input', { type: 'checkbox', className: 'sw', checked: g.tampil }); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Tampilkan ' + g.judul0);
+  sw.onchange = () => { if (!sw.checked && game.filter(q => q.tampil).length === 1) { sw.checked = true; return kabar('Minimal satu game harus tetap tampil.', true); } g.tampil = sw.checked; tampil(); ubahan(); };
+  const peg = el('button', { type: 'button', className: 'peg', textContent: '⠿', tabIndex: -1 }); peg.setAttribute('aria-hidden', 'true'); peg.onpointerdown = e => seret(e, li, peg);
+  const isi = el('div', { className: 'isi', hidden: !terbuka.has(g.id), id: 'isi-' + g.id });
+  const ub = el('button', { type: 'button', className: 'ubah', textContent: 'Ubah' }); ub.setAttribute('aria-expanded', !isi.hidden); ub.setAttribute('aria-controls', isi.id); ub.setAttribute('aria-label', 'Ubah ' + g.judul0);
+  ub.onclick = () => { isi.hidden = !isi.hidden; isi.hidden ? terbuka.delete(g.id) : terbuka.add(g.id); ub.setAttribute('aria-expanded', !isi.hidden); };
+  const pindah = (n, teks) => { const b = el('button', { type: 'button', textContent: teks }); b.dataset.n = n; b.onclick = () => geser(g, n); return b; };
+  const ut = el('input', { type: 'checkbox', checked: g.utama }); ut.onchange = () => { g.utama = ut.checked; rapikan(); gambar(); fokus(g, '.ck input'); ubahan(); };
+  const sel = el('select', {}, ...Object.entries(LABEL).map(([v, t]) => el('option', { value: v, textContent: t }))); sel.value = g.label; sel.onchange = () => { g.label = sel.value; tampil(); ubahan(); };
+  const jd = el('input', { type: 'text', value: g.judul, maxLength: 80 }); jd.oninput = () => { g.judul = jd.value; tampil(); ubahan(); };
+  const ds = el('textarea', { value: g.desk, maxLength: 1200 }); ds.oninput = () => { g.desk = ds.value; ubahan(); };
+  const asli = el('button', { type: 'button', textContent: 'Pakai teks asli' }); asli.onclick = () => { g.judul = jd.value = g.judul0; g.desk = ds.value = g.desk0; tampil(); ubahan(); };
+  const link = el('div', { className: 'tmb' }, asli, el('a', { href: g.url, textContent: 'Buka game', target: '_blank', rel: 'noopener' }));
+  if (Object.hasOwn(ADMIN, g.id)) link.append(el('a', { href: ADMIN[g.id], textContent: 'Admin ' + g.judul0 }));
+  isi.append(el('div', { className: 'tmb' }, pindah(-1, 'Naik'), pindah(1, 'Turun'), pindah(-999, 'Paling atas')),
+    el('label', { className: 'ck' }, ut, 'Jadikan unggulan (kartu besar di atas)'), el('label', {}, 'Label', sel), el('label', {}, 'Judul', jd),
+    el('label', {}, 'Deskripsi singkat', ds), link);
+  li.append(el('div', { className: 'brs' }, peg, el('img', { src: g.img, alt: '', loading: 'lazy' }), el('div', { className: 'nm' }, nama, ket), ub, sw), isi); tampil();
+  return li;
+}
+function gambar() { $('daftar').replaceChildren(...game.map(baris)); segarkan(); }
+const fokus = (g, s) => { const li = $('daftar').querySelector(`[data-id="${g.id}"]`); li.scrollIntoView({ block: 'nearest' }); li.querySelector(s).focus(); };
+function geser(g, n) {
+  const dari = game.indexOf(g), kel = game.filter(q => q.utama === g.utama), awalKel = game.indexOf(kel[0]);
+  const ke = Math.max(awalKel, Math.min(awalKel + kel.length - 1, dari + n)); if (ke === dari) return kabar(n < 0 ? 'Sudah paling atas di kelompoknya.' : 'Sudah paling bawah di kelompoknya.');
+  game.splice(dari, 1); game.splice(ke, 0, g); gambar(); fokus(g, `[data-n="${n}"]`); ubahan();
+}
+function seret(e, li, peg) {
+  if (e.button || sibuk) return; e.preventDefault(); peg.setPointerCapture(e.pointerId); li.classList.add('angkat');
+  let y = e.clientY, raf; const ul = $('daftar');
+  const pas = () => {
+    const lain = [...ul.children].filter(q => q !== li), sasaran = lain.find(q => { const r = q.getBoundingClientRect(); return y < r.top + r.height / 2; }) || null;
+    if (li.nextElementSibling !== sasaran) { ul.insertBefore(li, sasaran); if (!peg.hasPointerCapture(e.pointerId)) peg.setPointerCapture(e.pointerId); }
+  };
+  const gulir = () => { const t = y < 80 ? -10 : y > innerHeight - 150 ? 10 : 0; if (t) { scrollBy(0, t); pas(); } raf = requestAnimationFrame(gulir); };
+  const gerak = q => { if (q.pointerId === e.pointerId) { y = q.clientY; pas(); } };
+  const lepas = q => {
+    if (q.pointerId !== e.pointerId) return;
+    cancelAnimationFrame(raf); removeEventListener('pointermove', gerak); removeEventListener('pointerup', lepas); removeEventListener('pointercancel', lepas);
+    const id = [...ul.children].map(k => k.dataset.id); game.sort((a, b) => id.indexOf(a.id) - id.indexOf(b.id)); rapikan(); gambar(); ubahan();
+  };
+  addEventListener('pointermove', gerak); addEventListener('pointerup', lepas); addEventListener('pointercancel', lepas); raf = requestAnimationFrame(gulir);
+}
+
+async function gh(opsi = {}) {
+  const r = await fetch(API + (opsi.method ? '' : '?ref=main'), { cache: 'no-store', ...opsi, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token } });
+  if (r.ok) return r.json();
+  throw Error({ 401: 'Token salah atau kedaluwarsa.', 403: 'Token tidak punya izin menulis ke repo ini.', 404: 'Berkas tidak terlihat. Periksa repo dan izin token.', 409: 'Pengaturan sudah diubah dari tempat lain. Muat ulang halaman ini dulu.', 422: 'Pengaturan sudah diubah dari tempat lain. Muat ulang halaman ini dulu.' }[r.status] || 'GitHub menjawab galat ' + r.status + '.');
+}
+async function muat() {
+  try {
+    const amb = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw Error('Gagal memuat ' + u); return r.text(); };
+    let gagal = '';
+    const [h, s] = await Promise.all([amb('../index.html?d=' + Date.now()), token ? gh().then(j => { sha = j.sha; return dariB64(j.content); }).catch(e => { gagal = e.message; return amb('../atur.js?d=' + Date.now()); }) : amb('../atur.js?d=' + Date.now())]);
+    const a = baca(s), urut = a.urutan || [], teks = a.teks || {}, lab = a.label || {}; mentah = s;
+    const ubin = [...new DOMParser().parseFromString(h, 'text/html').querySelectorAll('#list > .tile')]; // daftar diambil dari halaman, jadi game baru ikut muncul
+    if (!ubin.length) throw Error('Daftar game tidak ditemukan.');
+    game = ubin.map(u => {
+      const id = u.id, judul0 = u.querySelector('b').textContent, desk0 = u.title, t = teks[id] || {};
+      return { id, judul0, desk0, judul: t.judul || judul0, desk: t.deskripsi || desk0, untuk: u.querySelector('small').textContent, url: u.getAttribute('href'), img: u.querySelector('img').getAttribute('src').replace(/^\.\.\//, '../../'),
+        tampil: !(a.sembunyi || []).includes(id), utama: (a.unggulan || []).includes(id), label: Object.hasOwn(LABEL, lab[id] || '') ? lab[id] || '' : '' };
+    }).map((g, i) => [g, urut.indexOf(g.id), i]).sort((p, q) => p[1] - q[1] || p[2] - q[2]).map(p => p[0]);
+    rapikan(); awal = susun(); gambar(); kabar(gagal || (token ? 'Siap.' : 'Masukkan token di bawah untuk menyimpan.'), !!gagal);
+  } catch (e) { kabar(e instanceof TypeError ? 'Tidak ada sambungan. Daftar belum dimuat.' : e.message, true); segarkan(); }
+}
+async function simpan() {
+  sibuk = true; segarkan(); kabar('Menyimpan'); const teks = susun();
+  try {
+    if (!sha) { const j = await gh(); if (dariB64(j.content) !== mentah) throw Error('Pengaturan sudah diubah dari tempat lain. Muat ulang halaman ini dulu.'); sha = j.sha; }
+    const j = await gh({ method: 'PUT', body: JSON.stringify({ message: 'Games: atur daftar', content: keB64(teks), sha, branch: 'main' }) });
+    sha = j.content.sha; awal = mentah = teks; kabar('Tersimpan. Menunggu situs diperbarui, biasanya 1 sampai 2 menit.'); tunggu(teks);
+  } catch (e) { kabar(e instanceof TypeError ? 'Tidak ada sambungan. Belum tersimpan.' : e.message, true); }
+  sibuk = false; segarkan();
+}
+async function tunggu(teks) {
+  for (let i = 0; i < 30; i++) {
+    await new Promise(r => setTimeout(r, 8000)); if (mentah !== teks || sibuk || berubah()) return;
+    try { if (await (await fetch('../atur.js?d=' + Date.now(), { cache: 'no-store' })).text() === teks) return kabar('Sudah tayang.'); } catch (e) { /* coba lagi */ }
+  }
+  kabar('Tersimpan, tetapi situs belum berubah. Periksa lagi beberapa menit lagi.');
+}
+$('simpan').onclick = simpan;
+$('batal').onclick = () => muat();
+$('pakai').onclick = () => {
+  token = $('tok').value.trim(); if (!token) return kabar('Token masih kosong.', true);
+  try { ($('ingat').checked ? localStorage : sessionStorage).setItem(KUNCI, token); } catch (e) { /* dipakai sampai halaman ditutup */ }
+  $('tok').value = ''; sha = ''; berubah() ? ubahan() : muat();
+};
+$('lupa').onclick = () => { token = sha = ''; for (const s of ['sessionStorage', 'localStorage']) try { window[s].removeItem(KUNCI); } catch (e) { /* tidak ada */ } segarkan(); kabar('Token dihapus dari perangkat ini.'); };
+addEventListener('beforeunload', e => { if (berubah()) e.preventDefault(); });
+muat();
+</script>
+</body>
+</html>

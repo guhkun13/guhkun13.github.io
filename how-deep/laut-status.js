@@ -1,1 +1,1 @@
-window.LAUT_TUTUP = [];
+window.LAUT_TUTUP = ["raja","galapagos","balikomodo","merah","monterey","barrier"];

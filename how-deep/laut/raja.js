@@ -62,7 +62,7 @@ LAUT.raja = {
     hiubelimbing: { x: 3010, m: 60.5, swim: [60, 12, 0.3], r: 145, s: 1.6, tinggi: 58 },
     parielang: { x: 3450, m: 80, swim: [70, 18, 0.3], r: 148, s: 1.7, tinggi: 61 },
   },
-  ikan: ['betok-hijau', 'sersan', 'ekor-kuning', 'pisang-pisang', 'moorish', 'bendera', 'triger-gigi', 'kuwe', 'naso', 'kakap-garis', 'selar'], // tanpa 'barakuda': jenis yang sama kini temuan (barakudahitam)
+  ikan: ['betok-hijau', 'sersan', 'ekor-kuning', 'pisang-pisang', 'moorish', 'triger-gigi', 'kuwe', 'naso', 'kakap-garis', 'selar'], // tanpa 'barakuda' dan 'bendera': jenis yang sama kini temuan (barakudahitam)
   air: { atas: '#28b2c9', bawah: '#0a2340', m: 100 },
   keping: { x: 3300, warna: '#6fe3ff', tanda: 'pusaran' }, // titik terdalam; benda game, bukan fakta
   latar(x0, y0, x1) { // akar bakau di teluk kiri; hanya hiasan

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="memuat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,6 +45,7 @@ h2{margin:0 0 8px;font:700 30px/1.15 Georgia,'Times New Roman',serif;color:var(-
 #akhir{background:linear-gradient(#0000,#0000 40%,#0009)}#akhir>div{margin:auto auto 0;background:#0b1420ee;padding:18px;border-radius:16px;box-sizing:border-box}
 .atur{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;margin-bottom:14px}.atur input{width:100%;height:44px;margin:0;accent-color:var(--api)}
 #semua{display:inline-block;padding:12px 0;color:var(--pudar);text-underline-offset:4px}
+.memuat .dua,.memuat .kecil{display:none}
 [hidden]{display:none!important}
 @media(max-height:480px){.layar p{margin-bottom:8px;font-size:15px}h1{font-size:34px}#teks{top:62px}}
 </style>
@@ -64,10 +65,10 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
 <button id="menu" hidden data-t="menu"></button>
 <div id="teks" aria-live="polite"></div>
 <div class="layar" id="awal"><div>
-  <h1 data-t="judul"></h1>
+  <h1 data-t="judul">Bukan Pisang</h1>
   <p data-t="a1"></p><p data-h="a2"></p>
   <div id="malam"></div>
-  <button class="utama" id="mulai" data-t="mulai"></button>
+  <button class="utama" id="mulai" data-t="mulai" disabled>Memuat... / Loading...</button>
   <div class="dua"><button id="bahasa"></button><button id="kejut"></button></div>
   <p class="kecil"><span class="pc" data-t="kPc"></span><span class="hp" data-t="kHp"></span></p>
   <p class="kecil" data-t="awas"></p>
@@ -85,6 +86,6 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
   <button id="keluar" data-t="keluar"></button>
 </div></div>
 <div class="layar" id="akhir" hidden><div><h2 id="judul"></h2><p id="cerita"></p><button class="utama" id="ulang"></button><button id="pulang" data-t="keluar" style="margin:0"></button></div></div>
-<script src="three-bloom.global.js"></script><script src="suara.js"></script><script src="game.js?v=1798534204"></script>
+<script src="three-bloom.global.js"></script><script src="suara.js"></script><script src="game.js?v=1798534395"></script>
 </body>
 </html>

@@ -327,5 +327,5 @@ for (const [id, k] of [['aPeka', 'peka'], ['aVol', 'vol'], ['aTerang', 'terang']
 let lalu = 0, hidup = true, lambat = 0, hitung = 0;
 function putaran(w) { const ms = w - lalu, dt = Math.min(.05, ms / 1000 || 0); lalu = w; if (hidup && !document.hidden) { if (!jeda) { update(dt); if (aktif() && ms < 2000 && S.w > 2) { lambat += ms; if (++hitung >= 90) { if (lambat / hitung > 30) { if (skala > .7) { skala -= .15; ukur(); } else if (P.mutu) { P.mutu = 0; susunMutu(); tulis(); } } lambat = hitung = 0; } } } gambar(); hud(); } requestAnimationFrame(putaran); }
 c3.addEventListener('webglcontextlost', e => { e.preventDefault(); jedakan(); });
-baru(0); susunMutu(); tulis(); requestAnimationFrame(putaran);
+baru(0); susunMutu(); tulis(); $('mulai').disabled = false; document.documentElement.classList.remove('memuat'); requestAnimationFrame(putaran);
 window.__uji = { get S() { return S; }, P, rd, get skala() { return skala; }, get komp() { return komp; }, bulanL, pos: () => ({ px, pz, yaw }), set(o) { if ('px' in o) px = o.px; if ('pz' in o) pz = o.pz; if ('yaw' in o) yaw = o.yaw; if ('pit' in o) pit = o.pit; }, keys, update, gambar, hud, terlihat, mulai, LAMPU, ATUR, MALAM, beku(v) { hidup = !v; } };

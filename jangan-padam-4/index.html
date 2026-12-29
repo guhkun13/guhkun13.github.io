@@ -1,240 +1,52 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jangan Padam 4: Giliran Mbok Nah</title>
-<meta name="description" content="Kamu Mbok Nah, pengasuh di rumah juragan batik. Tiup semua pelita sebelum anak-anak tidur, dan cari tahu siapa yang terus menyalakannya lagi.">
+<html lang="id"><head><meta charset="utf-8"><title>Jangan Padam 4: Giliran Mbok Nah</title>
+<meta name="description" content="Horor untuk semua umur. Kamu Mbok Nah, pengasuh di rumah juragan batik. Tiup semua pelita sebelum anak-anak tidur, dan cari tahu siapa yang terus menyalakannya lagi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jangan Padam 4: Giliran Mbok Nah">
-<meta property="og:description" content="Kamu Mbok Nah, pengasuh di rumah juragan batik. Tiup semua pelita sebelum anak-anak tidur, dan cari tahu siapa yang terus menyalakannya lagi.">
+<meta property="og:description" content="Horor untuk semua umur. Kamu Mbok Nah, pengasuh di rumah juragan batik. Tiup semua pelita sebelum anak-anak tidur, dan cari tahu siapa yang terus menyalakannya lagi.">
 <meta property="og:url" content="https://guhkun13.github.io/jangan-padam-4/">
 <meta property="og:image" content="https://guhkun13.github.io/jangan-padam-4/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg">
-<script>(()=>{const H='https://guhkun.goatcounter.com/count';
-try{if(location.hash==='#jangan-hitung')localStorage.setItem('gc-skip','1');if(location.hash==='#hitung')localStorage.removeItem('gc-skip')}catch(e){}
-let skip=!/\.github\.io$/.test(location.hostname)||navigator.webdriver;try{skip=skip||localStorage.getItem('gc-skip')==='1'}catch(e){}
-window.gcount=(p,ev)=>{if(skip)return;const q=new URLSearchParams({p,t:document.title,e:ev?'true':'false',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
-if(asal){if(ev)q.set('r',asal);else q.set('q','?ref='+asal)}else if(!ev&&document.referrer)q.set('r',document.referrer);const i=new Image();i.src=H+'?'+q};
-const asal={fb:'facebook',ig:'instagram',th:'threads',x:'x',wa:'whatsapp'}[new URLSearchParams(location.search).get('ref')],sudah={};
-window.gmulai=m=>{for(const k of['main',m])if(k&&!sudah[k]){sudah[k]=1;gcount(location.pathname.split('/')[1]+'/mulai-'+k,true)}};
-addEventListener('load',()=>gcount(location.pathname))})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=IM+Fell+English&display=swap">
 <style>
-html,body{height:100%;margin:0;overflow:hidden;background:#000;color:#eee;font:17px/1.5 system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
-button{font:inherit;font-weight:700;color:#eee;background:#111d;border:2px solid #aaa;border-radius:10px;min-height:48px;padding:8px 18px;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#stik{position:fixed;width:112px;height:112px;margin:-56px;border:2px solid #fff8;border-radius:50%;pointer-events:none}#stik i{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:#fff8}
-.hp{display:none}@media(pointer:coarse){.pc{display:none}.hp{display:inline}}
-#tombol button{position:fixed;right:18px;width:92px;padding:0}#bTiup{bottom:24px;height:84px}#bPanggil{bottom:120px;height:64px}#bLari{bottom:196px;height:48px}#bLari[aria-pressed=true]{background:#eee;color:#000}
-#atas{position:fixed;top:12px;left:16px;right:16px;pointer-events:none;font-weight:700;text-shadow:0 0 5px #000,0 0 5px #000}
-#teks{position:fixed;top:18%;left:0;right:0;padding:0 18px;text-align:center;font-size:20px;font-weight:700;pointer-events:none;text-shadow:0 0 5px #000,0 0 5px #000,0 0 5px #000}
-#aksi{position:fixed;top:58%;left:0;right:0;text-align:center;pointer-events:none;font-weight:700;text-shadow:0 0 5px #000,0 0 5px #000}
-#titik{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff9;pointer-events:none}
-.layar{position:fixed;inset:0;display:flex;padding:18px;overflow:auto;background:#000c}
-.layar>div{max-width:430px;margin:auto;width:100%}
-.layar h1{margin:0 0 8px;font-size:28px;line-height:1.2}
-.layar p{margin:0 0 14px;color:#ddd}
-.layar button{width:100%;margin-bottom:10px}
-.utama{background:#eee!important;color:#000!important}
-[hidden]{display:none!important}
-</style>
-</head>
-<body>
-<canvas id="c3" tabindex="0" aria-label="W A S D berjalan, Shift lari, tetikus menoleh, E meniup, R memanggil."></canvas>
-<div id="titik" hidden></div><div id="stik" hidden><i></i></div>
-<div id="atas"></div><div id="teks" aria-live="polite"></div><div id="aksi"></div>
-<div id="tombol" hidden><button id="bLari" aria-pressed="false">Lari</button><button id="bPanggil">Panggil</button><button id="bTiup">Tiup</button></div>
-<div class="layar" id="ov"></div>
-<script src="../mati-lampu/three.min.js"></script>
-<script>
-'use strict';
-// ===== Angka yang boleh diubah =====
-const ATUR = {
-  jalan: 2.1, lari: 3.5,        // meter per detik
-  tiup: 1.8, panggil: 8,        // meter
-  besar: 60,                    // detik api yang dinyalakan lagi membesar sampai menyambar kain
-  jeda: [9, 7, 5],              // detik dia bersembunyi sebelum menyalakan lagi (makin percaya makin sering)
-  tunggu: 16,                   // detik dia menunggui api yang baru dinyalakan
-  anakJalan: 2.5, anakLari: 4.4,
-  kagetLari: 6, kagetDekat: 2.2, // meter: kamu berlari, atau mendekat tanpa memanggil
-  berhenti: 8,                  // detik dia menunggu setelah dipanggil
-  sampai: 1.5, percaya: 3,
-  kebakaran: 50,                // detik sampai api menutup jalan keluar
-};
-const $ = i => document.getElementById(i), c3 = $('c3'), hp = matchMedia('(pointer:coarse)').matches;
-const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-// ===== Bunyi. Tidak ada suara hantu. =====
-let ac = null, induk, gApi;
-function siapkanSuara() {
-  if (ac) return ac.resume(); const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  ac = new AC(); induk = ac.createGain(); induk.gain.value = .8; induk.connect(ac.createDynamicsCompressor()).connect(ac.destination);
-  const lingkar = (f, v) => { const n = ac.sampleRate * 3, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = f(i / ac.sampleRate); const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; g.gain.value = v; s.connect(g).connect(induk); s.start(); return g; };
-  lingkar(t => { const q = t % .75; return q < .27 ? Math.sin(t * 25420) * Math.sin(q % .09 / .09 * Math.PI) ** 2 * .5 : 0; }, .05);
-  let l = 0; gApi = lingkar(() => { l += (Math.random() * 2 - 1 - l) * .06; return l * 2 + (Math.random() < .0006 ? rnd(-1, 1) : 0); }, 0);
-}
-function bunyi(lama, f, keras, x, z) {
-  if (!ac) return; const n = Math.round(ac.sampleRate * lama), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = f(i / ac.sampleRate);
-  const s = ac.createBufferSource(), v = ac.createGain(), p = ac.createStereoPanner(); let ar = 0; if (x !== undefined) { const a = x - px, c = z - pz, r = Math.hypot(a, c) || 1; ar = (Math.cos(yaw) * a - Math.sin(yaw) * c) / r; keras *= clamp(3 / r, .25, 1); }
-  s.buffer = b; v.gain.value = keras; p.pan.value = clamp(ar, -1, 1); s.connect(v).connect(p).connect(induk); s.start();
-}
-const desis = (lama, k, v, x, z) => { let l = 0; bunyi(lama, t => { l += (Math.random() * 2 - 1 - l) * k; return l * Math.sin(Math.min(1, t / lama) * Math.PI); }, v, x, z); };
-const bTiupS = () => desis(.5, .12, 1.2), bKorek = (x, z) => desis(.55, .75, .55, x, z), bTapak = (v, x, z) => desis(.12, .2, v, x, z);
-
-// ===== Dunia: denah sama dengan rumah juragan batik di game 1 =====
-const rd = new THREE.WebGLRenderer({ canvas: c3, antialias: !hp }); rd.shadowMap.enabled = true;
-const sc = new THREE.Scene(); sc.background = new THREE.Color('#050507'); sc.fog = new THREE.Fog('#050507', 8, 30);
-const cam = new THREE.PerspectiveCamera(68, 1, .05, 60); cam.rotation.order = 'YXZ';
-const amb = new THREE.HemisphereLight('#fff', '#666', .1); sc.add(amb);
-const BAHAN = {}, bahan = c => BAHAN[c] || (BAHAN[c] = new THREE.MeshLambertMaterial({ color: c }));
-const balok = (w, h, d, x, y, z, c, ke = sc) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bahan(c)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; ke.add(m); return m; };
-const PADAT = [], TEMBOK = [], kotak = (x, z, w, d) => ({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2 });
-const pasang = (w, h, d, x, z, c) => { PADAT.push(kotak(x, z, w, d)); return balok(w, h, d, x, h / 2, z, c); };
-function dinding(ax, c, a, b, pintu = []) { let from = a; const put = (p, q, y0, y1) => { if (q - p < .01) return; const m = (p + q) / 2; ax === 'x' ? balok(q - p, y1 - y0, .16, m, (y0 + y1) / 2, c, '#999') : balok(.16, y1 - y0, q - p, c, (y0 + y1) / 2, m, '#999'); if (y0 === 0) { const k = ax === 'x' ? kotak(m, c, q - p, .16) : kotak(c, m, .16, q - p); PADAT.push(k); TEMBOK.push(k); } };
-  for (const [at, w] of pintu.sort((m, n) => m[0] - n[0])) { put(from, at - w / 2, 0, 3); put(at - w / 2, at + w / 2, 2.1, 3); from = at + w / 2; } put(from, b, 0, 3); }
-dinding('x', 0, -10, 10, [[0, 2.2]]); dinding('z', -5, -13, 0, [[-4.5, 1.1]]); dinding('z', 5, -13, 0, [[-2.5, 1.1]]);
-dinding('x', -9, -10, 5, [[-3.4, 1.1], [0, 1.1], [3.4, 1.1]]); dinding('z', -1.7, -13, -9); dinding('z', 1.7, -13, -9);
-dinding('x', -13, -10, 10); dinding('z', -10, -13, 0); dinding('z', 10, -13, 0); dinding('x', -5, 5, 10, [[7.5, 1.1]]);
-balok(20, .1, 13, 0, -.05, -6.5, '#777'); balok(20, .1, 13, 0, 3.05, -6.5, '#555'); balok(10.4, .1, 7.4, 0, -.05, 3.7, '#777'); balok(10.4, .1, 7.4, 0, 3.05, 3.7, '#555');
-for (const x of [-5, 5]) { balok(.1, .1, 7, x, .8, 3.5, '#888'); PADAT.push(kotak(x, 3.5, .2, 7)); } balok(10, .1, .1, 0, .8, 7, '#888'); PADAT.push(kotak(0, 7, 10, .2));
-for (const x of [-5, -1.6, 1.6, 5]) for (const z of [3.6, 7]) if (Math.abs(x) > 2 || z > 4) pasang(.24, 3, .24, x, z, '#777');
-for (const x of [-2.2, 2.2]) for (const z of [-2.6, -6.4]) pasang(.28, 3, .28, x, z, '#777');
-balok(2, .02, 2.6, 0, .02, -4.5, '#aaa'); pasang(.6, 2, 1.7, 4.62, -6.4, '#666'); pasang(.6, 1.1, 1.3, -4.62, -1.6, '#666');
-pasang(1.3, .6, 2, -4.2, -11.7, '#bbb'); pasang(1, .55, 1.8, 4.3, -11.8, '#bbb'); pasang(.7, .5, .6, 0, -12.3, '#777');
-pasang(.55, .95, 1.3, 9.65, -4, '#666'); pasang(.9, .62, 2.2, 9.45, -9.6, '#777'); pasang(.55, .7, .55, 5.6, -12.4, '#888'); pasang(.6, .72, 1.5, 5.45, -8.2, '#777');
-for (const [x, z] of [[-6.4, -1.6], [-8.3, -1.3], [-6.5, -6.4], [-8.6, -5.3]]) balok(1.5, 1.8, .03, x, 1.3, z, '#ccc');
-// Pintu ruang batik: terkunci sampai kebakaran. Ada cahaya tipis di bawahnya buat yang jeli.
-const PINTU = balok(.1, 2.1, 1.1, -5, 1.05, -4.5, '#444'), pPadat = kotak(-5, -4.5, .16, 1.1); PADAT.push(pPadat); TEMBOK.push(pPadat);
-PINTU.position.y = 1.09; const celah = new THREE.Mesh(new THREE.PlaneGeometry(.5, 1), new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: .16, depthWrite: false })); celah.rotation.x = -Math.PI / 2; celah.position.set(-4.68, .012, -4.5); sc.add(celah);
-
-const RUANG = { pendopo: ['pendopo', -5, 5, 0, 7], dalem: ['ruang tengah', -5, 5, -9, 0], simbah: ['kamar Simbah', -5, -1.7, -13, -9], tengah: ['senthong tengah', -1.7, 1.7, -13, -9], anak: ['kamar anak', 1.7, 5, -13, -9], makan: ['ruang makan', 5, 10, -5, 0], pawon: ['dapur', 5, 10, -13, -5], batik: ['ruang batik', -10, -5, -13, 0] };
-const ruangDi = (x, z) => { for (const k in RUANG) { const r = RUANG[k]; if (x >= r[1] && x < r[2] && z >= r[3] && z < r[4]) return k; } return 'pendopo'; };
-const apiM = new THREE.MeshBasicMaterial({ color: '#fff', fog: false }), apiG = new THREE.ConeGeometry(.05, .2, 8); apiG.translate(0, .1, 0);
-const PELITA = [['pendopo', 3.6, .75], ['dalem', -4.4, -7.6], ['simbah', -2.2, -12.4], ['anak', 2.3, -12.4], ['tengah', 1.25, -12.4], ['makan', 7.6, -2.2], ['pawon', 7.4, -12.4]].map(([r, x, z]) => {
-  pasang(.6, .9, .6, x, z, '#777'); balok(.16, .1, .16, x, .95, z, '#ddd'); const f = new THREE.Mesh(apiG, apiM); f.position.set(x, 1, z); sc.add(f);
-  const l = new THREE.PointLight('#fff', 1, 11, 1.4); l.position.set(x, 1.5, z); l.castShadow = true; l.shadow.mapSize.setScalar(hp ? 128 : 256); l.shadow.camera.near = .1; l.shadow.bias = -.01; l.shadow.radius = 2; l.shadow.autoUpdate = false; l.shadow.needsUpdate = true; sc.add(l); return { r, x, z, f, l, on: true, dia: false, g: 0 }; });
-// Sosok kecil
-function sosok(t, c) { const o = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(.13, .2, .72, 10), bahan(c)), k = new THREE.Mesh(new THREE.SphereGeometry(.15, 14, 10), bahan(c)); b.position.y = .36; k.position.y = .87; for (const m of [b, k]) { m.castShadow = true; o.add(m); } o.scale.setScalar(t); sc.add(o); return o; }
-const LE = { m: sosok(1, '#0a0a0a'), x: 0, z: -11, st: 'diam', t: 20, jalur: [], ry: 0, tp: 0 };
-const ANAK = [['Sari', 3.2, -11, 1.2], ['Darmo', 7.6, -9.5, 1.1]].map(([n, x, z, t]) => ({ n, x0: x, z0: z, x, z, m: sosok(t, '#ddd'), ikut: false }));
-const LEKECIL = { n: 'Le', x0: 0, z0: -11.6, x: 0, z: -11.6, m: sosok(1, '#ddd'), ikut: false, kecil: true }; const TIGA = [...ANAK, LEKECIL];
-// Kobaran
-const KOBAR = []; { const g = new THREE.ConeGeometry(.3, 1.2, 6); g.translate(0, .6, 0); for (let x = -9.5; x < 5; x += .8) for (let z = -8.6; z < -.3; z += .8) { if (Math.abs(x + 5) < .3) continue; const m = new THREE.Mesh(g, apiM); m.position.set(x + rnd(-.2, .2), 0, z + rnd(-.2, .2)); m.visible = false; m.userData.d = Math.hypot(x + 7.5, z + 4.5); m.userData.f = rnd(0, 6); sc.add(m); KOBAR.push(m); } }
-const lApi = new THREE.PointLight('#fff', 0, 22, 1.2); lApi.position.set(-5.5, 2, -4.5); sc.add(lApi);
-
-// ===== Jalan dan pandangan =====
-const kena = (x, z, r) => PADAT.some(s => x > s.x0 - r && x < s.x1 + r && z > s.z0 - r && z < s.z1 + r);
-const lihat = (ax, az, bx, bz) => { const dx = bx - ax, dz = bz - az; for (const s of TEMBOK) { let a = 0, b = 1; for (const [p, d, l, h] of [[ax, dx, s.x0, s.x1], [az, dz, s.z0, s.z1]]) { if (Math.abs(d) < 1e-6) { if (p < l || p > h) { a = 2; break; } } else { let m = (l - p) / d, n = (h - p) / d; if (m > n) [m, n] = [n, m]; a = Math.max(a, m); b = Math.min(b, n); } } if (a <= b) return false; } return true; };
-const SEL = .25, NX = 80, NZ = 80; let PETA; const buatPeta = () => { PETA = new Uint8Array(NX * NZ); for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) PETA[j * NX + i] = kena(-10 + (i + .5) * SEL, -13 + (j + .5) * SEL, .27) ? 1 : 0; };
-const sel = (x, z) => { let I = clamp(Math.floor((x + 10) / SEL), 0, NX - 1), J = clamp(Math.floor((z + 13) / SEL), 0, NZ - 1), b = J * NX + I; if (!PETA[b]) return b; let m = 1e9; for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) { const u = I + i, v = J + j, d = i * i + j * j; if (u >= 0 && v >= 0 && u < NX && v < NZ && !PETA[v * NX + u] && d < m && lihat(x, z, -10 + (u + .5) * SEL, -13 + (v + .5) * SEL)) { m = d; b = v * NX + u; } } return b; };
-function cariJalan(ax, az, bx, bz) { const a = sel(ax, az), b = sel(bx, bz), dari = new Int32Array(NX * NZ).fill(-1), q = [b]; dari[b] = b; for (let h = 0; h < q.length && dari[a] < 0; h++) { const n = q[h], i = n % NX; for (const [m, ok] of [[n - 1, i > 0], [n + 1, i < NX - 1], [n - NX, n >= NX], [n + NX, n < NX * (NZ - 1)]]) if (ok && !PETA[m] && dari[m] < 0) { dari[m] = n; q.push(m); } }
-  if (dari[a] < 0) return []; const r = []; for (let n = a; ; n = dari[n]) { r.push([-10 + (n % NX + .5) * SEL, -13 + ((n / NX | 0) + .5) * SEL]); if (n === b) break; } return r; }
-buatPeta();
-
-// ===== Keadaan. mode: awal | main | api | tamat =====
-let S, px = 0, pz = 5, yaw = 0, pit = 0, jeda = true, lariT = false; const keys = new Set();
-const jarak = o => Math.hypot(o.x - px, o.z - pz);
-const hadap = (x, z) => { const d = Math.hypot(x - px, z - pz) || 1; return ((x - px) * -Math.sin(yaw) + (z - pz) * -Math.cos(yaw)) / d; };
-const nampak = o => hadap(o.x, o.z) > .55 && lihat(px, pz, o.x, o.z);
-const say = (t, s = 5) => { $('teks').textContent = t; S.tTeks = s; };
-const arah = (x, z) => { const a = x - px, b = z - pz, f = -Math.sin(yaw) * a - Math.cos(yaw) * b, k = Math.cos(yaw) * a - Math.sin(yaw) * b; return Math.abs(k) > Math.abs(f) ? k > 0 ? 'kanan' : 'kiri' : f > 0 ? 'depan' : 'belakang'; };
-const setApi = (p, on, dia = false) => { p.on = on; p.dia = dia; p.g = 0; p.l.shadow.needsUpdate = true; };
-const pelitaRuang = (x, z) => PELITA.find(p => p.r === ruangDi(x, z));
-function buka(h) { PINTU.visible = celah.visible = !h; for (const a of [PADAT, TEMBOK]) { const i = a.indexOf(pPadat); if (h && i >= 0) a.splice(i, 1); if (!h && i < 0) a.push(pPadat); } buatPeta(); PELITA.forEach(p => p.l.shadow.needsUpdate = true); }
-function baru() { px = 0; pz = 5; yaw = pit = 0; S = { mode: 'main', w: 0, tTeks: 0, percaya: 0, tiupN: 0, kabur: 0, gagal: 0, langkah: 0, tapak: 0, lari: false, r: 0, awas: 0, panggilT: 0 }; PELITA.forEach(p => setApi(p, true)); buka(false); Object.assign(LE, { x: 0, z: -11, st: 'belum', t: 0, jalur: [] }); LE.m.visible = false; TIGA.forEach(a => { a.ikut = false; a.m.visible = false; }); KOBAR.forEach(k => k.visible = false); lApi.intensity = 0; }
-// ----- Sosok kecil yang menyalakan api -----
-const pergi = (x, z, st) => { LE.jalur = cariJalan(LE.x, LE.z, x, z); LE.st = st; };
-function pilihApi(jauh) { const c = PELITA.filter(p => !p.on && p.r !== ruangDi(px, pz) && !lihat(px, pz, p.x, p.z)); if (!c.length) return null; if (jauh) return c.sort((a, b) => jarak(b) - jarak(a))[0]; return c[Math.random() * c.length | 0]; }
-function kabur(t) { S.kabur++; const p = pilihApi(true) || PELITA.filter(p => p.r !== ruangDi(LE.x, LE.z)).sort((a, b) => jarak(b) - jarak(a))[0]; LE.api = p; pergi(p.x, p.z, 'lari'); if (S.kabur >= 3 && S.kabur % 3 === 0) t += ' Mungkin jangan dikejar. Panggil dulu (' + (hp ? 'tombol Panggil' : 'R') + ').'; say(t, 6); }
-function ikutiJalur(o, v, dt) { let s = v * dt; while (o.jalur.length && s > 0) { const [x, z] = o.jalur[0], a = x - o.x, b = z - o.z, d = Math.hypot(a, b); if (d > .01) o.ry = Math.atan2(a, b); if (d <= s) { o.x = x; o.z = z; o.jalur.shift(); s -= d; } else { o.x += a / d * s; o.z += b / d * s; s = 0; } } return !o.jalur.length; }
-const UCAP = ['“Bukan saya, Mbok,” kata suara kecil itu. Lalu dia pergi.', '“Saya cuma tidak suka gelap,” bisiknya. Tangannya masih memegang korek.'];
-function gerakLe(dt) {
-  if (LE.st === 'belum') { if (S.tiupN >= 3) { LE.st = 'diam'; LE.t = 3; } return; }
-  LE.t -= dt; const d = jarak(LE), los = lihat(px, pz, LE.x, LE.z), p = pelitaRuang(LE.x, LE.z);
-  if (LE.st === 'diam') { if (LE.t < 0) { const a = pilihApi(); if (a) { LE.api = a; pergi(a.x, a.z, 'jalan'); } else LE.t = 1; } }
-  else if (LE.st === 'jalan' || LE.st === 'lari') { if (ikutiJalur(LE, LE.st === 'lari' ? ATUR.anakLari : ATUR.anakJalan, dt)) { LE.st = 'korek'; LE.t = 1; } LE.tp -= dt; if (LE.tp < 0 && d < 12) { LE.tp = LE.st === 'lari' ? .2 : .34; bTapak(.5, LE.x, LE.z); } }
-  else if (LE.st === 'korek') { if (LE.t < 0) { if (!LE.api.on) { setApi(LE.api, true, true); bKorek(LE.x, LE.z); if (!los) say(`Cesss. Ada korek digesek, dari arah ${arah(LE.x, LE.z)}.`, 4); } LE.st = 'tunggu'; LE.t = ATUR.tunggu; } }
-  else if (LE.st === 'tunggu') { if (LE.t < 0) { LE.st = 'diam'; LE.t = ATUR.jeda[Math.min(2, S.percaya)] * .5; } }
-  else if (LE.st === 'dipanggil') { LE.ry = Math.atan2(px - LE.x, pz - LE.z);
-    if (d < ATUR.sampai && los) { S.percaya++; if (S.percaya >= ATUR.percaya) return mengaku(); say(UCAP[S.percaya - 1], 7); LE.api = null; const q = PELITA.filter(p => p.r !== ruangDi(px, pz))[Math.random() * 6 | 0]; pergi(q.x, q.z, 'pamit'); return; }
-    if (LE.t < 0) { LE.st = 'tunggu'; LE.t = 5; } }
-  else if (LE.st === 'pamit') { if (ikutiJalur(LE, ATUR.anakJalan, dt)) { LE.st = 'diam'; LE.t = ATUR.jeda[S.percaya]; } return; }
-  // Yang membuatnya takut
-  if (LE.st === 'tunggu' || LE.st === 'dipanggil' || LE.st === 'korek') {
-    if (S.lari && los && d < ATUR.kagetLari) return kabur('Dia kaget mendengar langkahmu, lalu lari.');
-    if (LE.st !== 'korek' && !(p && p.on)) return kabur('Begitu gelap, dia lari mencari terang.');
-    if (LE.st !== 'dipanggil' && los && d < ATUR.kagetDekat) return kabur('Kamu terlalu dekat. Dia lari.'); }
-}
-function panggil() { if (S.panggilT > 0) return; S.panggilT = 1.2;
-  if (S.mode === 'api') { const a = LEKECIL; if (!a.ikut && jarak(a) < 6 && lihat(px, pz, a.x, a.z)) { a.ikut = true; say('“Le, Mbok tidak marah.” Dia keluar dan memegang ujung kainmu.', 6); } else say('“Anak-anak, ikut Mbok!”', 2); return; }
-  const d = jarak(LE), los = LE.st !== 'belum' && d < ATUR.panggil && lihat(px, pz, LE.x, LE.z);
-  if (!los) return say('“Siapa di situ?” Tidak ada yang menjawab.', 2.5);
-  if (LE.st === 'lari' || LE.st === 'pamit') return say('Dia sedang lari dan tidak mendengar.', 2.5);
-  const p = pelitaRuang(LE.x, LE.z); if (!p || !p.on) return kabur('Di sini gelap. Dia lari mencari terang.');
-  LE.st = 'dipanggil'; LE.t = ATUR.berhenti; LE.jalur = []; say('“Sini, tidak apa-apa.” Dia berhenti. Dekati pelan-pelan.', 5); }
-const tiupTarget = () => S.mode === 'main' && PELITA.find(p => p.on && Math.hypot(p.x - px, p.z - pz) < ATUR.tiup && hadap(p.x, p.z) > .4 && lihat(px, pz, p.x, p.z));
-function tiup() { const p = tiupTarget(); if (!p) return; setApi(p, false); S.tiupN++; bTiupS();
-  const n = PELITA.filter(p => p.on).length; if (S.tiupN === 1) say('Satu padam. Rumah jadi sedikit lebih gelap.', 4); else if (S.tiupN === 3) say('Ada langkah kecil. Anak-anak seharusnya sudah di kamar.', 5); else if (!n) say('Semua padam. Tapi ada yang belum tidur.', 5); }
-// ----- Kebakaran -----
-function mengaku() { layar('<h1>“Mbok, jangan marah.”</h1><p>Yang menyalakan api semalaman cuma si kecil. Dia takut gelap, dan malu bilang.</p><p>“Ada satu lagi, Mbok. Saya sembunyikan. Di ruang batik.”</p><p>Bau kain terbakar sudah sampai ke sini.</p>', [['Selamatkan anak-anak', mulaiApi]]); }
-function mulaiApi() { S.mode = 'api'; S.t = 0; PELITA.forEach(p => setApi(p, false)); LE.m.visible = false; LE.st = 'belum'; buka(true); TIGA.forEach(a => { a.x = a.x0; a.z = a.z0; a.ikut = false; a.m.visible = true; }); if (S.ulangX === undefined) { S.ulangX = px; S.ulangZ = pz; } else { px = S.ulangX; pz = S.ulangZ; } say('Si kecil lari ketakutan. Kumpulkan tiga anak, lalu bawa ke pendopo!', 7); }
-function gerakApi(dt) { S.t += dt; S.r = 2 + 6.5 * S.t / ATUR.kebakaran; if (ac) gApi.gain.value = clamp(.2 + S.r * .06, 0, .7);
-  const a = px + 7.5, b = pz + 4.5, d = Math.hypot(a, b), rg = ruangDi(px, pz); if ((rg === 'dalem' || rg === 'batik') && d < S.r + .5) { const g = 4 * dt; gerak(a / d * g, b / d * g); say('Panas sekali. Cari jalan memutar.', 2); }
-  let dep = { x: px, z: pz }; for (const k of TIGA) { if (k.ikut) { const q = Math.hypot(dep.x - k.x, dep.z - k.z); if (q > .9) { k.jalur = lihat(k.x, k.z, dep.x, dep.z) ? [[dep.x, dep.z]] : cariJalan(k.x, k.z, dep.x, dep.z).slice(1); ikutiJalur(k, Math.min(5, q * 3), dt); } dep = k; } else if (jarak(k) < 1.6 && lihat(px, pz, k.x, k.z)) { if (k.kecil) { if (S.tTeks < 1) say(`Dia menutup muka. “Saya takut Mbok marah.” Panggil dia (${hp ? 'tombol Panggil' : 'R'}).`, 3); } else { k.ikut = true; say(`${k.n} ikut di belakangmu.`, 3); } } }
-  const n = TIGA.filter(a => a.ikut).length; if (n === 3 && pz > 2) return akhir(); if (n < 3 && pz > 2 && S.tTeks <= 0) say(`Baru ${n}. Masih ada yang di dalam.`, 3);
-  if (S.t > ATUR.kebakaran) { S.gagal++; layar('<h1>Apinya terlalu cepat.</h1><p>Asap menutup jalan ke pendopo. Ingat lagi: siapa ada di kamar mana?</p>', [['Coba lagi dari saat api muncul', mulaiApi]]); } }
-function akhir() { S.mode = 'tamat'; if (ac) gApi.gain.value = .1; layar('<h1>Tiga anak. Pas.</h1><p>Si kecil tidak berani melihat wajahmu. “Ini semua gara-gara saya, Mbok.”</p>', [['“Mbok tidak marah. Terima kasih sudah bilang.”', () => tamat(0)], ['“Besok kalau takut gelap, panggil Mbok.”', () => tamat(1)]]); }
-function tamat(i) { window.gcount && gcount('jangan-padam-4/tamat', true); const m = Math.floor(S.w / 60), s = Math.floor(S.w % 60);
-  layar('<h1>Tamat</h1><p>' + ['Si kecil mengangguk. Tangisnya berhenti.', 'Si kecil mengangguk. Dia memegang ujung selendangmu lama sekali.'][i] + '</p><p>Mbok Nah masuk sekali lagi, memastikan tidak ada anak yang tertinggal. Semua anak selamat. Mbok Nah tidak pernah kelihatan lagi.</p><p>' + ['Bertahun-tahun kemudian, anaknya sendiri memecahkan guci dan menangis di pojok. Dia ikut duduk di lantai. “Bapak tidak marah, Ratri. Terima kasih sudah bilang.”', 'Sejak itu, setiap ada anak yang takut gelap di rumah ini, selalu ada yang menemani. Paginya, selimut mereka sudah rapi.'][i] + `</p><p><b>“Yang bahaya bukan apinya, Le. Yang bahaya api yang disembunyikan.”</b></p><p>Waktu: ${m} menit ${s} detik.</p>`, [['Main lagi', () => { baru(); say('Tiup semua pelita. Mulai dari pendopo.', 5); }]]); }
-// ----- Langkah -----
-const gerak = (x, z) => { if (!kena(px + x, pz, .26)) px += x; if (!kena(px, pz + z, .26)) pz += z; };
-function step(dt) {
-  if (jeda) return; S.w += dt; S.panggilT -= dt; if ((S.tTeks -= dt) < 0) $('teks').textContent = '';
-  let f = (keys.has('w') ? 1 : 0) - (keys.has('s') ? 1 : 0), k = (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0); if (stik) { f = -stik.dy; k = stik.dx; } const l = Math.hypot(f, k); S.lari = l > .1 && (keys.has('lari') || lariT);
-  if (l > .1) { const v = (S.lari ? ATUR.lari : ATUR.jalan) * Math.min(1, l) * dt / l; gerak((-Math.sin(yaw) * f + Math.cos(yaw) * k) * v, (-Math.cos(yaw) * f - Math.sin(yaw) * k) * v); S.langkah += v * l; S.tapak -= v * l; if (S.tapak < 0) { S.tapak = S.lari ? 1.1 : .75; bTapak(S.lari ? .35 : .15); } }
-  if (S.mode === 'api') return gerakApi(dt); if (S.mode !== 'main') return;
-  gerakLe(dt); if (S.mode !== 'main' || jeda) return;
-  S.awas -= dt; for (const p of PELITA) if (p.on && p.dia) { p.g += dt / ATUR.besar; if (p.g > .55 && S.awas < 0) { S.awas = 12; say(`Api di ${RUANG[p.r][0]} makin besar. Tidak ada yang menunggui.`, 5); }
-    if (p.g >= 1) { S.gagal++; const n = RUANG[p.r][0]; return layar(`<h1>Api di ${n} menyambar kain.</h1><p>Untung masih sempat disiram. Api yang tidak ditunggui cepat membesar.</p>`, [['Lanjut dari sini', () => { PELITA.forEach(q => { if (q.dia) setApi(q, false); }); LE.st = 'diam'; LE.t = 6; LE.jalur = []; }]]); } }
-}
-// ===== Gambar =====
-let hud = ''; const vK = new THREE.Vector3(), LP = {};
-function draw(t) {
-  cam.position.set(px, 1.5 + Math.sin(S.langkah * 7) * .025, pz); cam.rotation.set(pit, yaw, 0); const kd = Math.sin(t * 9) * .04 + Math.sin(t * 23) * .03;
-  for (const p of PELITA) { p.f.visible = p.on; const b = 1 + p.g * 3.2; p.f.scale.set(b, b * (1 + kd * 2), b); p.l.intensity = p.on ? (.85 + p.g * .9) * (1 + kd * (1 + p.g * 3)) : 0; if (p.on && LE.m.visible && Math.hypot(LE.x - p.x, LE.z - p.z) < 7 && Math.hypot(LE.x - LE.lx, LE.z - LE.lz) > .02) p.l.shadow.needsUpdate = true; }
-  LE.lx = LE.x; LE.lz = LE.z; LE.m.visible = S.mode === 'main' && LE.st !== 'belum'; LE.m.position.set(LE.x, LE.st === 'lari' ? Math.abs(Math.sin(t * 14)) * .05 : 0, LE.z); LE.m.rotation.y = LE.ry;
-  if (S.mode === 'api') { for (const a of TIGA) a.m.position.set(a.x, 0, a.z); for (const k of KOBAR) { k.visible = k.userData.d < S.r; k.scale.set(1, .8 + Math.sin(t * 8 + k.userData.f) * .35, 1); } lApi.intensity = .9 + S.r * .08 + kd * 3; lApi.position.x = -7 + S.r * .5; }
-  amb.intensity = S.mode === 'api' ? .32 : .19;
-  const q = tiupTarget(), at = S.mode === 'api' ? `Anak yang ikut: ${TIGA.filter(a => a.ikut).length} dari 3` : S.mode === 'main' ? `Api masih menyala: ${PELITA.filter(p => p.on).length}` : ''; if (at !== hud) $('atas').textContent = hud = at;
-  $('aksi').textContent = jeda ? '' : q ? (hp ? 'Tiup' : 'E: tiup') : S.mode === 'main' && LE.st === 'tunggu' && jarak(LE) < ATUR.panggil && nampak(LE) ? (hp ? 'Panggil' : 'R: panggil') : '';
-  rd.render(sc, cam);
-}
-// ===== Kendali =====
-const lepas = () => { keys.clear(); stik = toleh1 = null; $('stik').hidden = true; if (document.pointerLockElement) document.exitPointerLock(); };
-const kunci = () => { if (hp) return; try { const p = c3.requestPointerLock(); p && p.catch && p.catch(() => {}); } catch (e) {} };
-let stik = null, toleh1 = null;
-function layar(html, tb) { jeda = true; lepas(); $('tombol').hidden = $('titik').hidden = true; $('ov').innerHTML = '<div>' + html + tb.map((b, i) => `<button id="b${i}"${i ? '' : ' class="utama"'}>${b[0]}</button>`).join('') + '</div>'; $('ov').hidden = false; tb.forEach((b, i) => $('b' + i).onclick = () => { siapkanSuara(); $('ov').hidden = true; jeda = false; $('titik').hidden = false; $('tombol').hidden = !hp; b[1](); if (!jeda) { c3.focus({ preventScroll: true }); kunci(); } }); $('b0').focus({ preventScroll: true }); }
-const istirahat = () => { if (!jeda) layar('<h1>Berhenti sebentar</h1>', [['Lanjut', () => {}], ['Ulang dari awal', () => baru()]]); };
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) istirahat(); else if (jeda) document.exitPointerLock(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) istirahat(); }); addEventListener('blur', () => keys.clear());
-const toleh = (x, y, k) => { yaw -= x * k; pit = clamp(pit - y * k, -1.2, 1.2); };
-c3.addEventListener('pointerdown', e => { if (jeda) return; if (e.pointerType === 'mouse') { if (!document.pointerLockElement) { toleh1 = { id: e.pointerId, x: e.clientX, y: e.clientY }; kunci(); } return; } e.preventDefault(); try { c3.setPointerCapture(e.pointerId); } catch (x) {}
-  if (e.clientX < innerWidth * .45 && !stik) { stik = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, dy: 0 }; const k = $('stik'); k.hidden = false; k.style.left = e.clientX + 'px'; k.style.top = e.clientY + 'px'; k.firstChild.style.transform = ''; } else if (!toleh1) toleh1 = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
-document.addEventListener('pointermove', e => { if (jeda) return; if (document.pointerLockElement === c3) { if (Math.abs(e.movementX) < 300) toleh(e.movementX, e.movementY, .0022); return; }
-  if (stik && e.pointerId === stik.id) { let x = e.clientX - stik.x0, y = e.clientY - stik.y0; const l = Math.hypot(x, y); if (l > 50) { x *= 50 / l; y *= 50 / l; } stik.dx = x / 50; stik.dy = y / 50; $('stik').firstChild.style.transform = `translate(${x}px,${y}px)`; } else if (toleh1 && e.pointerId === toleh1.id) { toleh(e.clientX - toleh1.x, e.clientY - toleh1.y, .006); toleh1.x = e.clientX; toleh1.y = e.clientY; } });
-const angkat = e => { if (stik && stik.id === e.pointerId) { stik = null; $('stik').hidden = true; } if (toleh1 && toleh1.id === e.pointerId) toleh1 = null; }; document.addEventListener('pointerup', angkat); document.addEventListener('pointercancel', angkat);
-for (const [id, f] of [['bTiup', tiup], ['bPanggil', panggil], ['bLari', () => { lariT = !lariT; $('bLari').setAttribute('aria-pressed', lariT); }]]) $(id).addEventListener('pointerdown', e => { e.preventDefault(); if (!jeda) f(); });
-const KEY = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', ArrowUp: 'w', ArrowDown: 's', ArrowLeft: 'a', ArrowRight: 'd', ShiftLeft: 'lari', ShiftRight: 'lari' };
-addEventListener('keydown', e => { if (jeda || e.ctrlKey || e.metaKey) return; if (e.code === 'KeyE' || e.code === 'KeyR') { if (!e.repeat) e.code === 'KeyE' ? tiup() : panggil(); return; } if (KEY[e.code]) { keys.add(KEY[e.code]); e.preventDefault(); } }); addEventListener('keyup', e => keys.delete(KEY[e.code]));
-const ukur = () => { rd.setPixelRatio(Math.min(devicePixelRatio, hp ? 1.5 : 2)); rd.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 82 : 68; cam.updateProjectionMatrix(); }; addEventListener('resize', ukur); ukur();
-baru();
-layar(`<p style="margin:0;font-size:14px">Jangan Padam 4 · versi awal, gambarnya masih kotak</p><h1>Giliran Mbok Nah</h1><p>Kamu Mbok Nah, pengasuh di rumah juragan batik. <b>Tiup semua pelita sebelum anak-anak tidur.</b></p><p>Kalau ada api yang menyala lagi, jangan dikejar. Panggil dulu, lalu dekati pelan-pelan.</p><p><span class="pc">W A S D berjalan, Shift lari, tetikus menoleh, E meniup, R memanggil.</span><span class="hp">Geser sisi kiri layar untuk berjalan, sisi kanan untuk menoleh. Tombol Tiup, Panggil, dan Lari ada di kanan.</span></p><p style="font-size:14px">Tidak ada jump scare. Jangan bermain api atau korek sungguhan. <a href="../horor/" style="color:inherit;display:inline-block;padding:8px 0">Game horor lain</a></p>`, [['Mulai', () => { window.gmulai && gmulai(); say('Tiup semua pelita. Mulai dari pendopo.', 5); }]]);
-const UJI = location.hash === '#uji'; let lalu = 0;
-requestAnimationFrame(function putar(t) { requestAnimationFrame(putar); const dt = Math.min(.05, (t - lalu) / 1000 || 0); lalu = t; if (!UJI) step(dt); draw(t / 1000); });
-if (UJI) window.U = { step, draw, tiup, panggil, keys, LE, PELITA, TIGA, ATUR, cariJalan, lihat, jarak, S: () => S, jeda: () => jeda, pos: () => [px, pz, yaw], hadapkan: (x, z) => { yaw = Math.atan2(px - x, pz - z); pit = 0; }, taruh: (x, z, y) => { px = x; pz = z; yaw = y; }, target: tiupTarget };
-</script>
-</body>
-</html>
+:root{color-scheme:dark;--bg:#0c0f1a;--up:#151a2b;--ink:#ece3d0;--dim:#a9aabd;--api:#f6b752;--soga:#8a4b22;--judul:"IM Fell English",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Alegreya Sans","Segoe UI",Verdana,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
+h1,h2{font-family:var(--judul);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(44px,8vw,84px)}h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+p{margin:0 0 14px;max-width:62ch}ul{margin:0;padding-left:20px}li{margin-bottom:9px;max-width:60ch}
+#game{display:flex;flex-direction:column;height:min(94vh,900px);background:#04060b;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#game.penuh{position:fixed;inset:0;height:100%;z-index:9}
+#view{position:relative;flex:1;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;text-shadow:0 1px 4px #000}
+#bekal{display:flex;gap:14px;align-items:center;white-space:nowrap;color:var(--dim)}#bekal b{color:var(--ink)}
+#bar{display:inline-block;width:74px;height:9px;border-radius:5px;background:#ffffff22;overflow:hidden;vertical-align:middle}#bar i{display:block;height:100%;background:#efe2bd}#bar.nyala i{background:var(--api)}
+#awas{position:absolute;top:58px;left:50%;transform:translateX(-50%);font:400 clamp(22px,4.6vw,32px)/1.15 var(--judul);color:#bcd3f2;pointer-events:none;text-align:center;text-shadow:0 2px 10px #000;width:max-content;max-width:92%}
+#titik{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:#ffffff77;pointer-events:none}
+#titik.ada{width:auto;height:auto;border-radius:16px;background:#080b14dd;color:var(--api);padding:5px 14px;transform:translate(-50%,58px);white-space:nowrap}
+#stik{display:none;position:absolute;width:112px;height:112px;margin:-56px;border:2px solid #ece3d055;border-radius:50%;pointer-events:none}#stik i{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:#ece3d066}
+#cap{position:absolute;left:16px;right:16px;bottom:14px;text-align:center;pointer-events:none;transition:opacity .6s;opacity:0}#cap span{display:inline-block;background:#070a13e6;padding:7px 16px;border-radius:8px;max-width:58ch}
+#tirai{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.3s;pointer-events:none}
+#ov{position:absolute;inset:0;overflow:auto;background:linear-gradient(#070a13a8,#070a13e8);display:grid;place-items:center;padding:16px}#ov[hidden]{display:none}#ov>div{max-width:580px;text-align:center}#ov p{margin-inline:auto}
+.surat{background:#d9c69c;color:#2a1c10;padding:24px 28px;text-align:left;font:400 20px/1.5 var(--judul);margin-bottom:18px;border-top:10px solid var(--soga);border-bottom:10px solid var(--soga)}.surat ul{list-style:none;padding:0;font:400 17px/1.4 "Alegreya Sans",Verdana,sans-serif}.surat li{margin:0 0 7px}
+#pad{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--up);justify-content:center}
+button{font:700 16px "Alegreya Sans","Segoe UI",sans-serif;min-height:46px;padding:8px 15px;border-radius:8px;border:1px solid #49527a;background:#0e1322;color:var(--ink);cursor:pointer;touch-action:manipulation}
+#aksi{flex:0 1 215px}button.go,#aksi:not(:disabled),#lari[aria-pressed=true]{background:var(--api);color:#221503;border-color:var(--api)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--api);outline-offset:3px}canvas:focus-visible{outline:none}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.band>div{max-width:1080px;margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+.hp{display:none}@media(pointer:coarse),(max-width:560px){.pc{display:none}.hp{display:inline}}
+@media(max-width:760px){.band>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#game{height:min(92vh,760px)}#aksi{order:-1;flex:1 0 100%}#pad button{padding:8px 11px}#hud{flex-direction:column;gap:2px}#awas{top:74px}#ov p{font-size:17px;line-height:1.4;margin-bottom:10px}.surat{padding:16px 18px;font-size:18px}}
+</style></head><body><main>
+<div id="game"><div id="view"><canvas id="c" tabindex="0" aria-label="Game Giliran Mbok Nah. W A S D berjalan, Shift lari, tetikus atau panah kiri kanan menoleh, E meniup, R memanggil."></canvas>
+<div id="tirai"></div><div id="hud"><div id="obj"></div><div id="bekal"></div></div><div id="awas" role="status"></div><div id="titik" aria-hidden="true"></div><div id="stik"><i></i></div><div id="cap" aria-live="polite"><span></span></div>
+<div id="ov"><div><p style="margin:0 auto 2px;color:var(--dim)">Jangan Padam 4</p><h1>Giliran Mbok Nah</h1><p style="margin:8px auto 14px;color:var(--api);font:400 23px var(--judul)">Rumah juragan batik, sebelum Ratri lahir</p>
+<p>Anda Mbok Nah, pengasuh di rumah ini. <b>Tiup semua pelita sebelum anak-anak tidur.</b></p><p>Kalau ada api yang menyala lagi, jangan dikejar. Panggil dulu, lalu dekati pelan-pelan.</p>
+<p class="pc" style="color:var(--dim)">W A S D berjalan, Shift lari, tetikus menoleh, E meniup, R memanggil, P jeda.</p><p class="hp" style="color:var(--dim)">Geser sisi kiri layar untuk berjalan, sisi kanan untuk menoleh.</p>
+<p id="muat" role="status">Menyiapkan rumah…</p><button class="go" id="mulai" disabled>Main</button> <button id="santai" disabled>Main santai</button> <button id="lanjut" hidden>Lanjutkan</button></div></div></div>
+<div id="pad"><button id="aksi" disabled>Tidak ada apa-apa</button><button id="panggil">Panggil</button><button id="lari" aria-pressed="false">Lari</button><button id="suara" aria-pressed="true">Suara</button><button id="penuh">Penuh</button></div></div>
+<section class="band"><div><div><h2>Meniup api terakhir</h2><ul><li>Anda tidak membawa cahaya. Setiap pelita yang padam membuat rumah makin gelap.</li><li>Yang menyalakan lagi takut gelap. Panggil dia selagi ruangannya masih terang, lalu berjalan mendekat. Tiup apinya belakangan.</li><li>Berlari atau mendekat tanpa memanggil membuatnya kabur.</li><li>Api yang tidak ditunggui pelan-pelan membesar.</li></ul></div>
+<div><h2>Untuk semua umur</h2><p>Seramnya dari gelap, langkah kecil, dan bayangan. Tidak ada darah, tidak ada yang tiba-tiba melompat ke layar. Ada adegan kebakaran, dan semua anak selamat. Mode santai memberi waktu lebih panjang.</p><p>Semua umur adalah sasaran desain, bukan rating resmi. Paling enak dimainkan setelah Jangan Padam yang pertama.</p><p><b>Di dunia nyata, lilin dan korek hanya dinyalakan bersama orang dewasa.</b></p></div></div></section>
+</main><script src="../mati-lampu/three.min.js"></script><script src="../horor/panel.js"></script><script src="game.js"></script></body></html>

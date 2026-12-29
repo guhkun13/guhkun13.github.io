@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Bank Prompt · guhkun</title><link rel="icon" href="../favicon.svg">
+<meta name="description" content="Bank prompt berbahasa Indonesia: kumpulan prompt AI siap salin untuk usaha, karier, belajar, coding, dan konten. Pembaca mencari prompt, mengisi kolom isian, lalu menyalin hasilnya. Tampilannya tenang seperti Notion: daftar prompt per kategori di kiri, halaman prompt di kanan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--sb:light-dark(#f7f7f5,#202020);--ink:light-dark(#32302c,#e3e2e0);--dim:light-dark(#6b6964,#a5a39f);--rule:light-dark(#e9e9e7,#2f2f2f);--hov:light-dark(#efefed,#2b2b2b);--sel:light-dark(#e6e5e2,#373737);--link:light-dark(#1a6fb0,#6cb2ec);--call:light-dark(#fbf3db,#39321f);--line:light-dark(#8f8d88,#73716d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+#app{display:flex;height:100%}
+#side{flex:0 0 clamp(290px,30vw,370px);overflow-y:auto;background:var(--sb);border-right:1px solid var(--rule);padding:18px 10px 24px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 8px}#cnt{margin:2px 8px 12px;font-size:14px;color:var(--dim)}
+label{display:block;font-size:14px;color:var(--dim)}
+#tools{display:grid;gap:8px;padding:0 8px 6px}
+input,select,textarea{display:block;width:100%;min-height:44px;margin-top:2px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px}
+textarea{resize:vertical;field-sizing:content;max-height:240px}::placeholder{color:var(--dim);opacity:1}
+#list h2{font-size:13px;font-weight:600;color:var(--dim);margin:16px 8px 2px}
+#list a{display:block;padding:10px 8px;border-radius:6px;color:inherit;text-decoration:none;font-size:15px;line-height:1.35}
+#list a:hover{background:var(--hov)}#list a[aria-current]{background:var(--sel);font-weight:600}
+#read{flex:1;overflow-y:auto;outline:0}
+#doc{max-width:800px;margin:0 auto;padding:clamp(20px,5vh,52px) clamp(18px,4vw,48px) 80px}
+#doc h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.meta{margin:0 0 20px;font-size:15px;color:var(--dim)}h3{font-size:20px;font-weight:600;margin:30px 0 8px}#doc p{overflow-wrap:anywhere}
+.use{background:var(--call);border-radius:6px;padding:14px 18px;margin:0;font-size:17px}.use b{display:block;font-weight:600}
+#form{display:grid;gap:12px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--bg);padding:8px 0;margin-top:22px}.ph h3{margin:0}
+#copy{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}#copy:hover{opacity:.85}#copy:focus-visible{outline-offset:2px}
+pre{margin:0;padding:18px 20px;border-radius:6px;background:var(--sb);font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--call);color:inherit;border-radius:3px;padding:1px 3px}
+#back{display:none;min-height:44px;align-items:center;margin-bottom:8px;text-decoration:none}[hidden]{display:none!important}
+@media(max-width:680px){#side{flex:1;border:0}#read{display:none}.open #read{display:block}.open #side{display:none}#back{display:inline-flex}}
+</style></head><body>
+<div id="app">
+<aside id="side"><h1>Bank prompt</h1><p id="cnt" role="status">Memuat prompt</p>
+<div id="tools"><label for="q">Cari prompt<input id="q" type="search"></label><label for="st">Status<select id="st"></select></label></div>
+<nav id="list" aria-label="Daftar prompt"></nav><p style="margin:20px 8px;font-size:14px"><a href="../index.html">Ke beranda guhkun</a></p></aside>
+<main id="read" tabindex="-1"><article id="doc"></article></main>
+</div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let P=[],cur=null,V={},timer;
+const parts=(p,f)=>p.prompt.split(/{{(\w+)}}/).map((s,i)=>{if(!(i%2))return f(s);const d=p.fields.find(x=>x.key===s),v=(V[p.id]?.[s]||"").trim();return f(v||"["+d.label+"]",1)}).join("");
+function list(){
+  const q=$("q").value.trim().toLowerCase(),s=$("st").value;
+  const h=P.filter(p=>(!s||p.status===s)&&[p.title,p.cat,p.use,p.prompt,p.source,p.note].join(" ").toLowerCase().includes(q));
+  $("cnt").textContent=h.length?h.length+" prompt":"Tidak ada yang cocok. Coba kata lain.";
+  $("list").innerHTML=[...new Set(h.map(p=>p.cat))].map(c=>`<h2>${esc(c)}</h2>`+h.filter(p=>p.cat===c).map(p=>`<a href="#p-${esc(p.id)}"${p===cur?' aria-current="true"':""}>${esc(p.title)}</a>`).join("")).join("");
+}
+const show=()=>$("out").innerHTML=parts(cur,(s,m)=>m?`<mark>${esc(s)}</mark>`:esc(s));
+function read(){
+  const p=cur;clearTimeout(timer);
+  $("doc").innerHTML=`<a id="back" href="#daftar">Kembali ke daftar</a><h2>${esc(p.title)}</h2><p class="meta">${esc(p.cat)}, ${esc(p.status)}</p>
+<p class="use"><b>Kapan dipakai</b>${esc(p.use)}</p>
+<h3>Isi dulu</h3><div id="form">${p.fields.map(f=>`<label for="f-${esc(f.key)}">${esc(f.label)}<textarea id="f-${esc(f.key)}" data-k="${esc(f.key)}" rows="1" placeholder="Contoh: ${esc(f.example)}">${esc(V[p.id]?.[f.key])}</textarea></label>`).join("")}</div>
+<div class="ph"><h3>Prompt</h3><button id="copy">Salin prompt</button></div><pre id="out" tabindex="0"></pre>
+<h3>Catatan</h3><p>${esc(p.note)}</p><h3>Sumber</h3><p>${/^https:\/\//.test(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>`:esc(p.source)}</p>`;
+  show();$("read").scrollTop=0;
+}
+function route(){const p=P.find(p=>location.hash==="#p-"+p.id),n=p||cur||P[0];document.body.classList.toggle("open",!!p);if(n!==cur){cur=n;read()}list()}
+$("doc").oninput=e=>{const k=e.target.dataset.k;if(!k)return;(V[cur.id]??={})[k]=e.target.value;show()};
+$("doc").onclick=async e=>{if(e.target.id!=="copy")return;const b=e.target;
+  try{await navigator.clipboard.writeText(parts(cur,s=>s));b.textContent="Tersalin"}
+  catch{getSelection().selectAllChildren($("out"));b.textContent="Tekan Ctrl+C"}
+  clearTimeout(timer);timer=setTimeout(()=>b.textContent="Salin prompt",2500)};
+$("q").oninput=$("st").onchange=list;addEventListener("hashchange",route);
+const h=window.claude?.hot;h?.snapshot?.(()=>({V,q:$("q").value,st:$("st").value}));
+const boot=d=>fetch("prompts.json").then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+  P=j.prompts;V=d?.V||{};
+  $("st").innerHTML='<option value="">Semua</option>'+[...new Set(P.map(p=>p.status))].map(s=>`<option>${esc(s)}</option>`).join("");
+  if(d?.q)$("q").value=d.q;if(d?.st)$("st").value=d.st;route()}).catch(()=>$("cnt").textContent="Data tidak bisa dimuat. Muat ulang halaman ini.");
+h?.ready?h.ready(boot):boot({});
+}</script></body></html>

@@ -1,0 +1,385 @@
+{
+ "updated": "2026-12-29",
+ "prompts": [
+  {
+   "id": "red-team",
+   "title": "Red Team: cari celah rencana",
+   "cat": "Usaha & Uang",
+   "use": "Sebelum keluar uang atau waktu banyak untuk ide usaha, produk, atau game.",
+   "fields": [
+    {
+     "key": "rencana",
+     "label": "Rencana",
+     "example": "Jual alat X ke bengkel kecil, modal Rp5 juta"
+    },
+    {
+     "key": "batas",
+     "label": "Batas uang dan waktu untuk tes",
+     "example": "Rp500 ribu, 2 minggu"
+    }
+   ],
+   "prompt": "Uji rencana ini sampai ketemu celahnya, sebelum saya mengeluarkan uang.\n\nRencana: {{rencana}}\nBatas untuk tes: {{batas}}\n\nLangkah:\n1. Tulis semua hal yang harus benar supaya rencana ini berhasil.\n2. Nilai tiap hal dari 1 sampai 5: seberapa mungkin salah, dan seberapa besar kerugiannya kalau salah.\n3. Bayangkan setahun lagi rencana ini gagal. Ceritakan urutan kejadiannya dalam satu paragraf.\n4. Ambil anggapan yang paling berisiko. Rancang satu tes yang muat di batas di atas.\n5. Tentukan sebelum tes dimulai: angka berapa artinya lanjut, angka berapa artinya berhenti.\n\nAturan:\n- Langsung ke masalahnya, tanpa pujian. Kritik rencananya, bukan orangnya.\n- Bedakan fakta, perkiraan, dan tebakan. Kalau butuh data yang tidak ada, sebutkan.\n- Tutup dengan satu perubahan yang paling memperkuat rencana ini.",
+   "source": "@alex_prompter, versi Indonesia @AdamPrabata",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Angka risiko dari AI hanya perkiraan. Yang menentukan adalah hasil tesnya."
+  },
+  {
+   "id": "kas-13-minggu",
+   "title": "Kas 13 minggu ke depan",
+   "cat": "Usaha & Uang",
+   "use": "Saat pemasukan tidak tetap, misalnya masa freelance atau pindah kerja.",
+   "fields": [
+    {
+     "key": "saldo",
+     "label": "Saldo sekarang",
+     "example": "Rp40 juta"
+    },
+    {
+     "key": "masuk",
+     "label": "Uang masuk yang diperkirakan",
+     "example": "Honor proyek Rp8 juta, cair akhir bulan"
+    },
+    {
+     "key": "keluar",
+     "label": "Pengeluaran rutin dan tanggalnya",
+     "example": "Belanja Rp1,5 juta per minggu, listrik Rp600 ribu tanggal 20"
+    },
+    {
+     "key": "mulai",
+     "label": "Tanggal mulai",
+     "example": "1 Maret 2027"
+    }
+   ],
+   "prompt": "Buat proyeksi kas 13 minggu dan tunjukkan minggu mana yang paling tipis.\n\nMulai: {{mulai}}\nSaldo awal: {{saldo}}\nUang masuk: {{masuk}}\nUang keluar: {{keluar}}\n\nLangkah:\n1. Buat tabel per minggu: uang masuk, uang keluar, sisa.\n2. Buat dua versi: normal, dan buruk (pemasukan terbesar telat 30 hari).\n3. Tandai minggu dengan sisa paling kecil di kedua versi.\n4. Cari tagihan ganda, langganan yang tidak terpakai, dan biaya yang naik, kalau datanya ada.\n5. Beri tiga cara memperbaiki minggu paling tipis, masing-masing dengan jumlah rupiahnya.\n\nAturan:\n- Hitung dengan kode atau tunjukkan rumusnya, supaya bisa saya cek.\n- Tulis semua anggapan. Jangan mengisi data yang kosong dengan tebakan; tanyakan.\n- Jangan memberi saran investasi.",
+   "source": "@alex_prompter, versi Indonesia @AdamPrabata",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Hapus nomor rekening dan data pribadi sebelum menempel ekspor bank."
+  },
+  {
+   "id": "agen-karier",
+   "title": "Agen Karier: satu celah untuk ditutup",
+   "cat": "Karier & Kontrak",
+   "use": "Sebelum mulai melamar, untuk tahu keterampilan mana yang paling perlu dibuktikan.",
+   "fields": [
+    {
+     "key": "posisi",
+     "label": "Posisi yang diincar",
+     "example": "Analis data, remote"
+    },
+    {
+     "key": "pengalaman",
+     "label": "Ringkasan pengalaman atau CV",
+     "example": "Tempel CV di sini"
+    }
+   ],
+   "prompt": "Bantu saya jadi kandidat kuat untuk posisi ini: {{posisi}}\n\nPengalaman saya:\n{{pengalaman}}\n\nLangkah:\n1. Cari sampai 30 lowongan yang masih aktif untuk posisi itu, sertakan link dan tanggalnya. Kalau tidak bisa mencari di web, minta saya menempel lowongannya.\n2. Hitung keterampilan apa saja yang diminta dan berapa kali muncul.\n3. Bandingkan dengan pengalaman saya. Tandai tiap keterampilan: terbukti, baru diklaim, atau belum ada.\n4. Pilih satu celah yang paling penting. Rancang satu proyek yang selesai dalam dua minggu untuk membuktikannya.\n5. Sebutkan lima lowongan yang paling cocok dan alasannya.\n\nAturan:\n- Jangan pernah menambah pengalaman yang tidak saya miliki.\n- Lewati lowongan yang tampak palsu atau lebih tua dari 30 hari.\n- Kalau suatu posisi belum terjangkau sekarang, katakan terus terang.",
+   "source": "@alex_prompter, versi Indonesia @AdamPrabata",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Kalau alatnya tidak bisa membuka web, daftar lowongannya bisa karangan. Klik beberapa link untuk mengecek."
+  },
+  {
+   "id": "pembaca-kontrak",
+   "title": "Pembaca Kontrak",
+   "cat": "Karier & Kontrak",
+   "use": "Sebelum tanda tangan kontrak freelance, kerja, atau sewa.",
+   "fields": [
+    {
+     "key": "kontrak",
+     "label": "Isi kontrak",
+     "example": "Tempel teksnya atau tulis: lihat PDF terlampir"
+    },
+    {
+     "key": "peran",
+     "label": "Posisi saya di kontrak",
+     "example": "Freelancer yang mengerjakan proyek"
+    },
+    {
+     "key": "negara",
+     "label": "Hukum negara",
+     "example": "Indonesia"
+    }
+   ],
+   "prompt": "Baca kontrak ini dan beri tahu apa yang perlu diubah sebelum saya tanda tangan.\n\nPosisi saya: {{peran}}\nHukum yang berlaku: {{negara}}\nKontrak: {{kontrak}}\n\nLangkah:\n1. Jelaskan isinya dalam lima kalimat sederhana: apa yang saya dapat, beri, bayar, risikonya, dan apa yang tidak bisa dibatalkan.\n2. Daftar semua tanggal, pembayaran, denda, perpanjangan otomatis, dan cara keluar, lengkap dengan nomor pasal.\n3. Urutkan lima pasal paling merugikan. Kutip kalimat aslinya.\n4. Untuk tiap pasal, tulis perubahan yang perlu saya minta, plus versi lebih lunak kalau ditolak.\n5. Sebutkan hal penting yang biasanya ada di kontrak seperti ini tapi tidak tercantum.\n\nAturan:\n- Jawab hanya dari dokumennya. Kalau tidak ada, tulis \"kontrak tidak menyebutkan\".\n- Tandai poin yang perlu ditanyakan ke ahli hukum.",
+   "source": "@alex_prompter, versi Indonesia @AdamPrabata",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Bukan pengganti ahli hukum. Tutup nama klien dan data rahasia kalau kontraknya melarang dibagikan."
+  },
+  {
+   "id": "jurnal-keputusan",
+   "title": "Jurnal Keputusan",
+   "cat": "Berpikir & Belajar",
+   "use": "Setiap kali mengambil keputusan besar yang hasilnya baru terlihat berbulan-bulan lagi.",
+   "fields": [
+    {
+     "key": "keputusan",
+     "label": "Keputusan yang diambil",
+     "example": "Pindah ke kota lain untuk pekerjaan baru"
+    }
+   ],
+   "prompt": "Bantu saya mencatat keputusan ini supaya nanti bisa dinilai dengan jujur: {{keputusan}}\n\nTanyakan satu per satu, tunggu jawaban saya:\n1. Apa saja pilihan lain yang saya tolak, dan kenapa?\n2. Apa yang saya harapkan terjadi, dan kapan?\n3. Seberapa yakin saya, dalam persen?\n4. Tanda apa yang akan membuktikan saya salah?\n\nSetelah itu tulis catatan ringkas berisi: tanggal hari ini, keputusan, pilihan yang ditolak, harapan, persen yakin, tanda salah, dan tanggal tinjau 90 hari lagi.\n\nAturan:\n- Pakai kata-kata saya sendiri, jangan diperhalus.\n- Jangan menilai keputusannya sekarang.\n- Di bawah catatan, sediakan bagian kosong \"Hasil sebenarnya\" dan \"Bagus keputusannya atau hanya beruntung?\".",
+   "source": "@alex_prompter, versi Indonesia @AdamPrabata",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Simpan catatannya sendiri dan pasang pengingat 90 hari. AI tidak akan mengingatkan."
+  },
+  {
+   "id": "bedah-masalah",
+   "title": "Bedah masalah ala konsultan",
+   "cat": "Berpikir & Belajar",
+   "use": "Saat masalahnya besar atau kabur dan bingung mulai dari mana.",
+   "fields": [
+    {
+     "key": "masalah",
+     "label": "Masalahnya",
+     "example": "Game saya banyak dibuka tapi sedikit yang main lagi"
+    },
+    {
+     "key": "batasan",
+     "label": "Batasan",
+     "example": "Kerja sendiri, tanpa iklan berbayar"
+    }
+   ],
+   "prompt": "Bantu saya memecahkan masalah ini secara terstruktur.\n\nMasalah: {{masalah}}\nBatasan: {{batasan}}\n\nLangkah:\n1. Tulis ulang masalahnya jadi satu kalimat terukur: angka, tenggat, dan batasan. Minta persetujuan saya sebelum lanjut.\n2. Pecah jadi 3-5 cabang penyebab yang tidak tumpang tindih dan tidak ada yang terlewat.\n3. Tebak dulu jawabannya, lalu sebutkan data yang bisa membuktikan tebakan itu salah.\n4. Pilih dua analisis yang dampaknya paling besar dan paling mudah dikerjakan. Abaikan sisanya.\n5. Tulis kesimpulan: situasi, masalahnya, pertanyaannya, jawabannya. Jawaban ditaruh paling depan.\n\nAturan:\n- Jangan mengarang angka. Tulis \"belum ada data\" dan cara mendapatkannya.\n- Berhenti menganalisis kalau data baru tidak akan mengubah keputusan.",
+   "source": "@ihteshamali",
+   "url": "https://x.com/ihteshamali/status/2134330493210706382",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Disusun ulang dari enam prompt terpisah menjadi satu."
+  },
+  {
+   "id": "analis-riset",
+   "title": "Analis Riset: dua sisi dan tingkat yakin",
+   "cat": "Berpikir & Belajar",
+   "use": "Untuk pertanyaan yang jawabannya akan dipakai mengambil keputusan.",
+   "fields": [
+    {
+     "key": "pertanyaan",
+     "label": "Pertanyaan",
+     "example": "Apakah game HTML5 masih menghasilkan uang di 2027?"
+    }
+   ],
+   "prompt": "Jawab pertanyaan ini cukup kuat untuk saya jadikan dasar tindakan: {{pertanyaan}}\n\nLangkah:\n1. Sebelum mencari, tulis bukti seperti apa yang bisa menjawabnya.\n2. Cari minimal delapan sumber. Buka dokumen atau penelitian aslinya, bukan hanya ringkasannya.\n3. Nilai tiap sumber: metode, ukuran data, tanggal, dan siapa yang membiayai.\n4. Tulis argumen terkuat untuk kedua sisi.\n5. Jawab dalam tiga kalimat. Sebutkan seberapa yakin dari 100, dan apa yang bisa mengubah jawabannya.\n\nAturan:\n- Setiap klaim harus ada link-nya.\n- Dua sumber yang mengutip penelitian sama dihitung satu.\n- Kalau tidak ketemu, tulis \"tidak ketemu\".",
+   "source": "@alex_prompter, versi Indonesia @AdamPrabata",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Pakai di alat yang bisa mencari di web."
+  },
+  {
+   "id": "kritik-sendiri",
+   "title": "Kritik jawaban sendiri",
+   "cat": "Berpikir & Belajar",
+   "use": "Untuk tugas penting yang jawaban pertamanya sering kurang teliti.",
+   "fields": [
+    {
+     "key": "tugas",
+     "label": "Tugas",
+     "example": "Tulis penawaran jasa untuk klien X"
+    }
+   ],
+   "prompt": "Kerjakan tugas ini, tetapi periksa sendiri sebelum menjawab: {{tugas}}\n\n1. Ubah tugasnya jadi tiga cek yang jawabannya hanya lolos atau gagal.\n2. Buat draf pertama.\n3. Anggap draf itu ditolak. Cari alasan penolakan yang paling masuk akal.\n4. Jalankan ketiga cek. Kalau ada yang tidak bisa kamu jalankan, katakan; jangan mengaku lolos.\n5. Perbaiki hanya bagian yang terbukti salah.\n\nTampilkan hasil akhir, lalu di bawahnya: hasil ketiga cek dan hal yang masih kamu ragukan.",
+   "source": "@0xTrackmind",
+   "url": "https://x.com/0xTrackmind/status/2135432241446883338",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Pembuat dan penilainya model yang sama, jadi tetap bisa meleset. Untuk hasil yang dikirim ke orang lain, pakai Pengendali Mutu di chat baru."
+  },
+  {
+   "id": "pelatih-belajar",
+   "title": "Pelatih belajar, bukan mesin jawaban",
+   "cat": "Berpikir & Belajar",
+   "use": "Saat ingin benar-benar menguasai sesuatu, bukan cuma tahu jawabannya.",
+   "fields": [
+    {
+     "key": "topik",
+     "label": "Yang ingin dikuasai",
+     "example": "Dasar shader di three.js"
+    },
+    {
+     "key": "waktu",
+     "label": "Waktu yang ada",
+     "example": "2 jam hari ini, lalu 20 menit per hari"
+    }
+   ],
+   "prompt": "Jadi pelatih saya untuk belajar: {{topik}}\nWaktu: {{waktu}}\n\nCara kerja:\n1. Minta saya menulis apa yang sudah saya tahu, lalu beri tes singkat satu pertanyaan per giliran.\n2. Dari hasilnya, buat peta: sudah bisa, setengah bisa, belum bisa.\n3. Beri satu latihan nyata yang sedikit di atas kemampuan saya. Tunggu saya mengerjakannya.\n4. Setelah saya kirim hasilnya, sebutkan tiga kelemahan terbesar. Jangan menuliskan perbaikannya.\n5. Ulangi dengan latihan baru yang menyasar kelemahan itu.\n6. Di akhir, minta saya menjelaskan ulang dari ingatan, lalu buat pertanyaan untuk hari ke-2, ke-6, dan ke-14.\n\nAturan:\n- Beri petunjuk dulu. Jawaban lengkap hanya kalau saya memintanya.\n- Kalau saya salah, katakan terus terang dan jelaskan polanya.",
+   "source": "@uttamkumar_x dan @alex_prompter",
+   "url": "https://x.com/uttamkumar_x/status/2135825222221902009",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Gabungan dua sumber: cara latihan dari Uttam, jadwal ulang hari 2, 6, 14 dari agent Tutor Pribadi."
+  },
+  {
+   "id": "siklus-coding",
+   "title": "Satu siklus coding yang aman",
+   "cat": "Coding",
+   "use": "Untuk perubahan kode yang berisiko merusak bagian lain.",
+   "fields": [
+    {
+     "key": "tugas",
+     "label": "Yang ingin diubah",
+     "example": "Tambah tombol mute di game"
+    },
+    {
+     "key": "boleh",
+     "label": "File yang boleh disentuh",
+     "example": "index.html saja"
+    },
+    {
+     "key": "tetap",
+     "label": "Yang tidak boleh berubah",
+     "example": "Skor dan simpanan pemain"
+    }
+   ],
+   "prompt": "Tugas: {{tugas}}\nFile yang boleh diubah: {{boleh}}\nYang harus tetap sama: {{tetap}}\n\n1. Jelaskan dulu project ini dan bagian yang terkait, maksimal lima baris.\n2. Tulis rencana dan arti \"selesai\": apa yang harus benar setelah ini. Tunggu persetujuan saya sebelum menulis kode.\n3. Kerjakan perubahan terkecil yang memenuhi rencana itu.\n4. Jalankan tesnya dan tampilkan output aslinya. Kalau ada yang gagal atau tidak dijalankan, katakan.\n5. Tinjau perubahanmu sendiri seperti reviewer yang galak, lalu perbaiki yang terbukti salah.\n6. Tutup dengan: file yang berubah, alasannya, dan bagian yang masih kamu ragukan.\n\nKalau ternyata perlu menyentuh file lain, berhenti dan tanya dulu.",
+   "source": "@LDT0545",
+   "url": "https://x.com/LDT0545/status/2135510036197822844",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Tujuh prompt asli digabung jadi satu. Kalau sering dipakai, pindahkan ke CLAUDE.md."
+  },
+  {
+   "id": "bug-berulang",
+   "title": "Bug berulang jadi pemeriksaan otomatis",
+   "cat": "Coding",
+   "use": "Saat bug yang sama muncul untuk kedua kalinya.",
+   "fields": [
+    {
+     "key": "bug",
+     "label": "Bug yang berulang",
+     "example": "Tombol tertutup di layar HP kecil"
+    },
+    {
+     "key": "bukti",
+     "label": "Kapan saja terjadi",
+     "example": "Di game A dan game B"
+    }
+   ],
+   "prompt": "Bug ini sudah muncul lebih dari sekali: {{bug}}\nKejadiannya: {{bukti}}\n\n1. Buat ulang bug-nya dengan tes sekecil mungkin yang gagal.\n2. Jelaskan akar masalahnya dalam tiga baris, sebelum mengubah kode.\n3. Perbaiki akarnya, bukan gejalanya.\n4. Ubah tes tadi jadi pemeriksaan tetap (tes, lint, atau skrip) yang gagal kalau bug ini kembali.\n5. Buktikan: tampilkan pemeriksaan itu gagal di kode lama dan lolos di kode baru.\n6. Cari tempat lain di project dengan pola yang sama. Laporkan dulu, jangan langsung diubah.",
+   "source": "@0xg4tsby, prompt 073 dan 076",
+   "url": "https://x.com/0xg4tsby/status/2136758998434979958",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Langkah 5 dan 6 tambahan untuk versi ini."
+  },
+  {
+   "id": "aplikasi-satu-file",
+   "title": "Aplikasi web satu file dengan syarat lolos",
+   "cat": "Coding",
+   "use": "Untuk membuat alat kecil dari nol, misalnya kalkulator atau pencatat.",
+   "fields": [
+    {
+     "key": "alat",
+     "label": "Alat yang dibuat",
+     "example": "Pencatat stok warung"
+    },
+    {
+     "key": "pemakai",
+     "label": "Siapa pemakainya",
+     "example": "Pemilik warung, pakai HP"
+    },
+    {
+     "key": "wajib",
+     "label": "Fitur wajib",
+     "example": "Tambah barang, kurangi stok, cari nama"
+    }
+   ],
+   "prompt": "Buat aplikasi web: {{alat}}\nPemakai: {{pemakai}}\nFitur wajib: {{wajib}}\n\nBentuk: satu file index.html (HTML, CSS, JavaScript biasa), tanpa library, tanpa server. Tampilan bahasa Indonesia. Data disimpan di perangkat dan bisa diekspor serta diimpor.\n\nLangkah:\n1. Ajukan paling banyak lima pertanyaan yang jawabannya mengubah hasil.\n2. Tulis 5-10 pemeriksaan yang membuktikan aplikasinya berfungsi. Tunggu persetujuan saya.\n3. Buat versi terkecil yang bisa lolos semuanya.\n4. Uji di browser sungguhan seperti pemakai asli, ukuran HP dan desktop. Perbaiki yang gagal, lalu ulangi semua pemeriksaan.\n5. Serahkan filenya, hasil pemeriksaan, dan cara mengubahnya.\n\nAturan:\n- Jangan mengubah pemeriksaan supaya lolos. Pakai data contoh saat menguji.\n- Tombol minimal 44px, tulisan mudah dibaca, tidak ada alert atau confirm bawaan browser.\n- Kalau pemeriksaan yang sama gagal tiga kali, berhenti dan ceritakan yang sudah dicoba.\n- Tanya dulu sebelum menghapus file atau menayangkan apa pun.",
+   "source": "Buatan sendiri dan @alex_prompter",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Bentuk aplikasinya dari prompt buatan sendiri, langkah ujinya dari agent Pembuat Aplikasi."
+  },
+  {
+   "id": "gambar-2d-seragam",
+   "title": "Gambar cerita 2D dengan gaya seragam",
+   "cat": "Konten",
+   "use": "Untuk serangkaian gambar video cerita anak yang gayanya harus sama.",
+   "fields": [
+    {
+     "key": "tema",
+     "label": "Tema cerita (bahasa Inggris)",
+     "example": "a children's Islamic story video"
+    },
+    {
+     "key": "larangan",
+     "label": "Yang tidak boleh muncul (bahasa Inggris)",
+     "example": "no humans, no silhouettes, no prophets, no crowns"
+    }
+   ],
+   "prompt": "For this whole conversation, create images in this exact style:\nflat 2D vector illustration for {{tema}}, clean shapes, soft gradients, warm and bright pastel colors, gentle lighting, simple rounded forms, like a high-quality kids' animation background. Landscape 16:9.\n\nSTRICT RULES for every image: {{larangan}}, no text, no letters, no logos, no watermark.\n\nReply \"OK\" and wait for my image requests.",
+   "source": "Buatan sendiri",
+   "url": "",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Kirim ini pertama, lalu minta gambar satu per satu di chat yang sama. Kalau gayanya melenceng, unggah gambar pertama dan minta gaya yang sama persis. Tetap bahasa Inggris karena hasil gambarnya biasanya lebih stabil."
+  },
+  {
+   "id": "satu-rekaman",
+   "title": "Satu rekaman jadi konten seminggu",
+   "cat": "Konten",
+   "use": "Setelah merekam cerita atau pendapat sekitar 10 menit.",
+   "fields": [
+    {
+     "key": "transkrip",
+     "label": "Transkrip rekaman",
+     "example": "Tempel di sini, sebaiknya dengan menit"
+    },
+    {
+     "key": "contoh",
+     "label": "Contoh tulisan saya",
+     "example": "Tempel 5-20 posting lama"
+    },
+    {
+     "key": "kanal",
+     "label": "Kanal",
+     "example": "Threads, X, video pendek"
+    }
+   ],
+   "prompt": "Ubah rekaman ini jadi konten untuk seminggu di: {{kanal}}\n\nTranskrip:\n{{transkrip}}\n\nContoh tulisan saya:\n{{contoh}}\n\nLangkah:\n1. Dari contoh tulisan, catat cara saya membuka, panjang kalimat, dan kata yang tidak pernah saya pakai.\n2. Ambil cerita dan pendapat terkuat dari rekaman, dengan menitnya.\n3. Tulis satu konten untuk tiap ide kuat: ada yang panjang, ada yang pendek, ada naskah video.\n4. Bandingkan dengan contoh tulisan saya. Tulis ulang kalimat yang tidak mungkin saya ucapkan.\n\nAturan:\n- Hanya pakai cerita, angka, dan pendapat yang ada di rekaman.\n- Cantumkan menit di samping tiap poin supaya bisa saya cek.\n- Kalau ide bagusnya cuma dua, buat dua. Jangan dipaksa jadi lima.",
+   "source": "@alex_prompter, versi Indonesia @AdamPrabata",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Hasilnya bergantung pada contoh tulisan. Tanpa contoh, gayanya akan terdengar umum."
+  },
+  {
+   "id": "pengendali-mutu",
+   "title": "Pengendali Mutu",
+   "cat": "AI Agent",
+   "use": "Sebelum hasil kerja AI dikirim ke klien atau diterbitkan.",
+   "fields": [
+    {
+     "key": "permintaan",
+     "label": "Permintaan awalnya",
+     "example": "Buat laporan penjualan kuartal 4"
+    },
+    {
+     "key": "hasil",
+     "label": "Hasil yang diperiksa",
+     "example": "Tempel di sini"
+    },
+    {
+     "key": "sumber",
+     "label": "Sumber aslinya",
+     "example": "Spreadsheet penjualan terlampir"
+    }
+   ],
+   "prompt": "Periksa hasil kerja ini sebelum dilihat orang lain. Kamu bukan pembuatnya.\n\nPermintaan awal: {{permintaan}}\nHasil: {{hasil}}\nSumber: {{sumber}}\n\nLangkah:\n1. Daftar semua fakta, angka, nama, tanggal, dan link di dalamnya.\n2. Lacak tiap butir ke sumber aslinya. Jangan percaya kata pembuatnya.\n3. Hitung ulang angkanya dan buka link-nya.\n4. Cek apakah hasilnya memang menjawab permintaan awal.\n5. Buat tabel: butir, sumber yang ditemukan, putusan (lolos, perbaiki, tahan), alasan satu baris.\n\nAturan:\n- Tidak ada sumber berarti tahan.\n- Jangan memperbaiki sendiri, karena nanti tidak ada yang memeriksa perbaikannya.\n- Tutup dengan satu putusan: boleh dikirim atau belum.",
+   "source": "@alex_prompter, versi Indonesia @AdamPrabata",
+   "url": "https://x.com/AdamPrabata/status/2137549138682139077",
+   "status": "belum dicoba",
+   "added": "2026-12-29",
+   "note": "Jalankan di chat baru, supaya tidak terpengaruh proses pembuatannya."
+  }
+ ]
+}

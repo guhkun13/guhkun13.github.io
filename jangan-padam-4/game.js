@@ -108,6 +108,9 @@ const buatAnak=(t,baju,kain,putri)=>{const o=new THREE.Group(),w={kulit:M('#a869
  const tangan=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.13,.8,0);a.rotation.z=s*.16;badan.add(a);add(new THREE.CapsuleGeometry(.036,.18,4,8),w.baju,0,-.12,0,a);bola(.035,w.kulit,0,-.27,0,a);return a});const kaki=[-1,1].map(s=>{const k=bx(.07,.045,.14,w.kulit,s*.06,.022,.02,o);return k});
  o.scale.setScalar(t);sc.add(o);return{m:o,badan,kep,tangan,kaki,w,dasar,langkah:0,x:0,z:0,ry:0,v:0}};
 const LE=Object.assign(buatAnak(1,'#c9b78d',mt.b2.map,false),{st:'belum',t:0,jalur:[],tp:0,api:null});
+// sosok berkerudung kain: dipakai si kecil sampai dia dikenali, dan oleh bayangan yang hilang saat didekati
+const buatSosok=()=>{const o=new THREE.Group(),m=M('#0e0d10',{transparent:true,roughness:1,side:2}),k=add(new THREE.LatheGeometry([[.27,0],[.25,.12],[.215,.45],[.2,.8],[.19,.98],[.165,1.12],[.125,1.24],[.06,1.31],[.001,1.33]].map(a=>new THREE.Vector2(...a)),56),m,0,0,0,o),a=k.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),u=Math.atan2(z,x),q=1+Math.sin(u*9+Math.sin(y*3)*.8)*.1*(1.33-y)+Math.sin(u*4+y)*.035;a.setXYZ(i,x*q,y,z*q*.88+(y>1?.05*(y-1)/.3:0))}k.geometry.computeVertexNormals();const h=spr(kabur('rgba(120,146,205,.5)','rgba(90,115,175,.16)'),1,.0,o);h.position.y=.75;h.scale.set(1.5,2.3,1);o.visible=false;sc.add(o);return{m:o,k,bahan:m,h,x:0,z:0,o:0,ada:false,lihat:0,t:0}};
+const KAIN=buatSosok(),HANTU=buatSosok();
 const TIGA=[Object.assign(buatAnak(1.16,'#8f3b2a',mt.b3.map,true),{n:'Sari',x0:3.1,z0:-10.9,di:'kamar anak'}),Object.assign(buatAnak(1.08,'#4c6354',mt.b4.map,false),{n:'Darmo',x0:7.6,z0:-9.6,di:'dapur'}),Object.assign(buatAnak(1,'#c9b78d',mt.b2.map,false),{n:'Si kecil',x0:-1.15,z0:-10.2,di:'senthong tengah',kecil:true})];
 // ---------- kobaran dan asap ----------
 const KOBAR=[];for(let x=-9.4;x<4.8;x+=hp?1.25:.95)for(let z=-8.5;z<-.4;z+=hp?1.25:.95){if(Math.abs(x+5)<.35)continue;const X=x+rnd(-.3,.3),Z=z+rnd(-.3,.3),f=api3(sc,1);f.position.set(X,0,Z);f.visible=false;KOBAR.push({f,d:Math.hypot(X+7.5,Z+4.5),q:rnd(0,6),s:rnd(1,2.3)})}
@@ -137,7 +140,7 @@ const at=k=>ATUR[k][santai?1:0];
 // ---------- keadaan ----------
 // mode: awal, main, api, tamat
 let px=0,pz=5,yaw=0,pit=-.03,play=false,T=0,waktu=0,walk=0,phase=0,capT=0,santai=false,near=null,lariT=false,S={};
-const nol=()=>({mode:'main',percaya:0,tiupN:0,kabur:0,gagal:0,awas:0,panggilT:0,lari:false,r:0,t:0,cari:0});S=nol();S.mode='awal';
+const nol=()=>({mode:'main',percaya:0,tiupN:0,kabur:0,gagal:0,awas:0,panggilT:0,lari:false,r:0,t:0,cari:0,ikutT:9,ikutN:0,hantuT:0,ulang:0,tahu:{}});S=nol();S.mode='awal';
 const say=(t,s=4.5)=>{$('cap').firstChild.textContent=t;$('cap').style.opacity=1;capT=s},awas=t=>{if($('awas').textContent!==t)$('awas').textContent=t};
 const menyala=()=>L.filter(p=>p.on);
 let hudS='';const hud=()=>{const n=TIGA.filter(a=>a.m.visible&&!a.ikut),a=S.mode==='api'?'Bawa tiga anak ke pendopo':`Pelita menyala: <b>${menyala().length}</b>`,q=S.mode==='api'?(n.length?n.map(a=>`<span>${a.n}: <b>${a.di}</b></span>`).join(''):'<span>Semua ikut. <b>Keluar!</b></span>'):'';if(hudS!==a+q){hudS=a+q;$('obj').innerHTML=a;$('bekal').innerHTML=q}};
@@ -163,36 +166,56 @@ const pintuBatik=buka=>{for(const a of[solids,walls]){const i=a.indexOf(pBatik.s
 const setApi=(p,on,dia=false)=>{p.on=on;p.dia=dia;p.g=0};
 const kepul=p=>{const k=KEPUL.reduce((a,b)=>a.userData.t<b.userData.t?a:b);k.position.set(p.x,p.y+.2,p.z);k.userData.t=1.8;k.userData.y=p.y+.2};
 
+// ---------- babak seram: sebelum dia dikenali (percaya < 2) ----------
+const asing=()=>S.mode==='main'&&S.percaya<2,sekali=(k,t,s)=>{if(!S.tahu[k]){S.tahu[k]=1;say(t,s)}};
+const munculHantu=()=>{const c=[];for(let j=0;j<NZ;j+=2)for(let i=0;i<NX;i+=2){if(PETA[j*NX+i])continue;const x=-10+(i+.5)*SEL,z=-13+(j+.5)*SEL,d=Math.hypot(x-px,z-pz);if(d<3.9||d>7.5||z>2.6||hadap(x,z)>.5||kena(x,z,.3))continue;const r=di(x,z);if(L.some(p=>p.on&&p.r===r)||!lihat(px,pz,x,z))continue;c.push([x,z,r!==di(px,pz)?1:0])}
+ const b=c.filter(a=>a[2]),q=b.length?b:c;if(!q.length)return false;const[x,z]=q[Math.random()*q.length|0];Object.assign(HANTU,{x,z,ada:true,o:1,lihat:0,t:14});return true};
+const hilang=()=>{HANTU.ada=false;S.hantuT=S.tahu.hantu?0:3;desis(.9,240,.16,[HANTU.x,HANTU.z])};
+const gerakSeram=dt=>{
+ if(HANTU.ada){const d=jarak(HANTU),los=lihat(px,pz,HANTU.x,HANTU.z),h=hadap(HANTU.x,HANTU.z),v=los&&h>.74;HANTU.t-=dt;if(v){HANTU.lihat+=dt;if(HANTU.lihat>.7)sekali('hantu','Ada yang berdiri di sana.',3)}
+  if(!asing()||d<3.3||HANTU.lihat>.4&&(!los||h<.25)||HANTU.lihat>6||HANTU.t<0&&!v)hilang()}
+ if(!asing())return;
+ if(S.hantuT>0&&!HANTU.ada&&(S.hantuT-=dt)<=0&&!(LE.st!=='belum'&&lihat(px,pz,LE.x,LE.z))&&!munculHantu()&&!S.tahu.hantu)S.hantuT=1.5;
+ // pelita yang sudah ditiup menyala lagi, sebelum ada siapa pun yang kelihatan
+ if(S.ulang>0&&(S.ulang-=dt)<=0){const p=pilihApi(true);if(p){setApi(p,true);bKorek([p.x,p.z]);say(`Pelita di ${R[p.r][0]} tadi sudah Anda tiup. Sekarang menyala lagi.`,6);save()}else S.ulang=1}
+ // langkah yang mengikuti: satu langkah sesudah langkahmu, berhenti kalau kamu menoleh
+ if(S.tiupN>1&&S.ikutN===0&&(S.ikutT-=dt)<0&&!HANTU.ada&&!(LE.m.visible&&lihat(px,pz,LE.x,LE.z))){S.ikutN=9;S.ikutY=yaw;S.gema=0}
+ if(S.ikutN>0){const b=Math.abs(Math.atan2(Math.sin(yaw-S.ikutY),Math.cos(yaw-S.ikutY)));if(b>1.35){if(S.ikutN<8)sekali('toleh','Langkah di belakang Anda ikut berhenti.',4);S.ikutN=0;S.ikutT=rnd(16,28)}else S.ikutY+=Math.atan2(Math.sin(yaw-S.ikutY),Math.cos(yaw-S.ikutY))*Math.min(1,dt*1.2);
+  if(S.gema>0&&(S.gema-=dt)<=0&&S.ikutN>0){const a=[px+Math.sin(yaw)*2.1,pz+Math.cos(yaw)*2.1];rekam('kayu',.42,a,1.3)||desis(.1,420,.16,a);if(--S.ikutN===6)sekali('ikut','Ada langkah lain. Tepat di belakang Anda.',4);if(!S.ikutN)S.ikutT=rnd(16,28)}}};
+
 // ---------- si kecil ----------
 const lampuDi=(x,z)=>L.find(p=>p.r===di(x,z)),pergi=(x,z,st)=>{LE.jalur=cariJalan(LE.x,LE.z,x,z);LE.st=st};
 const pilihApi=jauh=>{const c=L.filter(p=>!p.on&&p.r!==di(px,pz)&&!lihat(px,pz,p.x,p.z));return!c.length?null:jauh?c.sort((a,b)=>jarak(b)-jarak(a))[0]:c[Math.random()*c.length|0]};
-const kabur2=t=>{S.kabur++;const p=pilihApi(true)||L.filter(p=>p.r!==di(LE.x,LE.z)).sort((a,b)=>jarak(b)-jarak(a))[0];LE.api=p;pergi(p.x,p.z,'lari');if(S.kabur%3===0)t+=` Jangan dikejar. Panggil dulu (${hp?'tombol Panggil':'R'}).`;say(t,6)};
-const UCAP=['“Bukan saya, Mbok,” kata suara kecil itu. Lalu dia pergi.','“Saya cuma tidak suka gelap,” bisiknya. Tangannya masih memegang korek.'];
+const kabur2=t=>{S.kabur++;const p=pilihApi(true)||L.filter(p=>p.r!==di(LE.x,LE.z)).sort((a,b)=>jarak(b)-jarak(a))[0];LE.api=p;pergi(p.x,p.z,'lari');if(asing())t='Sosok itu berbalik. Lalu ruangannya kosong.';if(S.kabur%3===0)t+=` Jangan dikejar. Panggil dulu (${hp?'tombol Panggil':'R'}).`;say(t,6)};
+const UCAP=['Ujung selendang Anda dipegang sebentar. Tangannya kecil, dan dingin.','Kain itu jatuh. Di bawahnya cuma anak kecil yang gemetar. “Saya cuma tidak suka gelap, Mbok.”'];
+const pamit=()=>{const c=L.filter(p=>p.r!==di(px,pz)),q=c[Math.random()*c.length|0];pergi(q.x,q.z,'pamit')};
 const gerakLe=dt=>{
  if(LE.st==='belum'){if(S.tiupN>=3){LE.st='diam';LE.t=3}return}
  LE.t-=dt;const d=jarak(LE),los=lihat(px,pz,LE.x,LE.z),p=lampuDi(LE.x,LE.z);
  if(LE.st==='diam'){if(LE.t<0){const a=pilihApi();if(a){LE.api=a;pergi(a.x,a.z,'jalan')}else LE.t=1}}
  else if(LE.st==='jalan'||LE.st==='lari'){if(ikuti(LE,at(LE.st==='lari'?'anakLari':'anakJalan'),dt)){LE.st='korek';LE.t=1}}
- else if(LE.st==='korek'){LE.ry=Math.atan2(LE.api.x-LE.x,LE.api.z-LE.z);if(LE.t<0){if(!LE.api.on){setApi(LE.api,true,true);bKorek([LE.x,LE.z]);if(!los)say(`Cesss. Ada korek digesek, dari arah ${arah(LE.x,LE.z)}.`,4);save()}LE.st='tunggu';LE.t=at('tunggu')}}
+ else if(LE.st==='korek'){LE.ry=Math.atan2(LE.api.x-LE.x,LE.api.z-LE.z);if(LE.t<0){if(!LE.api.on){setApi(LE.api,true,true);bKorek([LE.x,LE.z]);if(!los)say(asing()?`Cesss. Pelita di ${R[LE.api.r][0]} menyala lagi.`:`Cesss. Ada korek digesek, dari arah ${arah(LE.x,LE.z)}.`,4);save()}LE.st='tunggu';LE.t=at('tunggu')}}
  else if(LE.st==='tunggu'){if(LE.t<0){LE.st='diam';LE.t=at('jeda'+(S.percaya+1))*.5}}
- else if(LE.st==='dipanggil'){LE.ry=Math.atan2(px-LE.x,pz-LE.z);if(d<at('sampai')&&los){S.percaya++;denting(440+S.percaya*110,.1,2.5);save();if(S.percaya>=at('percaya'))return mengaku();say(UCAP[S.percaya-1],7);const c=L.filter(p=>p.r!==di(px,pz)),q=c[Math.random()*c.length|0];pergi(q.x,q.z,'pamit');return}if(LE.t<0){LE.st='tunggu';LE.t=5}}
+ else if(LE.st==='dipanggil'){LE.ry=Math.atan2(px-LE.x,pz-LE.z);if(d<at('sampai')&&los){S.percaya++;denting(440+S.percaya*110,.1,2.5);save();if(S.percaya>=at('percaya'))return mengaku();say(UCAP[S.percaya-1],7);if(S.percaya===2){LE.st='buka';LE.t=calm?3:4.5;KAIN.jatuh=1}else pamit();return}if(LE.t<0){LE.st='tunggu';LE.t=5}}
+ else if(LE.st==='buka'){LE.ry=Math.atan2(px-LE.x,pz-LE.z);if(LE.t<0)pamit();return}
  else if(LE.st==='pamit'){if(ikuti(LE,at('anakJalan'),dt)){LE.st='diam';LE.t=at('jeda'+(S.percaya+1))}return}
+ if(LE.st==='tunggu'&&asing()&&los&&hadap(LE.x,LE.z)>.75)sekali('api','Ada yang berdiri di dekat api. Tidak bergerak.',5);
  if(LE.st==='tunggu'||LE.st==='dipanggil'||LE.st==='korek'){
   if(S.lari&&los&&d<at('kagetLari'))return kabur2('Dia kaget mendengar langkah Anda, lalu lari.');
   if(LE.st!=='korek'&&!(p&&p.on))return kabur2('Begitu gelap, dia lari mencari terang.');
   if(LE.st!=='dipanggil'&&los&&d<at('kagetDekat'))return kabur2('Anda terlalu dekat. Dia lari.')}};
 const panggil=()=>{if(!play||S.panggilT>0)return;S.panggilT=1.2;suaraMbok();
  if(S.mode==='api'){const a=TIGA[2];if(!a.ikut&&jarak(a)<6&&lihat(px,pz,a.x,a.z)){a.ikut=true;denting(659,.1,2.5);say('“Le, Mbok tidak marah.” Dia berdiri dan memegang ujung kain Anda.',6)}else say('“Anak-anak, ikut Mbok!”',2);return}
- const ada=LE.st!=='belum'&&jarak(LE)<at('panggil')&&lihat(px,pz,LE.x,LE.z);if(!ada)return say('“Siapa di situ?” Tidak ada yang menjawab.',2.5);
- if(LE.st==='lari'||LE.st==='pamit')return say('Dia sedang lari dan tidak mendengar.',2.5);const p=lampuDi(LE.x,LE.z);if(!p||!p.on)return kabur2('Di sini gelap. Dia lari mencari terang.');
- LE.st='dipanggil';LE.t=at('berhenti');LE.jalur=[];say('“Sini, tidak apa-apa.” Dia berhenti. Dekati pelan-pelan.',5)};
+ const ada=LE.st!=='belum'&&jarak(LE)<at('panggil')&&lihat(px,pz,LE.x,LE.z);if(!ada&&HANTU.ada&&lihat(px,pz,HANTU.x,HANTU.z)&&hadap(HANTU.x,HANTU.z)>.6){hilang();return say('“Siapa di situ?” Tidak dijawab. Tempat itu sekarang kosong.',4)}if(!ada)return say('“Siapa di situ?” Tidak ada yang menjawab.',2.5);
+ if(LE.st==='buka')return;if(LE.st==='lari'||LE.st==='pamit')return say('Dia sedang lari dan tidak mendengar.',2.5);const p=lampuDi(LE.x,LE.z);if(!p||!p.on)return kabur2('Di sini gelap. Dia lari mencari terang.');
+ LE.st='dipanggil';LE.t=at('berhenti');LE.jalur=[];say(asing()?'“Sini. Tidak apa-apa.” Sosok itu menoleh, lalu menunggu. Dekati pelan-pelan.':'“Sini, tidak apa-apa.” Dia berhenti. Dekati pelan-pelan.',5)};
 const target=()=>S.mode!=='main'?null:L.find(p=>p.on&&Math.hypot(p.x-px,p.z-pz)<at('tiup')&&hadap(p.x,p.z)>.5&&lihat(px,pz,p.x,p.z));
-const TUTUR={1:'Satu padam. Bulan mulai kelihatan di lantai.',2:'Dulu rumah ini tidak pernah segelap ini tanpa suara anak-anak.',3:'Ada langkah kecil di dalam. Anak-anak seharusnya sudah tidur.'};
-const tiup=()=>{const p=play&&target();if(!p)return;setApi(p,false);S.tiupN++;S.cari=0;kepul(p);desis(.55,900,.3);const n=menyala().length;if(TUTUR[S.tiupN])say(TUTUR[S.tiupN],5);else if(!n)say('Semua padam. Tetapi ada yang belum tidur.',5);save()};
+const TUTUR={1:'Satu padam. Bulan mulai kelihatan di lantai.',2:'Semua orang di rumah ini sudah tidur. Seharusnya.',3:'Ada yang berjalan di dalam. Bukan Anda.'};
+const tiup=()=>{const p=play&&target();if(!p)return;setApi(p,false);S.tiupN++;S.cari=0;kepul(p);desis(.55,900,.3);const n=menyala().length;if(TUTUR[S.tiupN])say(TUTUR[S.tiupN],5);else if(!n)say('Semua padam. Tetapi Anda tidak sendirian.',5);if(asing()){if(S.tiupN===2)S.ulang=7;if(S.tiupN>1&&!HANTU.ada&&(S.tiupN<4||Math.random()<.6))S.hantuT=rnd(.4,1.4)}save()};
 
 // ---------- kebakaran ----------
 const mengaku=()=>{S.mode='api';surat('“Mbok, jangan marah.”<br><br>Yang menyalakan api semalaman cuma si kecil. Dia takut gelap, dan malu bilang.<br><br>“Ada satu lagi, Mbok. Saya sembunyikan. Di ruang batik.”<br><br><b>Bau kain terbakar sudah sampai ke sini.</b>',[['Selamatkan anak-anak',()=>mulaiApi()]])};
-const mulaiApi=()=>{S.mode='api';S.t=0;S.r=2;L.forEach(p=>setApi(p,false));LE.m.visible=false;LE.st='belum';pintuBatik(true);TIGA.forEach(a=>{a.x=a.x0;a.z=a.z0;a.ry=a.kecil?Math.PI*.75:0;a.ikut=false;a.jalur=[];a.m.visible=true});S.ux??=px;S.uz??=pz;px=S.ux;pz=S.uz;hud();save();say('Si kecil lari ketakutan. Kumpulkan tiga anak, lalu bawa ke pendopo!',7)};
+const mulaiApi=()=>{S.mode='api';S.t=0;S.r=2;L.forEach(p=>setApi(p,false));LE.m.visible=KAIN.m.visible=false;HANTU.ada=false;LE.st='belum';pintuBatik(true);TIGA.forEach(a=>{a.x=a.x0;a.z=a.z0;a.ry=a.kecil?Math.PI*.75:0;a.ikut=false;a.jalur=[];a.m.visible=true});S.ux??=px;S.uz??=pz;px=S.ux;pz=S.uz;hud();save();say('Si kecil lari ketakutan. Kumpulkan tiga anak, lalu bawa ke pendopo!',7)};
 const gerakApi=dt=>{S.t+=dt;S.r=2+6.5*S.t/at('kebakaran');if(gApi)gApi.gain.value=Math.min(.5,.1+S.r*.05);if(Math.random()<dt*5)desis(.05,rnd(1800,4200),.1,[-6,-4.5]);
  const a=px+7.5,b=pz+4.5,d=Math.hypot(a,b),r=di(px,pz);if((r==='dalem'||r==='batik')&&d<S.r+.5){const g=4.2*dt;gerak(a/d*g,b/d*g);awas('Panas! Cari jalan memutar')}else awas('');
  let dep={x:px,z:pz};for(const k of TIGA){const x=k.x,z=k.z;if(k.ikut){const q=Math.hypot(dep.x-k.x,dep.z-k.z);if(q>.95){k.jalur=lihat(k.x,k.z,dep.x,dep.z)&&q<1.6?[[dep.x,dep.z]]:cariJalan(k.x,k.z,dep.x,dep.z).slice(1);ikuti(k,Math.min(5,q*3),dt)}dep=k}else if(jarak(k)<1.7&&lihat(px,pz,k.x,k.z)){if(k.kecil){if(capT<1)say(`Dia menutup muka. “Saya takut Mbok marah.” Panggil dia (${hp?'tombol Panggil':'R'}).`,3)}else{k.ikut=true;denting(587,.1,2);say(`${k.n} ikut di belakang Anda.`,3)}}}
@@ -205,7 +228,7 @@ const akhir=()=>{S.mode='tamat';awas('');if(gApi)gApi.gain.value=.08;surat('“S
 const AKHIR=['Si kecil mengangguk. Tangisnya berhenti.<br><br>Mbok Nah masuk sekali lagi, memastikan tidak ada anak yang tertinggal. Semua selamat. Sejak malam itu ia tidak pernah kelihatan lagi.<br><br>Bertahun-tahun kemudian, si kecil sudah jadi Bapak. Anaknya memecahkan guci, lalu menangis di pojok. Bapak ikut duduk di lantai.<br><br><b>“Bapak tidak marah, Ratri. Terima kasih sudah bilang.”</b>','Si kecil memegang ujung selendang itu lama sekali.<br><br>Mbok Nah masuk sekali lagi, memastikan tidak ada anak yang tertinggal. Semua selamat. Sejak malam itu ia tidak pernah kelihatan lagi.<br><br>Tetapi setiap ada anak yang takut gelap di rumah ini, selalu ada yang datang menemani. Apinya ditiup, selimutnya dirapikan.<br><br><b>Tidak ada anak yang perlu menyembunyikan lilin lagi.</b>'];
 const tamat=i=>{let r=0;const k='jangan_padam_4_mbok_rekor'+(santai?'_santai':'');try{localStorage.removeItem(KS);r=+localStorage.getItem(k)||0;if(!r||waktu<r)localStorage.setItem(k,waktu)}catch{}S.akhir=1;doc(`<div class="surat">${AKHIR[i]}</div><p style="font:400 21px/1.4 var(--judul);color:var(--api)">“Yang bahaya bukan apinya, Le.<br>Yang bahaya api yang disembunyikan.”</p><p>${jamT(waktu)}. Si kecil kabur ${S.kabur} kali.${r?(waktu<r?' Rekor baru.':' Rekor '+jamT(r)+'.'):''} Ada satu akhir lain.</p>`,[['Main lagi',()=>mulai({santai})]]);Horor.tamat()};
 const mulai=o=>{o=o||{};santai=!!o.santai;waktu=o.waktu||0;S=nol();Object.assign(S,{percaya:o.p||0,tiupN:o.n||0,kabur:o.k||0,gagal:o.g||0});L.forEach((p,i)=>{setApi(p,o.l?!!o.l[i][0]:true,o.l?!!o.l[i][1]:false);if(o.l)p.g=Math.min(.7,o.l[i][2])});
- px=0;pz=5;yaw=0;pit=-.03;walk=0;Object.assign(LE,{x:-1,z:-10,st:'belum',t:0,jalur:[]});LE.m.visible=false;TIGA.forEach(a=>{a.ikut=false;a.m.visible=false});pintuBatik(false);awas('');$('ov').hidden=true;play=true;hud();audio();if(gApi)gApi.gain.value=0;$('c').focus({preventScroll:true});kunci();
+ px=0;pz=5;yaw=0;pit=-.03;walk=0;Object.assign(LE,{x:-1,z:-10,st:'belum',t:0,jalur:[]});HANTU.ada=false;KAIN.jatuh=0;LE.m.visible=false;TIGA.forEach(a=>{a.ikut=false;a.m.visible=false});pintuBatik(false);awas('');$('ov').hidden=true;play=true;hud();audio();if(gApi)gApi.gain.value=0;$('c').focus({preventScroll:true});kunci();
  if(o.api){px=0;pz=-2;mulaiApi()}else say(o.l?'Lanjut. Tiup pelita yang masih menyala.':'Tiup semua pelita. Yang pertama ada di sebelah kanan pintu.',7)};
 
 // ---------- kendali ----------
@@ -233,8 +256,8 @@ const desis=(len,fr,vol,at)=>{if(!ac)return;const s=ac.createBufferSource(),f=ac
 const denting=(f,v,len,at)=>{nada('sine',f,f,len,v,at,.006);nada('sine',f*2.76,f*2.76,len*.4,v*.3,at,.004)};
 const PG=[294,318,346,408,440,475,536];
 $('suara').onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',v);if(ms)ms.gain.value=v?Horor.vol:0};
-let gApi=null;const bKorek=a=>{rekam('korek',.75,a)||desis(.4,3800,.3,a)},suaraMbok=()=>{nada('triangle',330,294,.28,.05,null,.05);nada('triangle',294,247,.5,.05,null,.05,.26)};
-let jkT=0,gmT=2,gmI=0;const latar=dt=>{if(!ac)return;if(!gApi){const s=ac.createBufferSource(),f=ac.createBiquadFilter();gApi=ac.createGain();gApi.gain.value=0;s.buffer=bz;s.loop=true;f.type='lowpass';f.frequency.value=520;s.connect(f).connect(gApi).connect(ms);s.start()}if(S.mode==='api')return;if((jkT-=dt)<0){jkT=rnd(.5,1.6);for(let i=0;i<3;i++)nada('sine',4300,4250,.05,pz>0?.012:.005,[-8,12],.01,i*.075)}
+let gApi=null,gRendah=null;const bKorek=a=>{rekam('korek',.75,a)||desis(.4,3800,.3,a)},suaraMbok=()=>{nada('triangle',330,294,.28,.05,null,.05);nada('triangle',294,247,.5,.05,null,.05,.26)};
+let jkT=0,gmT=2,gmI=0;const latar=dt=>{if(!ac)return;if(!gApi){const s=ac.createBufferSource(),f=ac.createBiquadFilter();gApi=ac.createGain();gApi.gain.value=0;s.buffer=bz;s.loop=true;f.type='lowpass';f.frequency.value=520;s.connect(f).connect(gApi).connect(ms);s.start();gRendah=ac.createGain();gRendah.gain.value=0;gRendah.connect(ms);for(const h of[82,86.5,123.6]){const o=ac.createOscillator();o.type='triangle';o.frequency.value=h;o.connect(gRendah);o.start()}}const sm=asing()&&S.tiupN>0;gRendah.gain.value=ease(gRendah.gain.value,sm?.012+(7-menyala().length)*.006:0,dt*.8);if(S.mode==='api'||HANTU.ada&&HANTU.lihat>.1)return;if((jkT-=dt)<0){jkT=rnd(.5,1.6);for(let i=0;i<3;i++)nada('sine',4300,4250,.05,pz>0?.012:.005,[-8,12],.01,i*.075)}
  // makin sedikit pelita, gamelan dari balai desa makin jarang
  if((gmT-=dt)<0){const n=menyala().length;gmT=.62+(7-n)*.16;if(Math.random()<.35+n*.07)denting(PG[[0,2,4,2,5,4,2,1][gmI%8]]*(gmI%3?1:2),pz>0?.02:.01,1.5,[16,30]);gmI++}};
 
@@ -242,28 +265,32 @@ let jkT=0,gmT=2,gmI=0;const latar=dt=>{if(!ac)return;if(!gApi){const s=ac.create
 const gerak=(x,z)=>{const d=kena(px,pz,.24);if(d||!kena(px+x,pz,.24))px+=x;if(d||!kena(px,pz+z,.24))pz+=z};
 const step=dt=>{T+=dt;waktu+=dt;S.panggilT-=dt;latar(dt);if(capT>0&&(capT-=dt)<=0)$('cap').style.opacity=0;
  if(keys.has('tl'))yaw+=dt*1.9;if(keys.has('tr'))yaw-=dt*1.9;let f=(keys.has('u')?1:0)-(keys.has('d')?1:0),s=(keys.has('r')?1:0)-(keys.has('l')?1:0);if(stick){f-=stick.dy;s+=stick.dx}const l=Math.hypot(f,s);S.lari=l>.12&&(keys.has('lari')||lariT);
- if(l>.12){const v=at(S.lari?'lari':'jalan')*dt/Math.max(1,l),x=px,z=pz;gerak((-Math.sin(yaw)*f+Math.cos(yaw)*s)*v,(-Math.cos(yaw)*f-Math.sin(yaw)*s)*v);if(Math.hypot(px-x,pz-z)>dt*.3){walk+=dt*Math.min(1,l)*(S.lari?8.5:6);const p=Math.floor(walk/Math.PI);if(p!==phase){phase=p;rekam('kayu',S.lari?.3:.17)||desis(.12,320,.13)}}}
- if(S.mode==='api')gerakApi(dt);else if(S.mode==='main'){gerakLe(dt);if(S.mode!=='main'||!play)return;
+ if(l>.12){const v=at(S.lari?'lari':'jalan')*dt/Math.max(1,l),x=px,z=pz;gerak((-Math.sin(yaw)*f+Math.cos(yaw)*s)*v,(-Math.cos(yaw)*f-Math.sin(yaw)*s)*v);if(Math.hypot(px-x,pz-z)>dt*.3){walk+=dt*Math.min(1,l)*(S.lari?8.5:6);const p=Math.floor(walk/Math.PI);if(p!==phase){phase=p;rekam('kayu',S.lari?.3:.17)||desis(.12,320,.13);if(S.ikutN>0)S.gema=S.lari?.16:.27}}}
+ if(S.mode==='api')gerakApi(dt);else if(S.mode==='main'){gerakSeram(dt);gerakLe(dt);if(S.mode!=='main'||!play)return;
   let bahaya='';for(const p of L)if(p.on&&p.dia){p.g+=dt/at('besar');if(p.g>.5)bahaya=`Api di ${R[p.r][0]} makin besar`;if(p.g>=1){S.gagal++;const n=R[p.r][0];L.forEach(q=>{if(q.dia)setApi(q,false)});LE.st='diam';LE.t=6;LE.jalur=[];awas('');hud();save();surat(`Api di ${n} menyambar kain. Untung masih sempat disiram.<br><br>Api yang tidak ditunggui cepat sekali membesar.`,[['Lanjut dari sini',()=>{}]]);return}}awas(bahaya);
   if((S.cari+=dt)>45&&capT<=0){S.cari=20;const p=menyala().sort((a,b)=>jarak(a)-jarak(b))[0];if(p)say(`Masih ada api di ${R[p.r][0]}.`,4)}hud()}
  // langkah kaki si kecil terdengar sebelum kelihatan
  for(const a of[LE,...TIGA]){const v=Math.hypot(a.x-(a.lx??a.x),a.z-(a.lz??a.z))/dt;a.lx=a.x;a.lz=a.z;a.v=ease(a.v,v>9?0:v,dt*10);a.langkah+=dt*a.v*3.6;if(a===LE&&LE.st!=='belum'&&(LE.tp-=dt*a.v)<0&&a.v>.5){LE.tp=.8;if(jarak(a)<13)rekam('kayu',.34,[a.x,a.z],1.35)||desis(.1,420,.12,[a.x,a.z])}}
  const q=target(),bisa=S.mode==='main'?!q&&LE.st==='tunggu'&&jarak(LE)<at('panggil')&&hadap(LE.x,LE.z)>.75&&lihat(px,pz,LE.x,LE.z):S.mode==='api'&&!TIGA[2].ikut&&jarak(TIGA[2])<6&&lihat(px,pz,TIGA[2].x,TIGA[2].z);near=q?'tiup':bisa?'panggil':null;
- const t=q?'Tiup pelita':bisa?'Panggil dia':'Tidak ada apa-apa';if($('aksi').textContent!==t){$('aksi').textContent=t;$('aksi').disabled=!near;$('titik').innerHTML=near?(hp?'':`<kbd>${q?'E':'R'}</kbd> `)+t:'';$('titik').className=near?'ada':''}};
+ const t=q?'Tiup pelita':bisa?asing()?'Panggil':'Panggil dia':'Tidak ada apa-apa';if($('aksi').textContent!==t){$('aksi').textContent=t;$('aksi').disabled=!near;$('titik').innerHTML=near?(hp?'':`<kbd>${q?'E':'R'}</kbd> `)+t:'';$('titik').className=near?'ada':''}};
 
 // ---------- gambar ----------
 const FD=new THREE.Color('#04060c'),FA=new THREE.Color('#2c1208'),GELAP=new THREE.Color('#0d0f16');let fr=0,apiK=0;
 const pose=(a,takut)=>{const g=calm?0:1,j=Math.min(1,a.v/2.2),k=Math.sin(a.langkah*2);a.m.position.set(a.x,g*Math.abs(k)*.02*j,a.z);let d=a.ry-a.m.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));a.m.rotation.y+=d*.18;a.kaki.forEach((q,i)=>q.position.z=.02+(i?1:-1)*k*.11*j);a.badan.rotation.x=.12*j+(takut?.3:0);a.badan.rotation.z=g*k*.03*j;a.tangan.forEach((q,i)=>{q.rotation.x=takut?-2.35:(i?-1:1)*k*.55*j;q.rotation.z=takut?(i?-.42:.42):(i?.16:-.16)});a.kep.rotation.x=takut?.25:g*Math.sin(T*1.1+a.x)*.05};
-const draw=dt=>{const ey=1.42,g=calm?0:1;cam.position.set(px,ey+g*Math.sin(walk*2)*.02,pz);cam.rotation.set(pit,yaw,g*Math.sin(walk)*.004);
+const draw=dt=>{const as=asing(),ey=1.42,g=calm?0:1;cam.position.set(px,ey+g*Math.sin(walk*2)*.02,pz);cam.rotation.set(pit,yaw,g*Math.sin(walk)*.004);
  const kd=g*(Math.sin(T*9.7)*.05+Math.sin(T*23.1)*.035+Math.sin(T*3.1)*.04),apiT=S.mode==='api'||S.mode==='tamat'?1:0;apiK=apiT?ease(apiK,1,dt*1.5):0;
  L.forEach((p,i)=>{p.f.visible=p.h.visible=p.on;if(p.on){const b=1+p.g*3,w=g*Math.sin(T*8+i)*(.05+p.g*.12);p.f.scale.set(.065*b,.13*b*(1+w),1);p.h.scale.setScalar(.9+p.g*2)}});
  // cahaya dibagi ke pelita terdekat; yang tampak dari sini didahulukan
  const urut=menyala().map(p=>[p,jarak(p)-(p.r===di(px,pz)?20:lihat(px,pz,p.x,p.z)?9:0)]).sort((a,b)=>a[1]-b[1]).slice(0,lm.length).map(a=>a[0]);
  lm.forEach(l=>{const p=l.userData.p;if(p&&(!p.on||!urut.includes(p))){l.intensity=ease(l.intensity,0,dt*14);if(l.intensity<.04)l.userData.p=null}});
  for(const p of urut)if(!lm.some(l=>l.userData.p===p)){const l=lm.find(l=>!l.userData.p);if(!l)break;l.userData.p=p;const c=R[p.r],q=[c[1]-p.x,c[2]-p.z],d=Math.hypot(...q)||1,j=p.r==='tengah'?.15:.4;l.position.set(p.x+q[0]/d*j,p.y+.6,p.z+q[1]/d*j);l.shadow.needsUpdate=true}
- lm.forEach((l,i)=>{const p=l.userData.p;if(!p){l.intensity=0;return}if(p.on&&urut.includes(p))l.intensity=ease(l.intensity,(2+p.g*1.6)*(1+kd*(.5+p.g*2)),dt*7);if(LE.m.visible&&fr%2===0&&LE.v>.05&&Math.hypot(LE.x-p.x,LE.z-p.z)<8)l.shadow.needsUpdate=true});
+ lm.forEach((l,i)=>{const p=l.userData.p;if(!p){l.intensity=0;return}if(p.on&&urut.includes(p))l.intensity=ease(l.intensity,(2+p.g*1.6)*(1+kd*(.5+p.g*2))*(as&&LE.st!=='belum'&&LE.api&&jarak(p)<9&&Math.hypot(LE.x-p.x,LE.z-p.z)<3?.62+g*Math.sin(T*13)*.1:1),dt*7);if((LE.m.visible||KAIN.m.visible)&&fr%2===0&&LE.v>.05&&Math.hypot(LE.x-p.x,LE.z-p.z)<8)l.shadow.needsUpdate=true});
  const r=di(px,pz),c=R[r],gel=!L.some(p=>p.on&&p.r===r);bulan.position.lerp(new V3(c[1],2.3,c[2]),Math.min(1,dt*4));bulan.intensity=ease(bulan.intensity,apiT?.2:gel?.62:.22,dt*2);hemi.intensity=.17+apiK*.12;
- LE.m.visible=S.mode==='main'&&LE.st!=='belum';if(LE.m.visible){pose(LE);const k=[.05,.4,.75,1][S.percaya];for(const n in LE.w)LE.w[n].color.copy(LE.dasar[n]).lerp(GELAP,1-k)}
+ LE.m.visible=S.mode==='main'&&LE.st!=='belum';
+ // kain menutupi si kecil sampai dikenali, lalu jatuh dan tertinggal di lantai
+ KAIN.m.visible=S.mode==='main'&&(as?LE.st!=='belum':KAIN.jatuh>0);if(as&&KAIN.m.visible){KAIN.m.position.set(LE.x,0,LE.z);let d=(LE.st==='tunggu'?Math.atan2(px-LE.x,pz-LE.z):LE.ry)-KAIN.m.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));KAIN.m.rotation.y+=d*Math.min(1,dt*(LE.v>.3?8:1.1));KAIN.k.rotation.z=g*Math.sin(LE.langkah)*.05*Math.min(1,LE.v);KAIN.k.scale.set(1,1,1)}else if(KAIN.jatuh>0){KAIN.jatuh=Math.max(.05,KAIN.jatuh-dt*(calm?9:1.7));const q=KAIN.jatuh*KAIN.jatuh;KAIN.k.rotation.z=0;KAIN.k.scale.set(1.7-q*.7,Math.max(.03,q),1.7-q*.7)}
+ HANTU.o=HANTU.ada?1:Math.max(0,HANTU.o-dt*3.2);HANTU.m.visible=HANTU.o>0&&S.mode==='main';if(HANTU.m.visible){HANTU.m.position.set(HANTU.x,0,HANTU.z);HANTU.m.rotation.y=Math.atan2(px-HANTU.x,pz-HANTU.z);HANTU.bahan.opacity=HANTU.o;HANTU.h.material.opacity=HANTU.o*.95}
+ if(as)LE.m.visible=false;if(LE.m.visible){pose(LE);const k=[.05,.4,.9,1][S.percaya];for(const n in LE.w)LE.w[n].color.copy(LE.dasar[n]).lerp(GELAP,1-k)}
  TIGA.forEach(a=>{if(a.m.visible)pose(a,a.kecil&&!a.ikut)});
  KEPUL.forEach(k=>{const t=k.userData.t=Math.max(0,k.userData.t-dt);k.material.opacity=t>0?Math.min(1,t)*.35:0;k.position.y=k.userData.y+(1.8-t)*.35||0;k.scale.setScalar(.12+(1.8-t)*.22)});
  // api dan asap
@@ -278,7 +305,7 @@ const UJI=location.hash==='#uji';
 pintuBatik(false);jarik.scale.set(.75,1.6,.75);TIGA.forEach(a=>a.m.visible=false);LE.m.visible=false;px=.6;pz=2.6;yaw=.12;L.forEach(p=>p.on=p.r!=='tengah'&&p.r!=='pendopo');
 $('muat').textContent='';$('mulai').disabled=$('santai').disabled=false;$('mulai').onclick=()=>mulai();$('santai').onclick=()=>mulai({santai:true});
 try{const s=JSON.parse(localStorage.getItem(KS));if(s&&Array.isArray(s.l)&&s.l.length===L.length&&s.n>0&&s.p<3+(s.api||0)){$('lanjut').hidden=false;$('lanjut').onclick=()=>mulai(s)}}catch{}
-if(UJI)window.U={step,draw,tiup,panggil,keys,LE,L,TIGA,ATUR,cariJalan,lihat,jarak,mulai,rd,S:()=>S,play:()=>play,waktu:()=>waktu,pos:()=>[px,pz,yaw],hadapkan:(x,z)=>{yaw=Math.atan2(px-x,pz-z);pit=0},taruh:(x,z,y)=>{px=x;pz=z;yaw=y}};
+if(UJI)window.U={HANTU,KAIN,munculHantu,asing,step,draw,tiup,panggil,keys,LE,L,TIGA,ATUR,cariJalan,lihat,jarak,mulai,rd,S:()=>S,play:()=>play,waktu:()=>waktu,pos:()=>[px,pz,yaw],hadapkan:(x,z)=>{yaw=Math.atan2(px-x,pz-z);pit=0},taruh:(x,z,y)=>{px=x;pz=z;yaw=y}};
 Horor.siap({main:()=>play,doc,rd});
 requestAnimationFrame(loop);
 }

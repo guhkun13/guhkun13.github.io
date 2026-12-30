@@ -1,6 +1,6 @@
 // Musuh: kecoa yang memburu pemain di posisinya sekarang (mata). Gerak ditulis sebagai satu fungsi supaya prediksi peluru sama dengan kenyataan.
 import*as T from'three';
-import{siapKecoa}from'./kecoa.js?v=eceed1e0';
+import{siapKecoa}from'./kecoa.js?v=e045158f';
 const R=Math.random,lerp=(a,b,t)=>a+(b-a)*t,V=()=>new T.Vector3(),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 export const JENIS={pelari:{nama:'Pelari',nilai:10,laju:14,zig:.62,jumlah:12,ancam:1},perisai:{nama:'Perisai',nilai:25,laju:6,zig:.07,jumlah:4,ancam:2.5},peludah:{nama:'Peludah',nilai:30,laju:7,zig:0,jumlah:3,ancam:3}};
 export const ZONA={kepala:'Kepala',dada:'Dada',jantung:'Jantung',perut:'Perut',kaki:'Kaki',tanduk:'Antena',pelat:'Pelat',kantong:'Kantong asam'};
@@ -29,6 +29,7 @@ export function buatMusuh({scene,tinggi,terlihat,bersihLuka,batuan,gigit,debu,ma
    if(s.mundur>0){s.mundur-=dt;arah=Math.atan2(X,Z);v*=.8}
    else if(this.jenis==='peludah'){const tx=this.tx-s.x,tz=this.tz-s.z;const q=Math.hypot(tx,tz);if(q<1)s.tiba=1;v*=Math.min(1,.2+q/6);arah=s.tiba?Math.atan2(-X,-Z):Math.atan2(tx,tz);if(s.tiba)v=0}
    else{arah=Math.atan2(s.jalur*Math.min(1,D/60)-X,-Z)+this.j.zig*Math.min(1,D/45)*Math.sin(s.t*this.w+this.f);if(D<3)v=0}
+/* 2B */   if(this.jenis!=='peludah'&&s.t<this.umpanT&&!(s.mundur>0)){const ux=this.umpanX-s.x,uz=this.umpanZ-s.z,U=Math.hypot(ux,uz);arah=Math.atan2(ux,uz)+this.j.zig*Math.min(1,U/45)*Math.sin(s.t*this.w+this.f);v=U<4.5?0:this.v*(this.luka?.45:1)}
    if(s.terhuyung>0){s.terhuyung-=dt;v*=.15}
    s.berdiri=0;if(this.jenis==='perisai'&&D>10&&!(s.mundur>0)){const u=(s.t+this.f)%8.5;if(u<2){v=0;s.berdiri=1}}
    if(!s.tiba)for(const[bx,,bz,br]of batuan){const dx=bx-s.x,dz=bz-s.z,q=dx*dx+dz*dz,l=br+4;if(q>l*l)continue;const sisi=Math.sin(s.hadap)*dz-Math.cos(s.hadap)*dx;arah+=(sisi>0?1:-1)*1.1*(1-Math.sqrt(q)/l)*-1}

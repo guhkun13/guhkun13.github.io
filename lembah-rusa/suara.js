@@ -1,0 +1,19 @@
+// Semua suara disintesis, tanpa berkas audio.
+let c,out,buf,angin;
+export function mulai(){if(c){c.resume();return}
+ c=new (window.AudioContext||window.webkitAudioContext)();out=c.createDynamicsCompressor();out.connect(c.destination);
+ buf=c.createBuffer(1,c.sampleRate*3,c.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const n=c.createBufferSource();n.buffer=buf;n.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=320;f.Q.value=.5;angin=c.createGain();angin.gain.value=.02;n.connect(f).connect(angin).connect(out);n.start()}
+export function setAngin(v){if(c)angin.gain.setTargetAtTime(.012+v*.011,c.currentTime,.6)}
+function derau(t,dur,vol,lp,hp=20){const n=c.createBufferSource();n.buffer=buf;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(lp,t);f.frequency.exponentialRampToValueAtTime(Math.max(80,lp*.12),t+dur);const h=c.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f).connect(h).connect(g).connect(out);n.start(t,Math.random()*1.5,dur+.05)}
+function nada(t,fr,dur,vol,to){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(fr,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.05)}
+export function tembak(){if(!c)return;const t=c.currentTime;derau(t,.09,1.6,14000,300);derau(t,.55,1.3,2600);nada(t,130,.28,1.2,38);
+ [[.35,.22,900],[.9,.3,700],[1.7,.18,500],[2.6,.09,380]].forEach(([d,v,l])=>derau(t+d,1.5,v,l))}
+export function klik(d=0,f=2400,v=.25){if(!c)return;const t=c.currentTime+d;derau(t,.035,v,f*2,f*.4);nada(t,f*.6,.03,v*.25)}
+export function bolt(){klik(0,1900,.35);klik(.17,1300,.4);klik(.5,1500,.45);klik(.68,2200,.4)}
+export function baja(jarak){if(!c)return;const t=c.currentTime,v=Math.min(.5,45/(jarak+60));[1,2.32,3.87,5.6].forEach((k,i)=>nada(t,620*k,1.5/(i+1),v/(i+1)));derau(t,.05,v,5000,700)}
+export function tanah(jarak){if(c)derau(c.currentTime,.2,Math.min(.25,20/(jarak+60)),600)}
+export function daging(jarak){if(!c)return;const t=c.currentTime,v=Math.min(.6,60/(jarak+60));derau(t,.09,v,900);nada(t,95,.14,v,45)}
+export function hantam(kepala){if(!c)return;const t=c.currentTime;nada(t,kepala?88:70,1.3,1.3,24);derau(t,.14,1.1,5200,160);derau(t+.03,.5,.7,700);if(kepala)derau(t,.05,1,9000,1800);derau(t+.12,.9,.22,2400,500);[.75,.98,1.75,1.98].forEach((d,i)=>nada(t+d,58,.2,i%2?.5:.8,34))}
+export function roboh(){if(c){derau(c.currentTime,.35,.8,420);nada(c.currentTime,60,.3,.7,30)}}
+export function desing(vol,f=700){if(c)derau(c.currentTime,1.6,vol,f,60)}

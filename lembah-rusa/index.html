@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lembah Rusa</title>
+<meta name="description" content="Berburu rusa dengan senapan sniper di lembah stepa. Hitung jatuh peluru dan angin, atau main santai di mode Pemula. Untuk PC, berisi adegan darah.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lembah Rusa">
+<meta property="og:description" content="Berburu rusa dengan senapan sniper di lembah stepa. Hitung jatuh peluru dan angin, atau main santai di mode Pemula. Untuk PC, berisi adegan darah.">
+<meta property="og:url" content="https://guhkun13.github.io/lembah-rusa/">
+<meta property="og:image" content="https://guhkun13.github.io/lembah-rusa/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#14120d;color:#f1ead9;color-scheme:dark;font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#garis{pointer-events:none}
+.hud{position:fixed;pointer-events:none;text-shadow:0 1px 3px #000,0 0 8px #000a}
+#kiri{left:24px;bottom:20px}#kanan{right:24px;bottom:20px;text-align:right}
+#kiri b,#kanan b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+#kiri div,#kanan div{line-height:1.35}
+#pesan{left:50%;top:22px;transform:translateX(-50%);width:min(560px,50vw);text-align:center;font-size:19px;font-weight:600}
+#petunjuk{left:50%;bottom:20px;transform:translateX(-50%);width:min(560px,44vw);text-align:center;font-size:16px}
+#napas{width:150px;height:6px;background:#0008;border-radius:3px;margin-top:8px}#napas i{display:block;height:100%;background:#f1ead9;border-radius:3px}
+#kartu{right:24px;top:22px;background:#e9dfc4;color:#201d15;text-shadow:none;padding:14px 18px;border-radius:4px;font-size:14px}
+#kartu table{border-collapse:collapse;font-variant-numeric:tabular-nums}#kartu th,#kartu td{padding:2px 0 2px 16px;text-align:right}#kartu th:first-child,#kartu td:first-child{padding-left:0}#kartu tr.on{background:#c9b27a;font-weight:700}
+#menu{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,430px) minmax(0,460px);justify-content:space-between;align-content:safe center;gap:24px 48px;padding:20px 5vw;background:linear-gradient(90deg,#14120df5 0 36%,#14120d30 52% 58%,#14120de8 72%);overflow:auto}#menu section{display:grid;gap:12px;justify-items:start;align-content:start}
+#menu h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;font-weight:700}#menu h2{margin:6px 0 0;font-size:24px}#menu p{margin:0;max-width:54ch}
+#ringkas{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}#ringkas b{display:block;font-size:26px;line-height:1.1}#daftarHs{max-height:210px;overflow:auto;width:100%;font-size:14px}#daftarHs table{width:100%;border-collapse:collapse}#daftarHs th,#daftarHs td{text-align:left;padding:4px 10px 4px 0;border-bottom:1px solid #fff2}
+#tantangan{list-style:none;margin:0;padding:0;font-size:15px}#tantangan li{padding:3px 0 3px 26px;position:relative;color:#c9bd9f}#tantangan li::before{content:"";position:absolute;left:2px;top:8px;width:12px;height:12px;border:2px solid #c9bd9f;border-radius:3px}#tantangan li.ok{color:#fff}#tantangan li.ok::before{background:#d8502b;border-color:#d8502b}
+.segmen{display:flex}.segmen button{background:#efe6d222;color:#f1ead9;border-radius:0}.segmen button:first-child{border-radius:4px 0 0 4px}.segmen button:last-child{border-radius:0 4px 4px 0}.segmen button[aria-pressed=true]{background:#efe6d2;color:#201d15}
+.saklar{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;cursor:pointer;font-weight:600}.saklar small{display:block;font-weight:400;font-size:14px;color:#c9bd9f}.saklar input{position:absolute;opacity:0}.saklar span{width:48px;height:26px;border-radius:13px;background:#fff3;position:relative}.saklar span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}.saklar input:checked+span{background:#d8502b}.saklar input:checked+span::after{left:25px}.saklar input:focus-visible+span{outline:3px solid #fff}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+#kiri,#kanan,#atasKiri,#jarak{display:none}.main #kiri,.main #kanan,.main #atasKiri,.main #jarak{display:block}.sinema #kiri,.sinema #kanan,.sinema #jarak,.sinema #kartu,.sinema #atasKiri{display:none}
+#atasKiri{left:24px;top:20px;font-size:14px}#atasKiri b{font-size:24px}#hSkor{font-size:18px}
+#jarak{left:50%;bottom:52px;transform:translateX(-50%);font-weight:600;text-align:center;width:min(600px,50vw)}
+.pita{position:fixed;left:0;right:0;height:0;background:#000;transition:height .25s;pointer-events:none}.atas{top:0}.bawah{bottom:0}.sinema.main .pita{height:9vh}#sinInfo{display:none;left:0;right:0;bottom:2.6vh;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;white-space:pre}.sinema.main #sinInfo{display:block}.sinema #pesan{display:none}#cap{left:6vw;bottom:14vh;opacity:0;transform:translateX(-30px)}#cap b{display:block;font-size:clamp(48px,8vw,104px);line-height:.95;font-weight:800;letter-spacing:-.02em}#cap span{font-size:22px;font-weight:600}#cap.on{opacity:1;transform:none;transition:opacity .15s,transform .35s cubic-bezier(.1,.9,.2,1)}
+@media(max-width:900px){#menu{grid-template-columns:minmax(0,1fr);background:#14120dee}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+button{font-family:inherit;font-size:17px;font-weight:600;min-height:48px;padding:0 24px;border:0;border-radius:4px;background:#d8502b;color:#fff;cursor:pointer}button.dua{background:#efe6d2;color:#201d15}button:disabled{opacity:.5;cursor:wait}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tombol{display:flex;gap:12px;flex-wrap:wrap}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin:4px 0;font-size:15px}dt{font-weight:600}dd{margin:0;color:#d6cbb0}
+#muat{width:min(360px,80vw);height:6px;background:#fff3;border-radius:3px}#muat i{display:block;width:0;height:100%;background:#d8502b;border-radius:3px}
+.kecil{font-size:14px;color:#c9bd9f}[hidden]{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<canvas id="layar"></canvas><canvas id="garis"></canvas>
+<div class="pita atas"></div><div class="pita bawah"></div><div class="hud" id="sinInfo"></div><div class="hud" id="cap"></div>
+<div class="hud" id="pesan" aria-live="polite"></div><div class="hud" id="jarak"></div>
+<div class="hud" id="kiri"><div id="hTanpa">Titik merah = titik kena</div><div id="hFisika"><div>Elevasi <b id="hElev"></b></div><div>Geser <b id="hGeser"></b></div><div id="hAngin"></div></div><div id="napas"><i></i></div></div>
+<div class="hud" id="atasKiri"><b id="hHs"></b><div id="hSkor"></div><div id="hMode"></div></div>
+<div class="hud" id="kanan"><div><b id="hPeluru"></b></div><div id="hZoom"></div></div>
+<div class="hud" id="petunjuk"></div><div class="hud" id="kartu" hidden></div>
+<div id="menu"><section><h1>Lembah Rusa</h1>
+<p id="intro">Kawanan rusa merumput 100 sampai 1.000 m dari tempatmu tiarap. Satu peluru, satu bidikan.</p>
+<div id="muat"><i></i></div>
+<div class="segmen" role="group" aria-label="Mode"><button id="m-pemula" type="button">Pemula</button><button id="m-pro" type="button">Pro</button></div>
+<p class="kecil" id="ketMode"></p>
+<label class="saklar"><input type="checkbox" id="fisika"><span></span><div>Fisika peluru<small>Peluru jatuh dan terbawa angin. Kalau mati, peluru tepat ke titik merah.</small></div></label>
+<label class="saklar"><input type="checkbox" id="animasi"><span></span><div>Animasi peluru<small>Kamera mengikuti peluru, hanya kalau tembakannya kena.</small></div></label>
+<div class="tombol"><button id="lanjut" hidden>Lanjutkan</button><button id="mulai" disabled>Mulai berburu</button></div>
+<details><summary>Tombol</summary><dl><dt>Mouse, roda</dt><dd>membidik, perbesaran</dd><dt>Klik kanan</dt><dd>buka atau tutup teropong</dd><dt>Klik kiri</dt><dd>tembak, lewati animasi</dd><dt>Shift</dt><dd>tahan napas</dd><dt>Spasi, R</dt><dd>putar bolt, isi peluru</dd><dt>F, V</dt><dd>fisika, animasi nyala atau mati</dd><dt>W/S, A/D, X</dt><dd>putar elevasi, geser, nolkan</dd><dt>E, C</dt><dd>ukur jarak (Pro), kartu jarak</dd></dl></details>
+<p class="kecil">Untuk PC dengan mouse dan keyboard. Berisi adegan darah, untuk remaja dan dewasa. Model: Poly Haven dan CDmir (CC0).</p></section>
+<section id="buku"><h2>Buku headshot</h2><div id="ringkas"></div><div id="daftarHs"></div><h2>Tantangan</h2><ul id="tantangan"></ul></section></div>
+<script type="module" src="./main.js?v=850927be"></script></body></html>

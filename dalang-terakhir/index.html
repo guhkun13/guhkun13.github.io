@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dalang Terakhir</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dalang Terakhir">
+<meta property="og:description" content="Satu lampu minyak, selembar kain, dan barang-barang bekas. Susun bayangannya sampai ceritanya hidup.">
+<meta property="og:url" content="https://guhkun13.github.io/dalang-terakhir/">
+<meta property="og:image" content="https://guhkun13.github.io/dalang-terakhir/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<meta name="description" content="Satu lampu minyak, selembar kain, dan barang-barang bekas. Susun bayangannya sampai ceritanya hidup.">
+<style>
+:root{--ink:#f1e4c8;--redup:#b9a581;--api:#f2b04e;--gelap:#0d0907;--merah:#7d2218;--kertas:#e4d3ab}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--gelap);color:var(--ink);font:400 18px/1.45 "Alegreya Sans","Segoe UI",Verdana,sans-serif;overflow:hidden}
+h1,h2,.judul{font-family:"Alegreya",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1;margin:0}
+#game{display:flex;flex-direction:column;height:100dvh}#view{position:relative;flex:1;min-height:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}canvas.pegang{cursor:grabbing}
+#hud{position:absolute;left:max(16px,env(safe-area-inset-left));top:14px;max-width:min(300px,calc(100% - 32px));pointer-events:none;text-shadow:0 1px 6px #000,0 0 2px #000}
+#bab{color:var(--redup);font-size:16px}#tugas{font:500 23px/1.2 "Alegreya",Georgia,serif;margin:2px 0 4px}#cara{font-size:17px}
+#cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;padding:0 14px;pointer-events:none;opacity:0;transition:opacity .5s}#cap span{display:inline-block;max-width:560px;background:#0d0907dd;padding:9px 16px;border-radius:4px;font:400 19px/1.35 "Alegreya",Georgia,serif;text-wrap:balance}
+#pad{display:flex;gap:8px;justify-content:center;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:#17100b}
+button{font:700 16px "Alegreya Sans","Segoe UI",sans-serif;min-height:46px;padding:8px 16px;border-radius:4px;border:1px solid #5a432b;background:#241810;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.go,button.perlu{background:var(--api);border-color:var(--api);color:#241304}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--api);outline-offset:3px}canvas:focus-visible{outline:none}
+kbd{font:700 12px monospace;border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-left:5px;opacity:.75}@media(pointer:coarse){kbd{display:none}}
+#ov{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:20px;background:linear-gradient(#0d090766,#0d0907e6 60%);text-align:center}#ov[hidden]{display:none}#ov>div{max-width:520px}#ov.bawah{place-items:end center;background:linear-gradient(#0000 55%,#0d0907e6)}#ov.bawah>div{max-width:760px}#ov h1{font-size:clamp(44px,11vw,76px)}#ov p{margin:12px 0}#ov button{margin:6px 3px 0}
+.surat{background:var(--kertas);color:#2b1a0d;border-block:8px solid var(--merah);padding:20px 24px;text-align:left;font:400 20px/1.45 "Alegreya",Georgia,serif;margin-bottom:12px}.surat p:first-child{margin-top:0}.surat p:last-child{margin-bottom:0}
+@media(min-width:700px){#hud{max-width:clamp(180px,20vw,300px)}}
+@media(max-width:560px){#tugas{font-size:21px}button{padding:8px 11px}.surat{font-size:18px;padding:16px 18px}}
+@media(max-height:480px){#pad{padding:5px}button{min-height:44px}#hud{max-width:210px}#tugas{font-size:19px}#cara{font-size:15px}}
+</style></head><body>
+<div id="game"><div id="view"><canvas id="c" tabindex="0" aria-label="Pertunjukan bayangan. Tombol 1 sampai 3 memilih barang, panah menggeser, spasi memutar, H petunjuk, M menambah minyak."></canvas>
+<div id="hud" hidden><div id="bab"></div><div id="tugas"></div><div id="cara" role="status"></div></div><div id="cap" aria-live="polite"><span></span></div>
+<div id="ov"><div><h1>Dalang Terakhir</h1><p>Mbah Dalang pergi sebelum lakonnya selesai. Teruskan ceritanya dengan bayangan barang-barang di rumahnya.</p><button class="go" id="mulai">Main</button> <button id="lanjut" hidden>Lanjutkan</button><p style="color:var(--redup);font-size:16px">Untuk semua umur. Merindingnya pelan, tanpa kejutan mendadak. Lebih enak dengan suara.</p></div></div></div>
+<div id="pad"><button id="putar" disabled>Putar<kbd>Spasi</kbd></button><button id="petunjuk" disabled>Petunjuk<kbd>H</kbd></button><button id="minyak" disabled>Minyak<kbd>M</kbd></button><button id="suara" aria-pressed="true">Suara</button></div></div>
+<script src="three.min.js"></script><script src="game.js?v=1340b7c2"></script></body></html>

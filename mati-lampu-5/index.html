@@ -74,7 +74,7 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
 <p>1. Tutup mata dan hitung sampai sembilan.<br>2. Cari tempat yang ada sandalnya, lalu goyangkan senter. Bayangan anak ikut bergeser. <b>Bayangan yang tersenyum bukan anak. Jangan dibuka. Tiga kali salah buka, kamu yang tertutup.</b><br>3. Perhatikan sekelilingmu. Barang bisa berpindah saat kamu tidak melihat, dan bayangan di dinding belum tentu punyamu.</p>
 <div class="kunci"><span><kbd>Spasi</kbd></span><div>tutup mata dan mulai menghitung</div><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><div>jalan</div><span>Tetikus</span><div>menoleh dan mengarahkan senter</div><span><kbd>E</kbd></span><div>buka tempat sembunyi</div></div>
 <p class="hp">Geser sisi kiri untuk jalan, sisi kanan untuk menoleh.</p>
-<button id="mulai">Mulai</button><p><small>Untuk dewasa. Tanpa gore, tanpa jump scare. <a href="../horor/" style="color:#f0dfae">Game horor lainnya</a></small></p></div></div>
+<button id="mulai" onclick="if(document.readyState==='complete')location.reload();else this.textContent='Memuat, tunggu sebentar'">Mulai</button><p><small>Untuk dewasa. Tanpa gore, tanpa jump scare. <a href="../horor/" style="color:#f0dfae">Game horor lainnya</a></small></p></div></div>
 <div class="layar" id="akhir" hidden><div><h1></h1><p></p><div id="pilih"></div></div></div>
 <script src="../mati-lampu/three.min.js"></script>
 <script>
@@ -390,7 +390,7 @@ cv.addEventListener('pointermove',e=>{if(gerak&&e.pointerId===gerak.id){let x=(e
 const angkat=e=>{if(gerak&&e.pointerId===gerak.id){gerak=null;$('#stik').hidden=true}if(lihat&&e.pointerId===lihat.id)lihat=null};for(const n of['pointerup','pointercancel'])addEventListener(n,angkat);
 $('#aksi').addEventListener('pointerdown',e=>{e.preventDefault();aksi()});
 addEventListener('contextmenu',e=>e.preventDefault());
-$('#mulai').onclick=()=>{bunyiMulai();mulai();kunci()};
+$('#mulai').textContent='Mulai';$('#mulai').onclick=()=>{bunyiMulai();mulai();kunci()};
 let akhirT=0,beku=false;function putar(t){const dt=Math.min(.05,(t-akhirT)/1000||0);akhirT=t;
  if(!beku&&main()){lambat+=dt;if(++hitF>=45){if(lambat/hitF>.027&&skala>.55){skala*=.82;ukur()}lambat=hitF=0}}
  if(!beku){if(S.mode!=='awal')update(dt);gambar();hud()}requestAnimationFrame(putar)}requestAnimationFrame(putar);

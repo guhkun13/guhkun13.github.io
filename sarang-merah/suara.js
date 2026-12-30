@@ -28,3 +28,9 @@ export function sembur(){if(!c)return;const t=c.currentTime;derau(t,.5,.7,4200,3
 export function asamJatuh(dekat){if(!c)return;const t=c.currentTime,v=dekat?1.2:.55;derau(t,.35,v,2400,80);nada(t,110,.3,v*.7,40);derau(t+.15,2.2,v*.35,9000,2600)}
 export function ledakAsam(jarak){if(!c)return;const t=c.currentTime,v=Math.min(1.1,170/(jarak+60));derau(t,.7,v,1800);nada(t,90,.6,v,28);derau(t+.1,1.4,v*.4,8000,2200)}
 export function langkahLari(){if(!c)return;for(let i=0;i<7;i++)derau(c.currentTime+i*.33,.12,.35,700,60)}
+// lolongan naik selama 2 detik: tanda Pemanggil akan memanggil
+export function siapPanggil(){if(!c)return;const t=c.currentTime;for(let i=0;i<4;i++){nada(t+i*.48,290+i*70,.42,.42,430+i*90);nada(t+i*.48+.02,437+i*105,.36,.2,640+i*130)}for(let i=0;i<14;i++)derau(t+i*.14,.05,.1+i*.014,7000,3000)}
+export function panggil(){if(!c)return;const t=c.currentTime;nada(t,620,1.3,.6,210);nada(t+.04,930,1.2,.3,310);derau(t,.9,.5,5200,900)}
+export function telur(jarak){if(!c)return;const t=c.currentTime,v=Math.min(1,110/(jarak+60));nada(t,260,.16,v,70);derau(t,.12,v,3800,250);derau(t+.05,.4,v*.6,1500,200);nada(t+.03,1180,.09,v*.35,520)}
+export function ratu(){if(!c)return;const t=c.currentTime;nada(t,96,1.5,.8,52);nada(t+.03,143,1.3,.45,80);derau(t,1.1,.5,2600,500);for(let i=0;i<7;i++)derau(t+.1+i*.09,.07,.22,6500,2400)}
+export function tetas(){if(!c)return;const t=c.currentTime;for(let i=0;i<6;i++){derau(t+i*.07,.06,.2,5200,1600);nada(t+i*.07,520-i*40,.06,.14,260)}}

@@ -1,0 +1,52 @@
+// Pemanggil dan Ratu muda (2C): bentuk, tahap Ratu, dan jadwal panggilan serta tetasan. Musuh lain tetap di musuh.js.
+import*as T from'three';
+const R=Math.random;
+export const PANGGIL={tiap:20,siap:2,maks:2,n:6},BATAS_HIDUP=12; // detik hidup per panggilan, lama peringatan, panggilan per Pemanggil, Pelari per panggilan, musuh hidup sekaligus
+export const TETAS={awal:12,tiap:18.5,habis:26},GIGIT_RATU=2; // detik; nyawa yang hilang bila Ratu sampai
+// n = kena yang dibutuhkan; zona = bagian tubuh yang terbuka pada tahap itu
+export const TAHAP=[{nama:'Telur',zona:'telur',n:5,incar:'Pecahkan telur yang menyala di punggungnya.'},{nama:'Perut',zona:'buntal',n:3,incar:'Tembak perut besarnya yang menyala.'},{nama:'Kepala',zona:'kepala',n:2,incar:'Tembak kepalanya yang menyala.'}];
+const bola=new T.SphereGeometry(1,30,20),kerucut=new T.ConeGeometry(.055,1,9).translate(0,.5,0);
+const halo=(map,color,o)=>new T.Sprite(new T.SpriteMaterial({map,color,transparent:true,opacity:o,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
+const tempel=(m,g,mat,bag,ke=m.tubuh)=>{const o=new T.Mesh(g,mat);o.userData={bag,mat};o.castShadow=o.receiveShadow=true;ke.add(o);m.mesh.push(o);return o};
+// kulit polos: tekstur cokelat kecoa biasa dilepas
+const kulit=(m,warna,kasar)=>{const S={};for(const o of m.mesh){const a=o.material;if(!a.map)continue;const b=S[a.uuid]??=Object.assign(a.clone(),{map:null,roughness:kasar});b.color.set(typeof warna==='function'?warna(o.userData.bag):warna);o.material=o.userData.mat=b}};
+
+export function rakitPemanggil(m,pijarT){kulit(m,0xe9e2d6,.42);m.duriM=new T.MeshStandardMaterial({color:0xe8401c,emissive:0xff1c00,emissiveIntensity:.35,roughness:.4});
+ for(let i=0;i<6;i++){const o=tempel(m,kerucut,m.duriM,'badan'),u=i/5;(m.duri??=[]).push(o);o.userData.p=.62-u*.3;o.position.set(0,.66+.06*Math.sin(u*Math.PI),.5-i*.27);o.scale.set(1.25,.62-u*.3,1.25);o.rotation.x=-.45}
+ m.pijar=halo(pijarT,0xff5a28,0);m.pijar.position.set(0,1,-.15);m.tubuh.add(m.pijar);m.akar.scale.setScalar(m.besar=1.35);m.jari=3.6;
+ m.kembung=k=>{m.k8=k;const u=k?.75+.25*Math.sin(m.jam*16):0;m.duriM.emissiveIntensity=.35+k*2.4*u;for(const o of m.duri)o.scale.y=o.userData.p*(1+k*.55);m.pijar.material.opacity=k*(.45+.5*u);m.pijar.scale.setScalar(3+k*6)}}
+
+export function rakitRatu(m,pijarT){kulit(m,b=>b==='dada'?0xb8391c:b==='kaki'||b==='tanduk'?0x4a1512:b==='kepala'?0x6a1c18:0x7a1d18,.3);
+ // perut besar beruas, lebih tinggi dari dada supaya telurnya terlihat dari depan
+ m.buntalM=new T.MeshStandardMaterial({color:0x8a1f1a,emissive:0xff8a1a,emissiveIntensity:0,roughness:.28});for(const[x,y,z,cy,cz]of[[.76,.62,.72,.74,-1],[.7,.57,.66,.72,-1.45],[.58,.47,.6,.66,-1.88],[.4,.33,.5,.58,-2.25]]){const o=tempel(m,bola,m.buntalM,'buntal');o.scale.set(x,y,z);o.position.set(0,cy,cz);m.buntal??=o}
+ m.telurM=new T.MeshStandardMaterial({color:0xe0a52c,emissive:0xff9a12,emissiveIntensity:.6,roughness:.18});
+ m.telur=[0,-38,38,-74,74].map(d=>{const a=d*Math.PI/180,o=tempel(m,bola,m.telurM,'telur');o.scale.set(.2,.23,.2);o.position.set(Math.sin(a)*.76,.74+Math.cos(a)*.66,-.82);return o});
+ m.kpl.scale.setScalar(1.35);m.kpl.position.z=.95;m.kplM=m.kpl.material=m.kpl.userData.mat=m.kpl.material.clone();m.kplM.emissive.set(0xff6a10);m.kplM.emissiveIntensity=0;
+ m.pijar=halo(pijarT,0xffc040,.5);m.tubuh.add(m.pijar);m.akar.scale.setScalar(m.besar=2.6);m.jari=8;m.tp=1.9;m.atap=2.9;m.balik=.13;m.semua=m.mesh.slice()}
+
+export function lahirRatu(m){m.tahap=0;m.sisa=TAHAP.map(t=>t.n);m.mesh=m.semua.slice();for(const o of m.telur)o.visible=true;m.tTetas=TETAS.awal;m.kilas=0}
+export const sisaTelur=m=>m.sisa[0];
+// satu kena pada tahap yang terbuka. zona null = ledakan (selalu mengenai tahap yang terbuka, tetap dihitung satu)
+export function kenaRatu(m,zona=null,benda=null){const t=TAHAP[m.tahap];if(zona&&zona!==t.zona||benda&&t.zona==='telur'&&!benda.visible)return{salah:true,incar:t.incar};
+ const h={tahap:m.tahap,titik:null};m.kilas=1;m.terhuyung=Math.max(m.terhuyung,.45);
+ if(t.zona==='telur'){const o=benda||m.telur.find(o=>o.visible);o.visible=false;m.mesh=m.mesh.filter(x=>x!==o);h.telur=o;h.titik=o.getWorldPosition(new T.Vector3())}else h.titik=(t.zona==='buntal'?m.buntal:m.kpl).getWorldPosition(new T.Vector3());
+ if(--m.sisa[m.tahap]<=0){if(m.tahap===TAHAP.length-1)h.mati=true;else{m.tahap++;h.ganti=TAHAP[m.tahap];m.terhuyung=1.3}}return h}
+// titik bidik bagian yang terbuka (juga dipakai pemain tiruan)
+export function sasaranRatu(m){m.akar.updateMatrixWorld(true);const v=new T.Vector3();return m.tahap===0?m.telur.find(o=>o.visible).getWorldPosition(v):m.tahap===1?m.buntal.localToWorld(v.set(0,.78,.3)):m.kpl.getWorldPosition(v)}
+// bagian yang terbuka berdenyut terang, sisanya redup
+export function denyutRatu(m,dt){const u=.5+.5*Math.sin(m.jam*6),h=m.hidup;m.kilas=Math.max(0,m.kilas-dt*3);const n=(i,a,b)=>h&&m.tahap===i?a+b*u+m.kilas*2:m.kilas*.4*(m.tahap===i);
+ m.telurM.emissiveIntensity=n(0,.3,.9);m.buntalM.emissiveIntensity=n(1,.35,.9);m.kplM.emissiveIntensity=n(2,.8,1.8);m.pijar.visible=h;m.pijar.material.opacity=.3+.4*u;
+ if(m.tahap===0){m.pijar.position.set(0,1.25,-.95);m.pijar.scale.setScalar(2.6)}else if(m.tahap===1){m.pijar.position.set(0,.8,-1.1);m.pijar.scale.setScalar(3.6)}else{m.pijar.position.set(0,.52,.95);m.pijar.scale.setScalar(1.8)}}
+
+// Pemanggil: tiap 20 detik hidup memberi peringatan 2 detik, lalu memanggil. Mati di tengah peringatan = panggilan batal.
+export function majuPemanggil(m,dt,a){m.tHidup+=dt;if(m.isi>0){m.isi+=dt;m.kembung(Math.min(1,m.isi/.35));if(m.isi>=PANGGIL.siap){m.isi=0;m.kembung(0);m.panggilan++;m.tPanggil=PANGGIL.tiap-PANGGIL.siap;a.panggil(m)}return}
+ if(m.k8)m.kembung(0);if(m.panggilan>=PANGGIL.maks)return;m.tPanggil-=dt;if(m.tPanggil<=0&&a.ruang()>=3&&a.siap(m))m.isi=.001}
+export function majuRatu(m,dt,a){m.tHidup+=dt;if(m.mundur>0)return;m.tTetas-=dt;if(m.tTetas>0)return;const n=Math.min(a.ruang(),sisaTelur(m)>2?3:sisaTelur(m)?2:1);if(!n){m.tTetas=3;return}m.tTetas=(sisaTelur(m)?TETAS.tiap:TETAS.habis)*(.92+R()*.16);a.tetas(m,n)}
+// tempat sembunyi 330-380 m: diutamakan di balik atau samping batu, terlihat dari sedikitnya satu pos, makin sedikit pos yang melihat makin baik
+export function carisembunyi({batuan,pos,terlihat,hindar=[]}){const lihat=(x,z)=>pos.filter(o=>[[0,0],[2,0],[-2,0],[0,1.6],[0,-1.6]].every(([a,b])=>terlihat(x+a,z+b,o))).length,kosong=(x,z)=>batuan.every(([bx,,bz,br])=>Math.hypot(bx-x,bz-z)>br+1.9)&&hindar.every(h=>Math.hypot(h.x-x,h.z-z)>30);let b=null;
+ const coba=(x,z,batu)=>{const D=Math.hypot(x,z);if(D<330||D>380||!kosong(x,z))return;const n=lihat(x,z);if(!n)return;const s=(batu?0:4)+n*.6+R()*1.6;if(!b||s<b.s)b={x,z,s,n,batu}};
+ for(const[bx,,bz,br]of batuan){const D=Math.hypot(bx,bz);if(br<.7||D<322||D>382||Math.abs(bx/bz)>.62||bz>0)continue;for(let i=0;i<16;i++){const a=i/16*6.283,l=br+2.4;coba(bx+Math.sin(a)*l,bz+Math.cos(a)*l,true)}}
+ for(let i=0;i<60&&!(b&&(b.batu||i>25));i++){const a=(R()-.5)*.7,D=332+R()*46;coba(Math.sin(a)*D,-Math.cos(a)*D,false)}
+ // jaring pengaman: sapu seluruh busur sampai ada yang terlihat
+ for(let a=0;a<.9&&!b;a+=.03)for(const s of[1,-1])for(let D=332;D<380;D+=8)coba(Math.sin(a*s)*D,-Math.cos(a*s)*D,false);
+ return b}

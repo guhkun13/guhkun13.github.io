@@ -26,7 +26,7 @@ export function siapKecoa(){
    r.ant=antena.map((g,i)=>pas(g,M.antena,'tanduk',i?-.06:.06,.08,.12,r.kpl));r.kk=kaki.map(k=>Object.assign(pas(k.g,M.kaki,'kaki',k.x,.42,k.z),{k}));
    r.fs=R()*6;r.jam=R()*9;const diam={stop(){}};r.ak={'Die.000':diam,'Die.001':diam};r.kini={timeScale:1,time:0};
    r.mx={stopAllAction(){tb.rotation.z=0;tb.position.y=0;r.sisiMati=0},update(dt){r.jam+=dt;const j=r.jam,l=r.laju||0,mati=r.sisiMati,t=r.tMati||0;
-    if(mati){const u=Math.min(1,t/.6),e=u*u*(3-2*u);tb.rotation.z=mati*Math.PI*e;tb.position.y=.76*e+Math.sin(u*Math.PI)*.35}
+    if(mati){const u=Math.min(1,t/.6),e=u*u*(3-2*u);const b=r.balik??1;tb.rotation.z=mati*Math.PI*e*b;tb.position.y=(b<1?-.2:.76)*e+Math.sin(u*Math.PI)*.35}
     else{r.fs+=dt*(l>.2?5+l*1.7:0);tb.position.y=l>.2?Math.abs(Math.sin(r.fs))*.035:Math.sin(j*1.7)*.008}
     const kejang=mati?Math.exp(-t*.55):0;for(const o of r.kk){const{s,f}=o.k,p=r.fs+f;if(mati)o.rotation.set(0,Math.sin(j*23+f*2+o.k.z*9)*.3*kejang,s*(.25*Math.min(1,t)+Math.sin(j*19+o.k.z*7)*.22*kejang));else{const a=Math.min(1,l/3);o.rotation.set(0,Math.sin(p)*.42*a,s*Math.max(0,Math.cos(p))*.3*a)}}
     r.ant.forEach((o,i)=>{const k=mati?kejang:1;o.rotation.set(Math.sin(j*2.3+i*2)*.16*k,Math.sin(j*1.6+i*3.4)*.3*k,0)});r.kpl.rotation.x=l>.2||mati?0:Math.sin(j*.9)*.12}};

@@ -71,11 +71,11 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
 <div id="stik" hidden><i></i></div>
 <div class="layar" id="awal"><div>
 <h1>Mati Lampu 5<br>Giliran Jaga</h1>
-<p>Keluargamu baru pindah ke rumah tua ini. Malam pertama, listrik padam, dan ada anak-anak yang mengajakmu main petak umpet. Mereka sudah bersembunyi di sini sejak 1962.</p>
-<p><b>Temukan mereka satu per satu supaya mereka bisa pulang.</b></p>
-<p>1. Tutup mata dan hitung sampai sembilan. Selama matamu tertutup, ada jejak basah yang mendekat.<br>2. Mengintip membuat jejaknya mengering, tetapi hitunganmu ikut turun.<br>3. Cari tempat yang ada sandalnya, lalu goyangkan senter. Bayangan anak ikut bergeser. <b>Bayangan yang diam bukan anak. Jangan dibuka.</b></p>
+<p>Malam pertama di rumah baru, listrik padam. Anak-anak yang bersembunyi di sini sejak 1962 mengajakmu main petak umpet.</p>
+<p><b>Temukan mereka satu per satu supaya bisa pulang.</b> Tapi ada satu pemain yang tidak pernah ikut dihitung. Kalau dia menyentuh tiang jagamu duluan, tidak ada yang pulang.</p>
+<p>1. Tutup mata dan hitung sampai sembilan. Selama kamu tidak melihat, dia berjalan ke tiangmu.<br>2. Mengintip membuat dia mundur, karena yang terlihat berarti kalah. Tetapi hitunganmu ikut turun.<br>3. Cari tempat yang ada sandalnya, lalu goyangkan senter. Bayangan anak ikut bergeser. <b>Bayangan yang diam bukan anak. Jangan dibuka.</b></p>
 <div class="kunci"><span><kbd>Spasi</kbd></span><div>tekan terus untuk menutup mata</div><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><div>jalan</div><span>Tetikus</span><div>menoleh dan mengarahkan senter</div><span><kbd>E</kbd></span><div>buka tempat sembunyi</div></div>
-<p class="hp">Tekan terus tombol kuning untuk menutup mata. Geser sisi kiri untuk jalan, sisi kanan untuk menoleh.</p>
+<p class="hp">Geser sisi kiri untuk jalan, sisi kanan untuk menoleh.</p>
 <button id="mulai">Mulai</button><p><small>Untuk dewasa. Tanpa gore, tanpa jump scare. <a href="../horor/" style="color:#f0dfae">Game horor lainnya</a></small></p></div></div>
 <div class="layar" id="akhir" hidden><div><h1></h1><p></p><div id="pilih"></div></div></div>
 <script src="../mati-lampu/three.min.js"></script>
@@ -239,13 +239,13 @@ const keys=new Set();let tahan=false,gerak=null,lihat=null,remah=[];
 const say=(s,t=3.4)=>{S.teks=s;S.tt=t},mode=m=>{S.mode=m;S.tm=0};
 function mulai(){for(const k of K){k.pulang=false;k.t=null;k.g.visible=false}Object.assign(S,{ronde:0,gagal:0,total:0,salah:0,lama:0});fotoBaru();$('#awal').hidden=$('#akhir').hidden=true;$('#main').hidden=false;amb.intensity=.05;amb.color.set('#7fb0a6');amb.groundColor.set('#1a130d');for(const l of bulan){l.color.set('#6fb3a8');l.intensity=.34}hitungLagi()}
 function hitungLagi(){tahan=false;mode('hitung');Object.assign(P,{x:0,z:-10.9,y:1.6,yaw:PI,pitch:-.12});Object.assign(S,{n:0,t:0,mata:0,mulai:false,dua:false,pulang:null});Object.assign(D,{u:0,v:1,aktif:false});remah=[];for(const o of jejak){o.userData.t=9;o.material.opacity=0}sebar();
- say(S.ronde?(sisa().length>1?'Tinggal '+sisa().length+' anak.':'Tinggal satu anak. Yang ikut bermain masih lebih dari itu.'):'“Kamu yang jaga,” kata mereka. “Jangan mengintip.”',4)}
-function gagal(){mode('gagal');S.gagal++;S.total++;tahan=false;say('Dia sudah di depanmu.',3);nada(.1,150,2.4)}
+ say(S.ronde?(sisa().length>1?'Tinggal '+sisa().length+' anak.':'Tinggal satu anak. Yang ikut bermain masih lebih dari itu.'):'“Kamu yang jaga. Jangan sampai dia menyentuh tiangnya duluan.”',5)}
+function gagal(){mode('gagal');S.gagal++;S.total++;tahan=false;say(D.aktif?'Dia menyentuhmu duluan.':'Dia menyentuh tiang duluan.',3);nada(.1,150,2.4)}
 function dekat(){let b=null,j=1.9;for(const t of T){if(t.r!==ruang(P.x,P.z))continue;const d=Math.min(H(P.x-t.m[0],P.z-t.m[2]),H(P.x-t.d[0],P.z-t.d[1])+.5);if(d<j&&Math.abs(arahDari(t.m[0],t.m[2]))<1.1){j=d;b=t}}return b}
 function aksi(){if(S.mode!=='cari')return;const t=dekat();if(!t)return;if(t.dibuka)return say('Sudah dibuka. Kosong.',1.6);
  t.dibuka=true;rekam('buka',.35)||des(.12,700,.3);const k=t.isi;t.sandal.visible=false;
  if(k&&k!=='bukan'){k.pulang=true;k.g.visible=true;k.x=t.d[0]+(t.m[0]-t.d[0])*.25;k.z=t.d[1]+(t.m[2]-t.d[1])*.25;k.tunda=1.1;k.jalur=[...(t.r==='tamu'?[]:[...keluarRuang(t.r),...masuk('tamu')]),[-.35,4.6],DEPAN];S.pulang=k;S.gagal=0;D.aktif=false;S.dua=false;t.isi=null;fotoBaru();mode('pulang');say('“Ketemu, '+k.n+'.” Dia boleh pulang.',3.6)}
- else if(k==='bukan'){t.isi=null;S.salah++;S.dua=true;say('Kosong. Bayanganmu sekarang ada dua.',4);bangun(6)}
+ else if(k==='bukan'){t.isi=null;S.salah++;S.dua=true;say('Ini tempat dia. Sekarang dia mengikutimu.',4);bangun(6)}
  else say('Kosong.',1.6)}
 // dia mulai menapaki bekas jalanmu, m = jarak di belakangmu
 function bangun(m){if(D.aktif)return;D.aktif=true;D.i=Math.max(0,remah.length-1-Math.round(m/.3));const r=remah[D.i]||[0,-10.9];D.x=r[0];D.z=r[1];D.jalan=0}
@@ -277,7 +277,7 @@ function update(dt){
   // tapak tetap di tempatnya; yang terdekat mengering lebih dulu selama dilihat
   if(S.mode==='hitung')jejak.forEach((o,i)=>{const u=(i+.5)*ATUR.jarak/jejak.length,k=i%2?1:-1;o.position.x=k*.11;o.position.z=zJejak(u);o.rotation.y=0;o.scale.setScalar(1.5);o.material.opacity=lim((D.u-u)*3,0,1)})}
  else for(const o of jejak){o.userData.t+=dt;o.material.opacity=lim(1-o.userData.t/7,0,1)*.9}
- if(S.mode==='cari'){berjalan(dt);S.cariT+=dt;const b=ATUR.bangun[S.ronde];if(b&&S.cariT>b&&!D.aktif){bangun(9);say('Ada yang mulai menapaki bekas jalanmu.',3.5)}langkahDia(dt)}
+ if(S.mode==='cari'){berjalan(dt);S.cariT+=dt;const b=ATUR.bangun[S.ronde];if(b&&S.cariT>b&&!D.aktif){bangun(9);say('Dia bosan menunggu. Dia mulai mengikutimu.',3.5)}langkahDia(dt)}
  else if(S.mode==='pulang'){berjalan(dt);const k=S.pulang;if(S.tm<1){const q=Math.min(1,dt*4);P.yaw-=arahDari(k.x,k.z)*q;P.pitch+=(-Math.atan2(.8,Math.max(.9,H(k.x-P.x,k.z-P.z)))-P.pitch)*q}if(k.g.visible&&jalan(k,dt,ATUR.pulang))k.g.visible=false;if((!k.g.visible&&S.tm>2)||S.tm>8){k.g.visible=false;S.ronde++;if(S.ronde>=ATUR.ronde){S.ronde=ATUR.ronde-1;mode('listrik');S.dua=true;say('Listrik menyala.',4)}else hitungLagi()}}
  else if(S.mode==='gagal'){if(S.tm>3.2){hitungLagi();if(S.gagal>=2)say('Ronde ini diulang. Kali ini satu tempat akan ditandai.',4);else say('Ronde ini diulang. Anak yang sudah pulang tetap aman.',4)}}
  else if(S.mode==='listrik'){berjalan(dt);amb.color.set('#ffe2b0');amb.groundColor.set('#6a4a30');amb.intensity=Math.min(.7,amb.intensity+dt*.3);for(const l of bulan){l.color.set('#ffdca0');l.intensity=Math.min(.9,l.intensity+dt*.4)}if(S.tm>5)pilihan()}
@@ -294,7 +294,7 @@ function update(dt){
  nyala.intensity=0;if(S.mode!=='listrik'&&S.mode!=='pilih'&&S.mode!=='tamat')amb.intensity=.05}
 function layar(j,t,b){const a=$('#akhir');a.hidden=false;$('#main').hidden=true;document.exitPointerLock?.();a.querySelector('h1').textContent=j;a.querySelector('p').innerHTML=t;const w=$('#pilih');w.innerHTML='';for(const[n,f]of b){const k=document.createElement('button');k.textContent=n;k.onclick=f;w.append(k)}w.firstChild.focus()}
 function pilihan(){mode('pilih');layar('Semua sudah pulang','Rumah terang dan kosong. Tidak ada lagi sandal di lantai.<br><br>Bayanganmu masih dua.',[['Sebut “sepuluh”',()=>tamat(1)],['Tutup mata dan hitung lagi',()=>tamat(0)]])}
-function tamat(k){mode('tamat');const m=Math.floor(S.lama/60),d=String(Math.floor(S.lama%60)).padStart(2,'0');layar('Selesai',(k?'“Sepuluh.”<br><br>Pintu depan terbuka sendiri. Jejak basah berjalan ke luar, pelan, seperti orang yang sudah lama menunggu dipanggil.<br><br>Di lantai tinggal satu bayangan.':'Satu, dua, tiga.<br><br>Di hitungan sembilan kamu membuka mata. Listriknya padam lagi, dan di depan lemari ada sepasang sandal. Ukurannya sama dengan sandalmu.')+`<br><br><small>${m}:${d} · tertangkap ${S.total} kali · salah buka ${S.salah} kali</small>`,[['Main lagi',()=>{mulai();kunci()}]])}
+function tamat(k){mode('tamat');const m=Math.floor(S.lama/60),d=String(Math.floor(S.lama%60)).padStart(2,'0');layar('Selesai',(k?'“Sepuluh.”<br><br>Pintu depan terbuka sendiri. Jejak basah berjalan ke luar, pelan, seperti orang yang akhirnya ikut dihitung.<br><br>Di lantai tinggal satu bayangan.':'Satu, dua, tiga.<br><br>Di hitungan sembilan kamu membuka mata. Listriknya padam lagi, dan di depan lemari ada sepasang sandal. Ukurannya sama dengan sandalmu.')+`<br><br><small>${m}:${d} · tertangkap ${S.total} kali · salah buka ${S.salah} kali</small>`,[['Main lagi',()=>{mulai();kunci()}]])}
 
 // ---------- gambar ----------
 const d2=$('#d2'),g=d2.getContext('2d');let W=1,Hh=1,skala=1,lambat=0,hitF=0;
@@ -309,9 +309,9 @@ function gambar(){cam.position.set(P.x,P.y,P.z);cam.rotation.set(P.pitch,P.yaw,0
  if(S.mata>0){const h=Hh*.52*S.mata;g.fillStyle='#000';g.fillRect(0,0,W,h);g.fillRect(0,Hh-h,W,h)}}
 const tombol=s=>s.replace(/\[(.+?)\]/g,'<kbd>$1</kbd>'),isiH=(q,s)=>{const e=$(q);if(e._s!==s){e._s=s;e.innerHTML=tombol(s)}},isi=(q,s)=>{const e=$(q);if(e.textContent!==s)e.textContent=s};
 function hud(){let a='',b='',j='',w='bisa',k='Buka';const m=S.mode,h=m==='hitung',t=m==='cari'?dekat():null,gawat=h&&tahan&&D.u>ATUR.jarak*.68;
- if(h){k='Tutup mata';a=tahan?'Hitung sampai sembilan':S.mulai?'Jejaknya mengering selama kamu melihat':'Tutup mata dan hitung';b=tahan?(gawat?'Angkanya bergetar. Dia sudah dekat!':'Angka bergetar berarti dia sudah dekat.'):S.mulai?'Hitungan ikut turun. Tutup mata lagi kalau jejaknya sudah jauh.':'Selama matamu tertutup, ada yang berjalan ke arahmu.';
+ if(h){k='Tutup mata';a=tahan?'Hitung sampai sembilan':S.mulai?'Dia mundur karena terlihat':'Tutup mata dan hitung';b=tahan?(gawat?'Angkanya bergetar. Dia hampir sampai di tiang!':'Angka bergetar berarti dia sudah dekat.'):S.mulai?'Hitungan ikut turun. Tutup mata lagi kalau jejaknya sudah jauh.':'Dia mau menyentuh tiangmu selama kamu tidak melihat.';
   j=tahan?(HP?(gawat?'Lepas untuk mengintip':'Lepas = mengintip'):(gawat?'Lepas [Spasi] untuk mengintip':'Lepas [Spasi] = mengintip')):HP?'Tekan terus Tutup mata':'Tekan terus [Spasi] untuk menutup mata';if(tahan&&!gawat)w='tenang'}
- else if(m==='cari'){a='Cari satu anak';b=t?'Goyangkan senter. Bayangan anak ikut bergeser. Kalau bayangannya diam, jangan dibuka.':D.aktif?'Dia menapaki bekas jalanmu dan berhenti selama kamu melihatnya.':'Sandal menandai tempat yang berisi. Mendekatlah dan sorot dindingnya.';if(t)j=t.dibuka?'Sudah kosong':HP?'Ketuk Buka: '+t.n:'[E] Buka: '+t.n;if(t?.dibuka)w='penuh'}
+ else if(m==='cari'){a='Cari satu anak';b=t?'Goyangkan senter. Bayangan anak ikut bergeser. Kalau bayangannya diam, jangan dibuka.':D.aktif?'Dia mengikutimu. Selama terlihat, dia tidak boleh bergerak.':'Sandal menandai tempat yang berisi. Mendekatlah dan sorot dindingnya.';if(t)j=t.dibuka?'Sudah kosong':HP?'Ketuk Buka: '+t.n:'[E] Buka: '+t.n;if(t?.dibuka)w='penuh'}
  else if(m==='pulang'){a=S.pulang.n+' pulang';b='Dia berjalan ke pintu depan.'}
  isi('#tugas b',a);isiH('#tugas span',b);$('#tugas').hidden=!a;isiH('#ajak',j);$('#ajak').className=w;$('#bawah').className=h&&!HP?'cari':'';isi('#aksi',k);$('#aksi').className=h||(t&&!t.dibuka)?'bisa':'';
  isi('#ronde',`Ronde ${S.ronde+1} dari ${ATUR.ronde}`);isi('#sisa',`Belum pulang: ${sisa().length} anak`);isi('#teks',S.teks);

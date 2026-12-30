@@ -71,7 +71,7 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
 <h1>Mati Lampu 5<br>Giliran Jaga</h1>
 <p>Malam pertama di rumah baru, listrik padam. Anak-anak dari tahun 1962 mengajakmu main petak umpet: sembilan bersembunyi, kamu yang jaga.</p>
 <p><b>Temukan kesembilannya supaya mereka bisa pulang.</b> Tapi yang bermain malam ini lebih dari sepuluh.</p>
-<p>1. Tutup mata dan hitung sampai sembilan.<br>2. Cari tempat yang ada sandalnya, lalu goyangkan senter. Bayangan anak ikut bergeser. <b>Bayangan yang tersenyum bukan anak. Jangan dibuka. Lima kali salah buka, kamu yang tertutup.</b><br>3. Perhatikan sekelilingmu. Barang bisa berpindah saat kamu tidak melihat, dan bayangan di dinding belum tentu punyamu.</p>
+<p>1. Tutup mata dan hitung sampai sembilan.<br>2. Cari tempat yang ada sandalnya, lalu goyangkan senter. Bayangan anak ikut bergeser. <b>Bayangan yang tersenyum bukan anak. Jangan dibuka. Tiga kali salah buka, kamu yang tertutup.</b><br>3. Perhatikan sekelilingmu. Barang bisa berpindah saat kamu tidak melihat, dan bayangan di dinding belum tentu punyamu.</p>
 <div class="kunci"><span><kbd>Spasi</kbd></span><div>tutup mata dan mulai menghitung</div><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><div>jalan</div><span>Tetikus</span><div>menoleh dan mengarahkan senter</div><span><kbd>E</kbd></span><div>buka tempat sembunyi</div></div>
 <p class="hp">Geser sisi kiri untuk jalan, sisi kanan untuk menoleh.</p>
 <button id="mulai">Mulai</button><p><small>Untuk dewasa. Tanpa gore, tanpa jump scare. <a href="../horor/" style="color:#f0dfae">Game horor lainnya</a></small></p></div></div>
@@ -82,7 +82,7 @@ addEventListener('load',()=>gcount(location.pathname))})()</script>
 const $=q=>document.querySelector(q),H=Math.hypot,PI=Math.PI,HP=matchMedia('(pointer:coarse)').matches;
 const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),sud=a=>Math.atan2(Math.sin(a),Math.cos(a)),acak=a=>a[Math.random()*a.length|0];
 // Semua angka yang boleh disetel
-const ATUR={pertahap:3,jeda:.85,batas:5,anak:3.4,pulang:3,jalan:2.7,ganggu:[9,7,5.5],lewat:1.5,ikut:7,padam:2.6};
+const ATUR={pertahap:3,jeda:.85,batas:3,mata:[1,2,3],anak:3.4,pulang:3,jalan:2.7,ganggu:[9,7,5.5],lewat:1.5,ikut:7,padam:2.6};
 // Tempat sembunyi: r ruangan, m pusat [x,y,z], d titik berdiri, a arah hadap ke ruangan, w titik bayangan di dinding, sb sumbu dinding
 const L=-PI/2,R=PI/2,T=[
  {n:'belakang sofa',b:'badan',r:'tamu',k:1,m:[-3.65,1,4],d:[-1.5,4],a:L,w:[-3.9, 4],sb:'x'},
@@ -147,9 +147,7 @@ for(let i=0;i<16;i++)fit(bx(.33,.2*(i+1),1.3,mt.tua,-1.36-i*.3125,.1*(i+1),-9));
 // daun pintu, semuanya sudah terbuka menempel dinding
 const daun=(x,z,r)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=r;sc.add(g);bx(1,2.08,.05,mt.kayu,.5,1.05,0,g);for(const y of[.6,1.5])for(const s of[-1,1])bx(.7,.66,.012,mt.tua,.5,y,s*.03,g);for(const s of[-1,1])cyl(.03,.03,.05,mt.kuning,.92,1.02,s*.05,g).rotation.x=PI/2;return g};
 daun(.58,.13,0);daun(-1.33,-3.92,-PI/2);daun(1.33,-1.92,-PI/2);
-// pintu loteng: terbuka saat anak-anak berlari, tertutup selama mencari di bawah, terbuka lagi setelah enam anak pulang
-const PL={g:daun(-1.09,-8.5,PI/2),tab:[-1.28,-1.12,-9.55,-8.45],buka:false};tabrak.push(PL.tab);
-const pintuLoteng=(v,langsung)=>{PL.buka=v;PL.tab.splice(0,4,...(v?[0,0,-99,-99]:[-1.28,-1.12,-9.55,-8.45]));if(langsung)PL.g.rotation.y=v?-PI/2:PI/2};
+daun(-1.09,-8.5,-PI/2);
 // grup milik satu perabot
 const tutupi=n=>{const g=new THREE.Group();sc.add(g);return g};
 const kainM=(a,b)=>new THREE.MeshStandardMaterial({roughness:.95,side:THREE.DoubleSide,map:tex(256,256,(g,w,h)=>{for(let x=0;x<w;x++){const k=.5+.5*Math.sin(x/w*PI*16);g.fillStyle=k>.5?a:b;g.globalAlpha=.35+.65*Math.abs(k-.5)*2;g.fillRect(x,0,1,h)}g.globalAlpha=1;bercak(g,w,h,6,'rgba(10,8,4,.3)')})});
@@ -263,17 +261,16 @@ const S={mode:'awal',ronde:0,n:0,t:0,tm:0,salah:0,salahRonde:0,mata:0,mulai:fals
 const keys=new Set();let gerak=null,lihat=null;
 const say=(s,t=3.4)=>{S.teks=s;S.tt=t},mode=m=>{S.mode=m;S.tm=0};
 function mulai(){for(const k of K){k.pulang=k.keluar=false;k.t=null;k.g.visible=false}for(const b of BARANG)taruh(b,b.asal);taruhKain([-.72,-1.3]);KAIN.kali=0;Object.assign(S,{ronde:0,kainAtas:false,hitam:false,salah:0,lama:0,urut:0});fotoBaru();$('#awal').hidden=$('#akhir').hidden=true;$('#main').hidden=false;amb.intensity=.05;amb.color.set('#7fb0a6');amb.groundColor.set('#1a130d');for(const l of bulan){l.color.set('#6fb3a8');l.intensity=.34}hitungLagi()}
-function hitungLagi(){mode('hitung');Object.assign(P,{x:0,z:-10.9,y:1.6,yaw:PI,pitch:-.12});Object.assign(S,{n:0,t:0,mata:0,mulai:false,dua:false,pulang:null,salahRonde:0,padam:0,dapat:0,lihatK:0,naik:0,buntu:0,urut:0});for(const k of K)if(k.pulang){k.keluar=false;k.g.visible=false}pintuLoteng(true,true);LEWAT.t=IKUT.t=0;sebar();
+function hitungLagi(){mode('hitung');Object.assign(P,{x:0,z:-10.9,y:1.6,yaw:PI,pitch:-.12});Object.assign(S,{n:0,t:0,mata:0,mulai:false,dua:false,pulang:null,salahRonde:0,padam:0,dapat:0,lihatK:0,naik:0,buntu:0,urut:0});for(const k of K)if(k.pulang){k.keluar=false;k.g.visible=false}LEWAT.t=IKUT.t=0;sebar();
  say('“Kamu yang jaga. Tutup mata, hitung sampai sembilan.”',5)}
 function dekat(){let b=null,j=1.9;for(const t of T){if(t.r!==ruang(P.x,P.z))continue;const d=Math.min(H(P.x-t.m[0],P.z-t.m[2]),H(P.x-t.d[0],P.z-t.d[1])+.5);if(d<j&&Math.abs(arahDari(t.m[0],t.m[2]))<1.1){j=d;b=t}}return b}
-const dekatPintu=()=>S.ronde>1&&!PL.buka&&ruang(P.x,P.z)==='lorong'&&H(P.x+1.2,P.z+9)<1.9&&Math.abs(arahDari(-1.2,-9))<1.2;
-function aksi(){if(S.mode==='hitung'){if(!S.mulai){S.mulai=true;S.teks=''}return}if(S.mode!=='cari'||S.padam>0)return;const t=dekat();if(!t){if(dekatPintu()){pintuLoteng(true);rekam('derit',.4)}return}if(t.dibuka)return say('Sudah dibuka. Kosong.',1.6);
+function aksi(){if(S.mode==='hitung'){if(!S.mulai){S.mulai=true;S.teks=''}return}if(S.mode!=='cari'||S.padam>0)return;const t=dekat();if(!t)return;if(t.dibuka)return say('Sudah dibuka. Kosong.',1.6);
  t.dibuka=true;rekam('buka',.35)||des(.12,700,.3);const k=t.isi;t.sandal.visible=false;
  if(k&&k!=='bukan'){k.pulang=k.keluar=true;k.g.visible=true;k.x=t.d[0]+(t.m[0]-t.d[0])*.25;k.z=t.d[1]+(t.m[2]-t.d[1])*.25;k.tunda=1.1;k.jalur=[t.d,...(t.r==='loteng'?[[-6.8,-9]]:[]),...(t.r==='tamu'?[]:[...keluarRuang(t.r),...masuk('tamu')]),[-.35,4.6],DEPAN];S.pulang=k;S.dapat++;KAIN.antre=true;S.salahRonde=0;S.lihatK=1;t.isi=null;fotoBaru();if(!sisa().length)mode('pulang');else if(S.dapat%ATUR.pertahap===0)S.naik=3.8;say('“Ketemu, '+k.n+'.” Dia boleh pulang.',3.6)}
  else if(k==='bukan'){S.salah++;S.salahRonde++;S.dua=true;S.padam=ATUR.padam;t.isi=null;const p=campur(T.filter(o=>o!==t&&!o.isi&&(o.r==='loteng')===(t.r==='loteng')))[0];if(p)isiBukan(p);say(`Bukan anak. Sentermu mati. Salah buka ${S.salah} dari ${ATUR.batas}.`,ATUR.padam)}
  else say('Kosong.',1.6)}
 // tiap tiga anak pulang, satu unsur seram bertambah: 0 barang pindah, 1 bayangan lewat, 2 bayangan lain, senter redup, semua barang pindah
-function naikTahap(){S.ronde++;S.dua=false;S.urut=S.ronde;S.ganggu=1.5;S.buntu=0;say(S.ronde===1?'Rumahnya makin sepi. Dindingnya tidak.':'Tiga anak lagi. Pintu loteng tidak terkunci lagi.',4.5)}
+function naikTahap(){S.ronde++;S.dua=false;S.urut=S.ronde;S.ganggu=1.5;S.buntu=0;say(S.ronde===1?'Rumahnya makin sepi. Dindingnya tidak.':'Tiga anak lagi. Bayanganmu tidak sendirian.',4.5)}
 const dinding=tabrak.filter(b=>Math.min(b[1]-b[0],b[3]-b[2])<.2);
 const bebas=(x0,z0,x1,z1)=>{const n=Math.ceil(H(x1-x0,z1-z0)/.12);for(let i=1;i<n;i++){const x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n;if(dinding.some(b=>x>b[0]&&x<b[1]&&z>b[2]&&z<b[3]))return false}return true};
 const terlihat=(x,z)=>!S.hitam&&S.mata<1&&Math.abs(arahDari(x,z))<1&&bebas(P.x,P.z,x,z);
@@ -290,10 +287,10 @@ function pindah(){const c=[];for(const b of BARANG)if(selantai(b.kini)&&!terliha
  if(!c.length)return false;c.sort((a,b)=>a[2]-b[2]);const[b,q]=c[Math.random()*Math.min(4,c.length)|0];taruh(b,q);return true}
 // kain putih dari Mati Lampu 1: tiap satu anak ketemu, kain ini sudah berdiri di tempat lain, menghadapmu
 const kainG=new THREE.LatheGeometry([[.02,1.5],[.13,1.48],[.21,1.4],[.24,1.28],[.27,1.1],[.33,.85],[.38,.55],[.43,.25],[.48,.02]].map(a=>new THREE.Vector2(...a)),72);{const p=kainG.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x),d=(1.5-y)/1.5,k=1+(Math.sin(a*9)*.09+Math.sin(a*5+1)*.07)*d;p.setXYZ(i,x*k,y+Math.sin(a*9)*.02*d,z*k*(.85+.15*d))}kainG.computeVertexNormals()}
-const KAIN={g:new THREE.Mesh(kainG,M('#5f645a',{side:THREE.DoubleSide})),antre:false,rebah:false,kini:[-.72,-1.3],tab:[0,0,0,0],kali:0,ke:[[.72,-4.8],[-.72,-6.8],[-.72,-1.3],[-.72,-3],[.72,-10.8],[3.1,3.1],[-1.85,-2],[5.5,-3.5],...[[-.75,20.3],[.8,22.3],[-1.35,24.2],[2.9,24.2],[.1,19.2]].map(q=>lt(...q))]};KAIN.g.castShadow=true;sc.add(KAIN.g);tabrak.push(KAIN.tab);
+const KAIN={g:new THREE.Mesh(kainG,M('#5f645a',{side:THREE.DoubleSide})),antre:false,rebah:false,kini:[-.72,-1.3],tab:[0,0,0,0],kali:0,ke:[[.72,-4.8],[-.72,-6.8],[-.72,-1.3],[-.72,-3],[.72,-10.8],[3.1,3.1],[-1.85,-2],[5.5,-3.5],...[[-.75,20.3],[1.4,21.6],[-1.35,24.2],[2.9,24.2],[.1,19.2]].map(q=>lt(...q))]};KAIN.g.castShadow=true;sc.add(KAIN.g);tabrak.push(KAIN.tab);
 function taruhKain(q,rebah=false){KAIN.kini=q;KAIN.rebah=rebah;KAIN.antre=false;KAIN.kali++;KAIN.g.position.set(q[0],tinggi(...q),q[1]);KAIN.g.scale.set(rebah?1.9:1,rebah?.07:1,rebah?1.5:1);KAIN.g.rotation.y=Math.atan2(P.x-q[0],P.z-q[1]);const h=rebah?-.3:.3;KAIN.tab.splice(0,4,q[0]-h,q[0]+h,q[1]-h,q[1]+h)}
 // pilih tempat terdekat yang pasti dilewati: lorong di luar ruanganmu lebih dulu. Tidak pernah berpindah selama terlihat
-const PUNCAK=lt(-.75,20.3);function pindahKain(rebah){if(terlihat(...KAIN.kini)||S.kainAtas&&P.x>-6.2)return false;const d=q=>H(q[0]-P.x,q[1]-P.z),c=KAIN.ke.filter(q=>selantai(q)&&q!==KAIN.kini&&d(q)>1.9&&!terlihat(...q)&&!BARANG.some(b=>H(b.kini[0]-q[0],b.kini[1]-q[1])<1.7)).sort((a,b)=>d(a)+(ruang(...a)==='lorong'?0:3)-d(b)-(ruang(...b)==='lorong'?0:3));if(!c.length)return false;taruhKain(c[Math.random()<.7?0:Math.min(1,c.length-1)],rebah);return true}
+const PUNCAK=lt(-.75,20.3);function pindahKain(rebah){if(terlihat(...KAIN.kini))return false;const d=q=>H(q[0]-P.x,q[1]-P.z),c=KAIN.ke.filter(q=>selantai(q)&&q!==KAIN.kini&&d(q)>1.9&&!terlihat(...q)&&!BARANG.some(b=>H(b.kini[0]-q[0],b.kini[1]-q[1])<1.7)).sort((a,b)=>d(a)+(ruang(...a)==='lorong'?0:3)-d(b)-(ruang(...b)==='lorong'?0:3));if(!c.length)return false;taruhKain(c[Math.random()<.7?0:Math.min(1,c.length-1)],rebah);return true}
 const KOTAK={tamu:[-3.9,3.9,.1,6.9],lorong:[-1.1,1.1,-11.9,-.1],eyang:[-6.1,-1.3,-5.9,-1.1],dapur:[1.3,6.1,-5.9,-1.1],tangga:[-6.2,-1.2,-9.6,-8.4],loteng:[-13.08,-6.32,-12.88,-5.12]};
 // titik dinding yang disorot senter: s sumbu tegak lurus dinding, p posisi sepanjang dinding
 function sorot(){const k=KOTAK[ruang(P.x,P.z)],dx=-Math.sin(P.yaw),dz=-Math.cos(P.yaw),qx=((dx>0?k[1]:k[0])-P.x)/dx,qz=((dz>0?k[3]:k[2])-P.z)/dz;return qx<qz?{s:'x',c:dx>0?k[1]:k[0],p:P.z+dz*qx,j:qx,a:k[2],b:k[3]}:{s:'z',c:dz>0?k[3]:k[2],p:P.x+dx*qz,j:qz,a:k[0],b:k[1]}}
@@ -305,6 +302,20 @@ function ganggu(dt){if((S.ganggu-=dt)>0)return;const n=S.urut%(S.ronde+1);let ok
  else if(!adaPetunjuk()&&ruang(P.x,P.z)!=='tangga'){let h=sorot();if(n===1&&h.j>5&&ruang(P.x,P.z)==='lorong'){const m=Math.cos(P.yaw)>0?-1:1;h={s:'x',c:Math.random()<.5?-1.04:1.04,p:P.z+m*4.2,j:h.j,a:-11.9,b:-.1}}if(n===1&&h.j>1.6){LEWAT.t=ATUR.lewat;LEWAT.h=h;LEWAT.arah=Math.random()<.5?-1:1;ok=true}else if(n===2&&h.j<4.5){IKUT.t=ATUR.ikut;ok=true}}
  // kalau syaratnya lama tidak terpenuhi, lanjut ke gangguan berikutnya
  if(ok||(S.buntu+=.4)>8){S.urut++;S.buntu=0;S.ganggu=ok?ATUR.ganggu[S.ronde]*rnd(.75,1.25):.4}else S.ganggu=.4}
+// mata berkedip di sudut gelap: satu pasang di awal, bertambah tiap tahap. Hilang begitu disorot atau didekati
+const SUDUT=[[-3.75,2.5,.2],[3.75,1.5,.25],[-3.75,2.45,6.75],[.98,2.5,-.2],[-.98,1.4,-11.7],[.98,2.5,-11.7],[-6,2.55,-1.2],[-1.4,1.3,-5.8],[-6,2.5,-5.8],[-1.4,2.4,-1.25],[6,1.5,-1.25],[6,2.5,-5.8],[1.45,1.3,-5.8],...[[-3.8,1.7,18.25],[3.8,.8,18.25],[3.75,1.9,24.75],[-3.75,1.5,24.75]].map(([x,y,z])=>{const q=lt(x,z);return[q[0],LT+y,q[1]]})];
+const mataT=tex(160,64,g=>{for(const x of[42,118]){g.save();g.translate(x,32);g.scale(1,.62);const q=g.createRadialGradient(0,0,2,0,0,32);q.addColorStop(0,'rgba(255,240,190,1)');q.addColorStop(.42,'rgba(236,206,130,.95)');q.addColorStop(.6,'rgba(170,120,50,.35)');q.addColorStop(1,'rgba(90,50,10,0)');g.fillStyle=q;g.fillRect(-32,-32,64,64);g.fillStyle='#070503';g.beginPath();g.arc(0,0,6.5,0,7);g.fill();g.restore()}},false);
+const MATA=[0,1,2].map(i=>{const g=new THREE.Sprite(new THREE.SpriteMaterial({map:mataT,transparent:true,depthWrite:false,fog:false}));g.visible=false;g.renderOrder=5;sc.add(g);return{g,q:null,buka:0,tunggu:3+i*4,kedip:2,sorot:0,hilang:0,pergi:false}});
+const sudutMata=q=>{const dx=q[0]-P.x,dy=q[1]-P.y,dz=q[2]-P.z,d=H(dx,dy,dz),c=Math.cos(P.pitch);return Math.acos(lim((-Math.sin(P.yaw)*c*dx+Math.sin(P.pitch)*dy-Math.cos(P.yaw)*c*dz)/d,-1,1))};
+function aturMata(dt){const cari=S.mode==='cari',gelap=S.padam>0,batas=W<Hh?.27:.4;MATA.forEach((m,i)=>{
+ if(!cari){m.q=null;m.g.visible=false;m.buka=0;m.tunggu=3+i*4;return}
+ if(!m.q){if(i<ATUR.mata[S.ronde]&&(m.tunggu-=dt)<=0){const c=SUDUT.filter(q=>{const j=H(q[0]-P.x,q[2]-P.z);return j>2.7&&j<8&&(q[1]>LT)===(P.x<-6.2)&&!MATA.some(o=>o.q===q)&&(gelap||sudutMata(q)>batas+.08)&&bebas(P.x,P.z,q[0],q[2])}).sort((a,b)=>sudutMata(a)-sudutMata(b));
+   if(c.length){m.q=c[Math.random()<.65?0:Math.random()*c.length|0];m.pergi=false;m.buka=m.sorot=m.hilang=0;m.kedip=rnd(1,2.2);m.g.position.set(...m.q)}else m.tunggu=.5}return}
+ const j=H(m.q[0]-P.x,m.q[2]-P.z),nampak=bebas(P.x,P.z,m.q[0],m.q[2]);m.sorot=!gelap&&nampak&&sudutMata(m.q)<batas?m.sorot+dt:0;m.hilang=nampak&&sudutMata(m.q)<1.2?0:m.hilang+dt;
+ if(m.sorot>.12||j<2.2||m.hilang>2.5)m.pergi=true;
+ if((m.kedip-=dt)<-.13)m.kedip=Math.random()<.3?.16:rnd(1.1,3.4);
+ m.buka+=lim((m.pergi||m.kedip<0?0:1)-m.buka,-dt*11,dt*(m.pergi?11:7));m.g.visible=m.buka>.03;const u=.3+.02*j;m.g.scale.set(u,u*.4*Math.max(.02,m.buka),1);
+ if(m.pergi&&m.buka<=.03){m.q=null;m.g.visible=false;m.tunggu=rnd(4,9)/(1+S.ronde*.4)}})}
 const halus=(m,o,dt,v)=>{m.opacity+=(o-m.opacity)*Math.min(1,dt*v)};
 function gambarBayangan(dt){const cari=S.mode==='cari'&&S.padam<=0;
  // yang lewat: menyusuri dinding sekali, redup, lalu hilang di ujungnya
@@ -317,7 +328,7 @@ function gambarBayangan(dt){const cari=S.mode==='cari'&&S.padam<=0;
  IKUT.off+=lim(IKUT.mau-IKUT.off,-dt*.7,dt*.7);tempel(bayKu[1],h,lim(p+IKUT.off*u,h.a+.2,h.b-.2),y);halus(bayKu[1].material,ada?.55:0,dt,3)}
 
 function update(dt){
- S.kain=S.mode==='tertutup'?lim(S.tm/2.6,0,1):Math.max(0,(S.kain||0)-dt*.8);PL.g.rotation.y+=lim((PL.buka?-PI/2:PI/2)-PL.g.rotation.y,-dt*2.2,dt*2.2);
+ S.kain=S.mode==='tertutup'?lim(S.tm/2.6,0,1):Math.max(0,(S.kain||0)-dt*.8);
  S.tm+=dt;if(S.tt>0&&(S.tt-=dt)<=0)S.teks='';if(['hitung','cari','pulang'].includes(S.mode))S.lama+=dt;
  S.mata=lim(S.mata+(S.mode==='hitung'&&S.mulai?dt:-dt)*4,0,1);
  if(S.mode==='hitung'){P.yaw=PI+lim(sud(P.yaw-PI),-.55,.55);P.pitch=lim(P.pitch,-.6,.3);
@@ -325,10 +336,12 @@ function update(dt){
    if((S.t+=dt/ATUR.jeda)>=1){S.t=0;S.n++;nada(.14,196-S.n*3,.6)}
    if(S.n>=9&&S.t>.6){for(const k of sisa())if(!k.sampai)sembunyi(k);
     // selama matamu tertutup satu kursi pindah ke lorong, menghadapmu
-    taruh(BARANG[0],[-.6,-7.4]);taruhKain([.72,-4.8]);pintuLoteng(false,true);mode('cari');S.ganggu=ATUR.ganggu[S.ronde]*.7;say('Sembilan. Kursi itu tadi tidak ada di sana.',4)}}}
- else if(S.mode==='cari'){if(S.padam>0){S.padam-=dt;if(S.padam<=0){if(S.salah>=ATUR.batas){mode('tertutup');S.teks=''}else{S.hitam=true;pindah();pindahKain();S.hitam=false;say('Senter menyala lagi. Anak-anak tetap di tempatnya. Yang lain tidak.',4)}}}else{berjalan(dt);if(S.ronde>1){if(!PL.buka&&!terlihat(-1,-9)){pintuLoteng(true,true);rekam('derit',.3)}if(!S.kainAtas&&P.x>-1.2&&!terlihat(...KAIN.kini)&&!terlihat(...PUNCAK)){taruhKain(PUNCAK);S.kainAtas=true}}if(KAIN.antre)pindahKain();if(S.naik>0){if((S.naik-=dt)<=0)naikTahap()}else ganggu(dt)}}
- // lima kali salah buka: kain putih itu turun menutupimu, lalu permainan mulai dari awal
- else if(S.mode==='tertutup'){if(S.tm>2.6&&!S.teks)say('Lima kali salah. Sekarang kamu yang di bawah kain.',9);if(S.tm>6.5){mulai();return}}
+    taruh(BARANG[0],[-.6,-7.4]);taruhKain([.72,-4.8]);mode('cari');S.ganggu=ATUR.ganggu[S.ronde]*.7;say('Sembilan. Kursi itu tadi tidak ada di sana.',4)}}}
+ else if(S.mode==='cari'){if(S.padam>0){S.padam-=dt;if(S.padam<=0){if(S.salah>=ATUR.batas){mode('tertutup');S.teks=''}else{S.hitam=true;pindah();pindahKain();S.hitam=false;say('Senter menyala lagi. Anak-anak tetap di tempatnya. Yang lain tidak.',4)}}}else{berjalan(dt);if(P.x<-6.2)S.kainAtas=true;
+  // sampai loteng dimasuki pertama kali, kain sudah menunggu di atas setiap kamu mendekati tangganya
+  if(!S.kainAtas&&KAIN.kini!==PUNCAK&&ruang(P.x,P.z)==='lorong'&&H(P.x+1.2,P.z+9)<1.9&&Math.abs(arahDari(-1.2,-9))<1.2&&!terlihat(...KAIN.kini)&&!terlihat(...PUNCAK))taruhKain(PUNCAK);if(KAIN.antre)pindahKain();if(S.naik>0){if((S.naik-=dt)<=0)naikTahap()}else ganggu(dt)}}
+ // terlalu sering salah buka (ATUR.batas): kain putih itu turun menutupimu, lalu permainan mulai dari awal
+ else if(S.mode==='tertutup'){if(S.tm>2.6&&!S.teks)say('Tiga kali salah. Sekarang kamu yang di bawah kain.',9);if(S.tm>6.5){mulai();return}}
  else if(S.mode==='pulang'){berjalan(dt);if(KAIN.antre)pindahKain(true);if(S.tm>5){for(const k of K)k.g.visible=k.keluar=false;if(KAIN.antre)taruhKain([0,-10.7],true);mode('listrik');say('Listrik menyala.',4)}}
  else if(S.mode==='listrik'){berjalan(dt);amb.color.set('#ffe2b0');amb.groundColor.set('#6a4a30');amb.intensity=Math.min(.7,amb.intensity+dt*.3);for(const l of bulan){l.color.set('#ffdca0');l.intensity=Math.min(.9,l.intensity+dt*.4)}if(S.tm>5)pilihan()}
  for(const k of K)if(k.keluar&&jalan(k,dt,ATUR.pulang)){k.keluar=false;k.g.visible=false}
@@ -337,7 +350,7 @@ function update(dt){
  // bayangan di tiap tempat: anak mengikuti goyangan senter, yang bukan tetap diam
  for(const t of T){let o=0;if(S.mode==='cari'&&S.padam<=0&&t.isi&&ruang(P.x,P.z)===t.r){const dx=-Math.sin(P.yaw),dz=-Math.cos(P.yaw),sx=t.sb==='x',q=sx?(t.w[0]-P.x)/dx:(t.w[1]-P.z)/dz;if(q>0){const s=sx?P.z+dz*q-t.w[1]:P.x+dx*q-t.w[0];o=lim(1.5-Math.abs(s)/1.6,0,1)*lim((6-q)/2,0,1)*(['lemari Eyang'].includes(t.n)?.88:.68);const mau=t.isi==='bukan'?t.geser:lim(-s*(W<Hh?.4:.6),-.55,.55);t.off+=(mau-t.off)*Math.min(1,dt*9)}}
   halus(t.bay.material,o,dt,8);t.lama=o>.3&&t.isi==='bukan'?t.lama+dt:0;halus(t.sen.material,t.lama>.35?.8:0,dt,t.lama>.35?2.5:9);t.bay.position[t.sb==='x'?'z':'x']=(t.sb==='x'?t.w[1]:t.w[0])+t.off}
- gambarBayangan(dt);nyala.intensity=0;if(!['listrik','pilih','tamat'].includes(S.mode))amb.intensity=.05}
+ gambarBayangan(dt);aturMata(dt);nyala.intensity=0;if(!['listrik','pilih','tamat'].includes(S.mode))amb.intensity=.05}
 function layar(j,t,b){const a=$('#akhir');a.hidden=false;$('#main').hidden=true;document.exitPointerLock?.();a.querySelector('h1').textContent=j;a.querySelector('p').innerHTML=t;const w=$('#pilih');w.innerHTML='';for(const[n,f]of b){const k=document.createElement('button');k.textContent=n;k.onclick=f;w.append(k)}w.firstChild.focus()}
 function pilihan(){mode('pilih');layar('Semua sudah pulang','Rumah terang dan kosong. Kain putih itu tergeletak di lantai. Tidak ada apa-apa di bawahnya.<br><br>Di dinding, bayanganmu masih dua.',[['Sebut “sepuluh”',()=>tamat(1)],['Tutup mata dan hitung lagi',()=>tamat(0)]])}
 function tamat(k){mode('tamat');const m=Math.floor(S.lama/60),d=String(Math.floor(S.lama%60)).padStart(2,'0');layar('Selesai',(k?'“Sepuluh.”<br><br>Bayangan yang satu lagi berhenti bergerak. Lalu pelan-pelan dia berjalan ke pintu depan, seperti orang yang akhirnya ikut dihitung.<br><br>Di dinding tinggal satu bayangan.':'Satu, dua, tiga.<br><br>Di hitungan sembilan kamu membuka mata. Listriknya padam lagi, dan di depan lemari ada sepasang sandal. Ukurannya sama dengan sandalmu.')+`<br><br><small>${m}:${d} · salah buka ${S.salah} kali</small>`,[['Main lagi',()=>{mulai();kunci()}]])}
@@ -347,19 +360,20 @@ const d2=$('#d2'),g=d2.getContext('2d');let W=1,Hh=1,skala=1,lambat=0,hitF=0;
 function ukur(){W=innerWidth;Hh=innerHeight;const r=Math.min(devicePixelRatio||1,HP?1.4:1.75)*skala;ren.setPixelRatio(r);ren.setSize(W,Hh,false);d2.width=W;d2.height=Hh;cam.aspect=W/Hh;cam.fov=W<Hh?82:70;cam.updateProjectionMatrix()}addEventListener('resize',ukur);ukur();
 const v3=new THREE.Vector3(),kainL=document.createElement('canvas');{kainL.width=512;kainL.height=256;const c=kainL.getContext('2d');for(let x=0;x<512;x++){const v=.5+.22*Math.sin(x*.05+Math.sin(x*.021)*2)+.13*Math.sin(x*.117+1)+.05*Math.sin(x*.31);c.fillStyle=`rgb(${40+v*75|0},${43+v*78|0},${38+v*70|0})`;c.fillRect(x,0,1,256)}const d=c.createRadialGradient(256,128,40,256,128,300);d.addColorStop(0,'rgba(0,0,0,0)');d.addColorStop(1,'rgba(0,0,0,.75)');c.fillStyle=d;c.fillRect(0,0,512,256)}
 function gambar(){cam.position.set(P.x,P.y,P.z);cam.rotation.set(P.pitch,P.yaw,0);spot.intensity=S.padam>0||['listrik','pilih','tamat'].includes(S.mode)?0:S.mode==='cari'&&S.ronde>1?2.1+.45*Math.sin(S.tm*1.3)*Math.sin(S.tm*.47):3.1;ren.render(sc,cam);g.clearRect(0,0,W,Hh);g.fillStyle='rgba(0,0,0,.01)';g.fillRect(0,0,2,2);
- if(S.mode==='cari'&&S.padam<=0){g.textAlign='center';g.textBaseline='middle';g.font=`700 ${HP?16:18}px "Alegreya Sans",sans-serif`;const r=ruang(P.x,P.z),dk=dekat(),tanda=S.salahRonde>=2?T.find(t=>t.isi&&t.isi!=='bukan'&&(t.r==='loteng')===(S.ronde>1)):null;
+ if(S.mode==='cari'&&S.padam<=0){g.textAlign='center';g.textBaseline='middle';g.font=`700 ${HP?16:18}px "Alegreya Sans",sans-serif`;const r=ruang(P.x,P.z),dk=dekat(),tanda=S.salahRonde>=2?tandaT():null;
   for(const t of T){if(t.r!==r||(t.dibuka&&t!==dk))continue;v3.set(t.m[0],.72+t.y,t.m[2]).project(cam);if(v3.z>1||Math.abs(v3.x)>.95)continue;const s=t===tanda?t.n+' · di sini':t.dibuka?t.n+' · kosong':t.n,w=g.measureText(s).width+26,x=lim((v3.x+1)*W/2,w/2+6,W-w/2-6),y=lim((1-v3.y)*Hh/2,150,Hh-230),a=t===dk&&!t.dibuka||t===tanda;g.fillStyle=a?'#f0dfae':'rgba(2,6,5,.86)';g.strokeStyle='#f0dfae';g.lineWidth=2;g.beginPath();g.roundRect(x-w/2,y-16,w,32,9);g.fill();g.stroke();g.fillStyle=a?'#1b1a10':'#f0dfae';g.fillText(s,x,y+1)}
   // nama ruangan di atas pintunya, dan tangga loteng
-  if(r==='lorong'){const q=Object.entries(PINTU).map(([n,[x,z]])=>n==='loteng'?[S.ronde>1?'Loteng':'Loteng, terkunci',x,2.2,z,S.ronde>1?20:5.5]:[NAMA[n],x,2.2,z,5.5]);g.font=`700 ${HP?14:16}px "Alegreya Sans",sans-serif`;for(const[n,x,y,z,j]of q){if(H(x-P.x,z-P.z)>j)continue;v3.set(x,y,z).project(cam);if(v3.z>1||Math.abs(v3.x)>.95)continue;const w=g.measureText(n).width+18,X=lim((v3.x+1)*W/2,w/2+6,W-w/2-6),Y=lim((1-v3.y)*Hh/2,130,Hh-230);g.fillStyle='rgba(2,6,5,.8)';g.beginPath();g.roundRect(X-w/2,Y-13,w,26,6);g.fill();g.fillStyle=j>9?'#f0dfae':'#cfd6cf';g.fillText(n,X,Y+1)}}
+  if(r==='lorong'){const q=Object.entries(PINTU).map(([n,[x,z]])=>[NAMA[n],x,2.2,z,5.5]);g.font=`700 ${HP?14:16}px "Alegreya Sans",sans-serif`;for(const[n,x,y,z,j]of q){if(H(x-P.x,z-P.z)>j)continue;v3.set(x,y,z).project(cam);if(v3.z>1||Math.abs(v3.x)>.95)continue;const w=g.measureText(n).width+18,X=lim((v3.x+1)*W/2,w/2+6,W-w/2-6),Y=lim((1-v3.y)*Hh/2,130,Hh-230);g.fillStyle='rgba(2,6,5,.8)';g.beginPath();g.roundRect(X-w/2,Y-13,w,26,6);g.fill();g.fillStyle=j>9?'#f0dfae':'#cfd6cf';g.fillText(n,X,Y+1)}}
   if(!dk){g.fillStyle='#fff9';g.beginPath();g.arc(W/2,Hh/2,2,0,7);g.fill()}}
  if(S.kain>0){const k=S.kain,h=Hh*1.15*k*k*(3-2*k);g.save();g.beginPath();g.moveTo(0,-2);g.lineTo(W,-2);for(let i=90;i>=0;i--)g.lineTo(W*i/90,h+(Math.sin(i*.21+S.tm*1.5)+.5*Math.sin(i*.47))*Math.min(W,Hh)*.02);g.closePath();g.clip();g.drawImage(kainL,0,h-Hh*1.2,W,Hh*1.25);g.restore()}
  if(S.mata>0){const h=Hh*.52*S.mata;g.fillStyle='#000';g.fillRect(0,0,W,h);g.fillRect(0,Hh-h,W,h)}}
+const adaAnak=t=>t.isi&&t.isi!=='bukan',seLantai=t=>(t.r==='loteng')===(P.x<-6.2),tandaT=()=>T.find(t=>adaAnak(t)&&t.r===ruang(P.x,P.z))||T.find(t=>adaAnak(t)&&seLantai(t))||T.find(adaAnak);
 const tombol=s=>s.replace(/\[(.+?)\]/g,'<kbd>$1</kbd>'),isiH=(q,s)=>{const e=$(q);if(e._s!==s){e._s=s;e.innerHTML=tombol(s)}},isi=(q,s)=>{const e=$(q);if(e.textContent!==s)e.textContent=s};
-function hud(){let a='',b='',j='',w='bisa',k='Buka',tg=false;const m=S.mode,h=m==='hitung',t=m==='cari'&&S.padam<=0?dekat():null;
+function hud(){let a='',b='',j='',w='bisa',k='Buka';const m=S.mode,h=m==='hitung',t=m==='cari'&&S.padam<=0?dekat():null;
  if(h){k='Tutup mata';if(!S.mulai){a='Tutup mata dan hitung';b='Mereka bersembunyi selama kamu menghitung sampai sembilan.';j=HP?'Ketuk Tutup mata':'[Spasi] Tutup mata'}}
- else if(m==='cari'){a='Cari '+sisa().length+' anak'+(S.dapat?' lagi':'');b=S.padam>0?'':t&&!t.dibuka?'Goyangkan senter. Bayangan anak ikut bergeser. Kalau bayangannya tersenyum, itu bukan anak. Jangan dibuka.':'Sandal menandai tempat yang berisi. Mendekatlah dan sorot dindingnya.';if(!t&&S.padam<=0&&dekatPintu()){j=(HP?'Ketuk Buka: ':'[E] Buka: ')+'pintu loteng';tg=true}if(S.ronde>1&&S.padam<=0&&P.x>-6.2&&!(t&&t.isi)){a='Naik ke loteng';b='Tiga anak terakhir ada di atas. Pintunya di kiri, di ujung lorong.'}if(t&&!t.dibuka)j=HP?'Ketuk Buka: '+t.n:'[E] Buka: '+t.n}
+ else if(m==='cari'){a='Cari '+sisa().length+' anak'+(S.dapat?' lagi':'');b=S.padam>0?'':t&&!t.dibuka?'Goyangkan senter. Bayangan anak ikut bergeser. Kalau bayangannya tersenyum, itu bukan anak. Jangan dibuka.':'Sandal menandai tempat yang berisi. Mendekatlah dan sorot dindingnya.';if(!t&&S.padam<=0){if(S.salahRonde>=2)b='Coba periksa '+NAMA[tandaT().r]+'. Ada satu tempat yang ditandai.';else if(!T.some(t=>adaAnak(t)&&seLantai(t)))b=P.x<-6.2?'Loteng sudah habis. Sisanya di bawah.':'Di bawah sudah habis. Sisanya di loteng, lewat pintu kiri di ujung lorong.'}if(t&&!t.dibuka)j=HP?'Ketuk Buka: '+t.n:'[E] Buka: '+t.n}
  else if(m==='pulang'){a=S.pulang.n+' pulang';b='Dia berjalan ke pintu depan.'}
- isi('#tugas b',a);isiH('#tugas span',b);$('#tugas').hidden=!a;isiH('#ajak',j);$('#ajak').className=w;$('#bawah').className=h&&!HP?'cari':'';isi('#aksi',k);$('#aksi').className=h&&!S.mulai||tg||(t&&!t.dibuka)?'bisa':'';$('#aksi').style.visibility=h&&S.mulai?'hidden':'';
+ isi('#tugas b',a);isiH('#tugas span',b);$('#tugas').hidden=!a;isiH('#ajak',j);$('#ajak').className=w;$('#bawah').className=h&&!HP?'cari':'';isi('#aksi',k);$('#aksi').className=h&&!S.mulai||(t&&!t.dibuka)?'bisa':'';$('#aksi').style.visibility=h&&S.mulai?'hidden':'';
  isi('#ronde',m==='cari'||m==='pulang'?NAMA[ruang(P.x,P.z)]:'');isi('#sisa',`Pulang: ${K.length-sisa().length} dari ${K.length}`);isi('#salah',S.salah&&['cari','tertutup'].includes(m)?`Salah buka: ${S.salah} dari ${ATUR.batas}`:'');isi('#teks',S.teks);isi('#hitung',h&&S.n?String(S.n):'')}
 
 // ---------- masukan ----------
@@ -380,7 +394,7 @@ $('#mulai').onclick=()=>{bunyiMulai();mulai();kunci()};
 let akhirT=0,beku=false;function putar(t){const dt=Math.min(.05,(t-akhirT)/1000||0);akhirT=t;
  if(!beku&&main()){lambat+=dt;if(++hitF>=45){if(lambat/hitF>.027&&skala>.55){skala*=.82;ukur()}lambat=hitF=0}}
  if(!beku){if(S.mode!=='awal')update(dt);gambar();hud()}requestAnimationFrame(putar)}requestAnimationFrame(putar);
-window.__uji={PL,dekatPintu,tinggi,KAIN,pindahKain,S,P,T,K,ATUR,BARANG,LEWAT,IKUT,bayKu,bayLewat,keys,ruang,masuk,kena,terlihat,update,gambar,hud,mulai,aksi,dekat,pindah,beku:v=>beku=v};
+window.__uji={MATA,SUDUT,sudutMata,cam,sc,tinggi,KAIN,pindahKain,S,P,T,K,ATUR,BARANG,LEWAT,IKUT,bayKu,bayLewat,keys,ruang,masuk,kena,terlihat,update,gambar,hud,mulai,aksi,dekat,pindah,beku:v=>beku=v};
 </script>
 </body>
 </html>

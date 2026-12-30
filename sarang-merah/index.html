@@ -29,9 +29,12 @@ button{font:700 17px Saira,"Segoe UI",Arial,sans-serif;min-height:46px;padding:0
 .sinema .hud:not(#sinInfo):not(#cap){visibility:hidden}.pita{position:fixed;left:0;right:0;height:0;background:#000;transition:height .25s;pointer-events:none}.atas{top:0}.bawah{bottom:0}.sinema.main .pita{height:9vh}#sinInfo{left:0;right:0;bottom:2.6vh;text-align:center;font-weight:600;white-space:pre}.main:not(.sinema) #sinInfo{visibility:hidden}
 #cap{left:6vw;bottom:14vh;opacity:0;transform:translateX(-30px)}#cap b{display:block;font:800 clamp(52px,8.5vw,112px)/.95 "Saira Condensed","Arial Narrow",sans-serif}#cap span{font-size:22px;font-weight:600}#cap.on{opacity:1;transform:none;transition:opacity .15s,transform .35s cubic-bezier(.1,.9,.2,1)}
 #luka{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#0000 45%,#8a1408cc 100%)}
+#tepiAsam{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(ellipse at center,#0000 58%,#8fc414b0 100%)}
+#awas{left:50%;top:84px;transform:translateX(-50%);font-size:20px;font-weight:700;text-align:center;padding:4px 16px;background:#270e08c0;color:var(--asam);text-shadow:none;width:max-content;max-width:60vw}#awas:empty{display:none}#awas.gawat{background:var(--asam);color:var(--tinta);font-size:24px}
+#hPos{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;align-items:center;margin-bottom:10px;max-width:330px}#hPos span{padding:2px 10px;background:#0008;font-weight:600;text-shadow:none}#hPos .asam{background:#5c7a10}#hPos .sini{background:var(--tulang);color:var(--tinta)}#hPos .sini.asam{background:var(--asam)}#hPos kbd{font:700 16px Saira,Arial;width:28px;line-height:26px;border:2px solid var(--tulang);text-align:center;text-shadow:none;background:#0008}#hPos small{flex-basis:100%;font-size:14px}
 #menu{position:fixed;inset:0;overflow:auto}
 #rumah{min-height:100%;display:grid;grid-template:auto 1fr auto/minmax(0,1fr) auto;gap:12px 32px;padding:clamp(16px,2.6vw,40px);color:var(--tinta)}
-#rumah h1{font-size:clamp(56px,13vh,150px)}#catat{font-weight:600}#rumah .besar.kecil{font-size:24px}.pangkal{display:grid;gap:12px;align-content:center;justify-items:start}#bKitin{font-weight:700;font-size:20px;text-align:right}
+#rumah h1{font-size:clamp(56px,11vh,150px)}#catat{font-weight:600}#rumah .besar.kecil{font-size:24px}.pangkal{display:grid;gap:12px;align-content:center;justify-items:start}#bKitin{font-weight:700;font-size:20px;text-align:right}
 #daftar{display:grid;gap:6px;width:320px;max-width:100%}#daftar button{display:grid;grid-template-columns:34px 1fr;align-items:center;text-align:left;padding:4px 16px;line-height:1.25;background:#f7d3b0b0;color:var(--tinta)}#daftar button:disabled{opacity:.8}#daftar button b{font:800 28px/1 "Saira Condensed",sans-serif}#daftar small{display:block;font-weight:400;font-size:14px}#daftar button[aria-pressed=true]{background:var(--tinta);color:var(--tulang)}
 .misi{background:var(--tinta);color:var(--tulang);padding:14px 20px;max-width:470px;align-self:end;display:grid;gap:5px;line-height:1.4}.misi h2{font-size:30px}.bintang li{padding-left:26px;position:relative}.bintang li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;background:#ffffff38;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,81% 96%,50% 75%,19% 96%,29% 59%,0 36%,37% 34%)}.bintang li.ok::before{background:var(--asam)}
 .aksi{align-self:end;display:grid;gap:12px;justify-items:end}#muat{width:220px;height:6px;background:#270e0840}#muat i{display:block;height:100%;width:0;background:var(--tinta)}
@@ -44,12 +47,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;font-size:1
 @media(max-width:820px){#rumah{grid-template-columns:minmax(0,1fr)}.aksi{justify-items:start}.panel{right:auto;left:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body class="rumah">
-<canvas id="layar"></canvas><canvas id="garis"></canvas><div id="luka"></div>
+<canvas id="layar"></canvas><canvas id="garis"></canvas><div id="luka"></div><div id="tepiAsam"></div>
 <div class="pita atas"></div><div class="pita bawah"></div><div class="hud" id="sinInfo"></div><div class="hud" id="cap"></div>
-<div class="hud" id="pesan" aria-live="polite"></div><div class="hud" id="jarak"></div>
+<div class="hud" id="pesan" aria-live="polite"></div><div class="hud" id="jarak"></div><div class="hud" id="awas"></div>
 <div class="hud" id="atasKiri"><div id="hMisi"></div><div id="hSisa"></div></div><div class="hud" id="hKitin"></div>
 <div class="hud" id="kiri"><div id="hFisika"><div>Elevasi <b id="hElev"></b></div><div>Geser <b id="hGeser"></b></div><div id="hAngin"></div></div><div>Nyawa</div><div id="hNyawa"><i></i><i></i><i></i></div><div id="napas"><i></i></div></div>
-<div class="hud" id="kanan"><div><b id="hPeluru"></b></div><div id="hZoom"></div></div>
+<div class="hud" id="kanan"><div id="hPos" hidden></div><div><b id="hPeluru"></b></div><div id="hZoom"></div></div>
 <div class="hud" id="petunjuk"></div><div class="hud" id="kartu" hidden></div>
 <div id="menu">
 <main id="rumah"><p id="catat"></p><div id="bKitin"></div>
@@ -60,10 +63,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;font-size:1
 <label class="saklar"><input type="checkbox" id="darah"><span></span><div>Tampilkan darah<small>Mati: diganti debu dan bintang.</small></div></label>
 <label class="saklar"><input type="checkbox" id="fisika"><span></span><div>Fisika peluru<small>Peluru jatuh dan terbawa angin Nara-4.</small></div></label>
 <label class="saklar"><input type="checkbox" id="animasi"><span></span><div>Kamera peluru<small>Hanya untuk tembakan istimewa saat pos aman.</small></div></label>
-<dl><dt>Mouse, roda</dt><dd>membidik, perbesaran</dd><dt>Klik kanan</dt><dd>teropong</dd><dt>Klik kiri</dt><dd>tembak, lewati kamera peluru</dd><dt>Shift</dt><dd>tahan napas</dd><dt>R, Spasi</dt><dd>isi peluru, putar bolt</dd><dt>W/S, A/D, X</dt><dd>elevasi, geser, nolkan</dd><dt>E, C</dt><dd>ukur jarak (Pro), kartu jarak</dd><dt>Esc</dt><dd>jeda</dd></dl>
+<dl><dt>Mouse, roda</dt><dd>membidik, perbesaran</dd><dt>Klik kanan</dt><dd>teropong</dd><dt>Klik kiri</dt><dd>tembak, lewati kamera peluru</dd><dt>Shift</dt><dd>tahan napas</dd><dt>R, Spasi</dt><dd>isi peluru, putar bolt</dd><dt>W/S, A/D, X</dt><dd>elevasi, geser, nolkan</dd><dt>Q, T</dt><dd>pindah pos (mulai misi 4), panah juga bisa</dd><dt>E, C</dt><dd>ukur jarak (Pro), kartu jarak</dd><dt>Esc</dt><dd>jeda</dd></dl>
 <p>Untuk PC dengan mouse dan keyboard. Model senapan, batu, dan tekstur: Poly Haven (CC0).</p></div></details>
 <div id="muat"><i></i></div><button id="mulai" class="utama" type="button" disabled>Mulai misi</button></div></main>
 <section id="tanya" class="kotak" hidden><h2>Darah serangga?</h2><p>Kalau dimatikan, darah, luka, dan organ diganti debu dan bintang. Bisa diubah lagi di Pengaturan.</p><div class="baris"><button id="t-ya" class="utama" type="button">Tampilkan</button><button id="t-tidak" class="utama" type="button">Matikan</button></div></section>
 <section id="jeda" class="kotak" hidden><h2>Jeda</h2><p id="jedaTeks"></p><div class="baris"><button id="lanjut" class="utama" type="button">Lanjutkan</button><button id="ulangi" type="button">Ulang misi</button><button id="pulang1" type="button">Pulang dengan separuh kitin</button></div></section>
 <section id="hasil" class="kotak" hidden><h2 id="hJudul"></h2><p id="hTeks"></p><p id="hDapat"></p><ul class="bintang" id="hBintang"></ul><p id="hKet"></p><div class="baris"><button id="hUtama" class="utama" type="button"></button><button id="pulang2" type="button">Beranda</button></div></section>
-</div><script type="module" src="./main.js?v=8af311af"></script></body></html>
+</div><script type="module" src="./main.js?v=eceed1e0"></script></body></html>

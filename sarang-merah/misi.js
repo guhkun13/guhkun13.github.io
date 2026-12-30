@@ -2,11 +2,13 @@
 export const LEVEL=[
  {nama:'Pendaratan',ajar:'Kawanan Pelari belum tahu kamu di sini. Pilih tembakan pertamamu.',baru:'Musuh: Pelari, cepat dan zig-zag.',serbuan:[{p:4,d:[290,370]},{p:6,d:[300,420]}],bintang:['Tiga headshot',s=>s.hs>=3]},
  {nama:'Punggung baja',ajar:'Pelat punggungnya memantulkan peluru. Tembak kepala, atau perut saat ia berdiri.',baru:'Musuh baru: Perisai.',serbuan:[{p:5,d:[300,400]},{p:6,s:1,d:[300,420]},{p:7,s:2,d:[300,440]}],bintang:['Robohkan Perisai lewat perut',s=>s.perut>=1]},
- {nama:'Jaga suar',ajar:'Kapal jemputan datang dalam tiga menit. Bertahan sampai saat itu.',baru:'Bertahan 3 menit.',waktu:180,serbuan:[{p:5,d:[300,400]},{p:6,s:1,d:[300,420]},{p:7,s:1,d:[300,420]},{p:7,s:2,d:[300,440]}],bintang:['Akurasi 70% atau lebih',s=>s.tembak>=8&&s.kena/s.tembak>=.7]}];
+ {nama:'Jaga suar',ajar:'Kapal jemputan datang dalam tiga menit. Bertahan sampai saat itu.',baru:'Bertahan 3 menit.',waktu:180,serbuan:[{p:5,d:[300,400]},{p:6,s:1,d:[300,420]},{p:7,s:1,d:[300,420]},{p:7,s:2,d:[300,440]}],bintang:['Akurasi 70% atau lebih',s=>s.tembak>=8&&s.kena/s.tembak>=.7]},
+ {nama:'Hujan asam',ajar:'Jangan betah di satu pos. Saat Peludah menyembur, tekan Q atau T untuk pindah pos.',baru:'Musuh baru: Peludah. Kantong asam di punggungnya bisa meledak.',pos:true,serbuan:[{p:4,l:1,d:[320,400]},{p:6,s:1,l:2,d:[320,430]},{p:6,s:2,l:3,d:[330,440]}],bintang:['Robohkan kecoa lain dengan ledakan kantong asam',s=>s.ledak>=1]}];
+export const BETAH=6; // tembakan dari satu pos sebelum serbuan berikutnya memutar ke samping
 export const HADIAH=n=>100+20*(n+1);
-// api: lahir(serbuan,tenang), sisa() = musuh hidup, bangun(), kabar(teks), nyawa()
+// api: lahir(serbuan,tenang,sisi), betah() = -1/1 bila pemain terlalu lama di satu pos (0 bila tidak), sisa() = musuh hidup, bangun(), kabar(teks), nyawa()
 export function buatMisi(n,api,dari=0){const L=LEVEL[n],m={n,ke:dari,fase:'jeda',t:0,sisaWaktu:L.waktu?Math.max(60,L.waktu-dari*40):0,mulai:dari>0,total:L.serbuan.length};
- const lepas=()=>{const s=L.serbuan[Math.min(m.ke,m.total-1)],tenang=m.ke===0;api.lahir(s,tenang);m.fase=tenang?'intai':'serang';m.t=0;m.ke++;if(!tenang)api.kabar(m.ke)};
+ const lepas=()=>{const s=L.serbuan[Math.min(m.ke,m.total-1)],tenang=m.ke===0,sisi=L.pos&&!tenang?api.betah():0;api.lahir(s,tenang,sisi);m.fase=tenang?'intai':'serang';m.t=0;m.ke++;if(!tenang)api.kabar(m.ke,sisi)};
  m.bangun=()=>{if(m.fase==='intai'){m.fase='serang';m.t=0;m.mulai=true;api.bangun();api.kabar(m.ke)}};
  m.maju=dt=>{if(m.fase==='menang')return;m.t+=dt;if(L.waktu&&m.mulai){m.sisaWaktu=Math.max(0,m.sisaWaktu-dt);if(m.sisaWaktu<=0){m.fase='menang';return}}
   if(m.fase==='jeda'){if(m.t>=(m.jeda??1))lepas()}

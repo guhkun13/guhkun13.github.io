@@ -23,3 +23,8 @@ export function serbuan(){if(!c)return;const t=c.currentTime;nada(t,74,1.6,.5,58
 export function menang(){if(c)[196,247,294,392].forEach((f,i)=>nada(c.currentTime+i*.14,f,.7,.3))}
 export function kalah(){if(c)[165,139,98].forEach((f,i)=>nada(c.currentTime+i*.28,f,.9,.4,f*.8))}
 export function detak(){if(c){nada(c.currentTime,56,.18,.6,34);nada(c.currentTime+.22,56,.16,.4,34)}}
+export function siapSembur(){if(!c)return;const t=c.currentTime;nada(t,120,1.7,.45,430);nada(t+.05,181,1.6,.25,640);for(let i=0;i<8;i++)derau(t+i*.2,.12,.1+i*.02,1500+i*250,300)}
+export function sembur(){if(!c)return;const t=c.currentTime;derau(t,.5,.7,4200,300);nada(t,420,.5,.4,90);[.55,.75,.95].forEach(d=>nada(t+d,880,.12,.28,840))}
+export function asamJatuh(dekat){if(!c)return;const t=c.currentTime,v=dekat?1.2:.55;derau(t,.35,v,2400,80);nada(t,110,.3,v*.7,40);derau(t+.15,2.2,v*.35,9000,2600)}
+export function ledakAsam(jarak){if(!c)return;const t=c.currentTime,v=Math.min(1.1,170/(jarak+60));derau(t,.7,v,1800);nada(t,90,.6,v,28);derau(t+.1,1.4,v*.4,8000,2200)}
+export function langkahLari(){if(!c)return;for(let i=0;i<7;i++)derau(c.currentTime+i*.33,.12,.35,700,60)}

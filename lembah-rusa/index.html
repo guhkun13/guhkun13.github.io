@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lembah Rusa</title>
-<meta name="description" content="Berburu rusa dengan senapan sniper di lembah stepa. Hitung jatuh peluru dan angin, atau main santai di mode Pemula. Untuk PC, berisi adegan darah.">
+<meta name="description" content="Berburu rusa atau kecoa raksasa dengan senapan sniper di lembah stepa. Hitung jatuh peluru dan angin, atau main santai di mode Pemula. Untuk PC, darah bisa dimatikan.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lembah Rusa">
-<meta property="og:description" content="Berburu rusa dengan senapan sniper di lembah stepa. Hitung jatuh peluru dan angin, atau main santai di mode Pemula. Untuk PC, berisi adegan darah.">
+<meta property="og:description" content="Berburu rusa atau kecoa raksasa dengan senapan sniper di lembah stepa. Hitung jatuh peluru dan angin, atau main santai di mode Pemula. Untuk PC, darah bisa dimatikan.">
 <meta property="og:url" content="https://guhkun13.github.io/lembah-rusa/">
 <meta property="og:image" content="https://guhkun13.github.io/lembah-rusa/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,13 +23,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#garis{pointe
 #napas{width:150px;height:6px;background:#0008;border-radius:3px;margin-top:8px}#napas i{display:block;height:100%;background:#f1ead9;border-radius:3px}
 #kartu{right:24px;top:22px;background:#e9dfc4;color:#201d15;text-shadow:none;padding:14px 18px;border-radius:4px;font-size:14px}
 #kartu table{border-collapse:collapse;font-variant-numeric:tabular-nums}#kartu th,#kartu td{padding:2px 0 2px 16px;text-align:right}#kartu th:first-child,#kartu td:first-child{padding-left:0}#kartu tr.on{background:#c9b27a;font-weight:700}
-#menu{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,430px) minmax(0,460px);justify-content:space-between;align-content:safe center;gap:24px 48px;padding:20px 5vw;background:linear-gradient(90deg,#14120df5 0 36%,#14120d30 52% 58%,#14120de8 72%);overflow:auto}#menu section{display:grid;gap:12px;justify-items:start;align-content:start}
-#menu h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;font-weight:700}#menu h2{margin:6px 0 0;font-size:24px}#menu p{margin:0;max-width:54ch}
+#menu{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,430px) minmax(0,460px);justify-content:space-between;align-content:safe center;gap:20px 48px;padding:14px 5vw;background:linear-gradient(90deg,#14120df5 0 36%,#14120d30 52% 58%,#14120de8 72%);overflow:auto}#menu section{display:grid;gap:10px;justify-items:start;align-content:start}
+#menu h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0;font-weight:700}#menu h2{margin:6px 0 0;font-size:24px}#menu p{margin:0;max-width:54ch}
 #ringkas{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}#ringkas b{display:block;font-size:26px;line-height:1.1}#daftarHs{max-height:210px;overflow:auto;width:100%;font-size:14px}#daftarHs table{width:100%;border-collapse:collapse}#daftarHs th,#daftarHs td{text-align:left;padding:4px 10px 4px 0;border-bottom:1px solid #fff2}
 #tantangan{list-style:none;margin:0;padding:0;font-size:15px}#tantangan li{padding:3px 0 3px 26px;position:relative;color:#c9bd9f}#tantangan li::before{content:"";position:absolute;left:2px;top:8px;width:12px;height:12px;border:2px solid #c9bd9f;border-radius:3px}#tantangan li.ok{color:#fff}#tantangan li.ok::before{background:#d8502b;border-color:#d8502b}
-.segmen{display:flex}.segmen button{background:#efe6d222;color:#f1ead9;border-radius:0}.segmen button:first-child{border-radius:4px 0 0 4px}.segmen button:last-child{border-radius:0 4px 4px 0}.segmen button[aria-pressed=true]{background:#efe6d2;color:#201d15}
+.pilih{display:grid;grid-template-columns:72px auto;align-items:center;font-weight:600}.segmen{display:flex}.segmen button{background:#efe6d222;color:#f1ead9;border-radius:0}.segmen button:first-child{border-radius:4px 0 0 4px}.segmen button:last-child{border-radius:0 4px 4px 0}.segmen button[aria-pressed=true]{background:#efe6d2;color:#201d15}
 .saklar{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;cursor:pointer;font-weight:600}.saklar small{display:block;font-weight:400;font-size:14px;color:#c9bd9f}.saklar input{position:absolute;opacity:0}.saklar span{width:48px;height:26px;border-radius:13px;background:#fff3;position:relative}.saklar span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}.saklar input:checked+span{background:#d8502b}.saklar input:checked+span::after{left:25px}.saklar input:focus-visible+span{outline:3px solid #fff}
-summary{cursor:pointer;font-weight:600;min-height:32px}
+summary{cursor:pointer;font-weight:600;min-height:28px}@media(max-height:800px){#menu .segmen button{min-height:40px}#menu section{gap:7px}#menu .saklar small,#menu .kecil{font-size:13px;line-height:1.35}#menu h2{font-size:20px}#tantangan li{padding-top:1px;padding-bottom:1px}#tantangan li::before{top:6px}}
 #kiri,#kanan,#atasKiri,#jarak{display:none}.main #kiri,.main #kanan,.main #atasKiri,.main #jarak{display:block}.sinema #kiri,.sinema #kanan,.sinema #jarak,.sinema #kartu,.sinema #atasKiri{display:none}
 #atasKiri{left:24px;top:20px;font-size:14px}#atasKiri b{font-size:24px}#hSkor{font-size:18px}
 #jarak{left:50%;bottom:52px;transform:translateX(-50%);font-weight:600;text-align:center;width:min(600px,50vw)}
@@ -52,12 +52,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin:4px 0;font-si
 <div id="menu"><section><h1>Lembah Rusa</h1>
 <p id="intro">Kawanan rusa merumput 100 sampai 1.000 m dari tempatmu tiarap. Satu peluru, satu bidikan.</p>
 <div id="muat"><i></i></div>
-<div class="segmen" role="group" aria-label="Mode"><button id="m-pemula" type="button">Pemula</button><button id="m-pro" type="button">Pro</button></div>
+<div class="pilih"><span>Sasaran</span><div class="segmen" role="group" aria-label="Sasaran"><button id="s-rusa" type="button">Rusa</button><button id="s-kecoa" type="button">Kecoa</button></div></div>
+<div class="pilih"><span>Mode</span><div class="segmen" role="group" aria-label="Mode"><button id="m-pemula" type="button">Pemula</button><button id="m-pro" type="button">Pro</button></div></div>
 <p class="kecil" id="ketMode"></p>
+<label class="saklar"><input type="checkbox" id="darah"><span></span><div>Tampilkan darah<small id="ketDarah"></small></div></label>
 <label class="saklar"><input type="checkbox" id="fisika"><span></span><div>Fisika peluru<small>Peluru jatuh dan terbawa angin. Kalau mati, peluru tepat ke titik merah.</small></div></label>
 <label class="saklar"><input type="checkbox" id="animasi"><span></span><div>Animasi peluru<small>Kamera mengikuti peluru, hanya kalau tembakannya kena.</small></div></label>
 <div class="tombol"><button id="lanjut" hidden>Lanjutkan</button><button id="mulai" disabled>Mulai berburu</button></div>
 <details><summary>Tombol</summary><dl><dt>Mouse, roda</dt><dd>membidik, perbesaran</dd><dt>Klik kanan</dt><dd>buka atau tutup teropong</dd><dt>Klik kiri</dt><dd>tembak, lewati animasi</dd><dt>Shift</dt><dd>tahan napas</dd><dt>Spasi, R</dt><dd>putar bolt, isi peluru</dd><dt>F, V</dt><dd>fisika, animasi nyala atau mati</dd><dt>W/S, A/D, X</dt><dd>putar elevasi, geser, nolkan</dd><dt>E, C</dt><dd>ukur jarak (Pro), kartu jarak</dd></dl></details>
-<p class="kecil">Untuk PC dengan mouse dan keyboard. Berisi adegan darah, untuk remaja dan dewasa. Model: Poly Haven dan CDmir (CC0).</p></section>
+<p class="kecil">Untuk PC dengan mouse dan keyboard. Darah bisa dimatikan untuk anak, tetapi ini tetap permainan menembak hewan. Model: Poly Haven dan CDmir (CC0).</p></section>
 <section id="buku"><h2>Buku headshot</h2><div id="ringkas"></div><div id="daftarHs"></div><h2>Tantangan</h2><ul id="tantangan"></ul></section></div>
-<script type="module" src="./main.js?v=850927be"></script></body></html>
+<script type="module" src="./main.js?v=e566779a"></script></body></html>

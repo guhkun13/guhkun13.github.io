@@ -1,10 +1,10 @@
-import{kata}from'./bahasa.js?v=adfbcc25';
+import{kata}from'./bahasa.js?v=ccf2f164';
 // Musuh: kecoa yang memburu pemain di posisinya sekarang (mata). Gerak ditulis sebagai satu fungsi supaya prediksi peluru sama dengan kenyataan.
 import*as T from'three';
-import{siapKecoa}from'./kecoa.js?v=adfbcc25';
-import{rakitPemanggil,rakitRatu,lahirRatu,kenaRatu,sasaranRatu,denyutRatu,majuPemanggil,majuRatu,carisembunyi,hinggapRatu,majuTebing,BATAS_HIDUP,PANGGIL}from'./ratu.js?v=adfbcc25';
-import{KARGO}from'./misi.js?v=adfbcc25';
-import{TERBANG,rakitPenerbang,cariTebing,lahirPenerbang,gerakTerbang,sisaTukik,jatuhkan,gugurkan,majuGugur,sikap}from'./penerbang.js?v=adfbcc25';
+import{siapKecoa}from'./kecoa.js?v=ccf2f164';
+import{rakitPemanggil,rakitRatu,lahirRatu,kenaRatu,sasaranRatu,denyutRatu,majuPemanggil,majuRatu,carisembunyi,hinggapRatu,majuTebing,BATAS_HIDUP,PANGGIL}from'./ratu.js?v=ccf2f164';
+import{KARGO}from'./misi.js?v=ccf2f164';
+import{TERBANG,rakitPenerbang,cariTebing,lahirPenerbang,gerakTerbang,sisaTukik,jatuhkan,gugurkan,majuGugur,sikap}from'./penerbang.js?v=ccf2f164';
 const R=Math.random,lerp=(a,b,t)=>a+(b-a)*t,V=()=>new T.Vector3(),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),max0=i=>Math.max(0,i);
 // menetap: berjalan ke tempatnya (tx, tz) lalu diam. tuli: tidak tertarik umpan suara.
 export const JENIS={pelari:{nama:kata('Pelari','Runner'),nilai:10,laju:14,zig:.62,jumlah:12,ancam:1},perisai:{nama:kata('Perisai','Shieldback'),nilai:25,laju:6,zig:.07,jumlah:4,ancam:2.5},peludah:{nama:kata('Peludah','Spitter'),nilai:30,laju:7,zig:0,jumlah:3,ancam:3,menetap:true,tuli:true},pemanggil:{nama:kata('Pemanggil','Caller'),nilai:50,laju:4,zig:0,jumlah:2,ancam:3,menetap:true,tuli:true},ratu:{nama:kata('Ratu muda','Young Queen'),nilai:500,laju:3,zig:0,jumlah:1,ancam:9,tuli:true},penerbang:{nama:kata('Penerbang','Flyer'),nilai:35,laju:18,zig:0,jumlah:3,ancam:3,tuli:true}};
@@ -105,7 +105,9 @@ export function buatMusuh({scene,tinggi,terlihat,bersihLuka,batuan,gigit,debu,ma
  const hapus=()=>{jedaLudah=jedaUdara=0;daftar.forEach(r=>{r.ada=r.hidup=false;r.udara=r.tukik=false;r.gugur=null;r.akar.visible=false;bersihLuka(r)})},ambil=j=>daftar.find(r=>r.jenis===j&&!r.ada)||daftar.filter(r=>r.jenis===j&&!r.hidup).sort((p,q)=>q.tMati-p.tMati)[0];
  // ledakan terhadap Ratu: satu kena pada tahap yang terbuka
  const hantam=r=>{const e=kenaRatu(r);if(e.mati)r.mati(1);return e};
- return{daftar,sinar,kena,hantam,ruang,keluar,hapus,hidup:()=>daftar.filter(r=>r.ada&&r.hidup),setKecepatan:v=>kecepatan=v,
+ // Pelari yang keluar dari telur (misi 12)
+ const menetas=(n,x,z)=>tambah(n,x,z,3);
+ return{daftar,sinar,kena,hantam,ruang,keluar,hapus,menetas,hidup:()=>daftar.filter(r=>r.ada&&r.hidup),setKecepatan:v=>kecepatan=v,
   // sisi: -1/1 memutar serbuan ke samping kiri/kanan pemain dan lebih dekat; Peludahnya langsung menyembur serempak ke pos yang sudah dihafal
   lahir({p=0,s=0,l=0,m=0,r:ratu=0,t=0,d:[d0,d1]},tenang,sisi=0){const N8=wilayah(),lama8=new Set(daftar.filter(r=>r.ada&&r.hidup));if(N8)p=Math.min(p,Math.max(0,BATAS_HIDUP-daftar.filter(r=>r.ada&&r.hidup).length-s-t-l-m-ratu)); // sisa serbuan lama ikut dihitung
    for(let k=0;k<t;k++){const r=ambil('penerbang'),q=r&&N8&&cariTebing({tinggi,ngarai,pos,lihatTitik,hindar:daftar.filter(o=>o.udara&&o.ada&&o.hidup).map(o=>o.duduk)});if(!q)continue;r.lahir(q.x,q.z,tenang);lahirPenerbang(r,q,tenang,k,sisi,udara)}

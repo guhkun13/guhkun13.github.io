@@ -15,4 +15,9 @@
 <div id="hud"><div id="lensa"></div><div id="kiri"><span id="nBawang">Bawang utuh</span><div id="bar"><i style="width:100%"></i></div><div id="nTim" style="margin-top:12px"></div><div id="barTim"><i style="width:0"></i></div></div><div id="perintah"></div><div id="kanan"></div><div id="pesan" role="status"></div><div id="titik"></div><div id="bawah"></div></div>
 <div id="layar"><div><h1 id="judul">Tiga Senti</h1><p id="isi">Tinggimu tiga senti. Empat orang koloni akan memikul bawang itu pulang. Tugasmu cuma satu: tembak anak tikus sebelum mendekat.</p><p><b>Klik kiri</b> menembak. <b>Klik kanan</b> teropong. <b>Esc</b> jeda. <b>F1</b> setelan.</p><p style="font-size:14px;opacity:.75">Percobaan awal, untuk PC dengan mouse. Benda dan tikus: Poly Haven (CC0). Model orang: Mixamo, dari contoh three.js.</p><p id="mulai">Memuat dapur…</p></div></div>
 <div id="panel" hidden></div>
-<script type="module" src="main.js"></script></body></html>
+<script>
+// Koneksi putus di tengah pemuatan: muat ulang. Berkas yang sudah selesai diambil dari simpanan peramban, jadi tiap ulangan makin lengkap.
+{let sudah=false;const el=document.getElementById('mulai'),baca=()=>{try{return+sessionStorage.getItem('ts-ulang')||0}catch{return 99}};
+window.__muatUlang=()=>{if(sudah||window.__siap)return;sudah=true;const n=baca();if(n<12){try{sessionStorage.setItem('ts-ulang',n+1)}catch{}el.textContent='Koneksi terputus, memuat lagi…';setTimeout(()=>location.reload(),600)}else{el.textContent='Gagal memuat. Periksa koneksi, lalu klik untuk mencoba lagi.';document.getElementById('layar').onclick=()=>{try{sessionStorage.removeItem('ts-ulang')}catch{}location.reload()}}};
+window.__selesaiMuat=()=>{try{sessionStorage.removeItem('ts-ulang')}catch{}};addEventListener('unhandledrejection',()=>__muatUlang());addEventListener('error',()=>__muatUlang(),true)}
+</script><script type="module" src="main.js"></script></body></html>

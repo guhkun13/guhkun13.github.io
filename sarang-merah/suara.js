@@ -20,6 +20,7 @@ export function desing(vol,f=700){if(c)derau(c.currentTime,1.6,vol,f,60)}
 export function gigit(){if(!c)return;const t=c.currentTime;derau(t,.22,1.3,3200,200);nada(t,150,.35,1,50);derau(t+.08,.4,.5,900)}
 export function pekik(jarak=100){if(!c)return;const t=c.currentTime,v=Math.min(.3,30/(jarak+60));for(let i=0;i<5;i++)derau(t+i*.055,.05,v,7000,2600)}
 export function serbuan(){if(!c)return;const t=c.currentTime;nada(t,74,1.6,.5,58);nada(t+.05,111,1.4,.25,87);for(let i=0;i<9;i++)derau(t+i*.09,.06,.1+i*.012,6000,2200)}
+export function prestasi(){if(c)[784,1175].forEach((f,i)=>nada(c.currentTime+i*.09,f,.35,.14))}
 export function menang(){if(c)[196,247,294,392].forEach((f,i)=>nada(c.currentTime+i*.14,f,.7,.3))}
 export function kalah(){if(c)[165,139,98].forEach((f,i)=>nada(c.currentTime+i*.28,f,.9,.4,f*.8))}
 export function detak(){if(c){nada(c.currentTime,56,.18,.6,34);nada(c.currentTime+.22,56,.16,.4,34)}}

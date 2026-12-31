@@ -1,7 +1,8 @@
-import{kata}from'./bahasa.js?v=e5f8b7ed';
+import{kata}from'./bahasa.js?v=066d414f';
 // Menu Riwayat versi. Setiap terbit: tambah satu baris di PALING ATAS VERSI. Isinya hanya yang sudah tayang dan terasa oleh pemain.
 // [nomor, tanggal terbit WITA, judul, [perubahan]]
 const VERSI=[
+['0.9','2026-12-31',kata('Prestasi','Achievements'),[kata('18 prestasi dengan hadiah kitin. Catatan lamamu langsung dihitung.','18 achievements with chitin rewards. Your past record counts right away.'),kata('Lima pangkat, dari Rekrut sampai Legenda.','Five ranks, from Recruit to Legend.')]],
 ['0.8','2026-12-31',kata('Riwayat versi','Version history'),[kata('Menu ini: lihat apa yang baru di setiap versi.','This menu: see what is new in each version.'),kata('Tujuan bintang di beranda kini ikut berbahasa Inggris.','The star goal on the home screen now appears in English too.')]],
 ['0.7','2026-12-31',kata('Dua bahasa','Two languages'),[kata('Main dalam bahasa Indonesia atau Inggris.','Play in Indonesian or English.')]],
 ['0.6','2026-12-31',kata('Rak senapan','The rifle rack'),[kata('Tiga senapan baru: Penjelajah, Penyusup, dan Badai.','Three new rifles: Ranger, Infiltrator and Storm.'),kata('Yang ada di titik merah pasti kena.','Whatever is under the red dot gets hit.'),kata('Jarak selalu tampil saat meneropong.','Distance is always shown in the scope.')]],

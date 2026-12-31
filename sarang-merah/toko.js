@@ -1,6 +1,6 @@
-import{kata}from'./bahasa.js?v=e5f8b7ed';
+import{kata}from'./bahasa.js?v=066d414f';
 // Toko, tas, dan layar Gudang (2B). Bagian atas murni logika tanpa three.js dan tanpa halaman, supaya bisa diuji sendiri.
-import{SENAPAN,cariSenapan,selang}from'./senapan.js?v=e5f8b7ed';
+import{SENAPAN,cariSenapan,selang}from'./senapan.js?v=066d414f';
 export const BATAS_KG=6.5,STOK_MAKS=9;
 // tas = paling banyak dibawa per misi. tetap = permanen, dibeli sekali.
 export const BARANG=[
@@ -49,8 +49,8 @@ export function pakai(cat,id){const t=cat.toko;if(id==='ranjau'&&t.gratis){t.gra
 export function catatHasil(cat,n,menang){const t=cat.toko;if(menang){delete t.gagal[n];return false}t.gagal[n]=Math.min(3,(t.gagal[n]||0)+1);return t.gagal[n]>=3&&!t.gratis}
 export function jawabTawaran(cat,n,mau){const t=cat.toko;if((t.gagal[n]||0)<3)return;delete t.gagal[n];if(mau)t.gratis=1}
 // Satu tujuan terdekat. bintang() memberi teks bintang yang belum diraih.
-export function tujuan(cat,bintang=()=>''){const t=cat.toko,L=(t.pernah?[...BARANG.filter(b=>b.tetap&&!t.milik[b.id]),...SENAPAN.filter(s=>s.harga&&!t.senjata[s.id])]:BARANG.filter(b=>!b.tetap)).sort((a,b)=>a.harga-b.harga);
- if(!L.length)return bintang();const mampu=L.filter(b=>cat.kitin>=b.harga).pop();
+export function tujuan(cat,bintang=()=>'',hampir=()=>''){const t=cat.toko,L=(t.pernah?[...BARANG.filter(b=>b.tetap&&!t.milik[b.id]),...SENAPAN.filter(s=>s.harga&&!t.senjata[s.id])]:BARANG.filter(b=>!b.tetap)).sort((a,b)=>a.harga-b.harga);
+ if(!L.length)return hampir()||bintang();const mampu=L.filter(b=>cat.kitin>=b.harga).pop(),h=mampu?'':hampir();if(h)return h;
  return mampu?kata(`Kitinmu cukup untuk ${mampu.nama}. Ada di Gudang.`,`You can afford: ${mampu.nama}. See the Armory.`):kata(`Kurang ${L[0].harga-cat.kitin} kitin untuk ${L[0].nama}.`,`${L[0].harga-cat.kitin} more chitin for ${L[0].nama}.`)}
 
 /* ---------- Layar Gudang ---------- */
@@ -97,6 +97,6 @@ export function buatToko(o){const{cat}=o,$=i=>document.getElementById(i),buat=(t
  addEventListener('keydown',e=>{if(e.code==='Escape'&&!G.hidden){e.preventDefault();tutup()}});
  tw.onclick=e=>{const b=e.target.closest('button');if(!b)return;const mau=b.id==='h-tawar-ya';jawabTawaran(cat,lvTawar,mau);o.simpan();tw.innerHTML=mau?kata('<p>Ranjau siap. Tekan 2 di misi berikutnya untuk melemparnya.</p>','<p>Mine ready. Press 2 in the next mission to throw it.</p>'):'';tw.hidden=!mau;$('hUtama').focus()};
  return{
-  beranda(){tuj.textContent=tujuan(cat,o.bintang)},
+  beranda(){tuj.textContent=tujuan(cat,o.bintang,o.hampir)},
   // dipanggil sekali sesudah kitin hasil misi masuk ke catatan
-  selesai(n,menang){const tawar=catatHasil(cat,n,menang);o.simpan();lvTawar=n;ht.textContent=tujuan(cat,o.bintang);tw.hidden=!tawar;tw.innerHTML=tawar?kata('<p>Misi ini berat. Mau satu ranjau gratis untuk percobaan berikutnya?</p><div class="baris"><button type="button" id="h-tawar-ya">Ambil ranjau</button><button type="button" id="h-tawar-tidak">Tidak, terima kasih</button></div>','<p>This mission is tough. Want a free mine for your next try?</p><div class="baris"><button type="button" id="h-tawar-ya">Take the mine</button><button type="button" id="h-tawar-tidak">No, thanks</button></div>'):''}}}
+  selesai(n,menang){const tawar=catatHasil(cat,n,menang);o.simpan();lvTawar=n;ht.textContent=tujuan(cat,o.bintang,o.hampir);tw.hidden=!tawar;tw.innerHTML=tawar?kata('<p>Misi ini berat. Mau satu ranjau gratis untuk percobaan berikutnya?</p><div class="baris"><button type="button" id="h-tawar-ya">Ambil ranjau</button><button type="button" id="h-tawar-tidak">Tidak, terima kasih</button></div>','<p>This mission is tough. Want a free mine for your next try?</p><div class="baris"><button type="button" id="h-tawar-ya">Take the mine</button><button type="button" id="h-tawar-tidak">No, thanks</button></div>'):''}}}

@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=e5f8b7ed';
+import{kata}from'./bahasa.js?v=066d414f';
 // Tiga pos tetap di lembah yang sama dan perpindahan di antaranya. Posisi pemain selalu `mata`; berkas ini satu-satunya yang menggesernya.
 import*as T from'three';
 export const POS=[{x:-32,z:3,nama:kata('Kiri','Left')},{x:0,z:0,nama:kata('Tengah','Center')},{x:32,z:2,nama:kata('Kanan','Right')}],MATA=.42;

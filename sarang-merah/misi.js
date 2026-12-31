@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=33578dca';
+import{kata}from'./bahasa.js?v=e5f8b7ed';
 // Isi level dan pengatur serbuan. Tanpa three.js supaya bisa diuji sendiri.
 export const LEVEL=[
  {nama:kata('Pendaratan','Landing'),ajar:kata('Kawanan Pelari belum tahu kamu di sini. Pilih tembakan pertamamu.','The Runner swarm does not know you are here. Choose your first shot.'),baru:kata('Musuh: Pelari, cepat dan zig-zag.','Enemy: Runner, fast and zigzagging.'),serbuan:[{p:4,d:[290,370]},{p:6,d:[300,420]}],bintang:[kata('Tiga headshot','Three headshots'),s=>s.hs>=3]},

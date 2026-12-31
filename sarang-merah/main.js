@@ -1,21 +1,22 @@
-import{kata}from'./bahasa.js?v=33578dca';
+import{kata}from'./bahasa.js?v=e5f8b7ed';
 import * as THREE from 'three';
 import{GLTFLoader}from'./vendor/GLTFLoader.js';
 import{RGBELoader}from'./vendor/RGBELoader.js';
-import*as B from'./balistik.js?v=33578dca';
-import*as S from'./suara.js?v=33578dca';
-import{buatMusuh,ZONA,JENIS}from'./musuh.js?v=33578dca';
-import{buatMisi,LEVEL,HADIAH}from'./misi.js?v=33578dca';
-import{cariSenapan}from'./senapan.js?v=33578dca';
-import{TAHAP,GIGIT_RATU,PANGGIL,sisaTelur}from'./ratu.js?v=33578dca';
-import{TERBANG}from'./penerbang.js?v=33578dca';
-import{buatPos,POS}from'./pos.js?v=33578dca';
-import{buatAsam,RADIUS}from'./asam.js?v=33578dca';
-import{buatBayangan}from'./bayangan.js?v=33578dca';
-import{buatDarah}from'./darah.js?v=33578dca';
-import{RUPA,LAPIS,buatNgarai,langit as buatLangit,buatDebuAngin}from'./wilayah.js?v=33578dca';
-/* 2B */import{buatToko,faktorKitin}from'./toko.js?v=33578dca';
-/* 2B */import{buatBarang}from'./barang.js?v=33578dca';
+import*as B from'./balistik.js?v=e5f8b7ed';
+import*as S from'./suara.js?v=e5f8b7ed';
+import{buatMusuh,ZONA,JENIS}from'./musuh.js?v=e5f8b7ed';
+import{buatMisi,LEVEL,HADIAH}from'./misi.js?v=e5f8b7ed';
+import{cariSenapan}from'./senapan.js?v=e5f8b7ed';
+import{TAHAP,GIGIT_RATU,PANGGIL,sisaTelur}from'./ratu.js?v=e5f8b7ed';
+import{TERBANG}from'./penerbang.js?v=e5f8b7ed';
+import{buatPos,POS}from'./pos.js?v=e5f8b7ed';
+import{buatAsam,RADIUS}from'./asam.js?v=e5f8b7ed';
+import{buatBayangan}from'./bayangan.js?v=e5f8b7ed';
+import{buatDarah}from'./darah.js?v=e5f8b7ed';
+import{RUPA,LAPIS,buatNgarai,langit as buatLangit,buatDebuAngin}from'./wilayah.js?v=e5f8b7ed';
+/* 2B */import{buatToko,faktorKitin}from'./toko.js?v=e5f8b7ed';
+import{buatRiwayat}from'./riwayat.js?v=e5f8b7ed';
+/* 2B */import{buatBarang}from'./barang.js?v=e5f8b7ed';
 const MIL=.001;const $=i=>document.getElementById(i),{sin,cos,tan,abs,max,min,hypot,PI,random,exp,floor}=Math;
 const fmt=(n,d=1)=>n.toFixed(d).replace('.',kata(',','.')),clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 
@@ -320,7 +321,8 @@ const pamer=()=>{pakaiWilayah(wilayahLevel());H8.pamer(LV()===5?['penerbang','pe
 const layar=n=>{for(const i of['rumah','jeda','hasil','tanya'])$(i).hidden=i!==n;$('menu').hidden=!n;document.body.classList.toggle('main',!n);document.body.classList.toggle('rumah',n==='rumah')};
 
 const namaBintang=n=>[kata('Selesaikan misi','Complete the mission'),LEVEL[n].pos?kata('Tidak pernah terluka','Never get hurt'):kata('Tidak pernah tergigit','Never get bitten'),LEVEL[n].bintang[0]];
-/* 2B */let barang;const toko=buatToko({cat,simpan,layar,beranda,bintang:()=>{for(let n=0;n<=cat.buka;n++){const i=namaBintang(n).findIndex((_,k)=>!cat.bintang[n]?.[k]);if(i>=0)return`Bintang berikutnya, misi ${n+1}: ${namaBintang(n)[i]}`}return''}});
+/* 2B */let barang;const toko=buatToko({cat,simpan,layar,beranda,bintang:()=>{for(let n=0;n<=cat.buka;n++){const i=namaBintang(n).findIndex((_,k)=>!cat.bintang[n]?.[k]);if(i>=0)return kata('Bintang berikutnya, misi ','Next star, mission ')+`${n+1}: ${namaBintang(n)[i]}`}return''}});
+buatRiwayat({layar,beranda,lama:cat.tembak>0});
 /* ---------- Masukan ---------- */
 const kunci=()=>{try{const p=kanvas.requestPointerLock();p?.catch?.(()=>{})}catch{}};
 const adaPos=()=>!!misi&&!!LEVEL[misi.n].pos;

@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=33578dca';
+import{kata}from'./bahasa.js?v=e5f8b7ed';
 // Pemanggil dan Ratu muda (2C): bentuk, tahap Ratu, dan jadwal panggilan serta tetasan. Musuh lain tetap di musuh.js.
 import*as T from'three';
 const R=Math.random;

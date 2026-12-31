@@ -1,8 +1,8 @@
 // Efek item saat bermain (2B). Posisi pemain selalu dibaca dari o.mata(), karena pemain bisa berpindah pos.
 import*as T from'three';
-import{punya,pakai}from'./toko.js?v=83e5ea57';
+import{punya,pakai}from'./toko.js?v=3bf53ea6';
 export const RANJAU={radius:6,picu:3.5,tunda:.3,siap:.6,dekat:12,jauh:28},UMPAN={lama:12,dengar:220,dekat:35,jauh:90},ZOOM={biasa:[3,12],teropong:[4,16]},BOLT=1.15;
-const GAYA=`#hTas{right:24px;bottom:164px;display:grid;gap:4px;justify-items:end;font-weight:600}#hTas div{background:#270e08b0;padding:3px 10px}#hTas b{display:inline-block;min-width:20px;margin-right:6px;color:var(--asam)}#hTas .pakai{background:var(--asam);color:var(--tinta);text-shadow:none}#hTas .pakai b{color:inherit}`;
+const GAYA=`#hTas{right:24px;bottom:178px;display:grid;gap:4px;justify-items:end;font-weight:600}#hTas div{background:#270e08b0;padding:3px 10px}#hTas b{display:inline-block;min-width:20px;margin-right:6px;color:var(--asam)}#hTas .pakai{background:var(--asam);color:var(--tinta);text-shadow:none}#hTas .pakai b{color:inherit}`;
 // o: scene, tinggi, batuan, cat, g, atur, S, debu, darah, simpan, pesan, H8, mata(), arah(), misi(), sinema(), akhir(), jarakTanah(), sibuk() = sedang pindah pos, pecah(r) = kantong Peludah meledak, hantamRatu(r,nama) = satu kena pada Ratu dan kalimatnya
 export function buatBarang(o){const{scene,tinggi,batuan,cat,g,S,H8}=o,benda=[];let muatan=0,nyala=false,kini=null,tandaHud='';
  document.head.append(Object.assign(document.createElement('style'),{textContent:GAYA}));const hud=Object.assign(document.createElement('div'),{id:'hTas',className:'hud'});document.body.insertBefore(hud,document.getElementById('menu'));
@@ -19,7 +19,7 @@ export function buatBarang(o){const{scene,tinggi,batuan,cat,g,S,H8}=o,benda=[];l
  function ledak(b){const p=b.ke,m=o.mata(),D=Math.round(Math.hypot(p.x-m.x,p.z-m.z));let n=0,dapat=0,ratu='';
   // lereng pos menutupi tanah di dekatnya, jadi ledakan harus menjulang supaya terlihat
   for(let i=0;i<30;i++){const y=Math.random()**1.4*6.5,l=2.6*(1-y/9),a=Math.random()*6.3,q=Math.random()*l,x=p.x+Math.cos(a)*q,z=p.z+Math.sin(a)*q;o.debu(x,p.y+.4+y,z,1,.3+Math.random()*.45,i%3?0xff7a28:0xffd890,1.6,.9);o.debu(x,p.y+.4+y,z,1,.5+Math.random()*.5,0x4a2c22,2,.7)}S.roboh();S.desing(1.1,1500);g.goyang=Math.max(g.goyang,D<25?.35:.12);
-  for(const r of H8.hidup()){if(Math.hypot(r.pos.x-p.x,r.pos.z-p.z)>RANJAU.radius+(r.jenis==='ratu'?2:0))continue;if(r.jenis==='ratu'){ratu=o.hantamRatu(r,'Ranjau');continue}const arah=r.pusat().sub(p).setY(1).normalize();if(o.atur.darah){r.akar.updateMatrixWorld(true);const q=r.mesh.find(x=>x.userData.bag==='badan')||r.mesh[0];o.darah.keluar(r,q,r.pusat(),arah,.45)}
+  for(const r of H8.hidup()){if(r.udara||Math.hypot(r.pos.x-p.x,r.pos.z-p.z)>RANJAU.radius+(r.jenis==='ratu'?2:0))continue;if(r.jenis==='ratu'){ratu=o.hantamRatu(r,'Ranjau');continue}const arah=r.pusat().sub(p).setY(1).normalize();if(o.atur.darah){r.akar.updateMatrixWorld(true);const q=r.mesh.find(x=>x.userData.bag==='badan')||r.mesh[0];o.darah.keluar(r,q,r.pusat(),arah,.45)}
    r.mati(arah.x>0?1:-1);if(r.kantong)o.pecah(r);n++;const v=o.nilai(r);dapat+=v;g.kitin+=v;cat.bunuh++;g.st.bunuh++}
   if(n){S.pekik(D);g.denyut=performance.now();o.pesan(`Ranjau merobohkan ${n} musuh. +${dapat} kitin`,3.5)}if(ratu)o.pesan(ratu,4);o.simpan()}
  const guna={
@@ -44,7 +44,7 @@ export function buatBarang(o){const{scene,tinggi,batuan,cat,g,S,H8}=o,benda=[];l
    for(let i=benda.length;i--;){const b=benda[i];b.t+=dt;
     if(!b.mendarat){const u=Math.min(1,b.t/b.terbang);b.G.position.lerpVectors(b.dari,b.ke,u);b.G.position.y+=Math.sin(u*Math.PI)*5;b.G.rotation.x=(1-u)*9;b.s.scale.setScalar(.6);if(u>=1){b.mendarat=true;b.t=0;S.tanah(20)}continue}
     if(b.jenis==='ranjau'){b.s.scale.setScalar(b.t<RANJAU.siap?.5:.7+.7*(Math.sin(b.t*5)>.2));
-     if(b.picu!=null){if((b.picu-=dt)<=0){ledak(b);buang(i)}}else if(b.t>=RANJAU.siap&&H8.hidup().some(r=>r.keadaan==='maju'&&Math.hypot(r.pos.x-b.ke.x,r.pos.z-b.ke.z)<RANJAU.picu)){b.picu=RANJAU.tunda;S.klik(0,3600,.4)}}
+     if(b.picu!=null){if((b.picu-=dt)<=0){ledak(b);buang(i)}}else if(b.t>=RANJAU.siap&&H8.hidup().some(r=>r.keadaan==='maju'&&!r.udara&&Math.hypot(r.pos.x-b.ke.x,r.pos.z-b.ke.z)<RANJAU.picu)){b.picu=RANJAU.tunda;S.klik(0,3600,.4)}}
     else{const sisa=UMPAN.lama-b.t;b.s.scale.setScalar(1.2+1.6*((b.t*1.25)%1));if((b.bunyi=(b.bunyi||0)-dt)<=0){b.bunyi=.8;S.pekik(70)}if(sisa<=0){buang(i);lepasUmpan();continue}
      // tiap musuh menyimpan batas waktu di jamnya sendiri (r.t), jadi ramalan() tahu kapan ia kembali memburu
      for(const r of H8.hidup()){if(r.keadaan!=='maju'||r.j.tuli||r.umpanB===b||Math.hypot(r.pos.x-b.ke.x,r.pos.z-b.ke.z)>UMPAN.dengar)continue;r.umpanB=b;r.umpanT=r.t+sisa;r.umpanX=b.ke.x+Math.sin(r.f)*3.2;r.umpanZ=b.ke.z+Math.cos(r.f)*3.2}}}},

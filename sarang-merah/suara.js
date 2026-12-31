@@ -33,4 +33,9 @@ export function siapPanggil(){if(!c)return;const t=c.currentTime;for(let i=0;i<4
 export function panggil(){if(!c)return;const t=c.currentTime;nada(t,620,1.3,.6,210);nada(t+.04,930,1.2,.3,310);derau(t,.9,.5,5200,900)}
 export function telur(jarak){if(!c)return;const t=c.currentTime,v=Math.min(1,110/(jarak+60));nada(t,260,.16,v,70);derau(t,.12,v,3800,250);derau(t+.05,.4,v*.6,1500,200);nada(t+.03,1180,.09,v*.35,520)}
 export function ratu(){if(!c)return;const t=c.currentTime;nada(t,96,1.5,.8,52);nada(t+.03,143,1.3,.45,80);derau(t,1.1,.5,2600,500);for(let i=0;i<7;i++)derau(t+.1+i*.09,.07,.22,6500,2400)}
+// Penerbang: kepak saat lepas landas, dengung saat meluncur, jeritan saat menukik, sambaran saat lewat
+export function kepak(jarak=100){if(!c)return;const t=c.currentTime,v=Math.min(1,130/(jarak+60));for(let i=0;i<30;i++)derau(t+i*.045,.035,v*(.12+i*.014),1500+i*40,180);nada(t,88,1.4,v*.45,132);nada(t+.02,178,1.3,v*.2,266)}
+export function dengung(jarak){if(!c)return;const t=c.currentTime,v=Math.min(.3,26/(jarak+50));for(let i=0;i<14;i++)derau(t+i*.055,.04,v,1300,200);nada(t,118,.8,v*.5,112)}
+export function tukik(){if(!c)return;const t=c.currentTime;for(let i=0;i<3;i++){nada(t+i*.3,980,.26,.4,620);nada(t+i*.3+.01,1310,.24,.2,830)}derau(t+.7,4,.45,2600,500);nada(t+1.2,240,3.4,.28,760)}
+export function sambar(){if(!c)return;const t=c.currentTime;derau(t,.6,1,3600,150);nada(t,300,.5,.4,90)}
 export function tetas(){if(!c)return;const t=c.currentTime;for(let i=0;i<6;i++){derau(t+i*.07,.06,.2,5200,1600);nada(t+i*.07,520-i*40,.06,.14,260)}}

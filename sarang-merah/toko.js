@@ -58,7 +58,7 @@ const GAYA=`
 #gudang button{background:#ffffff24}#gudang .gd-jml button{padding:0;width:44px;min-height:44px}#gudang .gd-beli{min-width:112px;padding:0 12px;background:var(--asam);color:var(--tinta)}#gudang .gd-beli:disabled{background:#ffffff24;color:var(--tulang)}#gudang button.utama{background:var(--asam);min-height:52px}
 #gd-kabar{min-height:1.5em;font-weight:600}.gd-kaki{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 #h-tujuan{color:var(--asam);font-weight:700}#h-tawar{display:grid;gap:12px;background:#ffffff14;padding:14px 18px}
-@media(max-height:680px){#rumah{padding-block:10px;gap:6px 32px}#rumah h1{font-size:48px}#rumah #daftar button{min-height:36px;padding-block:3px}#hTas{bottom:136px!important}#kartu{top:54px!important;padding:6px 12px!important;line-height:1.35}}
+@media(max-height:680px){#rumah{padding-block:10px;gap:6px 32px}#rumah h1{font-size:48px}#rumah #daftar button{min-height:36px;padding-block:3px}#hTas{bottom:136px!important}}
 @media(max-width:900px){.gd-kolom{grid-template-columns:minmax(0,1fr)}}`;
 const angka=n=>Math.round(n).toLocaleString('id-ID'),kg=n=>n.toFixed(1).replace('.',',')+' kg';
 // o: cat, simpan(), layar(nama), beranda(), bintang()

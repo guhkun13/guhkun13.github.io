@@ -1,0 +1,21 @@
+{
+  "tarik": 0.6,
+  "vMin": 18,
+  "vMaks": 45,
+  "gravitasi": 9.8,
+  "jeda": 0.25,
+  "toleransi": 0.15,
+  "henti": 0.05,
+  "getar": 0.12,
+  "getarKuat": 0.5,
+  "bunyiRendah": 1,
+  "bunyiTengah": 1,
+  "bunyiTinggi": 1,
+  "musikTurun": 3,
+  "musikLama": 0.15,
+  "batasBingkai": 0.05,
+  "prediksi": 0.3,
+  "peka": 1,
+  "lajuTikus": 1,
+  "kameraBatu": 2
+}

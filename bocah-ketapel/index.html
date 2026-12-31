@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bocah Ketapel</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 30V18M16 18 7 5M16 18 25 5' stroke='%2338211a' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<style>
+:root{--gelap:#26150f;--krem:#fff0cf;--jingga:#e8853a;--padi:#d99a2b}
+body{margin:0;background:#c9683a;color:var(--krem);font:600 17px/1.35 "Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none}
+[hidden]{display:none!important}
+#kanvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud>*{position:absolute}
+#padi{left:20px;top:16px;display:flex;gap:5px;align-items:flex-end;background:#26150fcc;padding:8px 12px;border-radius:6px}
+#padi svg{width:22px;height:30px;fill:var(--padi)}#padi .dibawa{fill:#fff;animation:kedip 1s ease-in-out infinite alternate}#padi .hilang{opacity:.22;fill:var(--krem)}
+@keyframes kedip{to{opacity:.45}}
+#ke{right:20px;top:16px;background:#26150fcc;padding:8px 14px;border-radius:6px}
+#bidik{left:50%;top:50%;width:44px;height:44px;margin:-22px}
+#bidik circle{fill:none;stroke-width:3}#bidik .dasar{stroke:#26150f66}#bidik .isi{stroke:var(--krem);stroke-dasharray:113;stroke-dashoffset:113;transform:rotate(-90deg);transform-origin:center}#bidik.penuh .isi{stroke:#ffcf70;stroke-width:5}#bidik .titik{fill:#fff;stroke:#26150f;stroke-width:1.5}
+#umum{left:50%;top:19%;transform:translateX(-50%);text-align:center;font-size:46px;font-weight:800;line-height:1.05;white-space:nowrap;opacity:0;transition:opacity .25s;text-shadow:0 3px 0 var(--gelap),0 0 14px #26150f99}
+#umum small{display:block;font-size:18px;font-weight:600;margin-top:6px}#umum.ada{opacity:1}
+#ucap{left:50%;top:80%;transform:translateX(-50%);background:var(--krem);color:var(--gelap);padding:5px 15px;border-radius:14px;white-space:nowrap;opacity:0;transition:opacity .15s}#ucap.ada{opacity:1}
+#tombol{left:50%;bottom:14px;transform:translateX(-50%);background:#26150fd9;padding:6px 16px;border-radius:6px;font-size:15px;white-space:nowrap}#tombol b{color:#ffcf70}
+#film{inset:0;border:solid var(--gelap);border-width:8vh 0;box-sizing:border-box}
+#hud.film>*:not(#film){visibility:hidden}
+#layar{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:#26150f47}
+#layar div{max-width:min(600px,90vw);text-shadow:0 2px 0 var(--gelap),0 0 16px #26150f}#layar h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 12px;font-weight:800}#layar p{margin:6px 0;font-size:20px}
+#layar .klik{display:inline-block;margin-top:18px;background:var(--krem);color:var(--gelap);padding:11px 26px;border-radius:6px;text-shadow:none;font-weight:800}
+#rasa{position:fixed;right:0;top:0;bottom:0;width:370px;max-width:100vw;box-sizing:border-box;overflow:auto;background:#26150ff5;padding:16px 18px;font-size:14px;font-weight:500}
+#rasa h2{margin:0 0 4px;font-size:21px}#rasa p{margin:0 0 10px;opacity:.85}#rasa label{display:block;margin:9px 0 0}#rasa output{float:right;font-weight:700;color:#ffcf70;font-variant-numeric:tabular-nums}#rasa input{width:100%;accent-color:var(--jingga);margin:3px 0 0}
+#rasa .deret{position:sticky;bottom:-16px;display:flex;flex-wrap:wrap;gap:8px;background:#26150f;padding:12px 0;margin-top:8px}#rasa button{flex:1 1 30%;font:700 14px inherit;font-family:inherit;padding:10px 8px;background:var(--krem);color:var(--gelap);border:0;border-radius:5px;cursor:pointer}#rasa button:hover{background:#ffcf70}#rasa :focus-visible{outline:3px solid #ffcf70;outline-offset:2px}#rasa textarea{width:100%;height:120px;box-sizing:border-box}
+</style></head>
+<body><canvas id="kanvas"></canvas>
+<div id="hud"><div id="padi" role="img"></div><div id="ke"></div>
+<svg id="bidik" viewBox="0 0 44 44"><circle class="dasar" cx="22" cy="22" r="18"/><circle class="isi" cx="22" cy="22" r="18"/><circle class="titik" cx="22" cy="22" r="3"/></svg>
+<div id="umum"></div><div id="ucap"></div><div id="film" hidden></div>
+<div id="tombol"><b>Tahan klik kiri</b> tarik, <b>lepas</b> tembak · <b>Klik kanan</b> batal · <b>Esc</b> jeda · <b>M</b> suara · <b>F1</b> setelan</div></div>
+<div id="layar"><div><p>Memuat sawah...</p></div></div>
+<aside id="rasa" hidden></aside>
+<script type="module" src="./main.js"></script></body></html>

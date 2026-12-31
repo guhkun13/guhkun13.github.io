@@ -1,0 +1,28 @@
+// Misi 1: bawang, dapur menjelang fajar (panel 2 dan 3). Lawan: anak tikus.
+import*as T from'three';import{JALUR}from'./dapur.js';import{siapOrang}from'./orang.js';import{Tim,TIM}from'./tim.js';import{siapTikus}from'./tikus.js';import{Otak,RASA}from'./otak.js';
+export function misi1(E){const{S,D,g,SET,B,$,V,MATA,pesan,pan,semburan}=E,buat=siapTikus(D.tikus),regu=new(siapOrang(D.orang,D.popor))(S,D.bawang);
+// giliran: [detik muncul, jalur, pengali kecepatan]
+const GILIR=[[1.5,'kardus',1],[21,'lemari',1],[38,'kompor',1.15],[54,'kanan',1.25],[57,'kardus',1.2]];
+const PER=[['jalan','Jalan','Jalan!'],['diam','Berhenti','Berhenti!'],['sembunyi','Sembunyi','Sembunyi!'],['lari','Lari','Lari!']];$('perintah').innerHTML=PER.map(([,n],i)=>`<div><b>${i+1}</b><span>${n}</span></div>`).join('');
+const KATA={datang:'Tim menuju bawang',angkat:'Tim mengangkat bawang',bawa:'Bawang dibawa pulang',taruh:'Tim meletakkan bawang',bubar:'Tim bersembunyi',sampai:'Bawang sampai di koloni'};
+function tampilTim(){$('nTim').textContent=(g.tim.perintah==='diam'&&g.tim.st==='bawa'?'Tim berhenti':KATA[g.tim.st])+(g.tim.luka?`, ${g.tim.luka} terkilir`:'');$('barTim').firstChild.style.width=g.tim.maju()*100+'%';$('perintah').hidden=!TIM.perintah;if(TIM.perintah)PER.forEach(([k,n],i)=>{const e=$('perintah').children[i];e.classList.toggle('on',g.tim.perintah===k);if(k==='lari'){e.classList.toggle('mati',g.tim.perintah!==k&&g.tim.napas<.25);const s=`${n} ${Math.ceil(g.tim.napas*TIM.napas)} dtk`;if(e.lastChild.textContent!==s)e.lastChild.textContent=s}})}
+function hud(){$('bar').firstChild.style.width=g.bawang+'%';$('nBawang').textContent=g.bawang>99?'Bawang utuh':`Bawang tinggal ${Math.ceil(g.bawang)}%`;$('kanan').textContent=`Tikus diusir ${g.usir} dari ${GILIR.length}`;tampilTim()}
+let lk=false;
+function lahir([,j,k]){const m=buat(SET.tinggi*(.92+Math.random()*.16),true),o=new Otak(JALUR[j].map((p,i,a)=>i&&i<a.length-1?[p[0]+(Math.random()-.5)*7,p[1]+(Math.random()-.5)*5]:p),Math.random,{...RASA,jalan:SET.jalan*k,lari:SET.lari});S.add(m.akar);g.L.push({m,o,lk:0,en:0});pesan(g.n?'Ada lagi yang datang':'Ada yang keluar dari balik kardus',1.8)}
+return{n:1,regu,GILIR,judul:'Misi 1: Bawang',isi:'Tinggimu tiga senti. Empat orang koloni akan memikul bawang itu pulang. Tugasmu cuma satu: tembak anak tikus sebelum mendekat.',adegan:[],suasana:'fajar',muncul:'fajar',
+ pasang(){S.add(regu.g,D.bawang)},lepas(){S.remove(regu.g,D.bawang);if(g.induk)S.remove(g.induk.m.akar);g.induk=null;$('perintah').hidden=true},
+ mulai(){if(g.induk)S.remove(g.induk.m.akar);Object.assign(g,{n:0,bawang:100,induk:null,lama:0,tim:new Tim({...TIM})});D.bawang.scale.setScalar(57);lk=false;regu.gerak(.01,g.tim);hud()},
+ hud,orang:()=>regu.O,
+ perintah(i){if(!g.tim.perintahkan(PER[i][0]))return;B.peluit(i);pesan(PER[i][2],1.2);tampilTim()},
+ kameraPeluru:()=>g.n===GILIR.length&&g.L.filter(r=>!['lompat','lari','pergi'].includes(r.o.st)).length===1,
+ kena(h){const p=pan(h.p);if(!h.r.o.kena())return;B.buk(h.d,p);B.cicit(h.d,p,5);semburan(h.p,0x6a5442,16);g.usir++;hud();pesan(`Kena, ${Math.round(h.d)} m`,1.3)},
+ meleset(h){for(const r of g.L)if(r.o.nyaris(h.p.x,h.p.z))B.cicit(h.d,pan(h.p),1)},
+ akhir(m){const a=g.tembak?Math.round(g.kena/g.tembak*100):0;if(m)localStorage.setItem('ts-sisa1',Math.ceil(g.bawang));return[m?'Bawangnya selamat':'Bawangnya habis',(m?`Tersisa ${Math.ceil(g.bawang)}% untuk koloni. `:'Koloni tidak makan minggu ini. ')+`Tembakan kena ${g.kena} dari ${g.tembak} (${a}%). `+(!TIM.perintah?'':g.tim.luka?`${g.tim.luka} orang terkilir. `:'Tidak ada yang terluka. ')+(m?'Yang tadi lewat di belakang bukan anak tikus.':'')]},
+ maju(dt){const tim=g.tim;tim.r.bawa=SET.bawa;for(const k of tim.langkah(dt,g.L.map(r=>r.o),g.n===GILIR.length&&g.L.every(r=>r.o.st==='pergi'))){const d=Math.hypot(tim.p[0]-MATA.x,tim.p[1]-MATA.z),p=pan(V(tim.p[0],1,tim.p[1]));if(k==='taruh')B.buk(d,p);if(k==='dekat')pesan('Tikus mendekati tim!',1.5);if(k==='luka')lk=true;if(k==='lelah')pesan('Tim kehabisan napas',1.6);if(k==='bubar'&&tim.perintah!=='sembunyi')pesan(lk?'Panik! Satu orang terkilir':'Terlalu dekat! Tim lari bersembunyi',2.2),lk=false;if(k==='balik')pesan('Aman. Tim kembali ke bawang',1.8);if(k==='sampai'){B.buk(d,p);pesan('Bawang sampai di koloni',2);for(const r of g.L)r.o.pulang();g.lama=g.t}}regu.gerak(dt,tim);tampilTim();
+  while(tim.st!=='sampai'&&g.n<GILIR.length&&(g.t>=GILIR[g.n][0]||(g.n&&!g.L.some(r=>r.o.st!=='pergi')&&g.t>g.lama+2.5&&g.n<4))){lahir(GILIR[g.n]);g.n++}
+  for(const r of g.L){if(r.o.st==='pergi')continue;r.o.dengar=tim.suara();if(r.o.st==='jalan'){const x=r.o.x-tim.p[0],z=r.o.z-tim.p[1],h=Math.hypot(x,z)||1;r.o.J[r.o.J.length-1]=[tim.p[0]+x/h*2.9,tim.p[1]+z/h*2.9]}const st=r.o.st,po=V(r.o.x,1,r.o.z),d=po.distanceTo(MATA),p=pan(po);for(const k of r.o.langkah(dt)){if(k==='sampai')pesan('Tikusnya memakan bawang',1.6);if(k==='gigit'){g.bawang=Math.max(0,g.bawang-RASA.gigit);D.bawang.scale.setScalar(57*(.72+.28*g.bawang/100));B.gigit(d,p);semburan(V(tim.p[0]+(r.o.x-tim.p[0])*.7,1.2,tim.p[1]+(r.o.z-tim.p[1])*.7),0xead9c0,6,.8);hud()}if(k==='pergi'){r.m.akar.visible=false;g.lama=g.t}}
+   r.m.gerak(dt,r.o);if((r.lk+=r.o.v*dt)>r.m.skala*.02){r.lk=0;B.langkah(d,p)}if(r.o.st==='endus'&&(r.en-=dt)<0){r.en=.16;B.endus(d,p)}}
+  if(g.bawang<=0)return E.selesai(false);
+  // penutup: induknya lewat di belakang, tidak bisa dikenai
+  if(tim.st==='sampai'&&g.L.every(r=>r.o.st==='pergi')){if(!g.induk){if(g.t<g.lama+1.6)return;const o=new Otak([[90,-93],[-6,-94],[-10,-126]],()=>.99,{...RASA,jalan:9,jarakMin:900,jarakMax:900});g.induk={m:buat(3.4,false),o};S.add(g.induk.m.akar);B.berat()}
+   g.induk.o.langkah(dt);g.induk.m.gerak(dt,g.induk.o);if(g.induk.o.i>1&&g.induk.o.z<-112)E.selesai(true)}}}}

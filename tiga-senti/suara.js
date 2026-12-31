@@ -19,3 +19,8 @@ export function endus(d,p){if(c)derau(kini(),.07,.11*redup(d),1800,4200,arah(p))
 export function gigit(d,p){if(!c)return;const k=arah(p);for(let i=0;i<3;i++)derau(kini()+i*.11,.05,.5*redup(d),700,3500,k)}
 export function berat(){if(!c)return;for(let i=0;i<7;i++){nada(kini()+i*.42,62,38,.25,.5);derau(kini()+i*.42,.12,.12,60,400)}}
 export function akhir(menang){if(c)(menang?[392,494,587]:[330,294,247]).forEach((f,i)=>nada(kini()+i*.16,f,f,.5,.12,out,'triangle'))}
+export function tetes(d){if(c)nada(kini(),1500,620,.09,.22*redup(d))}
+export function gesek(d,p){if(c)derau(kini(),.018,.3*redup(d),3500,9000,arah(p))}
+export function derik(d,p){if(!c)return;const k=arah(p);for(let i=0;i<6;i++)derau(kini()+i*.045,.02,.6*redup(d),2500,8000,k)}
+export function senggol(d,p){if(!c)return;const k=arah(p);derau(kini(),.1,.5,150,900,k);nada(kini(),420,180,.16,.2,k,'triangle');derau(kini()+.08,.2,.18,900,3500,k)}
+export function byur(d){if(!c)return;derau(kini(),.7,.8,300,4200);derau(kini()+.15,.5,.4,150,1500);nada(kini(),220,60,.3,.3)}

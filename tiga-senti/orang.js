@@ -29,6 +29,7 @@ export function siapOrang(gltf,kayu){
  }
  // regu: empat orang + dua pikulan + bawang yang ikut terangkat
  return class Regu{
+  static Orang=Orang;
   constructor(S,bawang){this.g=new T.Group();this.g.userData.regu=true;S.add(this.g);this.bawang=bawang;this.O=[0,1,2,3].map(k=>{const o=new Orang(k);this.g.add(o.akar);return o});this.kayu=new T.Group();this.g.add(this.kayu);const pj=TIM.ujung*2+1.5;
    for(const s of[-1,1]){const p=new T.Mesh(new T.CylinderGeometry(.06,.07,pj,10).rotateX(Math.PI/2),kayu);p.position.x=s*(TIM.sampingPikul-.2);p.castShadow=p.receiveShadow=true;this.kayu.add(p)}
    for(const z of[-.75,.75]){const p=new T.Mesh(new T.CylinderGeometry(.05,.05,TIM.sampingPikul*2,8).rotateZ(Math.PI/2),kayu);p.position.set(0,.08,z);p.castShadow=true;this.kayu.add(p)}this.y0=bawang.position.y;this.jam=0}

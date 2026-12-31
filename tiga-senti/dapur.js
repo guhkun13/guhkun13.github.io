@@ -25,7 +25,10 @@ export async function buatDapur(R){
  // matahari rendah lewat jendela di kiri; palang jendela ikut membuat bayangan
  const m=new T.DirectionalLight(0xffb066,5.2);m.position.set(-120,62,-6);m.target.position.set(4,0,-58);m.castShadow=true;m.shadow.mapSize.set(2048,2048);Object.assign(m.shadow.camera,{left:-66,right:66,top:44,bottom:-44,near:20,far:260});m.shadow.bias=-.0005;m.shadow.normalBias=.08;S.add(m,m.target);
  const hitam=new T.MeshBasicMaterial({color:0x151515}),jd=new T.Group();for(const z of[-62,-21,20,61])jd.add(Object.assign(new T.Mesh(new T.BoxGeometry(2,120,3.4),hitam),{castShadow:true}).translateX(0).translateZ(z));jd.add(Object.assign(new T.Mesh(new T.BoxGeometry(2,3.4,130),hitam),{castShadow:true}));jd.position.copy(m.position).lerp(m.target.position,.18);jd.lookAt(m.target.position);jd.rotateY(Math.PI/2);S.add(jd);
- S.add(new T.HemisphereLight(0xa9c0de,0x5a4a40,2.6));
+ const h=new T.HemisphereLight(0xa9c0de,0x5a4a40,2.6);S.add(h);
  // debu melayang di cahaya
  const dp=new Float32Array(900);for(let i=0;i<300;i++){dp[i*3]=(ac()-.5)*90;dp[i*3+1]=1+ac()*30;dp[i*3+2]=-8-ac()*90}const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(dp,3));const debu=new T.Points(dg,new T.PointsMaterial({color:0xffd9a8,size:.16,transparent:true,opacity:.5,depthWrite:false}));S.add(debu);
- return{S,orang,tikus,bawang:bw,debu,popor,tinggi,matahari:m}}
+ // suasana: warna langit, kabut, matahari atau bulan, cahaya sekeliling
+ const WAKTU={fajar:[0x1b232c,0x3a434b,.0042,0xffb066,5.2,0xa9c0de,0x5a4a40,2.6,1.15,0xffd9a8,.5],malam:[0x070b14,0x111a2b,.0046,0x8fb0ff,2.3,0x7f9cd8,0x3a3238,2.1,.55,0x9db8ff,.25]};
+ const suasana=n=>{const[bg,kb,kt,mw,mi,hw,hb,hi,env,dw,da]=WAKTU[n];S.background.set(bg);S.fog.color.set(kb);S.fog.density=kt;m.color.set(mw);m.intensity=mi;h.color.set(hw);h.groundColor.set(hb);h.intensity=hi;S.environmentIntensity=env;debu.material.color.set(dw);debu.material.opacity=da};
+ return{S,orang,tikus,bawang:bw,debu,popor,tinggi,matahari:m,suasana}}

@@ -1,7 +1,8 @@
-import{kata}from'./bahasa.js?v=bd164424';
+import{kata}from'./bahasa.js?v=cfbfb428';
 // Pemanggil dan Ratu muda (2C): bentuk, tahap Ratu, dan jadwal panggilan serta tetasan. Musuh lain tetap di musuh.js.
 import*as T from'three';
-import{cariTebing,dudukQ}from'./penerbang.js?v=bd164424';
+import{RATU_MERAH}from'./misi.js?v=cfbfb428';
+import{cariTebing,dudukQ}from'./penerbang.js?v=cfbfb428';
 const R=Math.random;
 // ===== Ratu tebing (misi 10): semua angka yang bisa disetel =====
 export const TEBING={ludah:12,awal:8,lompat:1.6,tunda:1.2,lepas:2.2}; // detik antar semburan, semburan pertama, lama lompatan, jeda sebelum melompat; meter badan dari dinding
@@ -40,8 +41,18 @@ export function majuTebing(m,dt,a){m.tHidup+=dt;
  const L=m.loncat;if(L){L.t+=dt/TEBING.lompat;const u=Math.min(1,L.t);m.pos.set(L.dari.x+(L.ke.x-L.dari.x)*u,L.dari.y+(L.ke.y-L.dari.y)*u+14*Math.sin(Math.PI*u),L.dari.z+(L.ke.z-L.dari.z)*u);m.akar.quaternion.copy(L.dari.Q).slerp(L.ke.Q,u);if(u>=1){m.dinding=L.ke;m.hadap=Math.atan2(L.ke.wall.x,L.ke.wall.z);m.loncat=null;a.sampaiDinding(m)}return}
  if(m.isi>0){m.isi+=dt;m.kilas=Math.max(m.kilas,.5*(m.isi/1.8));if(m.isi>=1.8){m.isi=0;m.tLudah=TEBING.ludah;a.ludah(m)}}else if((m.tLudah-=dt)<=0&&a.siaga(m))m.isi=.001;
  m.tHidup-=dt;majuRatu(m,dt,a)}
-export function lahirRatu(m){m.tebing=false;m.tahap=0;m.sisa=TAHAP.map(t=>t.n);m.mesh=m.semua.slice();for(const o of m.telur)o.visible=true;m.tTetas=TETAS.awal;m.kilas=0}
+// Ratu Merah memakai badan yang sama: hanya warna, ukuran, dan jumlah kena yang berganti. Ratu cuma satu, jadi bahannya boleh diubah di tempat.
+export function rupaRatu(m,merah){const S=m.asliM??=[...new Set(m.semua.map(o=>o.userData.mat))].filter(a=>a!==m.telurM&&a!==m.kplM).map(a=>({a,w:a.color.getHex(),e:a.emissive.getHex(),i:a.emissiveIntensity}));
+ for(const{a,w,e,i}of S){a.color.setHex(merah?0xe01406:w);if(a===m.buntalM)continue;a.emissive.setHex(merah?0x6a0600:e);a.emissiveIntensity=merah?.55:i}
+ m.buntalM.emissive.setHex(merah?0xff2a10:0xff8a1a);m.pijar.material.color.setHex(merah?0xff3a18:0xffc040);
+ // kabut malam menelan badannya di 300 m, jadi Ratu Merah digambar tanpa kabut supaya telurnya bisa dibidik
+ for(const a of[...S.map(x=>x.a),m.telurM,m.kplM])if(a.fog===merah){a.fog=!merah;a.needsUpdate=true}
+ const b=merah?RATU_MERAH.besar:2.6;m.akar.scale.setScalar(m.besar=b);m.jari=8*b/2.6;m.tp=1.9*b/2.6;m.atap=2.9*b/2.6}
+export function lahirRatu(m){rupaRatu(m,false);Object.assign(m,{merah:false,jerit:0,tLudah:0});m.tebing=false;m.tahap=0;m.maks=TAHAP.map(t=>t.n);m.sisa=m.maks.slice();m.mesh=m.semua.slice();for(const o of m.telur)o.visible=true;m.tTetas=TETAS.awal;m.kilas=0}
 export const sisaTelur=m=>m.sisa[0];
+export function jadiMerah(m){rupaRatu(m,true);m.merah=true;m.maks=RATU_MERAH.sisa.slice();m.sisa=m.maks.slice();m.tLudah=RATU_MERAH.awal}
+// Ratu Merah berjalan seperti Ratu muda, tetapi juga menyembur asam
+export function ludahRatu(m,dt,a){if(m.mundur>0){m.isi=0;return}if(m.isi>0){m.isi+=dt;m.kilas=Math.max(m.kilas,.5*(m.isi/1.8));if(m.isi>=1.8){m.isi=0;m.tLudah=RATU_MERAH.ludah;a.ludah(m)}}else if((m.tLudah-=dt)<=0&&a.siaga(m))m.isi=.001}
 // satu kena pada tahap yang terbuka. zona null = ledakan (selalu mengenai tahap yang terbuka, tetap dihitung satu)
 export function kenaRatu(m,zona=null,benda=null){const t=TAHAP[m.tahap];if(zona&&zona!==t.zona||benda&&t.zona==='telur'&&!benda.visible)return{salah:true,incar:t.incar};
  const h={tahap:m.tahap,titik:null};m.kilas=1;m.terhuyung=Math.max(m.terhuyung,.45);

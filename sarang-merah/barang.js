@@ -1,7 +1,7 @@
-import{kata}from'./bahasa.js?v=bd164424';
+import{kata}from'./bahasa.js?v=cfbfb428';
 // Efek item saat bermain (2B). Posisi pemain selalu dibaca dari o.mata(), karena pemain bisa berpindah pos.
 import*as T from'three';
-import{punya,pakai}from'./toko.js?v=bd164424';
+import{punya,pakai}from'./toko.js?v=cfbfb428';
 export const RANJAU={radius:6,picu:3.5,tunda:.3,siap:.6,dekat:12,jauh:28},UMPAN={lama:12,dengar:220,dekat:35,jauh:90},ZOOM={biasa:[3,12],teropong:[4,16]},BOLT=1.15;
 const GAYA=`#hTas{right:24px;bottom:178px;display:grid;gap:4px;justify-items:end;font-weight:600}#hTas div{background:#270e08b0;padding:3px 10px}#hTas b{display:inline-block;min-width:20px;margin-right:6px;color:var(--asam)}#hTas .pakai{background:var(--asam);color:var(--tinta);text-shadow:none}#hTas .pakai b{color:inherit}`;
 // o: scene, tinggi, batuan, cat, g, atur, S, debu, darah, simpan, pesan, H8, mata(), arah(), misi(), sinema(), akhir(), jarakTanah(), sibuk() = sedang pindah pos, pecah(r) = kantong Peludah meledak, hantamRatu(r,nama) = satu kena pada Ratu dan kalimatnya
@@ -27,7 +27,7 @@ export function buatBarang(o){const{scene,tinggi,batuan,cat,g,S,H8}=o,benda=[];l
   tembus(){if(muatan>0){nyala=!nyala;o.pesan(nyala?kata(`Peluru tembus dipasang, sisa ${muatan}.`,`Piercing rounds loaded, ${muatan} left.`):kata('Kembali ke peluru biasa.','Back to normal rounds.'),2.5);return}if(!pakai(cat,'tembus'))return kosong(kata('Peluru tembus','Piercing rounds'));muatan=5;nyala=true;o.pesan(kata('5 peluru tembus dipasang. Pelat Perisai tidak menahannya.','5 piercing rounds loaded. Shieldback plates cannot stop them.'),3.5)},
   ranjau(){if(!pakai(cat,'ranjau'))return kosong(kata('Ranjau','Mine'));const jl=lempar('ranjau',RANJAU);o.pesan(kata(`Ranjau dilempar sejauh ${jl} m.`,`Mine thrown ${jl} m.`),3)},
   umpan(){if(o.misi().fase==='intai'){o.pesan(kata('Mereka belum memburumu. Simpan umpan untuk serbuan.','They are not hunting you yet. Save the lure for a wave.'),3);return}if(!H8.hidup().some(r=>!r.j.tuli)){o.pesan(kata('Belum ada yang bisa ditarik umpan.','Nothing to lure yet.'),2.5);return}if(benda.some(b=>b.jenis==='umpan')){o.pesan(kata('Satu umpan masih berbunyi.','A lure is still active.'),2.5);return}if(!pakai(cat,'umpan'))return kosong(kata('Umpan','Lure'));const jl=lempar('umpan',UMPAN);o.pesan(kata(`Umpan dilempar sejauh ${jl} m.`,`Lure thrown ${jl} m.`),3)},
-  medis(){if(g.nyawa>=3){o.pesan(kata('Nyawamu masih penuh.','Your lives are full.'),2.5);return}if(!pakai(cat,'medis'))return kosong(kata('Kotak medis','Medkit'));g.nyawa++;S.klik(0,700,.4);S.klik(.15,1100,.3);o.pesan(kata('Satu nyawa pulih.','One life restored.'),3)}};
+  medis(){if(g.nyawa>=(g.nyawaMaks||3)){o.pesan(kata('Nyawamu masih penuh.','Your lives are full.'),2.5);return}if(!pakai(cat,'medis'))return kosong(kata('Kotak medis','Medkit'));g.nyawa++;S.klik(0,700,.4);S.klik(.15,1100,.3);o.pesan(kata('Satu nyawa pulih.','One life restored.'),3)}};
  const kosong=n=>o.pesan(kata(`${n} tidak ada di tas.`,`No ${n} in your bag.`),2);
  const bisa=()=>g.main&&o.misi()&&!o.sinema()&&!o.akhir()&&!o.sibuk();
  function gambarHud(){const L=[['tembus',1,muatan?kata(`Peluru tembus ${muatan} butir${punya(cat,'tembus')?` +${punya(cat,'tembus')}`:''}`,`Piercing rounds: ${muatan}${punya(cat,'tembus')?` +${punya(cat,'tembus')}`:''}`):kata('Peluru tembus','Piercing rounds'),nyala&&muatan],['ranjau',2,kata('Ranjau','Mine')],['umpan',3,kata('Umpan suara','Sound lure')],['medis',4,kata('Kotak medis','Medkit')]].filter(([id])=>punya(cat,id)||id==='tembus'&&muatan).map(([id,n,t,a])=>`<div class="${a?'pakai':''}"><b>${n}</b>${t}${id!=='tembus'&&punya(cat,id)>1?` ×${punya(cat,id)}`:''}</div>`).join('');if(L!==tandaHud)hud.innerHTML=tandaHud=L}

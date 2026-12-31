@@ -1,6 +1,6 @@
-import{kata}from'./bahasa.js?v=bd164424';
+import{kata}from'./bahasa.js?v=cfbfb428';
 // Toko, tas, dan layar Gudang (2B). Bagian atas murni logika tanpa three.js dan tanpa halaman, supaya bisa diuji sendiri.
-import{SENAPAN,cariSenapan,selang}from'./senapan.js?v=bd164424';
+import{SENAPAN,cariSenapan,selang}from'./senapan.js?v=cfbfb428';
 export const BATAS_KG=6.5,STOK_MAKS=9;
 // tas = paling banyak dibawa per misi. tetap = permanen, dibeli sekali.
 export const BARANG=[
@@ -11,13 +11,26 @@ export const BARANG=[
  {id:'teropong',nama:kata('Teropong 4-16×','4-16× scope'),ket:kata('Perbesaran 4 sampai 16×. Bawaan 3 sampai 12×.','Zoom from 4 to 16×. Standard is 3 to 12×.'),harga:520,kg:.7,tetap:true},
  {id:'bolt',nama:kata('Bolt licin','Slick bolt'),ket:kata('Memutar bolt 15% lebih cepat.','Cycles the bolt 15% faster.'),harga:600,kg:.1,tetap:true}];
 export const barang=id=>BARANG.find(b=>b.id===id);
+// ===== SAMPEL RATU: semua yang bisa disetel ada di sini. Satu sampel per misi bos yang pernah dimenangkan; pemain memilih sendiri, boleh ditukar di Gudang. =====
+export const BOS=[4,9,14];          // indeks misi bos (misi 5, 10, 15)
+export const SAMPEL=[
+ {id:'nyawa',nama:kata('Kulit tebal','Thick hide'),ket:kata('Satu nyawa tambahan di setiap misi.','One extra life in every mission.'),nilai:1},
+ {id:'isi',nama:kata('Tangan cepat','Quick hands'),ket:kata('Isi peluru 25% lebih cepat.','Reload 25% faster.'),nilai:1.25},
+ {id:'napas',nama:kata('Paru-paru baja','Iron lungs'),ket:kata('Tahan napas 10 detik, bukan 6.','Hold your breath for 10 seconds instead of 6.'),nilai:10},
+ {id:'betah',nama:kata('Jejak samar','Faint trace'),ket:kata('3 tembakan lebih banyak sebelum mereka menghafal posmu.','3 more shots before they learn your post.'),nilai:3}];
+export const jatah=cat=>BOS.filter(n=>cat.bintang?.[n]?.[0]).length;
+export const terpasang=cat=>SAMPEL.filter(s=>cat.toko?.sampel?.[s.id]).slice(0,jatah(cat));
+export const efek=(cat,id)=>terpasang(cat).find(s=>s.id===id)?.nilai||0;
+export function pilihSampel(cat,id){const t=cat.toko,s=SAMPEL.find(s=>s.id===id);if(!s)return{ok:false,teks:''};if(t.sampel[id]){delete t.sampel[id];return{ok:true,teks:kata(`${s.nama} dilepas, sampelnya kembali.`,`${s.nama} removed, the sample is free again.`)}}
+ if(terpasang(cat).length>=jatah(cat))return{ok:false,teks:jatah(cat)?kata('Sampelmu habis. Lepas satu dulu, atau tumbangkan Ratu lain.','No samples left. Remove one first, or kill another Queen.'):kata('Belum punya Sampel Ratu. Tumbangkan Ratu muda di misi 5.','You have no Queen Sample yet. Kill the Young Queen in mission 5.')};
+ t.sampel[id]=true;return{ok:true,teks:kata(`${s.nama} aktif.`,`${s.nama} active.`)}}
 // Kitin per musuh. Serbuan ulangan di misi bertahan (sesudah semua serbuan keluar) bernilai lebih kecil supaya mengulur waktu tidak menguntungkan.
 export const NILAI=.5,NILAI_ULANG=.15;
 export const faktorKitin=m=>m&&m.ke>m.total?NILAI_ULANG:NILAI;
 
 const bulat=(v,maks)=>Number.isFinite(v)?Math.min(maks,Math.max(0,Math.floor(v))):0;
 // Simpanan lama tanpa kolom toko, atau yang rusak, menjadi gudang kosong yang sah.
-export function rapikan(t){t=t&&typeof t==='object'?t:{};const h={stok:{},bawa:{},milik:{},pasang:{},gratis:bulat(t.gratis,1),gagal:{},pernah:!!t.pernah,senjata:{},senapan:'tua'};for(const s of SENAPAN)if(s.harga&&t.senjata?.[s.id]===true)h.senjata[s.id]=true;if(h.senjata[t.senapan])h.senapan=t.senapan;
+export function rapikan(t){t=t&&typeof t==='object'?t:{};const h={stok:{},bawa:{},milik:{},pasang:{},gratis:bulat(t.gratis,1),gagal:{},pernah:!!t.pernah,senjata:{},senapan:'tua',sampel:{}};for(const s of SAMPEL)if(t.sampel?.[s.id]===true)h.sampel[s.id]=true;for(const s of SENAPAN)if(s.harga&&t.senjata?.[s.id]===true)h.senjata[s.id]=true;if(h.senjata[t.senapan])h.senapan=t.senapan;
  for(const b of BARANG)if(b.tetap){if(t.milik?.[b.id]===true){h.milik[b.id]=true;h.pasang[b.id]=t.pasang?.[b.id]===true}}
   else{h.stok[b.id]=bulat(t.stok?.[b.id],STOK_MAKS);h.bawa[b.id]=Math.min(h.stok[b.id],bulat(t.bawa?.[b.id],b.tas))}
  for(const k in t.gagal||{})h.gagal[k]=bulat(t.gagal[k],3);
@@ -59,7 +72,7 @@ const GAYA=`
 #gudang{min-height:100%;padding:clamp(12px,2.6vh,44px) clamp(18px,4vw,64px);background:#270e08ee;display:grid;align-content:start;gap:clamp(8px,1.6vh,18px)}
 #gudang h2{font-size:clamp(44px,8vh,84px)}#gudang h3{font-size:19px;margin:0 0 2px}.gd-atas{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:end}.gd-kitin{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .gd-beban{flex:1 1 280px;max-width:460px;margin-left:auto}.gd-beban div{height:12px;background:#ffffff24;margin-top:6px}.gd-beban i{display:block;height:100%;background:var(--asam)}.gd-beban .senapan{float:left;background:#c4734a}
-.gd-tab{display:flex;gap:8px}#gudang .gd-tab button[aria-pressed=true]{background:var(--tulang);color:var(--tinta)}.gd-sen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gd-sen article{display:grid;gap:3px;align-content:space-between;background:#ffffff14;padding:8px 12px}.gd-sen article.pakai{outline:2px solid var(--asam)}.gd-sen b{font-size:18px}.gd-sen img{display:block;width:100%;aspect-ratio:3/2;margin-bottom:6px}@media(max-height:760px){.gd-sen img{aspect-ratio:5/2;object-fit:cover}}.gd-sen p{font-size:14px;line-height:1.3}.gd-sen small{font-size:14px;line-height:1.3;opacity:.9}#gudang .gd-sen button{min-height:40px;padding:0 10px}
+.gd-tab{display:flex;gap:8px}#gudang .gd-tab button[aria-pressed=true]{background:var(--tulang);color:var(--tinta)}.gd-sen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(min-width:1700px){.gd-sen{grid-template-columns:repeat(6,minmax(0,1fr))}}.gd-sen article{display:grid;gap:3px;align-content:space-between;background:#ffffff14;padding:8px 12px}.gd-sen article.pakai{outline:2px solid var(--asam)}.gd-sen b{font-size:18px}.gd-sen img{display:block;width:100%;aspect-ratio:3/2;margin-bottom:6px}@media(max-height:760px){.gd-sen img{aspect-ratio:5/2;object-fit:cover}}.gd-sen p{font-size:14px;line-height:1.3}.gd-sen small{font-size:14px;line-height:1.3;opacity:.9}#gudang .gd-sen button{min-height:40px;padding:0 10px}
 .gd-kolom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;align-items:start}.gd-kolom section{display:grid;gap:8px}
 .gd-brg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;background:#ffffff14;padding:7px 14px}.gd-brg b{font-size:18px}.gd-brg p{font-size:15px;line-height:1.35}.gd-brg small{font-size:14px;opacity:.9}
 .gd-jml{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.gd-jml span{min-width:64px;text-align:center;font-size:14px;line-height:1.25}.gd-jml span b{display:block;font-size:20px}
@@ -84,16 +97,18 @@ export function buatToko(o){const{cat}=o,$=i=>document.getElementById(i),buat=(t
    :`<div class="gd-jml"${k?'':' style="visibility:hidden"'}><button type="button" id="gd-k-${b.id}" data-a="kurang" data-id="${b.id}" aria-label="${kata('Keluarkan','Unpack')} ${b.nama}" ${t.bawa[b.id]?'':'disabled'}>−</button><span><b>${t.bawa[b.id]}${kata('</b>di tas<br>','</b>packed<br>')}${t.stok[b.id]-t.bawa[b.id]}${kata(' di gudang</span>',' stored</span>')}<button type="button" id="gd-t-${b.id}" data-a="tambah" data-id="${b.id}" aria-label="${kata('Masukkan','Pack')} ${b.nama}" ${t.bawa[b.id]<Math.min(b.tas,t.stok[b.id])?'':'disabled'}>+</button></div>`)
   +`<button type="button" class="gd-beli" id="gd-b-${b.id}" data-a="beli" data-id="${b.id}" aria-label="${kata('Beli ','Buy ')}${b.nama}, ${b.harga} ${kata('kitin','chitin')}" ${habis||cat.kitin<b.harga?'disabled':''}>${habis?kata('Dimiliki','Owned'):kata(`${b.harga} kitin`,`${b.harga} chitin`)}</button></div>`};
  const isiSenapan=s=>{const t=cat.toko,ada=!s.harga||t.senjata[s.id],kini=t.senapan===s.id;const foto=o.potret?.(s.id);return`<article class="${kini?'pakai':''}"><div>${foto?`<img src="${foto}" alt="">`:''}<b>${s.nama}</b><p>${s.ket}</p></div><small>${s.magasin}${kata(' peluru · jeda ',' rounds · delay ')}${selang(s).toFixed(1).replace('.',kata(',','.'))}${kata(' dtk · ',' s · ')}${kg(s.kg)}</small><button type="button" class="${ada?'':'gd-beli'}" id="gd-s-${s.id}" data-a="${ada?'senapan':'beliSenapan'}" data-id="${s.id}" ${kini||!ada&&cat.kitin<s.harga?'disabled':''}>${kini?kata('Dipakai','In use'):ada?kata('Pakai','Use'):kata(`${angka(s.harga)} kitin`,`${angka(s.harga)} chitin`)}</button></article>`};
+ const isiSampel=s=>{const on=terpasang(cat).includes(s),penuh=terpasang(cat).length>=jatah(cat);return`<div class="gd-brg"><div><b>${s.nama}</b><p>${s.ket}</p></div><div></div><button type="button" class="${on?'':'gd-beli'}" id="gd-r-${s.id}" data-a="sampel" data-id="${s.id}" aria-pressed="${on}" ${!on&&penuh?'disabled':''}>${on?kata('Lepas','Remove'):kata('Pilih','Choose')}</button></div>`};
  function gambar(){const f=document.activeElement?.id,w=beban(cat.toko),SENAPAN_KG=cariSenapan(cat.toko.senapan).kg;
   G.innerHTML=`<div class="gd-atas">${kata('<h2>Gudang</h2>','<h2>Armory</h2>')}<p class="gd-kitin">${angka(cat.kitin)}${kata(' kitin</p>',' chitin</p>')}<div class="gd-beban"${kata('>Beban ','>Weight ')}${kg(w)} ${kata('dari','of')} ${kg(BATAS_KG)}${kata(', termasuk senapan ',', including the rifle at ')}${kg(SENAPAN_KG)}<div><i class="senapan" style="width:${SENAPAN_KG/BATAS_KG*100}%"></i><i style="width:${w/BATAS_KG*100}%"></i></div></div></div>
-  <div class="gd-tab" role="group" aria-label="Rak">${[['senapan',kata('Senapan','Rifles')],['barang',kata('Barang sekali pakai','Single-use items')]].map(([i,n])=>`<button type="button" id="gd-rak-${i}" data-rak="${i}" aria-pressed="${rak===i}">${n}</button>`).join("")}</div>
+  <div class="gd-tab" role="group" aria-label="Rak">${[['senapan',kata('Senapan','Rifles')],['barang',kata('Barang sekali pakai','Single-use items')],['sampel',kata('Sampel Ratu','Queen Samples')]].map(([i,n])=>`<button type="button" id="gd-rak-${i}" data-rak="${i}" aria-pressed="${rak===i}">${n}</button>`).join("")}</div>
   ${rak==="senapan"?`<section><div class="gd-sen">${SENAPAN.map(isiSenapan).join('')}</div></section><section>${kata('<h3>Peningkatan permanen</h3>','<h3>Permanent upgrades</h3>')}<div class="gd-kolom">${BARANG.filter(b=>b.tetap).map(isiBarang).join('')}</div></section>`
+  :rak==='sampel'?`<section><p style="margin-bottom:12px"><b>${kata(`Sampel terpakai ${terpasang(cat).length} dari ${jatah(cat)}.`,`Samples used: ${terpasang(cat).length} of ${jatah(cat)}.`)}</b> ${kata('Tiap Ratu yang tumbang (misi 5, 10, 15) memberi satu. Tanpa biaya dan boleh ditukar.','Each Queen you kill (missions 5, 10, 15) gives one. Free, and you can swap anytime.')}</p><div class="gd-kolom">${SAMPEL.map(isiSampel).join('')}</div></section>`
   :`<section><div class="gd-kolom">${BARANG.filter(b=>!b.tetap).map(isiBarang).join('')}</div><p style="margin-top:12px">${kata('Barang di tas ikut ke misi. Tekan tombol angkanya untuk memakai. Yang tidak terpakai tetap milikmu.','Items in your bag come with you. Press their number key to use them. Anything unused stays yours.')}</p>${cat.toko.gratis?kata('<p><b>Satu ranjau gratis menunggu di pos.</b> Tidak menambah beban.</p>','<p><b>A free mine is waiting at your post.</b> It adds no weight.</p>'):''}</section>`}
   <div class="gd-kaki"><button type="button" class="utama" id="gd-tutup"${kata('>Selesai<','>Done<')}/button><p id="gd-kabar" aria-live="polite">${kabar}</p></div>`;
   if(f){const e=$(f);(e&&!e.disabled?e:f.startsWith('gd-')?$('gd-tutup'):null)?.focus()}}
  const buka=()=>{kabar='';o.layar('gudang');G.hidden=false;gambar();$('gd-tutup').focus()},tutup=()=>{G.hidden=true;o.beranda();o.layar('rumah');tbl.focus()};
  tbl.onclick=buka;
- G.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||b.dataset.a?.startsWith('beli')&&e.detail>1)return;if(b.id==='gd-tutup'){tutup();return}if(b.dataset.rak){rak=b.dataset.rak;kabar='';gambar();return}const r={beli,beliSenapan,senapan:pakaiSenapan,tambah:masukkan,kurang:keluarkan}[b.dataset.a]?.(cat,b.dataset.id);if(!r)return;if(r.ok)o.simpan();kabar=r.teks;gambar()};
+ G.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||b.dataset.a?.startsWith('beli')&&e.detail>1)return;if(b.id==='gd-tutup'){tutup();return}if(b.dataset.rak){rak=b.dataset.rak;kabar='';gambar();return}const r={beli,beliSenapan,senapan:pakaiSenapan,sampel:pilihSampel,tambah:masukkan,kurang:keluarkan}[b.dataset.a]?.(cat,b.dataset.id);if(!r)return;if(r.ok)o.simpan();kabar=r.teks;gambar()};
  addEventListener('keydown',e=>{if(e.code==='Escape'&&!G.hidden){e.preventDefault();tutup()}});
  tw.onclick=e=>{const b=e.target.closest('button');if(!b)return;const mau=b.id==='h-tawar-ya';jawabTawaran(cat,lvTawar,mau);o.simpan();tw.innerHTML=mau?kata('<p>Ranjau siap. Tekan 2 di misi berikutnya untuk melemparnya.</p>','<p>Mine ready. Press 2 in the next mission to throw it.</p>'):'';tw.hidden=!mau;$('hUtama').focus()};
  return{

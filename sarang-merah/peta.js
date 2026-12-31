@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=bd164424';
+import{kata}from'./bahasa.js?v=cfbfb428';
 // Peta planet di beranda, pengganti daftar misi. Tombolnya tetap #daftar > button#lv-n[data-lv], jadi pilihan misi bekerja seperti semula.
 // Titik dalam persen kotak peta. Misi yang belum ada isinya digambar terkunci.
 const TITIK=[[8,78],[18,56],[29,76],[39,54],[27,30],[46,24],[55,45],[66,23],[76,44],[88,24],[92,60],[83,79],[71,68],[61,86],[50,73]];

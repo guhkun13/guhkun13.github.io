@@ -1,6 +1,6 @@
 // Malam Sarang Dalam (misi 11): suar di lantai ngarai dan mata musuh yang menyala. Semua angkanya di MALAM (misi.js).
 import*as T from'three';
-import{MALAM}from'./misi.js?v=bd164424';
+import{MALAM}from'./misi.js?v=cfbfb428';
 const bulat=stop=>{const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d'),g=k.createRadialGradient(32,32,0,32,32,32);stop.forEach(([a,w])=>g.addColorStop(a,w));k.fillStyle=g;k.fillRect(0,0,64,64);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
 export function buatMalam({scene,tinggi,ngarai,H8}){
  const titikT=bulat([[0,'#fff'],[.35,'#fff'],[.6,'#fff6'],[1,'#fff0']]),pijarT=bulat([[0,'#fff'],[.25,'#fff9'],[1,'#fff0']]);

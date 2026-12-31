@@ -1,7 +1,7 @@
-import{kata}from'./bahasa.js?v=bd164424';
+import{kata}from'./bahasa.js?v=cfbfb428';
 // Tiga pos tetap di lembah yang sama dan perpindahan di antaranya. Posisi pemain selalu `mata`; berkas ini satu-satunya yang menggesernya.
 import*as T from'three';
-import{PULANG}from'./misi.js?v=bd164424';
+import{PULANG}from'./misi.js?v=cfbfb428';
 export const POS=[{x:-32,z:3,nama:kata('Kiri','Left')},{x:0,z:0,nama:kata('Tengah','Center')},{x:32,z:2,nama:kata('Kanan','Right')}],MATA=.42;
 const JEDA=2.5,halus=u=>u*u*(3-2*u); // JEDA: atur napas dulu sebelum bisa pindah lagi
 export function buatPos({scene,tinggi,mata,bahan}){

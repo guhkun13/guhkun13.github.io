@@ -42,9 +42,28 @@ const BENTUK={
   k.pipa(.017,.46,logam,.34,.04,0);k.pipa(.029,.24,hitam,.25,.04,0);for(let i=0;i<6;i++)k.cincin(.032,.006,badan,.15+i*.042,.04);k.pipa(.034,.09,logam,.59,.04,0);for(const x of[.57,.6,.625])k.kotak(.012,.074,.03,hitam,x,.04,0);
   k.kotak(.34,.018,.03,logam,-.19,.097,0);teropong(k,hitam,kaca,-.19,.16,.24,.036);
   for(const z of[-.0345,.0345]){k.kotak(.3,.01,.002,nyala,-.15,.052,z);k.kotak(.1,.026,.002,hitam,-.04,.02,z)}
-  k.kotak(.09,.022,.016,logam,-.2,.04,.042,k.bolt);k.cakram(.014,.04,hitam,-.23,.04,.058,k.bolt)}};
+  k.kotak(.09,.022,.016,logam,-.2,.04,.042,k.bolt);k.cakram(.014,.04,hitam,-.23,.04,.058,k.bolt)},
+ // Pemburu Ratu: paling panjang. Popor berongga besar, laras sangat panjang dengan rem moncong pipih, teropong besar, kaki dua terlipat, garis emas
+ pemburu(k,m){const{badan,hitam,logam,kaca,nyala}=m;
+  k.sisi([[-.66,.072],[-.4,.056],[-.4,.02],[-.56,.012],[-.56,-.05],[-.4,-.016],[-.36,-.03],[-.6,-.12],[-.66,-.115]],.04,badan);k.kotak(.022,.195,.046,hitam,-.66,-.022,0);k.kotak(.16,.022,.042,hitam,-.53,.078,0);
+  k.sisi([[-.42,.06],[.1,.06],[.22,.035],[.22,.012],[-.2,-.01],[-.3,-.008],[-.34,-.11],[-.4,-.102],[-.37,-.004],[-.42,0]],.046,badan);pelatuk(k,hitam);
+  k.pipa(.016,.62,logam,.42,.044,0);k.pipa(.024,.2,hitam,.24,.044,0);for(const x of[.73,.77]){k.kotak(.026,.03,.084,logam,x,.044,0)}k.pipa(.018,.09,hitam,.74,.044,0);
+  for(const z of[-.02,.02])k.pipa(.006,.3,hitam,.27,.006,z);
+  teropong(k,hitam,kaca,-.13,.14,.34,.038);for(const z of[-.0235,.0235]){k.kotak(.4,.007,.002,nyala,-.1,.036,z);k.kotak(.12,.005,.002,nyala,-.5,.056,z*.9)}
+  k.sisi([[-.19,-.005],[-.12,-.005],[-.11,-.085],[-.18,-.09]],.034,hitam,k.mag);
+  k.pipa(.009,.1,logam,-.22,.062,.028,k.bolt);k.kotak(.014,.014,.062,logam,-.265,.055,.056,k.bolt);const b=new T.Mesh(new T.SphereGeometry(.018,12,10),nyala);b.position.set(-.265,.052,.09);k.bolt.add(b)},
+ // Penahan serbuan: pendek dan tebal. Dua laras berdampingan atas-bawah, selubung bersirip, magasin kotak panjang melengkung, pegangan depan
+ penahan(k,m){const{badan,hitam,logam,kaca,nyala}=m;
+  k.sisi([[-.6,.066],[-.42,.074],[-.42,-.014],[-.6,-.07]],.056,hitam);
+  k.sisi([[-.44,.092],[.04,.092],[.1,.07],[.1,-.03],[-.44,-.02]],.078,badan);k.sisi([[-.36,-.018],[-.3,-.018],[-.33,-.112],[-.39,-.104]],.04,hitam);pelatuk(k,hitam);
+  k.sisi([[-.2,-.028],[-.09,-.028],[-.065,-.12],[-.03,-.2],[-.12,-.222],[-.17,-.13]],.052,hitam,k.mag);for(const y of[-.07,-.115,-.16])k.kotak(.07,.008,.056,nyala,-.12-(y+.07)*-.5,y,0,k.mag);
+  for(const y of[.058,.008]){k.pipa(.015,.42,logam,.31,y,0);k.pipa(.022,.04,hitam,.52,y,0)}
+  k.kotak(.2,.096,.064,badan,.2,.033,0);for(let i=0;i<7;i++)k.kotak(.01,.108,.072,hitam,.12+i*.027,.033,0);
+  k.sisi([[.17,-.016],[.22,-.016],[.205,-.1],[.165,-.096]],.034,hitam);
+  k.kotak(.3,.016,.03,logam,-.19,.1,0);teropong(k,hitam,kaca,-.2,.15,.18,.034);
+  k.kotak(.08,.02,.016,logam,-.19,.045,.048,k.bolt);k.kotak(.018,.018,.04,hitam,-.22,.045,.064,k.bolt)}};
 // warna badan sendiri (lebih pekat daripada tanah merah), terpisah dari angka di senapan.js
-const WARNA={penjelajah:0x78864a,penyusup:0x4d5966,badai:0x9a3e24},NYALA={penjelajah:0x000000,penyusup:0x3fd6ff,badai:0xffa020};
+const WARNA={penjelajah:0x78864a,penyusup:0x4d5966,badai:0x9a3e24,pemburu:0x4a2c78,penahan:0x236660},NYALA={penjelajah:0x000000,penyusup:0x3fd6ff,badai:0xffa020,pemburu:0xffc62a,penahan:0x4affd0};
 export function buatBentuk(id){const k=rakit(),nyala=bahan(0x222222,.5,0,{emissive:NYALA[id],emissiveIntensity:1.6});
  BENTUK[id](k,{badan:bahan(WARNA[id],.5,.35),hitam:bahan(0x1c1e21,.5,.6),logam:bahan(0x8b9096,.35,.85),kaca:bahan(0x10303c,.08,.9),nyala});
  k.g.visible=false;return k}

@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=bd164424';
+import{kata}from'./bahasa.js?v=cfbfb428';
 // Buku musuh. Halaman terbuka saat musuhnya muncul di misi; titik lemah baru tertulis sesudah pemain mengenainya sendiri.
 // Bagian atas murni logika tanpa three.js dan tanpa halaman.
 // [id, misi pertama (indeks), nama, keterangan, titik lemah]
@@ -9,15 +9,16 @@ export const MUSUH=[
  ['pemanggil',4,kata('Pemanggil','Caller'),kata('Bersembunyi jauh. Saat durinya menyala, ia memanggil Pelari tambahan.','Hides far away. When its spines glow, it calls more Runners.'),kata('Kepala. Robohkan sebelum durinya menyala.','Head. Kill it before its spines glow.')],
  ['ratu',4,kata('Ratu muda','Young Queen'),kata('Bos pertama. Mendekat pelan sambil menetaskan Pelari.','The first boss. Creeps closer while hatching Runners.'),kata('Telur yang menyala, lalu perut, lalu kepala.','The glowing eggs, then the belly, then the head.')],
  ['penerbang',5,kata('Penerbang','Flyer'),kata('Bertengger di tebing, meluncur, lalu menukik. Pindah pos saat peringatan merah.','Perches on cliffs, glides, then dives. Change post on the red warning.'),kata('Pangkal sayap: ia jatuh dan tinggal merayap.','The wing base: it falls and can only crawl.')],
- ['ratutebing',9,kata('Ratu tebing','Cliff Queen'),kata('Menempel di dinding ngarai, menyembur asam, dan melompat tiap satu bagian hancur.','Clings to the canyon wall, spits acid and leaps each time a part breaks.'),kata('Bagian yang menyala: telur, perut, lalu kepala.','The glowing part: eggs, belly, then head.')]];
+ ['ratutebing',9,kata('Ratu tebing','Cliff Queen'),kata('Menempel di dinding ngarai, menyembur asam, dan melompat tiap satu bagian hancur.','Clings to the canyon wall, spits acid and leaps each time a part breaks.'),kata('Bagian yang menyala: telur, perut, lalu kepala.','The glowing part: eggs, belly, then head.')],
+ ['ratumerah',14,kata('Ratu Merah','Red Queen'),kata('Induk seluruh sarang. Menyembur asam, menjerit memanggil bala, dan makin cepat tiap satu bagian hancur.','Mother of the whole nest. Spits acid, shrieks for help, and speeds up each time a part breaks.'),kata('Telur yang menyala, lalu perut, lalu kepala.','The glowing eggs, then the belly, then the head.')]];
 const ID=MUSUH.map(m=>m[0]),ISI={p:'pelari',s:'perisai',l:'peludah',m:'pemanggil',r:'ratu',t:'penerbang'};
-export const idMusuh=(jenis,tebing)=>jenis==='ratu'&&tebing?'ratutebing':jenis;
+export const idMusuh=(jenis,tebing,merah)=>jenis==='ratu'?merah?'ratumerah':tebing?'ratutebing':jenis:jenis;
 export function rapikan(b){const h={lihat:{},bunuh:{},lemah:{}};for(const i of ID){if(b?.lihat?.[i])h.lihat[i]=true;if(b?.lemah?.[i])h.lemah[i]=true;const n=Math.floor(+b?.bunuh?.[i]);if(n>0)h.bunuh[i]=n}return h}
 // Simpanan lama: misi yang sudah dimenangkan berarti musuhnya sudah ditemui, dan bintang tertentu membuktikan titik lemahnya.
-export function isiLama(b,cat,level){level.forEach((L,n)=>{if(!cat.bintang?.[n]?.[0])return;for(const s of L.serbuan)for(const k in ISI)if(s[k])b.lihat[idMusuh(ISI[k],L.tebing)]=true});
- const bt=(n,k)=>cat.bintang?.[n]?.[k];if(cat.hs>0&&b.lihat.pelari)b.lemah.pelari=true;if(bt(1,2))b.lemah.perisai=true;if(bt(3,2))b.lemah.peludah=true;if(bt(4,0))b.lemah.ratu=true;if(bt(5,2))b.lemah.penerbang=true;if(bt(9,0))b.lemah.ratutebing=true}
+export function isiLama(b,cat,level){level.forEach((L,n)=>{if(!cat.bintang?.[n]?.[0])return;for(const s of L.serbuan)for(const k in ISI)if(s[k])b.lihat[idMusuh(ISI[k],L.tebing,L.merah)]=true});
+ const bt=(n,k)=>cat.bintang?.[n]?.[k];if(cat.hs>0&&b.lihat.pelari)b.lemah.pelari=true;if(bt(1,2))b.lemah.perisai=true;if(bt(3,2))b.lemah.peludah=true;if(bt(4,0))b.lemah.ratu=true;if(bt(5,2))b.lemah.penerbang=true;if(bt(9,0))b.lemah.ratutebing=true;if(bt(14,0))b.lemah.ratumerah=true}
 // Titik lemah yang terbukti dari satu tembakan: id musuh, zona kena, hasil kena() dari musuh.js
-export function terbukti(id,zona,e){if(id==='ratu'||id==='ratutebing')return!!e.telur;if(id==='penerbang')return!!e.jatuh;if(id==='peludah')return!!e.ledak;if(!e.mati)return false;if(id==='perisai')return['kepala','perut','jantung'].includes(zona);return zona==='kepala'}
+export function terbukti(id,zona,e){if(id.startsWith('ratu'))return!!e.telur;if(id==='penerbang')return!!e.jatuh;if(id==='peludah')return!!e.ledak;if(!e.mati)return false;if(id==='perisai')return['kepala','perut','jantung'].includes(zona);return zona==='kepala'}
 
 /* ---------- Layar ---------- */
 const GAYA=`

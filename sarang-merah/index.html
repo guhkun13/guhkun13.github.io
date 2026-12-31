@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sarang Merah</title>
-<meta name="description" content="Sendirian di planet merah dengan satu senapan sniper, dan kecoa raksasa tahu kamu di mana. Bertahan dari serbuan mereka. Untuk PC, darah bisa dimatikan.">
+<meta name="description" content="Sendirian di planet merah dengan satu senapan sniper, dan kecoa raksasa tahu kamu di mana. Bertahan dari serbuan mereka. Untuk PC, darah bisa dimatikan. Also in English: a sniper versus giant roaches on a red planet.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sarang Merah">
-<meta property="og:description" content="Sendirian di planet merah dengan satu senapan sniper, dan kecoa raksasa tahu kamu di mana. Bertahan dari serbuan mereka. Untuk PC, darah bisa dimatikan.">
+<meta property="og:description" content="Sendirian di planet merah dengan satu senapan sniper, dan kecoa raksasa tahu kamu di mana. Bertahan dari serbuan mereka. Untuk PC, darah bisa dimatikan. Also in English: a sniper versus giant roaches on a red planet.">
 <meta property="og:url" content="https://guhkun13.github.io/sarang-merah/">
 <meta property="og:image" content="https://guhkun13.github.io/sarang-merah/og.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@ button{font:700 17px Saira,"Segoe UI",Arial,sans-serif;min-height:46px;padding:0
 #hPos{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;align-items:center;margin-bottom:10px;max-width:330px}#hPos span{padding:2px 10px;background:#0008;font-weight:600;text-shadow:none}#hPos .asam{background:#5c7a10}#hPos .sini{background:var(--tulang);color:var(--tinta)}#hPos .sini.asam{background:var(--asam)}#hPos kbd{font:700 16px Saira,Arial;width:28px;line-height:26px;border:2px solid var(--tulang);text-align:center;text-shadow:none;background:#0008}#hPos small{flex-basis:100%;font-size:14px}
 #menu{position:fixed;inset:0;overflow:auto}
 #rumah{min-height:100%;display:grid;grid-template:auto 1fr auto/minmax(0,1fr) auto;gap:12px 32px;padding:clamp(16px,2.6vw,40px);color:var(--tinta)}
-#rumah h1{font-size:clamp(56px,11vh,150px)}#catat{font-weight:600}#rumah .besar.kecil{font-size:24px}.pangkal{display:grid;gap:12px;align-content:center;justify-items:start}#bKitin{font-weight:700;font-size:20px;text-align:right}
+#rumah h1{font-size:clamp(56px,11vh,150px)}#catat{font-weight:600}#rumah .besar.kecil{font-size:24px}.pangkal{display:grid;gap:12px;align-content:center;justify-items:start}#kananAtas{display:flex;justify-content:flex-end;align-items:center;gap:18px}#bahasa{display:flex}#bahasa button{min-height:32px;padding:0 12px;font-size:15px;background:#f7d3b0b0;color:var(--tinta)}#bahasa button[aria-pressed=true]{background:var(--tinta);color:var(--tulang)}#bKitin{font-weight:700;font-size:20px;text-align:right}
 #daftar{display:grid;gap:6px;width:320px;max-width:100%}#daftar button{display:grid;grid-template-columns:34px 1fr;align-items:center;text-align:left;padding:4px 16px;line-height:1.25;background:#f7d3b0b0;color:var(--tinta)}#daftar button:disabled{opacity:.8}#daftar button b{font:800 28px/1 "Saira Condensed",sans-serif}#daftar small{display:block;font-weight:400;font-size:14px}#daftar button[aria-pressed=true]{background:var(--tinta);color:var(--tulang)}
 .misi{background:var(--tinta);color:var(--tulang);padding:14px 20px;max-width:470px;align-self:end;display:grid;gap:5px;line-height:1.4}.misi h2{font-size:30px}.bintang li{padding-left:26px;position:relative}.bintang li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;background:#ffffff38;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,81% 96%,50% 75%,19% 96%,29% 59%,0 36%,37% 34%)}.bintang li.ok::before{background:var(--asam)}
 .aksi{align-self:end;display:grid;gap:12px;justify-items:end}#muat{width:220px;height:6px;background:#270e0840}#muat i{display:block;height:100%;width:0;background:var(--tinta)}
@@ -61,7 +61,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;font-size:1
 <div class="hud" id="kanan"><div id="hPos" hidden></div><div><b id="hPeluru"></b></div><div id="hZoom"></div></div>
 <div class="hud" id="petunjuk"></div>
 <div id="menu">
-<main id="rumah"><p id="catat"></p><div id="bKitin"></div>
+<main id="rumah"><p id="catat"></p><div id="kananAtas"><div id="bahasa" role="group" aria-label="Bahasa / Language"><button type="button" lang="id">ID</button><button type="button" lang="en">EN</button></div><div id="bKitin"></div></div>
 <div class="pangkal"><h1>Sarang<br>Merah</h1><div id="daftar"></div></div><div></div>
 <div class="misi"><h2 id="mNama">Memuat</h2><p id="mAjar">Menyiapkan lembah Nara-4.</p><p id="mBaru"></p><ul class="bintang" id="mBintang"></ul></div>
 <div class="aksi"><details><summary>Pengaturan dan tombol</summary><div class="panel">
@@ -73,4 +73,4 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;font-size:1
 <section id="tanya" class="kotak" hidden><h2>Darah serangga?</h2><p>Kalau dimatikan, darah, luka, dan organ diganti debu dan bintang. Bisa diubah lagi di Pengaturan.</p><div class="baris"><button id="t-ya" class="utama" type="button">Tampilkan</button><button id="t-tidak" class="utama" type="button">Matikan</button></div></section>
 <section id="jeda" class="kotak" hidden><h2>Jeda</h2><p id="jedaTeks"></p><div class="baris"><button id="lanjut" class="utama" type="button">Lanjutkan</button><button id="ulangi" type="button">Ulang misi</button><button id="pulang1" type="button">Pulang dengan separuh kitin</button></div></section>
 <section id="hasil" class="kotak" hidden><h2 id="hJudul"></h2><p id="hTeks"></p><p id="hDapat"></p><ul class="bintang" id="hBintang"></ul><p id="hKet"></p><div class="baris"><button id="hUtama" class="utama" type="button"></button><button id="pulang2" type="button">Beranda</button></div></section>
-</div><script type="module" src="./main.js?v=357ba9cc"></script></body></html>
+</div><script type="module" src="./bahasa.js?v=33578dca"></script><script type="module" src="./main.js?v=33578dca"></script></body></html>

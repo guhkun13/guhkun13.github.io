@@ -1,12 +1,13 @@
+import{kata}from'./bahasa.js?v=33578dca';
 // Musuh: kecoa yang memburu pemain di posisinya sekarang (mata). Gerak ditulis sebagai satu fungsi supaya prediksi peluru sama dengan kenyataan.
 import*as T from'three';
-import{siapKecoa}from'./kecoa.js?v=357ba9cc';
-import{rakitPemanggil,rakitRatu,lahirRatu,kenaRatu,sasaranRatu,denyutRatu,majuPemanggil,majuRatu,carisembunyi,BATAS_HIDUP,PANGGIL}from'./ratu.js?v=357ba9cc';
-import{TERBANG,rakitPenerbang,cariTebing,lahirPenerbang,gerakTerbang,sisaTukik,jatuhkan,gugurkan,majuGugur,sikap}from'./penerbang.js?v=357ba9cc';
+import{siapKecoa}from'./kecoa.js?v=33578dca';
+import{rakitPemanggil,rakitRatu,lahirRatu,kenaRatu,sasaranRatu,denyutRatu,majuPemanggil,majuRatu,carisembunyi,BATAS_HIDUP,PANGGIL}from'./ratu.js?v=33578dca';
+import{TERBANG,rakitPenerbang,cariTebing,lahirPenerbang,gerakTerbang,sisaTukik,jatuhkan,gugurkan,majuGugur,sikap}from'./penerbang.js?v=33578dca';
 const R=Math.random,lerp=(a,b,t)=>a+(b-a)*t,V=()=>new T.Vector3(),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 // menetap: berjalan ke tempatnya (tx, tz) lalu diam. tuli: tidak tertarik umpan suara.
-export const JENIS={pelari:{nama:'Pelari',nilai:10,laju:14,zig:.62,jumlah:12,ancam:1},perisai:{nama:'Perisai',nilai:25,laju:6,zig:.07,jumlah:4,ancam:2.5},peludah:{nama:'Peludah',nilai:30,laju:7,zig:0,jumlah:3,ancam:3,menetap:true,tuli:true},pemanggil:{nama:'Pemanggil',nilai:50,laju:4,zig:0,jumlah:2,ancam:3,menetap:true,tuli:true},ratu:{nama:'Ratu muda',nilai:500,laju:3,zig:0,jumlah:1,ancam:9,tuli:true},penerbang:{nama:'Penerbang',nilai:35,laju:18,zig:0,jumlah:3,ancam:3,tuli:true}};
-export const ZONA={kepala:'Kepala',dada:'Dada',jantung:'Jantung',perut:'Perut',kaki:'Kaki',tanduk:'Antena',pelat:'Pelat',kantong:'Kantong asam',telur:'Telur',buntal:'Perut',sayap:'Pangkal sayap',selaput:'Selaput sayap'};
+export const JENIS={pelari:{nama:kata('Pelari','Runner'),nilai:10,laju:14,zig:.62,jumlah:12,ancam:1},perisai:{nama:kata('Perisai','Shieldback'),nilai:25,laju:6,zig:.07,jumlah:4,ancam:2.5},peludah:{nama:kata('Peludah','Spitter'),nilai:30,laju:7,zig:0,jumlah:3,ancam:3,menetap:true,tuli:true},pemanggil:{nama:kata('Pemanggil','Caller'),nilai:50,laju:4,zig:0,jumlah:2,ancam:3,menetap:true,tuli:true},ratu:{nama:kata('Ratu muda','Young Queen'),nilai:500,laju:3,zig:0,jumlah:1,ancam:9,tuli:true},penerbang:{nama:kata('Penerbang','Flyer'),nilai:35,laju:18,zig:0,jumlah:3,ancam:3,tuli:true}};
+export const ZONA={kepala:kata('Kepala','Head'),dada:kata('Dada','Chest'),jantung:kata('Jantung','Heart'),perut:kata('Perut','Belly'),kaki:kata('Kaki','Leg'),tanduk:kata('Antena','Antenna'),pelat:kata('Pelat','Plate'),kantong:kata('Kantong asam','Acid sac'),telur:kata('Telur','Egg'),buntal:kata('Perut','Belly'),sayap:kata('Pangkal sayap','Wing base'),selaput:kata('Selaput sayap','Wing membrane')};
 export const ISI=1.8; // detik kantong menggembung sebelum menyembur
 const ORGAN={otak:[0,.53,.88,.13],jantung:[0,.56,.02,.15]};
 export function buatMusuh({scene,tinggi,terlihat,bersihLuka,batuan,gigit,debu,mata,pos,siaga,ludah,peristiwa=()=>true,ngarai,wilayah=()=>0,posKini=()=>pos[1],lihatTitik}){

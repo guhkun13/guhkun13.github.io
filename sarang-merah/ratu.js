@@ -1,10 +1,11 @@
+import{kata}from'./bahasa.js?v=33578dca';
 // Pemanggil dan Ratu muda (2C): bentuk, tahap Ratu, dan jadwal panggilan serta tetasan. Musuh lain tetap di musuh.js.
 import*as T from'three';
 const R=Math.random;
 export const PANGGIL={tiap:20,siap:2,maks:2,n:6},BATAS_HIDUP=12; // detik hidup per panggilan, lama peringatan, panggilan per Pemanggil, Pelari per panggilan, musuh hidup sekaligus
 export const TETAS={awal:12,tiap:18.5,habis:26},GIGIT_RATU=2; // detik; nyawa yang hilang bila Ratu sampai
 // n = kena yang dibutuhkan; zona = bagian tubuh yang terbuka pada tahap itu
-export const TAHAP=[{nama:'Telur',zona:'telur',n:5,incar:'Pecahkan telur yang menyala di punggungnya.'},{nama:'Perut',zona:'buntal',n:3,incar:'Tembak perut besarnya yang menyala.'},{nama:'Kepala',zona:'kepala',n:2,incar:'Tembak kepalanya yang menyala.'}];
+export const TAHAP=[{nama:kata('Telur','Eggs'),zona:'telur',n:5,incar:kata('Pecahkan telur yang menyala di punggungnya.','Burst the glowing eggs on her back.')},{nama:kata('Perut','Belly'),zona:'buntal',n:3,incar:kata('Tembak perut besarnya yang menyala.','Shoot her big glowing belly.')},{nama:kata('Kepala','Head'),zona:'kepala',n:2,incar:kata('Tembak kepalanya yang menyala.','Shoot her glowing head.')}];
 const bola=new T.SphereGeometry(1,30,20),kerucut=new T.ConeGeometry(.055,1,9).translate(0,.5,0);
 const halo=(map,color,o)=>new T.Sprite(new T.SpriteMaterial({map,color,transparent:true,opacity:o,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
 const tempel=(m,g,mat,bag,ke=m.tubuh)=>{const o=new T.Mesh(g,mat);o.userData={bag,mat};o.castShadow=o.receiveShadow=true;ke.add(o);m.mesh.push(o);return o};

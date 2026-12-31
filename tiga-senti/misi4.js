@@ -9,7 +9,7 @@ const acak=(a,b)=>a+Math.random()*(b-a),jepit=(x,a,b)=>Math.min(b,Math.max(a,x))
 const TEPI=32,JARAK=1.4;
 
 // semut dari kode: kepala, dada, perut, enam kaki, dua sungut; maju ke +z. fase 0/1 = dua sikap kaki
-function bentuk(fase,kepala,cKepala,cBadan){const bag=[];
+export function bentuk(fase,kepala,cKepala,cBadan){const bag=[];
  const warnai=(g,w)=>{const c=new T.Color(w),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)c.toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3));g.deleteAttribute('uv');bag.push(g)};
  const bola=(r,sx,sy,sz,y,z,w)=>warnai(new T.SphereGeometry(r,9,7).scale(sx,sy,sz).translate(0,y,z),w);
  const ruas=(a,b,r,w)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),g=new T.CylinderGeometry(r,r,d.length(),4,1,true);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));g.translate(...A.add(B).multiplyScalar(.5).toArray());warnai(g,w)};

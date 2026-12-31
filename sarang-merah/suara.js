@@ -7,7 +7,7 @@ export function mulai(){if(c){c.resume();return}
 export function setAngin(v){if(c)angin.gain.setTargetAtTime(.012+v*.011,c.currentTime,.6)}
 function derau(t,dur,vol,lp,hp=20){const n=c.createBufferSource();n.buffer=buf;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(lp,t);f.frequency.exponentialRampToValueAtTime(Math.max(80,lp*.12),t+dur);const h=c.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f).connect(h).connect(g).connect(out);n.start(t,Math.random()*1.5,dur+.05)}
 function nada(t,fr,dur,vol,to){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(fr,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.05)}
-export function tembak(){if(!c)return;const t=c.currentTime;derau(t,.09,1.6,14000,300);derau(t,.55,1.3,2600);nada(t,130,.28,1.2,38);
+export function tembak(redam){if(!c)return;const t=c.currentTime;if(redam){derau(t,.14,.6,3200,250);nada(t,150,.12,.4,60);return}derau(t,.09,1.6,14000,300);derau(t,.55,1.3,2600);nada(t,130,.28,1.2,38);
  [[.35,.22,900],[.9,.3,700],[1.7,.18,500],[2.6,.09,380]].forEach(([d,v,l])=>derau(t+d,1.5,v,l))}
 export function klik(d=0,f=2400,v=.25){if(!c)return;const t=c.currentTime+d;derau(t,.035,v,f*2,f*.4);nada(t,f*.6,.03,v*.25)}
 export function bolt(){klik(0,1900,.35);klik(.17,1300,.4);klik(.5,1500,.45);klik(.68,2200,.4)}

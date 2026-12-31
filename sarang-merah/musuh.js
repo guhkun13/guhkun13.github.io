@@ -1,8 +1,8 @@
 // Musuh: kecoa yang memburu pemain di posisinya sekarang (mata). Gerak ditulis sebagai satu fungsi supaya prediksi peluru sama dengan kenyataan.
 import*as T from'three';
-import{siapKecoa}from'./kecoa.js?v=3bf53ea6';
-import{rakitPemanggil,rakitRatu,lahirRatu,kenaRatu,sasaranRatu,denyutRatu,majuPemanggil,majuRatu,carisembunyi,BATAS_HIDUP,PANGGIL}from'./ratu.js?v=3bf53ea6';
-import{TERBANG,rakitPenerbang,cariTebing,lahirPenerbang,gerakTerbang,sisaTukik,jatuhkan,gugurkan,majuGugur,sikap}from'./penerbang.js?v=3bf53ea6';
+import{siapKecoa}from'./kecoa.js?v=357ba9cc';
+import{rakitPemanggil,rakitRatu,lahirRatu,kenaRatu,sasaranRatu,denyutRatu,majuPemanggil,majuRatu,carisembunyi,BATAS_HIDUP,PANGGIL}from'./ratu.js?v=357ba9cc';
+import{TERBANG,rakitPenerbang,cariTebing,lahirPenerbang,gerakTerbang,sisaTukik,jatuhkan,gugurkan,majuGugur,sikap}from'./penerbang.js?v=357ba9cc';
 const R=Math.random,lerp=(a,b,t)=>a+(b-a)*t,V=()=>new T.Vector3(),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 // menetap: berjalan ke tempatnya (tx, tz) lalu diam. tuli: tidak tertarik umpan suara.
 export const JENIS={pelari:{nama:'Pelari',nilai:10,laju:14,zig:.62,jumlah:12,ancam:1},perisai:{nama:'Perisai',nilai:25,laju:6,zig:.07,jumlah:4,ancam:2.5},peludah:{nama:'Peludah',nilai:30,laju:7,zig:0,jumlah:3,ancam:3,menetap:true,tuli:true},pemanggil:{nama:'Pemanggil',nilai:50,laju:4,zig:0,jumlah:2,ancam:3,menetap:true,tuli:true},ratu:{nama:'Ratu muda',nilai:500,laju:3,zig:0,jumlah:1,ancam:9,tuli:true},penerbang:{nama:'Penerbang',nilai:35,laju:18,zig:0,jumlah:3,ancam:3,tuli:true}};

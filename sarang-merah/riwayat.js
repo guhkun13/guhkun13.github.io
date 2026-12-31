@@ -1,7 +1,8 @@
-import{kata}from'./bahasa.js?v=066d414f';
+import{kata}from'./bahasa.js?v=e01f2cbc';
 // Menu Riwayat versi. Setiap terbit: tambah satu baris di PALING ATAS VERSI. Isinya hanya yang sudah tayang dan terasa oleh pemain.
 // [nomor, tanggal terbit WITA, judul, [perubahan]]
 const VERSI=[
+['0.10','2026-12-31',kata('Yang memanggil dan Kargo jatuh','The one who calls and Fallen cargo'),[kata('Misi 7: Pemanggil pindah persembunyian setiap selesai memanggil.','Mission 7: the Caller changes hiding places after every call.'),kata('Misi 8: jaga kargo bantuan yang digerogoti kecoa.','Mission 8: protect a supply crate the roaches are gnawing at.'),kata('Pemanggil di misi 5 tidak lagi tertutup batu dari semua pos.','Callers in mission 5 are no longer hidden by rocks from every post.')]],
 ['0.9','2026-12-31',kata('Prestasi','Achievements'),[kata('18 prestasi dengan hadiah kitin. Catatan lamamu langsung dihitung.','18 achievements with chitin rewards. Your past record counts right away.'),kata('Lima pangkat, dari Rekrut sampai Legenda.','Five ranks, from Recruit to Legend.')]],
 ['0.8','2026-12-31',kata('Riwayat versi','Version history'),[kata('Menu ini: lihat apa yang baru di setiap versi.','This menu: see what is new in each version.'),kata('Tujuan bintang di beranda kini ikut berbahasa Inggris.','The star goal on the home screen now appears in English too.')]],
 ['0.7','2026-12-31',kata('Dua bahasa','Two languages'),[kata('Main dalam bahasa Indonesia atau Inggris.','Play in Indonesian or English.')]],

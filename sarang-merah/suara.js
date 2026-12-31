@@ -1,12 +1,15 @@
 // Semua suara disintesis, tanpa berkas audio.
-let c,out,buf,angin;
+let c,out,buf,angin,ke,arah;
 export function mulai(){if(c){c.resume();return}
  c=new (window.AudioContext||window.webkitAudioContext)();out=c.createDynamicsCompressor();out.connect(c.destination);
  buf=c.createBuffer(1,c.sampleRate*3,c.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const n=c.createBufferSource();n.buffer=buf;n.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=320;f.Q.value=.5;angin=c.createGain();angin.gain.value=.02;n.connect(f).connect(angin).connect(out);n.start()}
 export function setAngin(v){if(c)angin.gain.setTargetAtTime(.012+v*.011,c.currentTime,.6)}
-function derau(t,dur,vol,lp,hp=20){const n=c.createBufferSource();n.buffer=buf;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(lp,t);f.frequency.exponentialRampToValueAtTime(Math.max(80,lp*.12),t+dur);const h=c.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f).connect(h).connect(g).connect(out);n.start(t,Math.random()*1.5,dur+.05)}
-function nada(t,fr,dur,vol,to){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(fr,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.05)}
+function derau(t,dur,vol,lp,hp=20){const n=c.createBufferSource();n.buffer=buf;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(lp,t);f.frequency.exponentialRampToValueAtTime(Math.max(80,lp*.12),t+dur);const h=c.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f).connect(h).connect(g).connect(ke||out);n.start(t,Math.random()*1.5,dur+.05)}
+function nada(t,fr,dur,vol,to){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(fr,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ke||out);o.start(t);o.stop(t+dur+.05)}
+// bunyi dari kiri (-1) sampai kanan (1). putar() menggeser bunyi terakhir yang masih berjalan saat pemain menoleh
+export function dari(p,bunyi){if(!c)return;arah=c.createStereoPanner();arah.pan.value=p;arah.connect(out);ke=arah;try{bunyi()}finally{ke=null}}
+export function putar(p){if(arah)arah.pan.setTargetAtTime(p,c.currentTime,.05)}
 export function tembak(redam){if(!c)return;const t=c.currentTime;if(redam){derau(t,.14,.6,3200,250);nada(t,150,.12,.4,60);return}derau(t,.09,1.6,14000,300);derau(t,.55,1.3,2600);nada(t,130,.28,1.2,38);
  [[.35,.22,900],[.9,.3,700],[1.7,.18,500],[2.6,.09,380]].forEach(([d,v,l])=>derau(t+d,1.5,v,l))}
 export function klik(d=0,f=2400,v=.25){if(!c)return;const t=c.currentTime+d;derau(t,.035,v,f*2,f*.4);nada(t,f*.6,.03,v*.25)}
@@ -40,3 +43,6 @@ export function dengung(jarak){if(!c)return;const t=c.currentTime,v=Math.min(.3,
 export function tukik(){if(!c)return;const t=c.currentTime;for(let i=0;i<3;i++){nada(t+i*.3,980,.26,.4,620);nada(t+i*.3+.01,1310,.24,.2,830)}derau(t+.7,4,.45,2600,500);nada(t+1.2,240,3.4,.28,760)}
 export function sambar(){if(!c)return;const t=c.currentTime;derau(t,.6,1,3600,150);nada(t,300,.5,.4,90)}
 export function tetas(){if(!c)return;const t=c.currentTime;for(let i=0;i<6;i++){derau(t+i*.07,.06,.2,5200,1600);nada(t+i*.07,520-i*40,.06,.14,260)}}
+// gigitan pada kargo: logam digerogoti
+export function kunyah(){if(!c)return;const t=c.currentTime;for(let i=0;i<3;i++)derau(t+i*.07,.05,.16,3400,700);nada(t,190,.1,.12,120)}
+export function kargoHancur(){if(!c)return;const t=c.currentTime;derau(t,1.1,1.1,2400);nada(t,110,.9,.9,26);[1,2.3,3.9].forEach((k,i)=>nada(t+.05,310*k,1.2/(i+1),.22))}

@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=066d414f';
+import{kata}from'./bahasa.js?v=e01f2cbc';
 // Pemanggil dan Ratu muda (2C): bentuk, tahap Ratu, dan jadwal panggilan serta tetasan. Musuh lain tetap di musuh.js.
 import*as T from'three';
 const R=Math.random;
@@ -40,14 +40,15 @@ export function denyutRatu(m,dt){const u=.5+.5*Math.sin(m.jam*6),h=m.hidup;m.kil
  if(m.tahap===0){m.pijar.position.set(0,1.25,-.95);m.pijar.scale.setScalar(2.6)}else if(m.tahap===1){m.pijar.position.set(0,.8,-1.1);m.pijar.scale.setScalar(3.6)}else{m.pijar.position.set(0,.52,.95);m.pijar.scale.setScalar(1.8)}}
 
 // Pemanggil: tiap 20 detik hidup memberi peringatan 2 detik, lalu memanggil. Mati di tengah peringatan = panggilan batal.
-export function majuPemanggil(m,dt,a){m.tHidup+=dt;if(m.isi>0){m.isi+=dt;m.kembung(Math.min(1,m.isi/.35));if(m.isi>=PANGGIL.siap){m.isi=0;m.kembung(0);m.panggilan++;m.tPanggil=PANGGIL.tiap-PANGGIL.siap;a.panggil(m)}return}
- if(m.k8)m.kembung(0);if(m.panggilan>=PANGGIL.maks)return;m.tPanggil-=dt;if(m.tPanggil<=0&&a.ruang()>=3&&a.siap(m))m.isi=.001}
+export function majuPemanggil(m,dt,a){m.tHidup+=dt;if(m.isi>0){m.isi+=dt;m.kembung(Math.min(1,m.isi/.35));if(m.isi>=PANGGIL.siap){m.isi=0;m.kembung(0);m.panggilan++;m.tPanggil=PANGGIL.tiap-PANGGIL.siap;a.panggil(m);if(a.pindah())a.lari(m)}return}
+ if(m.k8)m.kembung(0);if(m.lari){if(m.tiba){m.lari=false;m.v=m.vJalan;a.sampai(m)}return}if(m.panggilan>=(a.pindah()?.maks??PANGGIL.maks))return;m.tPanggil-=dt;if(m.tPanggil<=0&&a.ruang()>=3&&a.siap(m))m.isi=.001}
 export function majuRatu(m,dt,a){m.tHidup+=dt;if(m.mundur>0)return;m.tTetas-=dt;if(m.tTetas>0)return;const n=Math.min(a.ruang(),sisaTelur(m)>2?3:sisaTelur(m)?2:1);if(!n){m.tTetas=3;return}m.tTetas=(sisaTelur(m)?TETAS.tiap:TETAS.habis)*(.92+R()*.16);a.tetas(m,n)}
 // tempat sembunyi 330-380 m: diutamakan di balik atau samping batu, terlihat dari sedikitnya satu pos, makin sedikit pos yang melihat makin baik
-export function carisembunyi({batuan,pos,terlihat,hindar=[]}){const lihat=(x,z)=>pos.filter(o=>[[0,0],[2,0],[-2,0],[0,1.6],[0,-1.6]].every(([a,b])=>terlihat(x+a,z+b,o))).length,kosong=(x,z)=>batuan.every(([bx,,bz,br])=>Math.hypot(bx-x,bz-z)>br+1.9)&&hindar.every(h=>Math.hypot(h.x-x,h.z-z)>30);let b=null;
- const coba=(x,z,batu)=>{const D=Math.hypot(x,z);if(D<330||D>380||!kosong(x,z))return;const n=lihat(x,z);if(!n)return;const s=(batu?0:4)+n*.6+R()*1.6;if(!b||s<b.s)b={x,z,s,n,batu}};
- for(const[bx,,bz,br]of batuan){const D=Math.hypot(bx,bz);if(br<.7||D<322||D>382||Math.abs(bx/bz)>.62||bz>0)continue;for(let i=0;i<16;i++){const a=i/16*6.283,l=br+2.4;coba(bx+Math.sin(a)*l,bz+Math.cos(a)*l,true)}}
- for(let i=0;i<60&&!(b&&(b.batu||i>25));i++){const a=(R()-.5)*.7,D=332+R()*46;coba(Math.sin(a)*D,-Math.cos(a)*D,false)}
+// bebas(): batu yang digambar lonjong dan lebih panjang dari bola tabraknya, jadi sedikitnya satu pos harus lolos dari bentuk lonjong itu. dalam: jaga tetap di lantai ngarai. dari: tempat lama, jalur ke tempat baru tidak menembus batu
+export function carisembunyi({batuan,pos,terlihat,tinggi,hindar=[],d:[d0,d1]=[330,380],dalam=null,dari=null}){const bebas=(x,z,o)=>{const y=tinggi(x,z)+.9;return batuan.every(([bx,by,bz,br,put=0])=>{const c=Math.cos(put),n=Math.sin(put),A=br*1.04+1,B=br*1.9+1,lk=(x,z)=>[(x*c-z*n)/A,(x*n+z*c)/B+.1],[ax,az]=lk(o.x-bx,o.z-bz),[ex,ez]=lk(x-bx,z-bz),dx=ex-ax,dz=ez-az,u=Math.min(1,Math.max(0,-(ax*dx+az*dz)/(dx*dx+dz*dz)));return Math.hypot(ax+dx*u,az+dz*u)>1||o.y+(y-o.y)*u>by+br*1.4+.6})},lewat=(x,z)=>{if(!dari)return 0;const X=x-dari.x,Z=z-dari.z,l=X*X+Z*Z,j=Math.sqrt(l);return(batuan.some(([bx,,bz,br])=>{const u=((bx-dari.x)*X+(bz-dari.z)*Z)/l;return u>.05&&u<.95&&Math.hypot(dari.x+X*u-bx,dari.z+Z*u-bz)<br+1.5})?3:0)+(j>95?(j-95)*.05:0)};const lihat=(x,z)=>pos.filter(o=>[[0,0],[2,0],[-2,0],[0,1.6],[0,-1.6]].every(([a,b])=>terlihat(x+a,z+b,o))).length,kosong=(x,z)=>batuan.every(([bx,,bz,br])=>Math.hypot(bx-x,bz-z)>br+1.9)&&hindar.every(h=>Math.hypot(h.x-x,h.z-z)>30);let b=null;
+ const coba=(x,z,batu)=>{const D=Math.hypot(x,z);if(D<d0||D>d1||dalam&&Math.abs(dalam(x,z,5)-x)>.01||!kosong(x,z))return;const n=lihat(x,z);if(!n||!pos.some(o=>terlihat(x,z,o)&&bebas(x,z,o)))return;const s=(batu?0:4)+n*.6+lewat(x,z)+R()*1.6;if(!b||s<b.s)b={x,z,s,n,batu}};
+ for(const[bx,,bz,br]of batuan){const D=Math.hypot(bx,bz);if(br<.7||D<d0-8||D>d1+2||Math.abs(bx/bz)>.62||bz>0)continue;for(let i=0;i<16;i++){const a=i/16*6.283,l=br+2.4;coba(bx+Math.sin(a)*l,bz+Math.cos(a)*l,true)}}
+ for(let i=0;i<60&&!(b&&(b.batu||i>25));i++){const a=(R()-.5)*.7,D=d0+2+R()*(d1-d0-4);coba(Math.sin(a)*D,-Math.cos(a)*D,false)}
  // jaring pengaman: sapu seluruh busur sampai ada yang terlihat
- for(let a=0;a<.9&&!b;a+=.03)for(const s of[1,-1])for(let D=332;D<380;D+=8)coba(Math.sin(a*s)*D,-Math.cos(a*s)*D,false);
+ for(let a=0;a<.9&&!b;a+=.03)for(const s of[1,-1])for(let D=d0+2;D<d1;D+=8)coba(Math.sin(a*s)*D,-Math.cos(a*s)*D,false);
  return b}

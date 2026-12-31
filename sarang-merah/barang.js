@@ -1,7 +1,7 @@
-import{kata}from'./bahasa.js?v=066d414f';
+import{kata}from'./bahasa.js?v=e01f2cbc';
 // Efek item saat bermain (2B). Posisi pemain selalu dibaca dari o.mata(), karena pemain bisa berpindah pos.
 import*as T from'three';
-import{punya,pakai}from'./toko.js?v=066d414f';
+import{punya,pakai}from'./toko.js?v=e01f2cbc';
 export const RANJAU={radius:6,picu:3.5,tunda:.3,siap:.6,dekat:12,jauh:28},UMPAN={lama:12,dengar:220,dekat:35,jauh:90},ZOOM={biasa:[3,12],teropong:[4,16]},BOLT=1.15;
 const GAYA=`#hTas{right:24px;bottom:178px;display:grid;gap:4px;justify-items:end;font-weight:600}#hTas div{background:#270e08b0;padding:3px 10px}#hTas b{display:inline-block;min-width:20px;margin-right:6px;color:var(--asam)}#hTas .pakai{background:var(--asam);color:var(--tinta);text-shadow:none}#hTas .pakai b{color:inherit}`;
 // o: scene, tinggi, batuan, cat, g, atur, S, debu, darah, simpan, pesan, H8, mata(), arah(), misi(), sinema(), akhir(), jarakTanah(), sibuk() = sedang pindah pos, pecah(r) = kantong Peludah meledak, hantamRatu(r,nama) = satu kena pada Ratu dan kalimatnya

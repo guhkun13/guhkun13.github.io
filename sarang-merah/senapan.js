@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=e01f2cbc';
+import{kata}from'./bahasa.js?v=9155b723';
 // Senapan yang bisa dibeli. Angka di sini aman disetel sendiri.
 // jeda: detik sesudah menembak sebelum bolt bergerak. bolt: pengali laju bolt. isi: pengali laju isi peluru. betah: tembakan dari satu pos sebelum mereka memutar.
 export const SENAPAN=[

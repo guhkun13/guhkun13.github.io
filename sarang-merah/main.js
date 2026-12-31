@@ -1,24 +1,24 @@
-import{kata}from'./bahasa.js?v=e01f2cbc';
+import{kata}from'./bahasa.js?v=9155b723';
 import * as THREE from 'three';
 import{GLTFLoader}from'./vendor/GLTFLoader.js';
 import{RGBELoader}from'./vendor/RGBELoader.js';
-import*as B from'./balistik.js?v=e01f2cbc';
-import*as S from'./suara.js?v=e01f2cbc';
-import{buatMusuh,ZONA,JENIS}from'./musuh.js?v=e01f2cbc';
-import{buatMisi,LEVEL,HADIAH,KARGO}from'./misi.js?v=e01f2cbc';
-import{cariSenapan}from'./senapan.js?v=e01f2cbc';
-import{TAHAP,GIGIT_RATU,PANGGIL,sisaTelur}from'./ratu.js?v=e01f2cbc';
-import{buatKargo}from'./kargo.js?v=e01f2cbc';
-import{TERBANG}from'./penerbang.js?v=e01f2cbc';
-import{buatPos,POS}from'./pos.js?v=e01f2cbc';
-import{buatAsam,RADIUS}from'./asam.js?v=e01f2cbc';
-import{buatBayangan}from'./bayangan.js?v=e01f2cbc';
-import{buatDarah}from'./darah.js?v=e01f2cbc';
-import{RUPA,LAPIS,buatNgarai,langit as buatLangit,buatDebuAngin}from'./wilayah.js?v=e01f2cbc';
-/* 2B */import{buatToko,faktorKitin}from'./toko.js?v=e01f2cbc';
-import{buatRiwayat}from'./riwayat.js?v=e01f2cbc';
-import{buatPrestasi}from'./prestasi.js?v=e01f2cbc';
-/* 2B */import{buatBarang}from'./barang.js?v=e01f2cbc';
+import*as B from'./balistik.js?v=9155b723';
+import*as S from'./suara.js?v=9155b723';
+import{buatMusuh,ZONA,JENIS}from'./musuh.js?v=9155b723';
+import{buatMisi,LEVEL,HADIAH,KARGO}from'./misi.js?v=9155b723';
+import{cariSenapan}from'./senapan.js?v=9155b723';
+import{TAHAP,GIGIT_RATU,PANGGIL,sisaTelur}from'./ratu.js?v=9155b723';
+import{buatKargo}from'./kargo.js?v=9155b723';
+import{TERBANG}from'./penerbang.js?v=9155b723';
+import{buatPos,POS}from'./pos.js?v=9155b723';
+import{buatAsam,RADIUS}from'./asam.js?v=9155b723';
+import{buatBayangan}from'./bayangan.js?v=9155b723';
+import{buatDarah}from'./darah.js?v=9155b723';
+import{RUPA,LAPIS,buatNgarai,langit as buatLangit,buatDebuAngin}from'./wilayah.js?v=9155b723';
+/* 2B */import{buatToko,faktorKitin}from'./toko.js?v=9155b723';
+import{buatRiwayat}from'./riwayat.js?v=9155b723';
+import{buatPrestasi}from'./prestasi.js?v=9155b723';
+/* 2B */import{buatBarang}from'./barang.js?v=9155b723';
 const MIL=.001;const $=i=>document.getElementById(i),{sin,cos,tan,abs,max,min,hypot,PI,random,exp,floor}=Math;
 const fmt=(n,d=1)=>n.toFixed(d).replace('.',kata(',','.')),clamp=(v,a,b)=>min(b,max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 
@@ -117,6 +117,15 @@ function pakaiWilayah(n){if(n===wil)return;batuSembunyi(false);kargo?.taruh(fals
 function rupaWilayah(){const r=RUPA[wil];scene.fog.color.set(r.kabut);scene.fog.density=r.pekat;matahari.color.set(r.surya);matahari.intensity=r.kuat;arahSurya.copy(suryaWil[wil]);scene.background=langitWil[wil];document.body.classList.toggle('ngarai',!!wil)}
 const wilayahLevel=()=>LEVEL[LV()].wilayah||0;
 
+/* ---------- Badai (misi 9): semua angkanya di sini ---------- */
+const BADAI={kabut:0x9a7266,pekatKencang:.0102,pekatJeda:.0063,pandangKencang:150,pandangJeda:240,derik:1.7};
+const badai=()=>!!misi&&!!LEVEL[misi.n].badai;
+const buta=r=>badai()&&r.jarak()>g.pandang;
+let tDerik=0,iDerik=0;
+function majuBadai(dt){if(!badai())return;const k=clamp((ngarai.alun(g.t)-.14)/.86,0,1);g.pandang=lerp(BADAI.pandangJeda,BADAI.pandangKencang,k);scene.fog.density=lerp(BADAI.pekatJeda,BADAI.pekatKencang,k);scene.fog.color.set(BADAI.kabut);(warnaBadai??=new THREE.Color(BADAI.kabut));scene.background=warnaBadai;matahari.intensity=2.2;
+ if((tDerik-=dt)>0||g.dengar)return;tDerik=BADAI.derik;const L=H8.hidup().filter(r=>r.keadaan==='maju'&&buta(r)).sort((a,b)=>a.jarak()-b.jarak()).slice(0,4);if(!L.length)return;const r=L[iDerik++%L.length];g.dengar={r,t:1.2};S.dari(geser(r.pos),()=>S.derik(r.jarak()))}
+let warnaBadai;
+
 /* ---------- Bendera angin ---------- */
 function buatBendera(){const besi=new THREE.MeshStandardMaterial({color:0x4b443a,roughness:.75,metalness:.6});
  const kain=new THREE.MeshStandardMaterial({color:0xe8f0f2,side:THREE.DoubleSide,roughness:.9});
@@ -158,7 +167,7 @@ function kenaTanah(p,d,j){let t=.5;
 const terlihat=(x,z,o=mata)=>{const y=tinggi(x,z);return[.45,1.2].every(h=>{const d=new THREE.Vector3(x-o.x,y+h-o.y,z-o.z),j=d.length();d.normalize();return kenaTanah(o,d,j-.5)>=j-.6&&kenaBatu(o,d,j)>=j})};
 
 const lihatTitik=(p,o=mata)=>{const d=tv.copy(p).sub(o),j=d.length();d.divideScalar(j);return kenaTanah(o,d,j)>=j&&kenaBatu(o,d,j)>=j};
-const lihatMusuh=(r,o=mata)=>r.udara?lihatTitik(r.pusat(new THREE.Vector3()),o):terlihat(r.pos.x,r.pos.z,o);
+const lihatMusuh=(r,o=mata)=>r.udara||r.tebing?lihatTitik(r.pusat(new THREE.Vector3()),o):terlihat(r.pos.x,r.pos.z,o);
 
 /* ---------- Catatan pemain ---------- */
 const KUNCI='sarang-merah-v1',KOSONG={kitin:0,bintang:{},buka:0,hs:0,bunuh:0,tembak:0,kena:0,jauh:0,main:0,pilih:0,set:{animasi:true,darah:null}};
@@ -205,7 +214,7 @@ function kenaRusa(b,h){const r=h.rusa,D=Math.round(h.titik.distanceTo(b.o)),hs=h
  if(e.ledak)ledakan(r);else nanti(D/B.SUARA,()=>atur.darah?S.daging(D):S.klik(0,900,.3));
  if(!e.ledak){const k=hs?1.35:h.zona==='kaki'?.45:1.1;b.luar=H8.keluar(h,b.arah);b.luar.kuat=k;b.luar.lokal=h.tulang.worldToLocal(b.luar.titik.clone());if(!atur.darah)debu(h.titik.x,h.titik.y,h.titik.z,3,.05,0xe8dcc0,1);else{darah.masuk(r,h.tulang,h.titik,b.arah,k);const gen=()=>darah.genangan(o=>o.copy(b.luar.lokal).applyMatrix4(h.tulang.matrixWorld),.55+k*.45);if(e.mati&&r.gugur)r.saatDarat=gen;else if(e.mati)gen();else r.berdarah=!e.jatuh}}
  cat.kena++;g.st.kena++;g.runtun++;cat.jauh=max(cat.jauh,D);if(e.ratu&&!e.mati){pesan(efekRatu(r,e,D,b.arah),e.ganti?5:3);simpan();return}if(e.jatuh){g.st.jatuh++;S.pekik(D);percik(h.titik,16,.3,0xffb040,2,.8);pesan(kata(`Pangkal sayapnya putus, ${D} m! Ia jatuh dan masih merayap, habisi.`,`Wing base severed, ${D} m! It fell and is still crawling, finish it.`),4.5);if(misi?.fase==='intai')nanti(.35,()=>misi?.bangun());simpan();return}if(!e.mati){pesan(kata(`Kakinya kena, ${D} m. Ia melambat, tembak lagi.`,`Leg hit, ${D} m. It slowed down, shoot again.`),3);return}
- cat.bunuh++;g.st.bunuh++;if(hs){cat.hs++;g.st.hs++;g.denyut=performance.now()}if(r.jenis==='perisai'&&(h.zona==='perut'||h.zona==='jantung'))g.st.perut++;if(D<=50)g.st.berani++;
+ cat.bunuh++;g.st.bunuh++;if(hs){cat.hs++;g.st.hs++;g.denyut=performance.now()}if(r.jenis==='perisai'&&(h.zona==='perut'||h.zona==='jantung'))g.st.perut++;if(D<=50)g.st.berani++;if(D>=150)g.st.jauhB++;
  if(e.ratu)S.ratu();const nilai=e.ratu?nilaiRatu():Math.round(r.j.nilai*/* 2B */faktorKitin(misi)*(hs?1.5:1)*(D<=50?2:1));g.kitin+=nilai;b.nilai=nilai;b.mati8=true;S.pekik(D);
  pesan(kata(`${hs?'Headshot':z}. ${r.j.nama}, ${D} m. +${nilai} kitin${D<=50&&!e.ratu?', dekat sekali':''}${g.runtun===3?'. Tiga beruntun: bolt lebih cepat':''}`,`${hs?'Headshot':z}. ${r.j.nama}, ${D} m. +${nilai} chitin${D<=50&&!e.ratu?', point blank':''}${g.runtun===3?'. Three in a row: faster bolt':''}`),3.5);if(misi?.fase==='intai')nanti(.35,()=>misi?.bangun());simpan()}
 // Ratu: kitinnya tetap, tanpa pengali. Pantulan dan telur pecah punya tanda sendiri, dan ledakan dihitung paling banyak satu kena.
@@ -223,13 +232,15 @@ function peristiwa(n,r,k,sisi){if(!g.main||akhirT||!misi)return n==='sisi'?0:fal
  if(n==='mendarat'){const D=r.jarak();nanti(D/B.SUARA,()=>S.tanah(D/3));if(D<60)S.roboh();r.saatDarat?.();r.saatDarat=null;return}
  if(n==='sambar'){S.sambar();if(hypot(r.u.tx0-mata.x,r.u.tz0-mata.z)<TERBANG.kena)gigit(r);else{g.st.hindar++;pesan(kata('Tukikannya meleset! Ia naik lagi, tembak sekarang.','Its dive missed! It is climbing, shoot now.'),3)}return}
  if(n==='kunyah'){kunyah(r);return}
+ if(n==='lompat'){S.ratu();pesan(kata(`Ratu melompat! Cari di dinding ${r.loncat.ke.x<mata.x?'kiri':'kanan'}.`,`The Queen leaps! Look at the ${r.loncat.ke.x<mata.x?'left':'right'} wall.`),3.5);return}
+ if(n==='hinggap'){S.tanah(60);return}
  if(n==='siap'){dengar(r,S.siapPanggil);return true}
  if(n==='panggil'){g.st.panggil++;g.st.terpanggil+=k;dengar(r,S.panggil);pesan(k?kata(`Pemanggil mendatangkan ${k} Pelari!`,`The Caller brought in ${k} Runners!`):kata('Panggilannya tidak dijawab.','Its call went unanswered.'),3.5)}
  if(n==='sisi'){if(!adaPos()||pos.diam<sen().betah)return 0;pos.diam=0;g.st.samping++;return random()<.5?-1:1}
  if(n==='tetas'&&k){S.tetas();pesan(sisi?kata(`Kamu terlalu lama di satu pos. ${k} Pelari memutar dari ${sisi<0?'kiri':'kanan'}!`,`Too long in one post. ${k} Runners are flanking from the ${sisi<0?'left':'right'}!`):kata(`Ratu menetaskan ${k} Pelari.`,`The Queen hatched ${k} Runners.`),3)}}
 // ---------- misi 7: arah suara Pemanggil ----------
 const berpindah=()=>misi&&LEVEL[misi.n].pindah,sudut=p=>{const a=g.yaw-Math.atan2(-(p.x-mata.x),-(p.z-mata.z));return Math.atan2(sin(a),cos(a))},geser=p=>clamp(sudut(p)/.3,-1,1); // sebarannya hanya sekitar 20 derajat, jadi geserannya diperbesar
-function dengar(r,bunyi){if(!berpindah())return bunyi();g.dengar={r,t:3};S.dari(geser(r.pos),bunyi)}
+function dengar(r,bunyi){if(!berpindah()&&!badai())return bunyi();g.dengar={r,t:3};S.dari(geser(r.pos),bunyi)}
 function majuDengar(dt){const d=g.dengar,e=$('dengar');if(d&&(d.t-=dt)>0&&d.r.hidup){const a=sudut(d.r.pos);S.putar(geser(d.r.pos));e.className='hud '+(abs(a)<.035?'ki ka':a<0?'ki':'ka')}else if(d){g.dengar=null;e.className='hud'}}
 // Pemanggil yang diam tidak diberi penanda. Sesudah jatah panggilannya habis dan hanya ia yang tersisa, penandanya muncul supaya misi selalu bisa selesai.
 const samar=r=>r.jenis==='pemanggil'&&berpindah()&&!r.lari&&!(r.panggilan>=berpindah().maks&&H8.hidup().every(q=>q.jenis==='pemanggil'));
@@ -291,7 +302,7 @@ function lewati(){const b=sin8.b;selesaiSinema();for(let i=0;i<900&&terbang.incl
 /* ---------- Tampilan ---------- */
 function petunjuk(){let p='';if(pos.jalan){$('petunjuk').textContent='';return}if(!g.teropong)p=dekatnya()<40?'':kata('Klik kanan untuk membidik lewat teropong','Right-click to aim through the scope');else if(!g.tembakan)p=kata('Letakkan titik merah di sasaran, lalu klik kiri','Put the red dot on the target, then left-click');if(g.aksi||sin8)p='';$('petunjuk').textContent=p}
 function hud(){
- let j='';const s=g.teropong?dekat(.02):null;if(s){const D=jarakKe(s);j=`${s.j.nama}${s.jenis==='ratu'?kata(', incar ',', aim for the ')+TAHAP[s.tahap].nama.toLowerCase():s.incar?kata(', mengincar kargo',', after the cargo'):''} · ${fmt(D,0)} m`}else if(g.teropong){const D=min(kenaTanah(mata,arahBidik,1500),kenaBatu(mata,arahBidik,1500));if(D<1500)j=`${fmt(D,0)} m`}$('jarak').textContent=j;
+ let j='';let s=g.teropong?dekat(.02):null;if(s&&buta(s))s=null;if(s){const D=jarakKe(s);j=`${s.j.nama}${s.jenis==='ratu'?kata(', incar ',', aim for the ')+TAHAP[s.tahap].nama.toLowerCase():s.incar?kata(', mengincar kargo',', after the cargo'):''} · ${fmt(D,0)} m`}else if(g.teropong){const D=min(kenaTanah(mata,arahBidik,1500),kenaBatu(mata,arahBidik,1500));if(D<1500)j=`${fmt(D,0)} m`}$('jarak').textContent=j;
  $('hPeluru').textContent=`${g.peluru} / ${sen().magasin}`+(g.siap?'':' · bolt');$('hZoom').textContent=g.teropong?fmt(g.zoom,0)+'×':'';$('hKitin').textContent=angka(g.kitin)+kata(' kitin',' chitin');$('hKitin').style.color=performance.now()-g.denyut<1500?'#d6f24a':'';
  document.querySelectorAll('#hNyawa i').forEach((e,i)=>e.className=i<g.nyawa?'':'habis');
  const m=misi;if(m){const L=LEVEL[m.n],n=H8.hidup().length;$('hMisi').textContent=L.waktu?(m.mulai?kata(`Kapal tiba ${floor(m.sisaWaktu/60)}:${String(floor(m.sisaWaktu%60)).padStart(2,'0')}`,`Ship arrives ${floor(m.sisaWaktu/60)}:${String(floor(m.sisaWaktu%60)).padStart(2,'0')}`):L.nama):kata(`Serbuan ${max(1,m.ke)} dari ${m.total}`,`Wave ${max(1,m.ke)} of ${m.total}`);$('hSisa').textContent=m.fase==='intai'?kata('Mereka belum tahu posisimu','They do not know where you are'):m.fase==='jeda'?kata('Napas sebentar, isi peluru','Catch your breath, reload'):kata(`${n} musuh tersisa`,`${n} enemies left`)}
@@ -312,17 +323,18 @@ function hudPos(){const on=adaPos();$('hPos').hidden=!on;let w='',k='';if(on){co
   else if(L.length&&misi.fase!=='intai'&&L.every(r=>r.jenis==='pemanggil')&&L.some(samar)){const p=L.find(r=>terlihat(r.pos.x,r.pos.z));w=kata(`Tersisa Pemanggil. Cari di sekitar batu, atau tunggu panggilannya${p||pos.jalan?'':`. Tertutup dari pos ini, tekan ${tombolPos()}`}`,`Only a Caller left. Search around the rocks, or wait for its call${p||pos.jalan?'':`. Hidden from this post, press ${tombolPos()}`}`)}
   else if(L.length&&misi.fase!=='intai'&&L.every(r=>r.jenis==='pemanggil')){const p=L.find(r=>terlihat(r.pos.x,r.pos.z))||L[0];w=kata(`Tersisa Pemanggil di ${arahKe(p.pos)}, ${fmt(p.jarak(),0)} m${terlihat(p.pos.x,p.pos.z)||pos.jalan?'':`. Tertutup dari pos ini, tekan ${tombolPos()}`}`,`Only a Caller left, ${arahKe(p.pos)}, ${fmt(p.jarak(),0)} m${terlihat(p.pos.x,p.pos.z)||pos.jalan?'':`. Hidden from this post, press ${tombolPos()}`}`)}
   else if(lc)w=lc.u.fase==='siap'?kata(`Penerbang membuka sayap di tebing, arah ${arahKe(lc.pos)}, ${fmt(lc.jarak(),0)} m`,`A Flyer is spreading its wings on the cliff, ${arahKe(lc.pos)}, ${fmt(lc.jarak(),0)} m`):lc.u.fase==='naik'?kata(`Penerbang menanjak lagi, arah ${arahKe(lc.pos)}, ${fmt(lc.jarak(),0)} m. Ia akan kembali`,`The Flyer is climbing, ${arahKe(lc.pos)}, ${fmt(lc.jarak(),0)} m. It will be back`):kata(`Penerbang meluncur di atas, arah ${arahKe(lc.pos)}, ${fmt(lc.jarak(),0)} m. Incar pangkal sayapnya`,`Flyer gliding overhead, ${arahKe(lc.pos)}, ${fmt(lc.jarak(),0)} m. Aim for the wing base`);
+  else if(r?.jenis==='ratu')w=kata(`Ratu bersiap menyembur dari ${arahKe(r.pos)}, ${fmt(r.jarak(),0)} m`,`The Queen is about to spit from the ${arahKe(r.pos)}, ${fmt(r.jarak(),0)} m`);
   else if(r)w=kata(`Peludah bersiap menyembur dari ${arahKe(r.pos)}, ${fmt(r.jarak(),0)} m`,`A Spitter is about to spit from the ${arahKe(r.pos)}, ${fmt(r.jarak(),0)} m`);
   const h=(pos.i>0?'<kbd>Q</kbd>':'')+POS.map((q,i)=>{const s=asam.genangan(i),t=asam.ancaman(i);return`<span class="${i===pos.i&&!pos.jalan||pos.jalan?.ke===i?'sini':''} ${s||t?'asam':''}">${q.nama}${t?' !':s?` ${Math.ceil(s)}`:''}</span>`}).join('')+(pos.i<2?'<kbd>T</kbd>':'')+`<small>${pos.jalan?kata('Pindah pos…','Moving…'):pos.diam>=sen().betah?kata('Mereka hafal pos ini. Pindah!','They know this post. Move!'):pos.siap>0?kata('Mengatur napas','Catching breath'):kata('Pindah pos','Change post')}</small>`;if(h!==hPosLama)$('hPos').innerHTML=hPosLama=h}
  $('awas').textContent=w;$('awas').className='hud '+k;$('tepiAsam').style.opacity=k==='gawat'?.75:0;hudBos()}
 const posDekat=x=>POS.reduce((a,b)=>abs(b.x-x)<abs(a.x-x)?b:a).nama;
 let hPosLama='',hBosLama='';
 // bilah nyawa Ratu: tiga ruas tahap, yang terbuka diberi nama terang
-function hudBos(){const r=misi&&H8.hidup().find(r=>r.jenis==='ratu'),h=r?`<div>${kata('<b>Ratu muda</b>','<b>Young Queen</b>')} <span>${fmt(r.jarak(),0)} m</span></div><ol>${TAHAP.map((t,i)=>`<li class="${i===r.tahap?'kini':i<r.tahap?'habis':''}"><span>${Array.from({length:t.n},(_,k)=>`<i class="${k<r.sisa[i]?'':'habis'}"></i>`).join('')}</span>${t.nama}</li>`).join('')}</ol>`:'';if(h===hBosLama)return;$('hBos').innerHTML=hBosLama=h;$('hBos').hidden=!r;document.body.classList.toggle('bos',!!r)}
+function hudBos(){const r=misi&&H8.hidup().find(r=>r.jenis==='ratu'),h=r?`<div><b>${r.j.nama}</b> <span>${fmt(r.jarak(),0)} m</span></div><ol>${TAHAP.map((t,i)=>`<li class="${i===r.tahap?'kini':i<r.tahap?'habis':''}"><span>${Array.from({length:t.n},(_,k)=>`<i class="${k<r.sisa[i]?'':'habis'}"></i>`).join('')}</span>${t.nama}</li>`).join('')}</ol>`:'';if(h===hBosLama)return;$('hBos').innerHTML=hBosLama=h;$('hBos').hidden=!r;document.body.classList.toggle('bos',!!r)}
 // kargo: nama dan jarak di atas berkas suarnya, atau di tepi layar bila di luar pandangan
 function tandaKargo(){tv.set(kargo.x,kargo.y+11,kargo.z);const D=hypot(kargo.x-mata.x,kargo.z-mata.z);tw.copy(tv).project(cam);const blk=tw.z>1;let x=(tw.x*.5+.5)*W,y=clamp((-tw.y*.5+.5)*H,190,H-90);const luar=blk||x<60||x>W-60;if(luar){x=(blk?tw.x>0:x<W/2)?60:W-60;y=H*.42}ctx.font='700 14px Saira,Arial';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#270e08';ctx.fillStyle=kargo.sisa<KARGO.tahan*.3?'#ff8a6a':'#8fdcff';const t=(luar?x<W/2?'◀ ':'':'')+kata('Kargo','Cargo')+` ${fmt(D,0)} m`+(luar&&x>W/2?' ▶':'');ctx.strokeText(t,x,y);ctx.fillText(t,x,y)}
 // penanda musuh: segitiga di atas kepala (belah ketupat biru: mengincar kargo), atau panah di tepi layar bila di luar pandangan
-function penanda(){ctx.clearRect(0,0,W,H);const dkt=dekatnya();tanda='x';if(!g.main||sin8)return;if(kargo.ada)tandaKargo();for(const r of H8.hidup()){if(samar(r))continue;const D=r.jarak(),ancam=r.keadaan==='maju';r.pusat(tv);tv.y+=r.atap;tw.copy(tv).project(cam);const blk=tw.z>1;let x=(tw.x*.5+.5)*W,y=(-tw.y*.5+.5)*H;const wr=r.incar&&D>=60?(r.menggigit&&g.t%.5<.2?'#fff':'#5fd0ff'):r.tukik?(g.t%.3<.15?'#fff':'#ff3b1f'):D<60?'#ff3b1f':r.sayap?'#ffb84a':r.kantong?'#d6f24a':r.jenis==='pemanggil'?(r.isi>0&&g.t%.4<.2?'#fff':'#ff6a4a'):r.jenis==='ratu'?'#ffd23a':ancam?'#ffd9a8':'#fff';
+function penanda(){ctx.clearRect(0,0,W,H);const dkt=dekatnya();tanda='x';if(!g.main||sin8)return;if(kargo.ada)tandaKargo();for(const r of H8.hidup()){if(samar(r)||buta(r))continue;const D=r.jarak(),ancam=r.keadaan==='maju';r.pusat(tv);tv.y+=r.atap;tw.copy(tv).project(cam);const blk=tw.z>1;let x=(tw.x*.5+.5)*W,y=(-tw.y*.5+.5)*H;const wr=r.incar&&D>=60?(r.menggigit&&g.t%.5<.2?'#fff':'#5fd0ff'):r.tukik?(g.t%.3<.15?'#fff':'#ff3b1f'):D<60?'#ff3b1f':r.sayap?'#ffb84a':r.kantong?'#d6f24a':r.jenis==='pemanggil'?(r.isi>0&&g.t%.4<.2?'#fff':'#ff6a4a'):r.jenis==='ratu'?'#ffd23a':ancam?'#ffd9a8':'#fff';
   ctx.fillStyle=wr;ctx.strokeStyle='#270e08';ctx.lineWidth=2;ctx.font='600 14px Saira,Arial';ctx.textAlign='center';if(r.udara&&!blk&&x>10&&x<W-10&&y<140){ // di atas layar atau tertutup spanduk: panah ke atas
    const px=H/2/tan(cam.fov*PI/360)/D;y=max(W<1200?192:172,y+(r.atap+2.4)*px+24);const u=r.tukik?18:12;ctx.beginPath();ctx.moveTo(x,y-u);ctx.lineTo(x-u,y+u*.5);ctx.lineTo(x+u,y+u*.5);ctx.closePath();ctx.stroke();ctx.fill();const t=`${fmt(D,0)} m`;ctx.strokeText(t,x,y+u+14);ctx.fillText(t,x,y+u+14)}
   else if(!blk&&x>10&&x<W-10){y=clamp(y,90,H-90);ctx.beginPath();if(r.incar){ctx.moveTo(x,y);ctx.lineTo(x-7,y-8);ctx.lineTo(x,y-16);ctx.lineTo(x+7,y-8)}else{ctx.moveTo(x,y);ctx.lineTo(x-6,y-10);ctx.lineTo(x+6,y-10)}ctx.closePath();ctx.stroke();ctx.fill();if(!r.incar&&D<120||r.incar&&D<60||r.isi>0||r.jenis==='ratu'||r.udara||D<=dkt+.1||dkt===Infinity&&r===H8.hidup()[0]){const t=`${fmt(D,0)} m`;ctx.strokeText(t,x,y-15);ctx.fillText(t,x,y-15)}}
@@ -340,7 +352,7 @@ function beranda(){prestasi.beranda();const n=LV(),L=LEVEL[n],b=k=>cat.bintang[k
  $('daftar').innerHTML=LEVEL.map((l,i)=>`<button type="button" data-lv="${i}" id="lv-${i}" aria-pressed="${i===n}" ${i>cat.buka?'disabled':''}><b>${i+1}</b><span>${l.nama}<small>${i>cat.buka?kata('Terkunci','Locked'):kata(`${[0,1,2].filter(k=>b(i)[k]).length} dari 3 bintang`,`${[0,1,2].filter(k=>b(i)[k]).length} of 3 stars`)}</small></span></button>`).join('');
  $('catat').textContent=cat.tembak?prestasi.pangkat()+'. '+kata(`${angka(cat.bunuh)} kecoa dibasmi, ${angka(cat.hs)} headshot, terjauh ${cat.jauh} m, akurasi ${Math.round(cat.kena/cat.tembak*100)}%`,`${angka(cat.bunuh)} roaches killed, ${angka(cat.hs)} headshots, longest ${cat.jauh} m, accuracy ${Math.round(cat.kena/cat.tembak*100)}%`):kata('Belum ada catatan. Tembakan pertamamu menunggu.','No records yet. Your first shot awaits.');
  $('animasi').checked=atur.animasi;$('darah').checked=atur.darah!==false}
-const pamer=()=>{pakaiWilayah(wilayahLevel());H8.pamer(LV()===7?['perisai','pelari','peludah','pelari','penerbang']:LV()===6?['pemanggil','pelari','pelari','perisai','penerbang']:LV()===5?['penerbang','pelari','pelari','perisai','penerbang']:LV()===4?['pemanggil','ratu','pelari','perisai','pelari']:LV()===3?['peludah','pelari','pelari','perisai','peludah']:LV()?['perisai','pelari','pelari','pelari','perisai']:['pelari','pelari','pelari','pelari'])};
+const pamer=()=>{pakaiWilayah(wilayahLevel());H8.pamer(LV()===9?['perisai','ratu','pelari','peludah','penerbang']:LV()===8?['pelari','perisai','pelari','pemanggil','penerbang']:LV()===7?['perisai','pelari','peludah','pelari','penerbang']:LV()===6?['pemanggil','pelari','pelari','perisai','penerbang']:LV()===5?['penerbang','pelari','pelari','perisai','penerbang']:LV()===4?['pemanggil','ratu','pelari','perisai','pelari']:LV()===3?['peludah','pelari','pelari','perisai','peludah']:LV()?['perisai','pelari','pelari','pelari','perisai']:['pelari','pelari','pelari','pelari'])};
 const layar=n=>{for(const i of['rumah','jeda','hasil','tanya'])$(i).hidden=i!==n;$('menu').hidden=!n;document.body.classList.toggle('main',!n);document.body.classList.toggle('rumah',n==='rumah')};
 
 const namaBintang=n=>[kata('Selesaikan misi','Complete the mission'),LEVEL[n].pos?kata('Tidak pernah terluka','Never get hurt'):kata('Tidak pernah tergigit','Never get bitten'),LEVEL[n].bintang[0]];
@@ -351,13 +363,13 @@ buatRiwayat({layar,beranda,lama:cat.tembak>0});
 const kunci=()=>{try{const p=kanvas.requestPointerLock();p?.catch?.(()=>{})}catch{}};
 const adaPos=()=>!!misi&&!!LEVEL[misi.n].pos;
 function bersihPos(){pos.taruh(1);pos.minta=0;asam.hapus()}
-function siapkan(dari=0){selesaiSinema();pakaiWilayah(wilayahLevel());bersihPos();pos.hias.visible=!!LEVEL[LV()].pos;batuSembunyi(LEVEL[LV()].serbuan.some(s=>s.m));kargo.taruh(!!LEVEL[LV()].kargo);kargo.siap(dari);g.dengar=null;g.tKargo=null;$('dengar').className='hud';terbang=[];antre=[];darah.hapus();H8.hapus();H8.setKecepatan(.75);pasangSenapan();akhirT=null;Object.assign(g,{nyawa:3,peluru:sen().magasin,siap:true,aksi:null,kitin:0,runtun:0,tembakan:0,yaw:0,pitch:-.005,teropong:false,gema:null,goyang:0,sinT:-1e9,st:{tembak:0,kena:0,hs:0,bunuh:0,perut:0,pantul:0,meleset:0,gigit:0,berani:0,kosong:0,asam:0,genang:0,samping:0,ledak:0,salah:0,panggil:0,terpanggil:0,pemanggil:0,hidupP:0,jatuh:0,tukik:0,hindar:0,rayap:0,lariP:0,kargo:kargo.persen()}});acakAngin();
+function siapkan(dari=0){selesaiSinema();pakaiWilayah(wilayahLevel());rupaWilayah();g.pandang=BADAI.pandangKencang;bersihPos();pos.hias.visible=!!LEVEL[LV()].pos;batuSembunyi(LEVEL[LV()].serbuan.some(s=>s.m));kargo.taruh(!!LEVEL[LV()].kargo);kargo.siap(dari);g.dengar=null;g.tKargo=null;$('dengar').className='hud';terbang=[];antre=[];darah.hapus();H8.hapus();H8.setKecepatan(.75);pasangSenapan();akhirT=null;Object.assign(g,{nyawa:3,peluru:sen().magasin,siap:true,aksi:null,kitin:0,runtun:0,tembakan:0,yaw:0,pitch:-.005,teropong:false,gema:null,goyang:0,sinT:-1e9,st:{tembak:0,kena:0,hs:0,bunuh:0,perut:0,pantul:0,meleset:0,gigit:0,berani:0,kosong:0,asam:0,genang:0,samping:0,ledak:0,salah:0,panggil:0,terpanggil:0,pemanggil:0,hidupP:0,jatuh:0,tukik:0,hindar:0,rayap:0,lariP:0,jauhB:0,kargo:kargo.persen()}});acakAngin();
 /* 2B */ barang.siap();prestasi.mulai();
- misi=buatMisi(LV(),{lahir:(...a)=>{kargo.catat();H8.lahir(...a)},bangun:H8.bangun,sisa:()=>H8.hidup().length,sembunyi:()=>H8.hidup().every(r=>r.jenis==='pemanggil'),nyawa:()=>g.nyawa,betah:()=>{if(pos.diam<sen().betah)return 0;pos.diam=0;g.st.samping++;return random()<.5?-1:1},kabar:(n,sisi)=>{S.serbuan();if(LEVEL[LV()].serbuan[n-1]?.r){S.ratu();pesan(kata('Ratu muda datang! Pecahkan telur yang menyala di punggungnya.','The Young Queen is coming! Burst the glowing eggs on her back.'),7)}else pesan(sisi?kata(`Kamu terlalu lama di satu pos. Serbuan ${n} memutar dari ${sisi<0?'kiri':'kanan'}!`,`Too long in one post. Wave ${n} is flanking from the ${sisi<0?'left':'right'}!`):n>1?kata(`Serbuan ${n} datang!`,`Wave ${n} incoming!`):kata('Mereka tahu kamu di sini!','They know you are here!'),sisi?5:3)}},dari);pesan(dari?kata('Dari serbuan terakhir. Kamu bisa.','From the last wave. You can do this.'):LEVEL[LV()].ajar,7);cat.main++;simpan()}
+ misi=buatMisi(LV(),{lahir:(...a)=>{kargo.catat();H8.lahir(...a)},bangun:H8.bangun,sisa:()=>H8.hidup().length,sembunyi:()=>H8.hidup().every(r=>r.jenis==='pemanggil'),nyawa:()=>g.nyawa,betah:()=>{if(pos.diam<sen().betah)return 0;pos.diam=0;g.st.samping++;return random()<.5?-1:1},kabar:(n,sisi)=>{S.serbuan();if(LEVEL[LV()].serbuan[n-1]?.r){S.ratu();pesan(LEVEL[LV()].tebing?kata('Ratu tebing menempel di dinding ngarai! Pecahkan telur yang menyala di punggungnya.','The Cliff Queen is on the canyon wall! Burst the glowing eggs on her back.'):kata('Ratu muda datang! Pecahkan telur yang menyala di punggungnya.','The Young Queen is coming! Burst the glowing eggs on her back.'),7)}else pesan(sisi?kata(`Kamu terlalu lama di satu pos. Serbuan ${n} memutar dari ${sisi<0?'kiri':'kanan'}!`,`Too long in one post. Wave ${n} is flanking from the ${sisi<0?'left':'right'}!`):n>1?kata(`Serbuan ${n} datang!`,`Wave ${n} incoming!`):kata('Mereka tahu kamu di sini!','They know you are here!'),sisi?5:3)}},dari);pesan(dari?kata('Dari serbuan terakhir. Kamu bisa.','From the last wave. You can do this.'):LEVEL[LV()].ajar,7);cat.main++;simpan()}
 function mulai(lanjut,dari=0){if(!lanjut&&atur.darah==null){layar('tanya');return}S.mulai();S.setAngin(angin.v);layar(null);if(!lanjut)siapkan(dari);g.main=true;petunjuk();kunci()}
 function lepasKunci(){g.main=false;tombol={};g.tahan=false;$('petunjuk').textContent='';$('luka').style.opacity=$('tepiAsam').style.opacity=0;if(document.pointerLockElement)document.exitPointerLock()}
 function jeda(){lepasKunci();layar('jeda');$('jedaTeks').textContent=kata(`${LEVEL[misi.n].nama}. ${g.kitin} kitin di misi ini.`,`${LEVEL[misi.n].nama}. ${g.kitin} chitin this mission.`)}
-function pulang(){lepasKunci();if(misi&&$('hasil').hidden){cat.kitin+=floor(g.kitin/2);simpan()}selesaiSinema();terbang=[];antre=[];misi=null;akhirT=null;darah.hapus();bersihPos();barang.siap();pos.hias.visible=false;batuSembunyi(false);kargo.taruh(false);pamer();beranda();layar('rumah')}
+function pulang(){lepasKunci();if(misi&&$('hasil').hidden){cat.kitin+=floor(g.kitin/2);simpan()}selesaiSinema();terbang=[];antre=[];misi=null;akhirT=null;darah.hapus();bersihPos();barang.siap();pos.hias.visible=false;batuSembunyi(false);kargo.taruh(false);rupaWilayah();pamer();beranda();layar('rumah')}
 /* ---------- Pindah pos dan asam ---------- */
 const bahaya=i=>asam.genangan(i)>2.4||!!asam.ancaman(i);
 function pindah(s){if(!adaPos()||sin8||pos.jalan||akhirT)return;const ke=pos.tujuan(s,bahaya);if(ke<0){pesan(kata(`Tidak ada pos lagi di ${s<0?'kiri':'kanan'}.`,`No more posts on the ${s<0?'left':'right'}.`),2);return}
@@ -367,7 +379,7 @@ function majuPos(dt){if(pos.maju(dt)){petunjuk();if(!g.siap&&!g.aksi)otomatis()}
  if(!pos.jalan&&asam.genangan(pos.i)>0){pos.rendam+=dt;if(pos.rendam>2){pos.rendam=-2;gigit(null,'genang')}}}
 // Peludah mulai mengisi: boleh kalau pertempuran masih berjalan
 function siaga(){if(!g.main||akhirT||!adaPos())return false;S.siapSembur();return true}
-function ludah(r){S.sembur();asam.luncur(r.kantong.getWorldPosition(new THREE.Vector3()),pos.jalan?pos.jalan.ke:pos.i,5.4)}
+function ludah(r){S.sembur();asam.luncur((r.kantong||r.kpl).getWorldPosition(new THREE.Vector3()),pos.jalan?pos.jalan.ke:pos.i,5.4)}
 function jatuh(i,p){const d=hypot(p.x-mata.x,p.z-mata.z);S.asamJatuh(d<RADIUS);if(d<RADIUS&&pos.rendam<-.5)return;if(d<RADIUS){pos.rendam=-1.5;gigit(null,'asam')}else if(g.main)pesan(kata(`Asam meleset. Pos ${POS[i].nama} tergenang 10 detik.`,`The acid missed. ${POS[i].nama} post is flooded for 10 seconds.`),3)}
 function gigit(r,asam8){if(!g.main||akhirT||!misi)return;if(sin8)selesaiSinema();g.nyawa-=r?.jenis==='ratu'?min(GIGIT_RATU,g.nyawa):1;g.st.gigit++;g.st.oleh=asam8||r.jenis;if(r?.sayap&&!r.udara)g.st.rayap++;if(asam8)g.st[asam8]++;else if(!g.peluru||g.aksi?.n==='isi')g.st.kosong++;g.goyang=1;g.runtun=0;S.gigit();if(g.nyawa===1)S.detak();pesan(g.nyawa>0?asam8?asam8==='asam'?kata('Kena asam! Genangannya masih membakar, pindah pos.','Acid hit you! The pool still burns, change post.'):kata('Genangan asam membakarmu! Pindah pos.','The acid pool is burning you! Change post.'):r.jenis==='ratu'?kata('Ratu menghantam pos! Dua nyawa hilang. Ia mundur, habisi sekarang.','The Queen smashed your post! Two lives lost. She is backing off, finish her now.'):r.udara?kata('Penerbang menyambarmu! Ia naik lagi, tembak sekarang.','The Flyer struck you! It is climbing, shoot now.'):kata(`Digigit ${r.j.nama}! Ia mundur sebentar, tembak sekarang.`,`Bitten by a ${r.j.nama}! It is backing off, shoot now.`):'',3);if(g.nyawa<=0)akhirT={t:1.1,menang:false}}
 // satu sebab dan satu saran, dipilih dari apa yang benar-benar terjadi
@@ -408,7 +420,7 @@ function animasi(dt){ // bolt, isi, hentakan
 let wadah=[];const geoS=new THREE.CylinderGeometry(.0058,.0062,.054,12),matS=new THREE.MeshStandardMaterial({color:0xb8893c,metalness:1,roughness:.3});
 function selongsong(){const m=new THREE.Mesh(geoS,matS);m.position.set(.1,-.09,-.28).applyMatrix4(cam.matrixWorld);m.rotation.set(PI/2,0,0);scene.add(m);wadah.push({m,vx:1.3+random()*.4,vy:1.3,vz:.3,t:0})}
 let tAngin=0;
-function dunia(dt){const t=g.t;if(angin.alun&&(tAngin-=dt)<=0){tAngin=.25;const a=anginDi(20,t);S.setAngin(hypot(a.x,a.z))}if(wil)debuAngin.maju(dt,anginDi(40,t));uWaktu.value=t;const w=anginDi(20,t);uAngin.value.set(w.x,w.z);
+function dunia(dt){const t=g.t;majuBadai(dt);if(angin.alun&&(tAngin-=dt)<=0){tAngin=.25;const a=anginDi(20,t);S.setAngin(hypot(a.x,a.z))}if(wil)debuAngin.maju(dt,anginDi(40,t));uWaktu.value=t;const w=anginDi(20,t);uAngin.value.set(w.x,w.z);
  for(const b of bendera){const a=anginDi(b.d,t),v=hypot(a.x,a.z),turun=clamp(v*2.237*4,3,82)*PI/180;b.p.rotation.y=Math.atan2(-a.z,a.x); // sudut bendera (derajat) / 4 = mph
   const p=b.g.attributes.position,q=b.asli,c=sin(turun),s=cos(turun);for(let i=0;i<p.count;i++){const x=q[i*3],y=q[i*3+1];p.setXYZ(i,x*c-y*0,y*(.45+.55*c)-x*s,sin(x*5-t*(3+v))*.09*x*min(1.2,.3+v*.15))}p.needsUpdate=true}
  for(let i=partikel.length;i--;){const p=partikel[i];p.t+=dt;const k=p.t/p.l;if(k>=1){scene.remove(p.s);p.s.material.dispose();partikel.splice(i,1);continue}p.vx=lerp(p.vx,w.x,dt*2);p.vz=lerp(p.vz,w.z,dt*2);p.vy*=1-dt*1.5;p.s.position.x+=p.vx*dt;p.s.position.y+=p.vy*dt;p.s.position.z+=p.vz*dt;p.s.scale.setScalar(p.uk*(1+k*5));p.s.material.opacity=(p.terang||.45)*(1-k)}
@@ -443,9 +455,9 @@ function aturSkala(dt){fr++;ft+=dt;sejakNaik+=dt;const bawah=g.teropong||sin8?SK
   const u=(mi%w+.5)/w,v=1-(floor(mi/w)+.5)/h,el=(v-.5)*PI,az=(u-.5)*2*PI,ingin=2.35; // dari belakang kiri penembak; three: u = atan2(z,x)/2pi+.5
   arahSurya.set(cos(el)*cos(ingin),sin(el),cos(el)*sin(ingin));const asli=az,baru=Math.atan2(arahSurya.z,arahSurya.x);const rot=asli-baru;scene.backgroundRotation.y=rot;scene.environmentRotation.y=rot;g.surya={el,m,rot}}
  scene.environment=langit;suryaWil.push(arahSurya.clone(),new THREE.Vector3(.45,.68,.58).normalize());langitWil.push(...RUPA.map(buatLangit));rupaWilayah();
- const karung=siapSenapan(rif);buatBendera();const tanam=medan();hiasan(tanam,semak,batu);debuAngin=buatDebuAngin(scene,tinggi);isiWil[1].push(debuAngin.o);darah=buatDarah({scene,tinggi,kabut:debu});darah.jenis(true);pos=buatPos({scene,tinggi,mata,bahan:karung});asam=buatAsam({scene,tinggi,debu,pos:POS,kam:mata,jatuh});kargo=buatKargo({scene,tinggi,batuan,pos:POS,terlihat,ngarai});H8=buatMusuh({kargo,pindah:()=>LEVEL[LV()].pindah,ngarai,wilayah:()=>wil,posKini:()=>POS[pos.jalan?pos.jalan.ke:pos.i],lihatTitik,scene,mata,pos:POS,siaga,ludah,peristiwa,tinggi,terlihat,batuan,gigit,debu,bersihLuka:darah.bersihLuka});
+ const karung=siapSenapan(rif);buatBendera();const tanam=medan();hiasan(tanam,semak,batu);debuAngin=buatDebuAngin(scene,tinggi);isiWil[1].push(debuAngin.o);darah=buatDarah({scene,tinggi,kabut:debu});darah.jenis(true);pos=buatPos({scene,tinggi,mata,bahan:karung});asam=buatAsam({scene,tinggi,debu,pos:POS,kam:mata,jatuh});kargo=buatKargo({scene,tinggi,batuan,pos:POS,terlihat,ngarai});H8=buatMusuh({kargo,sembunyiD:()=>LEVEL[LV()].sembunyi,tebing:()=>!!LEVEL[LV()].tebing,pindah:()=>LEVEL[LV()].pindah,ngarai,wilayah:()=>wil,posKini:()=>POS[pos.jalan?pos.jalan.ke:pos.i],lihatTitik,scene,mata,pos:POS,siaga,ludah,peristiwa,tinggi,terlihat,batuan,gigit,debu,bersihLuka:darah.bersihLuka});
 /* 2B */ barang=buatBarang({scene,tinggi,batuan,cat,g,atur,S,darah,simpan,pesan,H8,debu:(x,y,z,n,uk,w,naik,terang)=>{const a=partikel.length;debu(x,y,z,n,uk,w,naik);if(terang)for(let i=a;i<partikel.length;i++)partikel[i].terang=terang},nilai:r=>Math.round(r.j.nilai*faktorKitin(misi)),sibuk:()=>!!pos.jalan,hantamRatu,pecah:r=>{r.kantong.visible=false;nanti(.18,()=>ledakan(r))},mata:()=>mata,arah:()=>arahBidik,misi:()=>misi,sinema:()=>sin8,akhir:()=>akhirT,jarakTanah:()=>kenaTanah(mata,arahBidik,400)});
  pesan('');beranda();pamer();layar('rumah');$('muat').hidden=true;$('mulai').disabled=false;
  requestAnimationFrame(putaran);window.__siap=true}catch(e){console.error(e);$('mAjar').textContent=kata('Game gagal dimuat: ','The game failed to load: ')+(e.message||e)+kata('. Pastikan WebGL2 aktif, lalu muat ulang halaman.','. Make sure WebGL2 is enabled, then reload the page.')}})();
-window.__g={kargo:()=>kargo,KARGO,wil:()=>wil,isiWil,ngarai,lihatMusuh,lihatTitik,sen,angin:()=>angin,rt,aturSkala,skala:()=>skala,setSkala:s=>{skala=s;ukurRt()},JENIS,TAHAP,hantamRatu,ledakan,batuan,kenaBatu,pos:()=>pos,asam:()=>asam,POS,terlihat,pindah,hud,pilihDarah,misi:()=>misi,mulaiMisi:siapkan,pulang,sebab,setLevel:n=>{cat.pilih=n},scene,g,H8:()=>H8,mata,tinggi,B,R,cam,THREE,atur,cat,arahBidik,mulai,tembak,langkahMain,gambar,gy,goyang,anginDi,setAngin:a=>angin=a,terbang:()=>terbang,sin8:()=>sin8,lewati};
+window.__g={BADAI,kargo:()=>kargo,KARGO,wil:()=>wil,isiWil,ngarai,lihatMusuh,lihatTitik,sen,angin:()=>angin,rt,aturSkala,skala:()=>skala,setSkala:s=>{skala=s;ukurRt()},JENIS,TAHAP,hantamRatu,ledakan,batuan,kenaBatu,pos:()=>pos,asam:()=>asam,POS,terlihat,pindah,hud,pilihDarah,misi:()=>misi,mulaiMisi:siapkan,pulang,sebab,setLevel:n=>{cat.pilih=n},scene,g,H8:()=>H8,mata,tinggi,B,R,cam,THREE,atur,cat,arahBidik,mulai,tembak,langkahMain,gambar,gy,goyang,anginDi,setAngin:a=>angin=a,terbang:()=>terbang,sin8:()=>sin8,lewati};
 /* 2B */Object.assign(window.__g,{toko,barang:()=>barang});

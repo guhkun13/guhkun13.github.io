@@ -1,7 +1,10 @@
-import{kata}from'./bahasa.js?v=e01f2cbc';
+import{kata}from'./bahasa.js?v=9155b723';
 // Pemanggil dan Ratu muda (2C): bentuk, tahap Ratu, dan jadwal panggilan serta tetasan. Musuh lain tetap di musuh.js.
 import*as T from'three';
+import{cariTebing,dudukQ}from'./penerbang.js?v=9155b723';
 const R=Math.random;
+// ===== Ratu tebing (misi 10): semua angka yang bisa disetel =====
+export const TEBING={ludah:12,awal:8,lompat:1.6,tunda:1.2,lepas:2.2}; // detik antar semburan, semburan pertama, lama lompatan, jeda sebelum melompat; meter badan dari dinding
 export const PANGGIL={tiap:20,siap:2,maks:2,n:6},BATAS_HIDUP=12; // detik hidup per panggilan, lama peringatan, panggilan per Pemanggil, Pelari per panggilan, musuh hidup sekaligus
 export const TETAS={awal:12,tiap:18.5,habis:26},GIGIT_RATU=2; // detik; nyawa yang hilang bila Ratu sampai
 // n = kena yang dibutuhkan; zona = bagian tubuh yang terbuka pada tahap itu
@@ -25,7 +28,19 @@ export function rakitRatu(m,pijarT){kulit(m,b=>b==='dada'?0xb8391c:b==='kaki'||b
  m.kpl.scale.setScalar(1.35);m.kpl.position.z=.95;m.kplM=m.kpl.material=m.kpl.userData.mat=m.kpl.material.clone();m.kplM.emissive.set(0xff6a10);m.kplM.emissiveIntensity=0;
  m.pijar=halo(pijarT,0xffc040,.5);m.tubuh.add(m.pijar);m.akar.scale.setScalar(m.besar=2.6);m.jari=8;m.tp=1.9;m.atap=2.9;m.balik=.13;m.semua=m.mesh.slice()}
 
-export function lahirRatu(m){m.tahap=0;m.sisa=TAHAP.map(t=>t.n);m.mesh=m.semua.slice();for(const o of m.telur)o.visible=true;m.tTetas=TETAS.awal;m.kilas=0}
+// hinggap di muka tebing: punggung menghadap miring ke pos tengah supaya telur, perut, dan kepala terlihat
+function tempatDinding(a,lama){let q=null;for(let i=0;i<14;i++){const c=cariTebing(a);if(!c)continue;const beda=!lama||(c.x-a.ngarai.tengah(-c.z))*(lama.x-a.ngarai.tengah(-lama.z))<0;if(!q||beda&&(!q.beda||c.n>q.n))q=Object.assign(c,{beda});if(q.beda&&q.n===a.pos.length)break}if(!q)return null;
+ const o=a.pos[1],ke=new T.Vector3(o.x-q.x,o.y-q.y,o.z-q.z).normalize(),N=q.N.clone().multiplyScalar(.55).addScaledVector(ke,.8).normalize();
+ return{x:q.x+q.N.x*TEBING.lepas,y:q.y,z:q.z+q.N.z*TEBING.lepas,N,Q:dudukQ(N,(R()-.5)*.5),wall:q.N}}
+export function hinggapRatu(m,a){const q=tempatDinding(a);if(!q)return false;Object.assign(m,{tebing:true,dinding:q,loncat:null,tahapT:0,tunda:0,tLudah:TEBING.awal});m.pos.set(q.x,q.y,q.z);m.akar.quaternion.copy(q.Q);m.hadap=Math.atan2(q.wall.x,q.wall.z);return true}
+// diam di dinding; tiap tahap hancur ia melompat ke dinding seberang. Sambil diam: menetaskan Pelari dan menyembur asam
+export function majuTebing(m,dt,a){m.tHidup+=dt;
+ if(m.tahap!==m.tahapT){m.tahapT=m.tahap;m.tunda=TEBING.tunda;m.isi=0}
+ if(m.tunda>0){m.tunda-=dt;if(m.tunda<=0){const q=tempatDinding(a.dunia,m.dinding);if(q){m.loncat={t:0,dari:m.dinding,ke:q};a.lompat(m)}}return}
+ const L=m.loncat;if(L){L.t+=dt/TEBING.lompat;const u=Math.min(1,L.t);m.pos.set(L.dari.x+(L.ke.x-L.dari.x)*u,L.dari.y+(L.ke.y-L.dari.y)*u+14*Math.sin(Math.PI*u),L.dari.z+(L.ke.z-L.dari.z)*u);m.akar.quaternion.copy(L.dari.Q).slerp(L.ke.Q,u);if(u>=1){m.dinding=L.ke;m.hadap=Math.atan2(L.ke.wall.x,L.ke.wall.z);m.loncat=null;a.sampaiDinding(m)}return}
+ if(m.isi>0){m.isi+=dt;m.kilas=Math.max(m.kilas,.5*(m.isi/1.8));if(m.isi>=1.8){m.isi=0;m.tLudah=TEBING.ludah;a.ludah(m)}}else if((m.tLudah-=dt)<=0&&a.siaga(m))m.isi=.001;
+ m.tHidup-=dt;majuRatu(m,dt,a)}
+export function lahirRatu(m){m.tebing=false;m.tahap=0;m.sisa=TAHAP.map(t=>t.n);m.mesh=m.semua.slice();for(const o of m.telur)o.visible=true;m.tTetas=TETAS.awal;m.kilas=0}
 export const sisaTelur=m=>m.sisa[0];
 // satu kena pada tahap yang terbuka. zona null = ledakan (selalu mengenai tahap yang terbuka, tetap dihitung satu)
 export function kenaRatu(m,zona=null,benda=null){const t=TAHAP[m.tahap];if(zona&&zona!==t.zona||benda&&t.zona==='telur'&&!benda.visible)return{salah:true,incar:t.incar};

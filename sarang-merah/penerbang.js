@@ -26,7 +26,7 @@ export function cariTebing({tinggi,ngarai,pos,lihatTitik,hindar=[]}){let b=null;
  for(let n=0;n<70&&!(b&&b.n===pos.length);n++){const s=R()<.5?-1:1,d=150+R()*65,L=ngarai.tengah(d)+s*ngarai.lebar(d,s),y0=tinggi(L-s*3,-d),mau=y0+15+R()*12;let t=0;while(t<10&&tinggi(L+s*t,-d)<mau)t+=.1;const x=L+s*t,z=-d,e=.35;
   if(hindar.some(h=>hypot(h.x-x,h.z-z)<26))continue;const N=V(tinggi(x-e,z)-tinggi(x+e,z),2*e,tinggi(x,z-e)-tinggi(x,z+e)).normalize();p.set(x,tinggi(x,z),z).addScaledVector(N,1.1);const k=pos.filter(o=>lihatTitik(p,o)).length;if(!b||k>b.n)b={x,y:tinggi(x,z),z,N,n:k}}return b}
 // sikap duduk: perut ke tebing, kepala ke atas agak menyerong
-const dudukQ=(N,a)=>{const f=V(0,1,0).addScaledVector(N,-N.y).normalize().applyAxisAngle(N,a),x=V().crossVectors(N,f);return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,N,f))};
+export const dudukQ=(N,a)=>{const f=V(0,1,0).addScaledVector(N,-N.y).normalize().applyAxisAngle(N,a),x=V().crossVectors(N,f);return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,N,f))};
 export function lahirPenerbang(m,q,tenang,urut,sisi,a){const N=q.N;m.udara=true;m.gugur=null;m.rusak=0;m.tukik=false;m.buka=0;m.qDuduk=dudukQ(N,(R()-.5)*1.1);m.duduk={x:q.x,y:q.y,z:q.z,h:atan2(N.x,N.z)};m.tDuduk=(tenang?2.5:2)+R()*2+urut*2;m.serempak=!!sisi;m.nx=N.x;m.nz=N.z;
  m.u={x:q.x,y:q.y,z:q.z,h:m.duduk.h,pit:0,k:0,miring:0,fase:'hinggap',tf:0,ke:0,tx:0,ty:0,tz:0};
  if(!tenang){Object.assign(m.u,{fase:'datang',x:m.jalurX(-q.z+80),y:q.y+20,z:q.z-80,k:m.v,h:0,tx:q.x+N.x*4,ty:q.y+1,tz:q.z+N.z*4});

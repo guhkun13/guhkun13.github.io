@@ -46,3 +46,5 @@ export function tetas(){if(!c)return;const t=c.currentTime;for(let i=0;i<6;i++){
 // gigitan pada kargo: logam digerogoti
 export function kunyah(){if(!c)return;const t=c.currentTime;for(let i=0;i<3;i++)derau(t+i*.07,.05,.16,3400,700);nada(t,190,.1,.12,120)}
 export function kargoHancur(){if(!c)return;const t=c.currentTime;derau(t,1.1,1.1,2400);nada(t,110,.9,.9,26);[1,2.3,3.9].forEach((k,i)=>nada(t+.05,310*k,1.2/(i+1),.22))}
+// badai: derik kaki kecoa yang tidak terlihat
+export function derik(jarak=150){if(!c)return;const t=c.currentTime,v=Math.min(.6,70/(jarak+60));for(let i=0;i<8;i++){derau(t+i*.07+(i%2)*.02,.028,v,4600,1500);nada(t+i*.07,240,.03,v*.3,150)}}

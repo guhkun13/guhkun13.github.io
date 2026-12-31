@@ -1,6 +1,6 @@
 // Kargo jatuh (misi 8): bentuk, letak, dan ketahanannya. Angka keseimbangan ada di KARGO, misi.js. Siapa yang mengincarnya diatur di musuh.js.
 import*as T from'three';
-import{KARGO}from'./misi.js?v=f21e91e2';
+import{KARGO}from'./misi.js?v=adfbcc25';
 const BIRU=0x5fd0ff,MERAH=0xff4a2a;
 export function buatKargo({scene,tinggi,batuan,pos,terlihat,ngarai}){
  const G=new T.Group(),k={x:0,z:-KARGO.jarak,y:0,ada:false,sisa:KARGO.tahan,awal:KARGO.tahan,G},mat=(color,metalness=.3,roughness=.6,lain={})=>new T.MeshStandardMaterial({color,metalness,roughness,...lain});

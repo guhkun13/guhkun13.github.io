@@ -1,6 +1,6 @@
-import{kata}from'./bahasa.js?v=f21e91e2';
+import{kata}from'./bahasa.js?v=adfbcc25';
 // Menu Prestasi. Bagian atas murni logika tanpa three.js dan tanpa halaman, supaya bisa diuji sendiri.
-import{SENAPAN}from'./senapan.js?v=f21e91e2';import{LEVEL}from'./misi.js?v=f21e91e2';
+import{SENAPAN}from'./senapan.js?v=adfbcc25';import{LEVEL}from'./misi.js?v=adfbcc25';
 const bintang=c=>LEVEL.reduce((a,_,n)=>a+[0,1,2].filter(k=>c.bintang?.[n]?.[k]).length,0),punya=c=>SENAPAN.filter(s=>s.harga&&c.toko?.senjata?.[s.id]).length,rek=k=>c=>c.prestasi.rek[k];
 // [id, nama, syarat, target, hadiah kitin, nilai sekarang]. Target dan hadiah boleh disetel; id jangan diubah karena tersimpan di catatan pemain.
 export const PRESTASI=[

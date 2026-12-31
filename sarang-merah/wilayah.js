@@ -1,10 +1,13 @@
 // Wilayah kedua "Ngarai Angin" (3A): bentuk tanah, warna, langit, debu, dan angin bergelombang. Dataran Karat (level 1-5) tetap di main.js.
 // Lantai ngarai memakai rumus yang sama dengan Dataran Karat, jadi pos, karung, genangan, dan bendera tetap menempel di kedua wilayah.
 import*as T from'three';
+import{MALAM}from'./misi.js?v=adfbcc25';
 const{sin,abs,max,min,exp,floor,PI}=Math,R=Math.random,ss=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 export const RUPA=[
  {kabut:0xcf7a50,pekat:.00125,surya:0xffe2b8,kuat:3.6,lingkungan:.75,langit:[[0,'#7d3f2c'],[.3,'#b9674a'],[.46,'#dc9468'],[.5,'#d6875c'],[1,'#c4734a']],bulan:['#f0c8a6','#e6b592','#b9674a00'],awan:'255,214,176'},
- {kabut:0xb3a3b4,pekat:.0015,surya:0xfff0cf,kuat:3.3,lingkungan:.85,langit:[[0,'#39345f'],[.28,'#6f6590'],[.44,'#b7a3b6'],[.5,'#c4b2ba'],[1,'#8d7f92']],bulan:['#efe6ee','#d9cbdc','#6f659000'],awan:'255,240,236'}];
+ {kabut:0xb3a3b4,pekat:.0015,surya:0xfff0cf,kuat:3.3,lingkungan:.85,langit:[[0,'#39345f'],[.28,'#6f6590'],[.44,'#b7a3b6'],[.5,'#c4b2ba'],[1,'#8d7f92']],bulan:['#efe6ee','#d9cbdc','#6f659000'],awan:'255,240,236'},
+ // 2: malam Sarang Dalam (misi 11 ke atas). pekat, kuat, dan lingkungan diambil dari MALAM di misi.js
+ {kabut:0x080812,pekat:MALAM.pekat,surya:0x8ea6e0,kuat:MALAM.bulan,lingkungan:MALAM.lingkungan,langit:[[0,'#03030a'],[.3,'#090a18'],[.46,'#12101f'],[.5,'#080812'],[1,'#080812']],bulan:['#cfd8f2','#8791b8','#12101f00'],awan:'60,50,90',bintang:420}];
 export function buatNgarai(ns){
  const tengah=d=>18*sin(d/310)+95*ss(930,1450,d);
  // setengah lebar lantai di sisi s (-1 kiri, 1 kanan); di dekat pos selalu cukup lebar
@@ -26,6 +29,7 @@ export const LAPIS=`
   vec3 lw=mix(vec3(.62,.27,.26),vec3(1.22,.80,.58),l1);lw=mix(lw,vec3(.40,.21,.28),l2*.6);diffuseColor.rgb=mix(diffuseColor.rgb,lw*(gb*1.9+.05),smoothstep(.15,.7,bb));`;
 export function langit(p){const c=document.createElement('canvas');c.width=2048;c.height=1024;const k=c.getContext('2d'),d=k.createLinearGradient(0,0,0,1024);p.langit.forEach(([a,w])=>d.addColorStop(a,w));k.fillStyle=d;k.fillRect(0,0,2048,1024);
  for(const[x,y,r,w]of[[1690,330,46,p.bulan[0]],[1420,268,17,p.bulan[1]]]){const q=k.createLinearGradient(x-r,y-r,x+r,y+r);q.addColorStop(0,w);q.addColorStop(.75,p.bulan[2]);k.fillStyle=q;k.beginPath();k.arc(x,y,r,0,7);k.fill()}
+ for(let i=0;i<(p.bintang||0);i++){k.fillStyle=`rgba(255,244,230,${.15+R()*.6})`;const s=R()<.08?2:1;k.fillRect(R()*2048,R()*490,s,s)}
  for(let i=0;i<26;i++){k.fillStyle=`rgba(${p.awan},${.02+R()*.035})`;const x=R()*2048,y=250+R()*210,l=160+R()*330,q=5+R()*14;for(const u of[-2048,0,2048]){k.beginPath();k.ellipse(x+u,y,l,q,0,0,7);k.fill()}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.mapping=T.EquirectangularReflectionMapping;return t}
 // debu yang terseret angin: deras saat berhembus, hampir hilang saat jeda. Satu panggilan gambar.
 export function buatDebuAngin(scene,tinggi){const N=380,X=95,c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d');k.scale(1,.2);const g=k.createRadialGradient(32,160,1,32,160,32);g.addColorStop(0,'#ffff');g.addColorStop(1,'#fff0');k.fillStyle=g;k.fillRect(0,0,64,320);

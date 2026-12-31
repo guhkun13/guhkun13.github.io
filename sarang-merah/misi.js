@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=9155b723';
+import{kata}from'./bahasa.js?v=f21e91e2';
 // Isi level dan pengatur serbuan. Tanpa three.js supaya bisa diuji sendiri.
 // ===== ANGKA KARGO (misi 8): semua yang bisa disetel ada di sini. Isi serbuannya di baris serbuan misi 8. =====
 export const KARGO={

@@ -1,7 +1,8 @@
-import{kata}from'./bahasa.js?v=9155b723';
+import{kata}from'./bahasa.js?v=f21e91e2';
 // Menu Riwayat versi. Setiap terbit: tambah satu baris di PALING ATAS VERSI. Isinya hanya yang sudah tayang dan terasa oleh pemain.
 // [nomor, tanggal terbit WITA, judul, [perubahan]]
 const VERSI=[
+['0.12','2027-01-01',kata('Peta planet dan Buku musuh','Planet map and Bestiary'),[kata('Pilih misi di peta planet Nara-4.','Pick missions on a map of planet Nara-4.'),kata('Buku musuh: titik lemah tertulis sesudah kamu menemukannya sendiri.','Bestiary: weak points are written down once you find them yourself.'),kata('Penjelajah, Penyusup, dan Badai kini punya bentuk sendiri, dengan gambarnya di Gudang.','Ranger, Infiltrator and Storm now look different, with pictures in the Armory.')]],
 ['0.11','2027-01-01',kata('Badai buta dan Ratu tebing','Blind storm and the Cliff Queen'),[kata('Misi 9: badai debu, cari kecoa lewat suaranya.','Mission 9: a dust storm, find the roaches by sound.'),kata('Misi 10: bos Ratu tebing yang menempel di dinding ngarai.','Mission 10: the Cliff Queen boss, clinging to the canyon wall.')]],
 ['0.10','2026-12-31',kata('Yang memanggil dan Kargo jatuh','The one who calls and Fallen cargo'),[kata('Misi 7: Pemanggil pindah persembunyian setiap selesai memanggil.','Mission 7: the Caller changes hiding places after every call.'),kata('Misi 8: jaga kargo bantuan yang digerogoti kecoa.','Mission 8: protect a supply crate the roaches are gnawing at.'),kata('Pemanggil di misi 5 tidak lagi tertutup batu dari semua pos.','Callers in mission 5 are no longer hidden by rocks from every post.')]],
 ['0.9','2026-12-31',kata('Prestasi','Achievements'),[kata('18 prestasi dengan hadiah kitin. Catatan lamamu langsung dihitung.','18 achievements with chitin rewards. Your past record counts right away.'),kata('Lima pangkat, dari Rekrut sampai Legenda.','Five ranks, from Recruit to Legend.')]],

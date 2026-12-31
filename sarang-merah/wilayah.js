@@ -1,7 +1,7 @@
 // Wilayah kedua "Ngarai Angin" (3A): bentuk tanah, warna, langit, debu, dan angin bergelombang. Dataran Karat (level 1-5) tetap di main.js.
 // Lantai ngarai memakai rumus yang sama dengan Dataran Karat, jadi pos, karung, genangan, dan bendera tetap menempel di kedua wilayah.
 import*as T from'three';
-import{MALAM}from'./misi.js?v=c3322401';
+import{MALAM}from'./misi.js?v=bd164424';
 const{sin,abs,max,min,exp,floor,PI}=Math,R=Math.random,ss=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 export const RUPA=[
  {kabut:0xcf7a50,pekat:.00125,surya:0xffe2b8,kuat:3.6,lingkungan:.75,langit:[[0,'#7d3f2c'],[.3,'#b9674a'],[.46,'#dc9468'],[.5,'#d6875c'],[1,'#c4734a']],bulan:['#f0c8a6','#e6b592','#b9674a00'],awan:'255,214,176'},

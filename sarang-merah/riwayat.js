@@ -1,7 +1,8 @@
-import{kata}from'./bahasa.js?v=c3322401';
+import{kata}from'./bahasa.js?v=bd164424';
 // Menu Riwayat versi. Setiap terbit: tambah satu baris di PALING ATAS VERSI. Isinya hanya yang sudah tayang dan terasa oleh pemain.
 // [nomor, tanggal terbit WITA, judul, [perubahan]]
 const VERSI=[
+['0.16','2027-01-01',kata('Jalan pulang','The way home'),[kata('Misi 14: mundur lewat tiga pos sambil dikejar. Tekan S saat jalan terbuka.','Mission 14: fall back through three posts while being chased. Press S when the way is open.')]],
 ['0.15','2027-01-01',kata('Dikepung','Surrounded'),[kata('Misi 13: serbuan turun dari tebing kiri, kanan, dan belakang.','Mission 13: waves climb down the left, right and rear cliffs.'),kata('Di misi ini kamu bisa berputar penuh; tombol S untuk balik badan.','In this mission you can turn all the way around; press S to flip.')]],
 ['0.14','2027-01-01',kata('Ladang telur','Egg field'),[kata('Misi 12: hancurkan 12 telur sebelum menetas.','Mission 12: destroy 12 eggs before they hatch.')]],
 ['0.13','2027-01-01',kata('Mulut sarang','Mouth of the nest'),[kata('Misi 11, wilayah baru Sarang Dalam: malam hari, hanya suar dan mata mereka yang tampak dari jauh.','Mission 11, a new region called Deep Nest: at night, only flares and their eyes show from far away.')]],

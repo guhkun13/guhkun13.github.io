@@ -1,6 +1,6 @@
 // Ladang telur (misi 12): telur di lantai ngarai, hitungan menetas, dan bentuknya. Angka keseimbangan ada di TELUR, misi.js.
 import*as T from'three';
-import{TELUR}from'./misi.js?v=c3322401';
+import{TELUR}from'./misi.js?v=bd164424';
 const KUNING=new T.Color(0xffc978),MERAH=new T.Color(0xff3a1c);
 export function buatTelur({scene,tinggi,ngarai,batuan,pos,terlihat}){
  const G=new T.Group();G.visible=false;scene.add(G);

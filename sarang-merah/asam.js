@@ -22,6 +22,8 @@ export function buatAsam({scene,tinggi,debu,pos,kam,jatuh}){
   // asam yang paling cepat jatuh di pos i (atau di mana saja): sisa detik, pos tujuan, asal, letak sekarang
   ancaman(i){let q=null;for(const b of peluru)if(b.ada&&(i==null||b.i===i)&&(!q||b.T-b.t<q.sisa))q={sisa:b.T-b.t,i:b.i,asal:b.p0,p:b.m.position};return q},
   genangan:i=>genang[i].sisa,
+  // misi 14: pos bergeser, genangannya ikut ditempel ulang ke tanah
+  pindah(){genang.forEach((q,i)=>{const{x,z}=pos[i];if(q.x===x&&q.z===z)return;const g=q.m.geometry,a=g.attributes.position;for(let k=0;k<a.count;k++){const X=a.getX(k)-q.x+x,Z=a.getZ(k)-q.z+z;a.setXYZ(k,X,tinggi(X,Z)+.07,Z)}a.needsUpdate=true;g.computeBoundingSphere();q.u.position.set(x,tinggi(x,z)+1.2,z);q.x=x;q.z=z})},
   ledak(p){kilat.position.copy(p);kilat.visible=true;tK=0;cipratan(p,26,.55,2.4)},
   hapus(){for(const b of peluru){b.ada=b.m.visible=false;b.ekor.forEach(s=>s.visible=false)}for(const q of genang){q.sisa=0;q.m.visible=false}kilat.visible=false;tK=9},
   maju(dt){for(const b of peluru){if(!b.ada)continue;b.t+=dt;const u=Math.min(1,b.t/b.T);di(b,u,b.m.position);b.a.scale.set(1.1+Math.sin(b.t*19)*.16,1.1+Math.sin(b.t*23+1)*.16,1.1+Math.sin(b.t*17+2)*.16);

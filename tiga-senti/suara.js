@@ -25,4 +25,6 @@ export function derik(d,p){if(!c)return;const k=arah(p);for(let i=0;i<6;i++)dera
 export function senggol(d,p){if(!c)return;const k=arah(p);derau(kini(),.1,.5,150,900,k);nada(kini(),420,180,.16,.2,k,'triangle');derau(kini()+.08,.2,.18,900,3500,k)}
 // ketukan di pintu kayu; n=2 balasannya, lebih keras
 export function ketuk(n=1){if(!c)return;for(let i=0;i<3;i++){const t=kini()+i*.34;nada(t,190,95,.12,.35*n);derau(t,.05,.3*n,200,1400)}}
+// Togar mengetuk dinding gelas
+export function kaca(d){if(!c)return;for(let i=0;i<3;i++){const t=kini()+i*.45;nada(t,1900,1500,.14,.22*redup(d));derau(t,.02,.2*redup(d),3000,8000)}}
 export function byur(d){if(!c)return;derau(kini(),.7,.8,300,4200);derau(kini()+.15,.5,.4,150,1500);nada(kini(),220,60,.3,.3)}

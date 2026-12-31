@@ -16,10 +16,12 @@ export async function buatDapur(R){
  const kotak=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;S.add(o);return o};
  const lt=new T.Mesh(new T.PlaneGeometry(420,420).rotateX(-Math.PI/2),ubin);lt.receiveShadow=true;S.add(lt);
  const tb=new T.Mesh(new T.PlaneGeometry(420,190),tembokM);tb.position.set(0,95,-134);tb.receiveShadow=true;S.add(tb);const tk=tb.clone();tk.rotation.y=-Math.PI/2;tk.position.set(95,95,0);S.add(tk);
- taruh(kompor,-24,-112);taruh(jerigen,24,-60,.5);taruh(kardus,-54,-58,1.3);const kl=taruh(kaleng,0,3.2,.4);const tinggi=new T.Box3().setFromObject(kl).max.y;
+ const mulaiPerabot=S.children.length;taruh(kompor,-24,-112);taruh(jerigen,24,-60,.5);taruh(kardus,-54,-58,1.3);const akhirTiga=S.children.length;const kl=taruh(kaleng,0,3.2,.4);const tinggi=new T.Box3().setFromObject(kl).max.y;
  const bw=taruh(bawang,...BAWANG,.8);
+ const mulaiLemari=S.children.length;
  // lemari dapur dengan kolong gelap 5 m: tempat tikus bersembunyi
  for(let i=0;i<3;i++){const x=22+i*26;kotak(25.4,44,34,x,27.5,-116,kayuM);kotak(1.2,5,1.2,x+8,30,-98.6,new T.MeshStandardMaterial({color:0x222222,metalness:.8,roughness:.35}))}kotak(80,2.6,37,48,50.8,-115,tembok);kotak(78,5.4,1,48,2.7,-128,new T.MeshBasicMaterial({color:0x030303}));
+ const perabot=[...S.children.slice(mulaiPerabot,akhirTiga),...S.children.slice(mulaiLemari)];const lantaiMakan=tx('wood_floor_worn',9,9,0xc9a57c,{roughness:.55});
  // remah di lantai
  const rg=new T.DodecahedronGeometry(.3,1),rm=new T.InstancedMesh(rg,new T.MeshStandardMaterial({color:0xb79660,roughness:1}),150),d=new T.Object3D();let s=11;const ac=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<150;i++){d.position.set((ac()-.5)*110,.08,-8-ac()*105);d.scale.setScalar(.3+ac()**3*1.7);d.rotation.set(ac()*6,ac()*6,0);d.updateMatrix();rm.setMatrixAt(i,d.matrix)}rm.castShadow=rm.receiveShadow=true;S.add(rm);
  // matahari rendah lewat jendela di kiri; palang jendela ikut membuat bayangan
@@ -29,6 +31,6 @@ export async function buatDapur(R){
  // debu melayang di cahaya
  const dp=new Float32Array(900);for(let i=0;i<300;i++){dp[i*3]=(ac()-.5)*90;dp[i*3+1]=1+ac()*30;dp[i*3+2]=-8-ac()*90}const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(dp,3));const debu=new T.Points(dg,new T.PointsMaterial({color:0xffd9a8,size:.16,transparent:true,opacity:.5,depthWrite:false}));S.add(debu);
  // suasana: warna langit, kabut, matahari atau bulan, cahaya sekeliling
- const WAKTU={gelap:[0x020306,0x05070c,.003,0x7080b0,.12,0x55668a,0x201a1c,.32,.07,0xffc880,.3],fajar:[0x1b232c,0x3a434b,.0042,0xffb066,5.2,0xa9c0de,0x5a4a40,2.6,1.15,0xffd9a8,.5],malam:[0x070b14,0x111a2b,.0046,0x8fb0ff,2.3,0x7f9cd8,0x3a3238,2.1,.55,0x9db8ff,.25]};
+ const WAKTU={pagi:[0x6a7f94,0x9aa6ae,.0026,0xffd9a0,4.6,0xc4d8f0,0x7a6450,2.7,1.1,0xfff0d0,.35],gelap:[0x020306,0x05070c,.003,0x7080b0,.12,0x55668a,0x201a1c,.32,.07,0xffc880,.3],fajar:[0x1b232c,0x3a434b,.0042,0xffb066,5.2,0xa9c0de,0x5a4a40,2.6,1.15,0xffd9a8,.5],malam:[0x070b14,0x111a2b,.0046,0x8fb0ff,2.3,0x7f9cd8,0x3a3238,2.1,.55,0x9db8ff,.25]};
  const suasana=n=>{const[bg,kb,kt,mw,mi,hw,hb,hi,env,dw,da]=WAKTU[n];S.background.set(bg);S.fog.color.set(kb);S.fog.density=kt;m.color.set(mw);m.intensity=mi;h.color.set(hw);h.groundColor.set(hb);h.intensity=hi;S.environmentIntensity=env;debu.material.color.set(dw);debu.material.opacity=da};
- return{S,orang,tikus,bawang:bw,debu,popor,tinggi,matahari:m,suasana}}
+ return{S,perabot,lantai:lt,lantaiDapur:ubin,lantaiMakan,orang,tikus,bawang:bw,debu,popor,tinggi,matahari:m,suasana}}

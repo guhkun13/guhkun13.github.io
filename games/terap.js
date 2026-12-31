@@ -35,3 +35,64 @@
     list.before(w);
   }
 })();
+
+/* Kelompok di daftar game. Game baru yang belum ada di sini ditebak dari labelnya, kalau tidak bisa masuk "Baru".
+   h2 jadi baris penuh di dalam grid, jadi kartu tetap anak langsung #list (skrip terbit tiap game tidak terganggu). */
+(() => {
+  const list = document.getElementById('list');
+  if (!list) return;
+  const KELOMPOK = [
+    ['baru', 'Baru', ''],
+    ['anak', 'Anak-anak', 'oyen-dimana susun-gambar ups-pecah labirin-si-kecil katak-melompat cari-beda hop-across warung-ingat main-pintar'],
+    ['aksi', 'Aksi & strategi', 'shoo-hero wave-breaker-marshal wave-breaker-archmage ronda-malam sarang-merah lembah-rusa labirin-samurai elang-baja satu-sandal layangan-putus'],
+    ['santai', 'Santai & jelajah', 'ngarit how-deep explore-lombok muat-terus bangun-piramida dalang-terakhir'],
+    ['horor', 'Horor', 'jangan-padam jangan-padam-2 jangan-padam-3 jangan-padam-4 mati-lampu mati-lampu-2 mati-lampu-3 mati-lampu-4 mati-lampu-5 berangkat-berdua bukan-pisang'],
+  ];
+  const untuk = u => {
+    const k = KELOMPOK.find(g => g[2].split(' ').includes(u.id));
+    if (k) return k[0];
+    const l = u.querySelector('small')?.textContent || '';
+    return /horor/i.test(l) ? 'horor' : /anak|balita/i.test(l) ? 'anak' : 'baru';
+  };
+  const ubin = [...list.querySelectorAll(':scope > .tile')];
+  const diatur = window.GAMES_ATUR?.urutan?.length;
+  const css = document.createElement('style');
+  css.textContent = `.tiles>h2{grid-column:1/-1;margin:20px 0 0;font-size:24px;scroll-margin-top:12px}
+.lompat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.lompat a{padding:8px 14px;border:2px solid currentColor;min-height:40px;font-weight:700;text-decoration:none}`;
+  document.head.append(css);
+  const nav = document.createElement('nav');
+  nav.className = 'lompat'; nav.setAttribute('aria-label', 'Kelompok game');
+  for (const [id, nama] of KELOMPOK) {
+    const isi = ubin.filter(u => untuk(u) === id);
+    if (!isi.some(u => !u.hidden)) continue;
+    // tanpa urutan dari admin: seri horor dijajarkan 1, 2, 3, ...
+    if (id === 'horor' && !diatur) isi.sort((a, b) => a.id.localeCompare(b.id));
+    const h = document.createElement('h2'); h.id = 'kel-' + id; h.textContent = nama;
+    list.append(h, ...isi);
+    const a = document.createElement('a'); a.href = '#kel-' + id; a.textContent = `${nama} (${isi.filter(u => !u.hidden).length})`; nav.append(a);
+  }
+  (document.querySelector('.tiles.utama') || list).before(nav);
+})();
+
+/* Beranda: jumlah game dan "Game terbaru" diambil dari halaman Games (kartu terbaru ada paling depan). */
+(() => {
+  const kolom = document.querySelector('.quick .qcol ul');
+  if (!kolom || document.getElementById('list')) return;
+  fetch('games/index.html').then(r => r.ok ? r.text() : Promise.reject()).then(h => {
+    const semua = [...new DOMParser().parseFromString(h, 'text/html').querySelectorAll('#list > .tile')]
+      .filter(u => u.id !== 'main-pintar' && !window.GAMES_ATUR?.sembunyi?.includes(u.id));
+    if (!semua.length) return;
+    for (const el of document.querySelectorAll('.stamp b, .stats dt, .toc small')) {
+      if (el.matches('.stamp b') || el.nextElementSibling?.textContent === 'game') el.textContent = semua.length;
+      else if (el.closest('a')?.getAttribute('href') === 'games/index.html') el.textContent = semua.length + ' game';
+    }
+    kolom.replaceChildren(...semua.slice(0, 4).map(u => {
+      const li = document.createElement('li'), a = document.createElement('a'), img = document.createElement('img'),
+        t = document.createElement('span'), b = document.createElement('b'), s = document.createElement('small');
+      a.href = 'games/index.html#' + u.id;
+      img.src = 'img/games/' + u.id + '.png'; img.alt = ''; img.width = 96; img.height = 50;
+      b.textContent = u.querySelector('b').textContent; s.textContent = u.querySelector('small').textContent;
+      t.append(b, s); a.append(img, t); li.append(a); return li;
+    }));
+  }).catch(() => {});   // gagal memuat: angka bawaan halaman tetap dipakai
+})();

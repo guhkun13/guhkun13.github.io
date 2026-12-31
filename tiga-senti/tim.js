@@ -7,10 +7,10 @@ export const TIM={perintah:false,bawa:.6,cepat:1.5,jalan:2.1,lari:5.2,bahaya:12,
 export const RUTE=[[3,-40],[7.5,-27],[6,-10]];
 const halus=t=>t*t*(3-2*t),beda=(a,b)=>((a-b+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI,AKTIF=['jalan','endus','makan','kaget','hindar'];
 export class Tim{
- constructor(rasa=TIM){this.r=rasa;this.p=[...RUTE[0]];this.i=1;this.st='datang';this.t=0;this.u=0;this.v=0;this.aman=0;this.perintah='jalan';this.napas=1;this.luka=0;this.arah=this.tuju();this.total=this.sisa();
+ constructor(rasa=TIM,jalan=RUTE){this.r=rasa;this.J=jalan;this.p=[...jalan[0]];this.i=1;this.st='datang';this.t=0;this.u=0;this.v=0;this.aman=0;this.perintah='jalan';this.napas=1;this.luka=0;this.arah=this.tuju();this.total=this.sisa();
   this.O=[[-1,1],[1,1],[-1,-1],[1,-1]].map(([s,q],k)=>({s,q,x:5+s*1.3+q*.3,z:-15-q*2.2,arah:Math.PI,v:0,k,st:'jalan'}))}
- tuju(){const b=RUTE[Math.min(this.i,RUTE.length-1)];return Math.atan2(b[0]-this.p[0],b[1]-this.p[1])}
- sisa(){let s=0,a=this.p;for(let i=this.i;i<RUTE.length;i++){s+=Math.hypot(RUTE[i][0]-a[0],RUTE[i][1]-a[1]);a=RUTE[i]}return s}
+ tuju(){const b=this.J[Math.min(this.i,this.J.length-1)];return Math.atan2(b[0]-this.p[0],b[1]-this.p[1])}
+ sisa(){let s=0,a=this.p;for(let i=this.i;i<this.J.length;i++){s+=Math.hypot(this.J[i][0]-a[0],this.J[i][1]-a[1]);a=this.J[i]}return s}
  maju(){return this.st==='sampai'?1:1-this.sisa()/this.total}
  perintahkan(k){if(!this.r.perintah||this.st==='sampai'||k===this.perintah||(k==='lari'&&this.napas<.25))return false;this.perintah=k;return true}
  // seberapa menarik tim bagi tikus: pengali kecepatan mendekat
@@ -29,7 +29,7 @@ export class Tim{
   switch(this.st){
   case'datang':{if(awas||umpet){bubar();break}if(this.perintah==='diam'){for(const o of this.O)o.v*=Math.max(0,1-dt*9);break}let ok=0;for(const o of this.O){o.st='jalan';if(o.di||(o.di=this.ke(o,this.tempat(o),r.jalan,dt,true))){if(this.hadap(o,this.arah,dt))ok++}}if(ok===4){this.ganti('angkat');K.push('angkat')}break}
   case'angkat':if(awas||umpet){letak();break}this.u=halus(Math.min(1,Math.max(0,this.t-.6)/(r.lamaAngkat-.6)));this.tempel(0);if(this.t>r.lamaAngkat)this.ganti('bawa');break;
-  case'bawa':{if(awas||umpet){letak();break}const laju=this.perintah==='diam'?0:(bersih?r.cepat:lari?r.buru:r.bawa)*(1-.2*this.luka);this.v+=(laju-this.v)*Math.min(1,dt*2);const b=beda(this.tuju(),this.arah),m=.35*dt*Math.min(1,this.v*2);this.arah+=Math.max(-m,Math.min(m,b));const q=RUTE[this.i],d=Math.hypot(q[0]-this.p[0],q[1]-this.p[1]),l=Math.min(d,this.v*dt),a=this.tuju();this.p[0]+=Math.sin(a)*l;this.p[1]+=Math.cos(a)*l;this.tempel(this.v);if(d<.15){if(this.i<RUTE.length-1)this.i++;else{this.ganti('sampai');this.u0=1;K.push('sampai')}}break}
+  case'bawa':{if(awas||umpet){letak();break}const laju=this.perintah==='diam'?0:(bersih?r.cepat:lari?r.buru:r.bawa)*(1-.2*this.luka);this.v+=(laju-this.v)*Math.min(1,dt*2);const b=beda(this.tuju(),this.arah),m=.35*dt*Math.min(1,this.v*2);this.arah+=Math.max(-m,Math.min(m,b));const q=this.J[this.i],d=Math.hypot(q[0]-this.p[0],q[1]-this.p[1]),l=Math.min(d,this.v*dt),a=this.tuju();this.p[0]+=Math.sin(a)*l;this.p[1]+=Math.cos(a)*l;this.tempel(this.v);if(d<.15){if(this.i<this.J.length-1)this.i++;else{this.ganti('sampai');this.u0=1;K.push('sampai')}}break}
   case'taruh':this.v=0;this.u=this.u0*(1-halus(Math.min(1,this.t/r.lamaTaruh)));this.tempel(0);if(this.t>r.lamaTaruh){this.u=0;bubar()}break;
   case'bubar':for(const o of this.O){o.di=false;if(o.st==='lari'){if(this.ke(o,o.tuju,r.lari,dt,true))o.st='sembunyi'}else if(n)this.hadap(o,Math.atan2(n.r.x-o.x,n.r.z-o.z),dt);else o.v=0}
    this.aman=n&&n.d<r.bahaya+3?0:this.aman+dt;if(umpet)this.aman=Math.min(this.aman,.8);if(this.aman>1.1&&this.t>1.5){this.ganti('datang');K.push('balik')}break;

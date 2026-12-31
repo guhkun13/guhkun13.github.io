@@ -23,4 +23,6 @@ export function tetes(d){if(c)nada(kini(),1500,620,.09,.22*redup(d))}
 export function gesek(d,p){if(c)derau(kini(),.018,.3*redup(d),3500,9000,arah(p))}
 export function derik(d,p){if(!c)return;const k=arah(p);for(let i=0;i<6;i++)derau(kini()+i*.045,.02,.6*redup(d),2500,8000,k)}
 export function senggol(d,p){if(!c)return;const k=arah(p);derau(kini(),.1,.5,150,900,k);nada(kini(),420,180,.16,.2,k,'triangle');derau(kini()+.08,.2,.18,900,3500,k)}
+// ketukan di pintu kayu; n=2 balasannya, lebih keras
+export function ketuk(n=1){if(!c)return;for(let i=0;i<3;i++){const t=kini()+i*.34;nada(t,190,95,.12,.35*n);derau(t,.05,.3*n,200,1400)}}
 export function byur(d){if(!c)return;derau(kini(),.7,.8,300,4200);derau(kini()+.15,.5,.4,150,1500);nada(kini(),220,60,.3,.3)}

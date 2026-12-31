@@ -31,6 +31,8 @@ export function baru(benih = 1) {
     padi: RUMAH_PADI.map(([x, z]) => ({ x, y: 0, z, rx: x, rz: z, st: 'rumah', t: 0 })),
   };
 }
+// Tikus gelombang ini yang belum diusir dan belum lolos, termasuk yang belum muncul. Gelombang selesai saat angkanya 0.
+export const sisaTikus = G => G.fase === 'siap' ? GELOMBANG[G.ke].length : GELOMBANG[G.ke].length - G.muncul + G.tikus.filter(masihMengancam).length;
 export const sisaPadi = G => G.padi.filter(p => p.st !== 'hilang').length;
 
 export function tembak(G, R, pos, arah) {

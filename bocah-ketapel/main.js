@@ -101,8 +101,8 @@ const pan = r => { const s = Math.atan2(r.x, -r.z) + yaw; return Math.sin(s); },
 function kejadian(k) {
   const r = k.r ? tikusKe(k.r) : k;
   switch (k.apa) {
-    case 'gelombang': S.kentongan(k.ke + 1); umum('Gelombang ' + (k.ke + 1), ['Tembak saat tikusnya berhenti mengendus', 'Ada penggali. Tunggu di ujung gundukannya', 'Yang terakhir. Dari segala arah!'][k.ke], 2.6); break;
-    case 'bersih': umum('Aman sebentar', 'Dengarkan kentongan berikutnya'); break;
+    case 'gelombang': S.kentongan(k.ke + 1); umum(`Gelombang ${k.ke + 1}: ${A.GELOMBANG[k.ke].length} tikus`, ['Tembak saat tikusnya berhenti mengendus', 'Ada penggali. Tunggu di ujung gundukannya', 'Yang terakhir. Dari segala arah!'][k.ke], 2.6); break;
+    case 'bersih': umum('Aman sebentar', `Berikutnya ${A.GELOMBANG[G.ke].length} tikus. Dengarkan kentongan`); break;
     case 'muncul': S.kresek(jauh(r), pan(r)); break;
     case 'endus': S.cicit(jauh(r) * 1.6, pan(r)); break;
     case 'gali': S.gali(jauh(r), pan(r)); sembur(r.x, 0.1, r.z, 14, ['#c08a55', '#d6a06a'], 2.2, 0.1); if (!G.sudahGali) { G.sudahGali = true; ucap('gali', true); } break;
@@ -123,10 +123,10 @@ function tutupPermainan() {
 }
 
 // ---------- gambar ----------
-const IKAT = '<path d="M9 30 10 17Q4 14 2 4q5 1 8 8Q9 5 11 0q2 5 1 12 3-7 8-8-2 10-8 13l1 13z"/>'; let padiLama = '';
+const IKAT = '<path d="M9 30 10 17Q4 14 2 4q5 1 8 8Q9 5 11 0q2 5 1 12 3-7 8-8-2 10-8 13l1 13z"/>'; let padiLama = '', keLama = '';
 function hud() {
   const s = G.padi.map(p => p.st === 'pulang' ? 'rumah' : p.st).join(); if (s !== padiLama) { padiLama = s; $('padi').innerHTML = s.split(',').map(c => `<svg viewBox="0 0 22 30" class="${c}">${IKAT}</svg>`).join(''); $('padi').setAttribute('aria-label', A.sisaPadi(G) + ' ikat padi tersisa'); }
-  $('ke').textContent = `Gelombang ${G.ke + 1} dari ${A.GELOMBANG.length}`;
+  const n = A.GELOMBANG[G.ke].length, t = A.sisaTikus(G), kunciKe = G.ke + '/' + t; if (kunciKe !== keLama) { keLama = kunciKe; $('ke').innerHTML = `Gelombang ${G.ke + 1} dari ${A.GELOMBANG.length}<b>${t ? `Sisa ${t} dari ${n} tikus` : 'Tikus habis'}</b><i><span style="width:${t / n * 100}%"></span></i>`; }
   const k = tarik < 0 ? 0 : Math.min(1, tarik / R.tarik); $('bidik').querySelector('.isi').style.strokeDashoffset = 113 * (1 - k); $('bidik').classList.toggle('penuh', k >= 1);
 }
 function samakan(P, daftar, buat) { const ada = new Set(daftar.map(d => d.id)); for (const [id, m] of P) if (!ada.has(id)) { scene.remove(m.akar || m); P.delete(id); } for (const d of daftar) if (!P.has(d.id)) { const m = buat(d); P.set(d.id, m); scene.add(m.akar || m); } }

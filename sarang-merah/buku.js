@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=ccf2f164';
+import{kata}from'./bahasa.js?v=c3322401';
 // Buku musuh. Halaman terbuka saat musuhnya muncul di misi; titik lemah baru tertulis sesudah pemain mengenainya sendiri.
 // Bagian atas murni logika tanpa three.js dan tanpa halaman.
 // [id, misi pertama (indeks), nama, keterangan, titik lemah]

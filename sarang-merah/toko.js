@@ -1,6 +1,6 @@
-import{kata}from'./bahasa.js?v=ccf2f164';
+import{kata}from'./bahasa.js?v=c3322401';
 // Toko, tas, dan layar Gudang (2B). Bagian atas murni logika tanpa three.js dan tanpa halaman, supaya bisa diuji sendiri.
-import{SENAPAN,cariSenapan,selang}from'./senapan.js?v=ccf2f164';
+import{SENAPAN,cariSenapan,selang}from'./senapan.js?v=c3322401';
 export const BATAS_KG=6.5,STOK_MAKS=9;
 // tas = paling banyak dibawa per misi. tetap = permanen, dibeli sekali.
 export const BARANG=[

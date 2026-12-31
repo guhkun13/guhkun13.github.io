@@ -1,6 +1,6 @@
 // Malam Sarang Dalam (misi 11): suar di lantai ngarai dan mata musuh yang menyala. Semua angkanya di MALAM (misi.js).
 import*as T from'three';
-import{MALAM}from'./misi.js?v=ccf2f164';
+import{MALAM}from'./misi.js?v=c3322401';
 const bulat=stop=>{const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d'),g=k.createRadialGradient(32,32,0,32,32,32);stop.forEach(([a,w])=>g.addColorStop(a,w));k.fillStyle=g;k.fillRect(0,0,64,64);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
 export function buatMalam({scene,tinggi,ngarai,H8}){
  const titikT=bulat([[0,'#fff'],[.35,'#fff'],[.6,'#fff6'],[1,'#fff0']]),pijarT=bulat([[0,'#fff'],[.25,'#fff9'],[1,'#fff0']]);
@@ -13,12 +13,15 @@ export function buatMalam({scene,tinggi,ngarai,H8}){
   const g=new T.PlaneGeometry(r*2,r*2,28,28);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const X=x+p.getX(i),Z=z+p.getZ(i);p.setXYZ(i,X,tinggi(X,Z)+.2,Z)}
   G.add(new T.Mesh(g,new T.MeshBasicMaterial({map:pijarT,color:0xff3a1c,opacity:MALAM.kolam,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,polygonOffset:true,polygonOffsetFactor:-2})));
   const l=new T.PointLight(0xff5a30,MALAM.kuat,r*2.6,1.6);l.position.set(x,y+2.2,z);G.add(l);
-  return{x,z,y,G,l,inti,pijar}});
+  const alas=g.attributes.position.array.slice();
+  return{x,z,y,asal:[x,z],G,b,g,alas,l,inti,pijar}});
+ // misi 13 memindah empat suar mengelilingi pos; misi lain kembali ke letak di MALAM.suar
+ const letak=(s,x,z)=>{if(s.x===x&&s.z===z)return;const y=tinggi(x,z),p=s.g.attributes.position;for(let i=0;i<p.count;i++){const X=x+s.alas[i*3],Z=z+s.alas[i*3+2];p.setXYZ(i,X,tinggi(X,Z)+.2,Z)}p.needsUpdate=true;s.g.computeBoundingSphere();s.b.position.set(x,y+.35,z);s.inti.position.set(x,y+1,z);s.pijar.position.set(x,y+1,z);s.l.position.set(x,y+2.2,z);Object.assign(s,{x,y,z})};
  // dua mata per kecoa, menempel di kepala; kepala yang membelakangi menutupinya
  const mata=H8.daftar.map(q=>({q,L:[-1,1].map(s=>{const o=sprite(titikT,MALAM.warnaMata);o.position.set(s*.17,.07,.15);o.scale.setScalar(.14);o.visible=false;q.kpl.add(o);return o})}));
  let on=false;const v=new T.Vector3();
  return{suar,mata,
-  nyala(n){on=n;for(const s of suar)s.G.visible=n;if(!n)for(const m of mata)for(const o of m.L){o.visible=false;o.scale.setScalar(.14)}},
+  nyala(n,titik){on=n;suar.forEach((s,i)=>{s.G.visible=n;if(n)letak(s,...(titik?.[i]||s.asal))});if(!n)for(const m of mata)for(const o of m.L){o.visible=false;o.scale.setScalar(.14)}},
   terang:(x,z)=>on&&suar.some(s=>Math.hypot(s.x-x,s.z-z)<r),
   // dipanggil tiap bingkai: ukuran di layar tidak boleh lebih kecil dari MALAM.pxMata, supaya tampak juga tanpa teropong
   maju(t,cam,H){if(!on)return;const px=2*Math.tan(cam.fov*Math.PI/360)/H;

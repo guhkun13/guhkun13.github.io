@@ -1,7 +1,7 @@
-import{kata}from'./bahasa.js?v=ccf2f164';
+import{kata}from'./bahasa.js?v=c3322401';
 // Pemanggil dan Ratu muda (2C): bentuk, tahap Ratu, dan jadwal panggilan serta tetasan. Musuh lain tetap di musuh.js.
 import*as T from'three';
-import{cariTebing,dudukQ}from'./penerbang.js?v=ccf2f164';
+import{cariTebing,dudukQ}from'./penerbang.js?v=c3322401';
 const R=Math.random;
 // ===== Ratu tebing (misi 10): semua angka yang bisa disetel =====
 export const TEBING={ludah:12,awal:8,lompat:1.6,tunda:1.2,lepas:2.2}; // detik antar semburan, semburan pertama, lama lompatan, jeda sebelum melompat; meter badan dari dinding

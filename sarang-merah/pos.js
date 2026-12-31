@@ -1,4 +1,4 @@
-import{kata}from'./bahasa.js?v=ccf2f164';
+import{kata}from'./bahasa.js?v=c3322401';
 // Tiga pos tetap di lembah yang sama dan perpindahan di antaranya. Posisi pemain selalu `mata`; berkas ini satu-satunya yang menggesernya.
 import*as T from'three';
 export const POS=[{x:-32,z:3,nama:kata('Kiri','Left')},{x:0,z:0,nama:kata('Tengah','Center')},{x:32,z:2,nama:kata('Kanan','Right')}],MATA=.42;
@@ -9,7 +9,7 @@ export function buatPos({scene,tinggi,mata,bahan}){
  // karung pasir di belakang kiri-kanan (tidak menutup arah tembak) dan tiang penanda
  const g=new T.CapsuleGeometry(.13,.34,6,14).rotateZ(Math.PI/2),S=[],o=new T.Object3D();for(const{x,z}of POS){for(const s of[-1,1])for(let r=0;r<2;r++)for(let k=0;k<4-r;k++)S.push([x+s*(1.55+k*.04),r*.2+.08,z+.35+(k+r*.5)*.5,Math.PI/2+(k%2?.12:-.1)]);if(x)for(const[a,b,h]of[[-.08,-1.02,0],[.26,-1.04,.02],[.09,-1.02,.13]])S.push([x+a,h,z+b,a*.4])}
  const im=new T.InstancedMesh(g,bahan,S.length);S.forEach(([x,y,z,a],i)=>{o.position.set(x,tinggi(x,z)+y,z);o.rotation.set(0,a,0);o.scale.setScalar(a>1?1:.72);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=im.receiveShadow=true;im.computeBoundingSphere();p.hias.add(im);
- const besi=new T.MeshStandardMaterial({color:0x4b443a,roughness:.75,metalness:.6}),kain=new T.MeshStandardMaterial({color:0xd6f24a,roughness:.9,side:T.DoubleSide});for(const{x,z}of POS){const y=tinggi(x,z+2.6),t=new T.Mesh(new T.CylinderGeometry(.03,.04,3.4),besi),b=new T.Mesh(new T.PlaneGeometry(.9,.5),kain);t.position.set(x,y+1.7,z+2.6);b.position.set(x+.33,y+3.1,z+2.93);b.rotation.y=-Math.PI/4;t.castShadow=b.castShadow=true;p.hias.add(t,b)}
+ const besi=new T.MeshStandardMaterial({color:0x4b443a,roughness:.75,metalness:.6}),kain=new T.MeshStandardMaterial({color:0xd6f24a,roughness:.9,side:T.DoubleSide});for(const{x,z}of POS){const y=tinggi(x,z+2.6),t=new T.Mesh(new T.CylinderGeometry(.03,.04,3.4),besi),b=new T.Mesh(new T.PlaneGeometry(.9,.5),kain);t.position.set(x-2.6,y+1.7,z+2.6);b.position.set(x-2.27,y+3.1,z+2.93);b.rotation.y=-Math.PI/4;t.castShadow=b.castShadow=true;p.hias.add(t,b)}
  p.hias.visible=false;scene.add(p.hias);
  const tiba=i=>{const q=POS[i];p.i=i;p.jalan=null;p.diam=p.rendam=0;mata.set(q.x,q.y,q.z)};
  p.taruh=i=>{tiba(i);p.siap=0};

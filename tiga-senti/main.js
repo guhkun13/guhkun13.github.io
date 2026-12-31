@@ -1,4 +1,4 @@
-import*as T from'three';import{buatDapur,JALUR}from'./dapur.js';import{Tim,TIM}from'./tim.js';import{siapTikus}from'./tikus.js';import{Otak,RASA}from'./otak.js';import{misi1}from'./misi1.js';import{misi2}from'./misi2.js';import{misi3}from'./misi3.js';import{misi4}from'./misi4.js';import{misi5}from'./misi5.js';import{senapanAngin}from'./senapan.js';import*as B from'./suara.js';
+import*as T from'three';import{buatDapur,JALUR}from'./dapur.js';import{Tim,TIM}from'./tim.js';import{siapTikus}from'./tikus.js';import{Otak,RASA}from'./otak.js';import{misi1}from'./misi1.js';import{misi2}from'./misi2.js';import{misi3}from'./misi3.js';import{misi4}from'./misi4.js';import{misi5}from'./misi5.js';import{misi6}from'./misi6.js';import{senapanAngin}from'./senapan.js';import*as B from'./suara.js';
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),V=(...a)=>new T.Vector3(...a),jepit=(x,a,b)=>Math.min(b,Math.max(a,x));
 const SET={jalan:RASA.jalan,lari:RASA.lari,tinggi:1.2,zoom:6,peka:1,pompa:1.35,bawa:TIM.bawa};
 const R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;document.body.prepend(R.domElement);
@@ -24,7 +24,7 @@ function tembak(){if(g.st!=='main'||g.isi>0||g.peluru)return;g.tembak++;g.isi=SE
  else{B.ubin(h.d,pan(h.p));semburan(h.p,0xb8a890,7,.8);M.meleset(h)}}
 function maju(dt){g.t+=dt;M.maju(dt)}
 // misi tersambung: yang terbuka disimpan di peramban
-const AKHIR=5,terbuka=()=>{try{return jepit(+localStorage.getItem('ts-misi')||1,1,AKHIR)}catch{return 1}};
+const AKHIR=6,terbuka=()=>{try{return jepit(+localStorage.getItem('ts-misi')||1,1,AKHIR)}catch{return 1}};
 let lanjut=0,susulan=[]; // nomor misi berikutnya sesudah menang; adegan penutup misi
 function selesai(m){g.st='selesai';g.zoom=false;B.akhir(m);document.exitPointerLock?.();const[j,i]=M.akhir(m);if(m)try{localStorage.setItem('ts-misi',Math.max(+localStorage.getItem('ts-misi')||1,M.n+1))}catch{}lanjut=m&&M.n<AKHIR?M.n+1:0;susulan=m&&M.sesudah?[...M.sesudah]:[];
  $('judul').textContent=j;$('isi').textContent=i+(m&&M.n===AKHIR?' Misi berikutnya menyusul.':'');$('mulai').textContent=susulan.length?'Klik untuk lanjut':lanjut?`Klik untuk lanjut ke misi ${lanjut}`:'Klik untuk main lagi';tombol();$('layar').hidden=false}
@@ -39,7 +39,7 @@ function langkah(dt){if(g.st==='main')maju(g.peluru?dt*(g.peluru.t<1?.12:.55):dt
 // resolusi menyesuaikan kemampuan laptop: turun kalau di bawah 42 fps, naik lagi kalau longgar
 let hN=0,hT=0;function sesuaikan(d){if(d>.3||g.manual||document.hidden){hN=hT=0;return}hN++;hT+=d;if(hT<1)return;const f=hN/hT;hN=hT=0;const b=jepit(f<42?tajam*Math.max(.8,Math.sqrt(f/46)):f>57?tajam*1.06:tajam,.55,1);if(Math.abs(b-tajam)>.02){tajam=b;ukur()}}let k0=0;
 const kunci=()=>{try{R.domElement.requestPointerLock()?.catch?.(()=>{})}catch{}};
-const PABRIK=[misi1,misi2,misi3,misi4,misi5],jadi=[];
+const PABRIK=[misi1,misi2,misi3,misi4,misi5,misi6],jadi=[];
 function pasang(n){M?.lepas();for(const r of g.L)S.remove(r.m.akar);g.L=[];M=jadi[n-1]||=PABRIK[n-1]({T,S,D,g,SET,B,$,V,MATA,pesan,pan,semburan,selesai});M.pasang();D.suasana(M.suasana);R.shadowMap.needsUpdate=true;if(window.__u)Object.assign(__u,{M,regu:jadi[0]?.regu});ulang()}
 function tombol(){const n=terbuka(),e=$('pilih');e.innerHTML=n>1?Array.from({length:n},(_,i)=>`<button data-n="${i+1}" class="${i+1===M.n?'on':''}">Misi ${i+1}</button>`).join(''):''}
 // lembar pengantar misi; klik berikutnya mulai main

@@ -14,7 +14,6 @@ export function buatPanel(el, awal, R, tutup) {
   const tampil = () => { for (const [k, , , , , s] of SETELAN) { $('r-' + k).value = R[k]; $('o-' + k).textContent = tulis(R[k]) + ' ' + s; } };
   for (const [k] of SETELAN) $('r-' + k).oninput = e => {
     R[k] = +e.target.value;
-    if (k === 'vMin' && R.vMaks < R.vMin) R.vMaks = R.vMin; if (k === 'vMaks' && R.vMin > R.vMaks) R.vMin = R.vMaks;
     tampil(); simpan();
   };
   $('r-awal').onclick = () => { Object.assign(R, awal); try { localStorage.removeItem(KUNCI); } catch { /* biarkan */ } tampil(); };

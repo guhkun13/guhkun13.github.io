@@ -1,10 +1,9 @@
 // Daftar penggeser panel F1: kunci, tulisan, terkecil, terbesar, langkah, satuan. Nilai awalnya di rasa.json.
 export const SETELAN = [
-  ['tarik', 'Lama menarik sampai penuh', 0.15, 1.5, 0.05, 'detik'],
-  ['vMin', 'Kecepatan batu, tarikan terpendek', 5, 40, 1, 'm/detik'],
-  ['vMaks', 'Kecepatan batu, tarikan penuh', 20, 90, 1, 'm/detik'],
+  ['tarik', 'Lama menarik karet (otomatis)', 0.15, 1.5, 0.05, 'detik'],
+  ['vMaks', 'Kecepatan batu', 20, 90, 1, 'm/detik'],
   ['gravitasi', 'Gravitasi batu', 0, 20, 0.2, 'm/detik²'],
-  ['jeda', 'Jeda sebelum menarik lagi', 0, 1, 0.05, 'detik'],
+  ['jeda', 'Jeda sebelum karet ditarik lagi', 0, 1, 0.05, 'detik'],
   ['toleransi', 'Toleransi kena di sekitar tikus', 0, 0.6, 0.01, 'm'],
   ['henti', 'Berhenti sesaat waktu kena', 0, 0.2, 0.01, 'detik'],
   ['getar', 'Lama getar layar', 0, 0.5, 0.01, 'detik'],
@@ -16,6 +15,7 @@ export const SETELAN = [
   ['musikLama', 'Lama musik turun', 0, 1, 0.05, 'detik'],
   ['prediksi', 'Panjang garis lintasan', 0, 1.2, 0.05, 'detik'],
   ['peka', 'Kepekaan mouse', 0.2, 3, 0.05, 'x'],
+  ['zoom', 'Besar zoom (klik kanan)', 1.2, 5, 0.1, 'x'],
   ['lajuTikus', 'Kecepatan tikus', 0.4, 2, 0.05, 'x'],
   ['kameraBatu', 'Lama kamera batu (0 = mati)', 0, 2, 0.1, 'detik'],
   ['batasBingkai', 'Batas waktu per bingkai', 0.02, 0.1, 0.01, 'detik'],

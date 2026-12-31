@@ -27,7 +27,7 @@ const LUMPUR = ['#2f1b12', '#3b2417', '#5d3b25'], GABAH = ['#f0b43c', '#ffd271',
 const lintasan = Array.from({ length: 8 }, (_, i) => { const m = new T.Mesh(new T.SphereGeometry(1, 6, 5), new T.MeshBasicMaterial({ color: '#fff3d8', transparent: true, opacity: 0.85 - i * 0.09, depthWrite: false, fog: false })); m.visible = false; scene.add(m); return m; });
 
 // ---------- keadaan ----------
-let G = A.baru(1), mulai = false, jeda = true, bebas = false, yaw = 0, naik = -0.09, tarik = -1, jedaTembak = 0, sudahPenuh = false;
+let G = A.baru(1), mulai = false, jeda = true, bebas = false, yaw = 0, naik = -0.09, tarik = -1, jedaTembak = 0, antre = false, zoom = false;
 let sisa = 0, henti = 0, guncang = 0, film = null, akhir = 0, waktu = 0, pulih = 0;
 const MATA = V(0, 1.95, 0), arah = V(), asal = V(), q0 = new T.Quaternion(), pk = V(), tuju = V(), lama = V(), mLihat = new T.Matrix4();
 const pilih = L => L[Math.random() * L.length | 0];
@@ -42,7 +42,7 @@ const layar = isi => { $('layar').hidden = !isi; if (isi) $('layar').innerHTML =
 const BUKA = '<h1>Bocah Ketapel</h1><p>Padi hasil panen diincar tikus. Usir mereka dengan ketapelmu.</p><p class="klik">Klik untuk mulai berjaga</p>';
 
 function mulaiBaru() {
-  G = A.baru(Math.random() * 1e9 | 0); film = null; henti = guncang = sisa = 0; tarik = -1; jedaTembak = 0.2; akhir = 0; pulih = 0;
+  G = A.baru(Math.random() * 1e9 | 0); film = null; henti = guncang = sisa = 0; tarik = -1; jedaTembak = 0.2; antre = zoom = false; akhir = 0; pulih = 0;
   for (const P of [tikusMesh, gundukan, batuMesh]) { for (const m of P.values()) scene.remove(m.akar || m); P.clear(); }
   filmHud(false); layar(''); $('umum').classList.remove('ada'); $('ucap').classList.remove('ada'); padiLama = '';
 }
@@ -74,24 +74,23 @@ addEventListener('contextmenu', e => e.preventDefault());
 const JANGKA = 1.15;
 addEventListener('mousemove', e => {
   if (jeda || film) return;
-  if (bebas) { yaw = -(e.clientX / innerWidth - 0.5) * 2 * JANGKA; naik = -(e.clientY / innerHeight - 0.5) * 1.1 - 0.05; } else { const k = 0.0019 * R.peka; yaw -= e.movementX * k; naik -= e.movementY * k; }
+  if (bebas) { yaw = -(e.clientX / innerWidth - 0.5) * 2 * JANGKA; naik = -(e.clientY / innerHeight - 0.5) * 1.1 - 0.05; } else { const k = 0.0019 * R.peka / (zoom ? R.zoom : 1); yaw -= e.movementX * k; naik -= e.movementY * k; }
   yaw = Math.max(-JANGKA, Math.min(JANGKA, yaw)); naik = Math.max(-0.6, Math.min(0.75, naik));
 });
 addEventListener('mousedown', e => {
   if (jeda || e.target.closest?.('#rasa,#layar')) return;
-  if (e.button === 2) { batalTarik(); return; }
+  if (e.button === 2) { if (!film && !akhir) zoom = !zoom; return; }
   if (e.button !== 0) return;
   if (film) { film.lewati = true; return; }
   if (akhir) { if (akhir > 0.9) mulaiBaru(); return; }
-  if (jedaTembak <= 0 && tarik < 0) { tarik = 0; sudahPenuh = false; S.tarikKaret(R.tarik); }
+  antre = true; // karet menarik sendiri; klik yang datang terlalu cepat ditembakkan begitu siap
 });
-addEventListener('mouseup', e => { if (e.button === 0 && tarik >= 0 && !jeda && !film) lepas(); });
-function batalTarik() { if (tarik >= 0) { tarik = -1; S.lepasKaret(); } }
+function batalTarik() { antre = false; if (tarik >= 0) { tarik = -1; S.lepasKaret(); } }
 function arahkan() { kamera.position.copy(MATA); kamera.rotation.set(naik, yaw, 0); kamera.updateMatrixWorld(); asal.copy(KANTONG).applyMatrix4(kamera.matrixWorld); // titik lepas ada di bawah titik bidik; arahnya dibuat bertemu 60 m di depan
   arah.set(0, 0, -60).applyMatrix4(kamera.matrixWorld).sub(asal).normalize(); }
 function lepas() {
-  const k = Math.min(1, tarik / R.tarik); tarik = -1; jedaTembak = R.jeda; arahkan(); S.lepas(k);
-  const b = A.tembak(G, R, asal, arah, k), lamaTerbang = R.kameraBatu > 0 && !tenang.matches ? A.ramalTerakhir(G, R, b.id) : 0;
+  tarik = -1; antre = false; jedaTembak = R.jeda; arahkan(); S.lepas(1);
+  const b = A.tembak(G, R, asal, arah), lamaTerbang = R.kameraBatu > 0 && !tenang.matches ? A.ramalTerakhir(G, R, b.id) : 0;
   if (lamaTerbang) { film = { id: b.id, t: 0, laju: Math.min(1, lamaTerbang / (R.kameraBatu * 0.5)), kena: null }; pk.copy(kamera.position); lama.copy(asal).addScaledVector(arah, 5); filmHud(true); }
 }
 const filmHud = ya => { $('hud').classList.toggle('film', ya); $('film').hidden = !ya; };
@@ -149,17 +148,19 @@ function gambarKamera(dt, u) {
     else if (r) { const d = Math.hypot(r.x, r.z) || 1; tuju.set(r.x - r.x / d * 2.9 + 0.9, 1.05, r.z - r.z / d * 2.9); pk.lerp(tuju, Math.min(1, dt * 5)); lama.lerp(q3.set(r.gx ?? r.x, 0.5 + (r.gy ?? 0) * 0.7, r.gz ?? r.z), m); }
     kamera.position.copy(pk); kamera.up.set(0, 1, 0); kamera.quaternion.setFromRotationMatrix(mLihat.lookAt(pk, lama, kamera.up)); kamera.fov += (58 - kamera.fov) * m; ketapel.akar.visible = false;
   } else {
-    arahkan(); const k = tarik < 0 ? 0 : Math.min(1, tarik / R.tarik);
+    arahkan();
     if (pulih > 0) { pulih = Math.max(0, pulih - dt); const s = 1 - pulih / 0.2, h = s * s * (3 - 2 * s); q0.copy(kamera.quaternion); kamera.quaternion.copy(qFilm).slerp(q0, h); kamera.position.lerpVectors(pk, MATA, h); }
     if (guncang > 0) { const g = R.getarKuat * Math.PI / 180 * guncang / (R.getar || 1); kamera.rotation.x += Math.sin(waktu * 95) * g; kamera.rotation.y += Math.sin(waktu * 83 + 1) * g; }
-    kamera.fov += ((tenang.matches ? 60 : 60 - k * 5) - kamera.fov) * Math.min(1, dt * 12); ketapel.akar.visible = pulih <= 0;
+    const f = zoom ? 2 * Math.atan(TAN30 / R.zoom) * 180 / Math.PI : 60; kamera.fov += (f - kamera.fov) * (tenang.matches ? 1 : Math.min(1, dt * 16)); const p = perbesar(); ketapel.akar.scale.set(p, p, 1); // ketapel tetap sebesar semula di layar
+    ketapel.akar.visible = pulih <= 0;
   }
   guncang = Math.max(0, guncang - dt); kamera.updateProjectionMatrix();
 }
+const TAN30 = Math.tan(Math.PI / 6), perbesar = () => Math.tan(kamera.fov * Math.PI / 360) / TAN30;
 const q3 = V(), qFilm = new T.Quaternion();
 function gambarLintasan() {
-  const ada = tarik >= 0 && !film && R.prediksi > 0; if (ada) arahkan(); const v = ada ? A.laju(R, tarik / R.tarik) : 0;
-  lintasan.forEach((m, i) => { m.visible = ada; if (!ada) return; const t = R.prediksi * (i + 1.2) / 8; m.position.set(asal.x + arah.x * v * t, asal.y + arah.y * v * t - R.gravitasi * t * t / 2, asal.z + arah.z * v * t); m.scale.setScalar(0.004 * m.position.distanceTo(asal) + 0.008); });
+  const ada = tarik >= 0 && !film && R.prediksi > 0; if (ada) arahkan(); const v = R.vMaks, p = perbesar();
+  lintasan.forEach((m, i) => { m.visible = ada; if (!ada) return; const t = R.prediksi * (i + 1.2) / 8; m.position.set(asal.x + arah.x * v * t, asal.y + arah.y * v * t - R.gravitasi * t * t / 2, asal.z + arah.z * v * t); m.scale.setScalar((0.004 * m.position.distanceTo(asal) + 0.008) * p); });
 }
 
 let siap = false, lalu = performance.now();
@@ -168,7 +169,8 @@ function bingkai(kini) {
   if (uji?.beku) return;
   let dtMain = 0;
   if (!jeda) {
-    waktu += dt; jedaTembak = Math.max(0, jedaTembak - dt); if (tarik >= 0) { tarik += dt; if (tarik >= R.tarik && !sudahPenuh) { sudahPenuh = true; S.penuh(); } }
+    waktu += dt; jedaTembak = Math.max(0, jedaTembak - dt); 
+    if (!film && !akhir) { if (tarik >= 0) tarik += dt; else if (jedaTembak <= 0) { tarik = 0; S.tarikKaret(R.tarik); } if (antre && tarik >= R.tarik) lepas(); }
     if ((jamUcap -= dt) <= 0) $('ucap').classList.remove('ada'); if ((jamUmum -= dt) <= 0) $('umum').classList.remove('ada');
     let skala = uji?.laju || 1; if (film) { film.t += dt; skala = film.kena ? 0.4 : film.laju; }
     dtMain = henti > 0 ? 0 : dt * skala; henti = Math.max(0, henti - dt); sisa += dtMain;
@@ -178,6 +180,6 @@ function bingkai(kini) {
   }
   const u = sisa / A.LANGKAH; gambarDunia(dt, dtMain, u); gambarKamera(dt, u); ketapel.gerak(tarik < 0 ? 0 : Math.max(0.01, Math.min(1, tarik / R.tarik)), jedaTembak <= 0 || tarik >= 0, Math.min(dt, 0.02), waktu); gambarLintasan(); sawah.gerak(waktu, tenang.matches); hud(); gambar.render(scene, kamera);
 }
-const uji = new URLSearchParams(location.search).has('uji') ? { laju: 1, get G() { return G; }, R, get film() { return film; }, get jeda() { return jeda; }, get bebas() { return bebas; }, get akhir() { return akhir; }, get tarik() { return tarik; }, arah: (y, n) => { yaw = y; naik = n; }, bidik: () => [yaw, naik], kamera, A } : null;
+const uji = new URLSearchParams(location.search).has('uji') ? { laju: 1, get G() { return G; }, R, get film() { return film; }, get jeda() { return jeda; }, get bebas() { return bebas; }, get akhir() { return akhir; }, get tarik() { return tarik; }, get siapTembak() { return tarik >= R.tarik; }, get zoom() { return zoom; }, arah: (y, n) => { yaw = y; naik = n; }, bidik: () => [yaw, naik], kamera, A } : null;
 if (uji) window.__uji = uji;
 layar(BUKA); siap = true; window.__siap = true; requestAnimationFrame(bingkai);

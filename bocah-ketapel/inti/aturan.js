@@ -32,10 +32,9 @@ export function baru(benih = 1) {
   };
 }
 export const sisaPadi = G => G.padi.filter(p => p.st !== 'hilang').length;
-export const laju = (R, tarikan) => R.vMin + (Math.max(R.vMin, R.vMaks) - R.vMin) * jepit(tarikan, 0, 1);
 
-export function tembak(G, R, pos, arah, tarikan) {
-  const v = laju(R, tarikan);
+export function tembak(G, R, pos, arah) {
+  const v = R.vMaks;
   const b = { id: ++G.no, x: pos.x, y: pos.y, z: pos.z, px: pos.x, py: pos.y, pz: pos.z, vx: arah.x * v, vy: arah.y * v, vz: arah.z * v, t: 0, dekat: 99, selip: '' };
   G.batu.push(b); G.tembakan++;
   return b;

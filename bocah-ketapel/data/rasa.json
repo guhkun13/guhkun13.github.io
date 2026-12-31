@@ -1,9 +1,8 @@
 {
-  "tarik": 0.6,
-  "vMin": 18,
+  "tarik": 0.45,
   "vMaks": 45,
   "gravitasi": 9.8,
-  "jeda": 0.25,
+  "jeda": 0.15,
   "toleransi": 0.15,
   "henti": 0.05,
   "getar": 0.12,
@@ -16,6 +15,7 @@
   "batasBingkai": 0.05,
   "prediksi": 0.3,
   "peka": 1,
+  "zoom": 2.5,
   "lajuTikus": 1,
   "kameraBatu": 2
 }

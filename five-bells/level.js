@@ -30,6 +30,10 @@
 // gaya.sekat:true (menara) = hanya petak tepi peta yang jadi jendela, sekat dalam tetap tembok marmer. tangga [[x0,y0,x1,y1]] tangga hiasan mengelilingi blok tembok itu.
 // kaget: detik penjaga terpaku sesudah memergoki, sebelum mengejar; selama itu ia belum bisa menangkap (bawaan 0).
 // nyalaUlang: detik lampu boleh padam sebelum penjaga yang melihatnya menyalakan lagi (bawaan 16).
+// sorot berdiri:true = sumbernya lentera besar yang berdiri di lantai (menghalangi langkah, tidak menghalangi pandangan). Dengan barang di tangan,
+// menahan F di dekatnya memadamkan semua sorot: ruang gelap, penjaga silap sebentar, lalu pandangannya lebih pendek. pulangGelap = tujuan sesudah itu.
+// akhir:true = level terakhir: kartu pilihan muncul saat lonceng terambil, lalu salah satu AKHIR (bawah berkas) tampil sesudah menang.
+// gaya.kubah:true (menara) = kubah kaca berusuk pengganti atap datar. surya [[x,y,jari]] = lantai bergambar matahari. rupa 'tuan' = Tuan Lentera.
 // petunjuk.buta, petunjuk.obor. jawabTeks: kalimat saat decak pertama dijawab. bentuk 'boneka'.
 // Semua posisi dalam satuan petak. penjaga: rute patroli; sasaran:true = pembawa barang (barang dicopet darinya).
 // sadar: detik sampai korban sadar (0 = tidak ada; selalu diisi). lekas: batas detik bintang Lekas bila sadar 0.
@@ -395,7 +399,7 @@ const LEVEL=[
  penutupJudul:'Empat lonceng',
  penutup:['Pelatihmu berhenti mencari. Ia berdecak sekali ke arah punggungmu, dan kali ini kamu tidak menjawab.','Lonceng kelima ada di menara, di tempat yang tidak pernah gelap.']},
 // ---------- Level 13: Taman Kaca ----------
-{id:'menara1',tempat:'menara',nama:'Taman Kaca',barang:'Lensa cadangan',bentuk:'lensa',sadar:30,
+{id:'menara1',tempat:'menara',nama:'Taman Kaca',barang:'Lensa cadangan',bentuk:'lensa',sadar:30,kaget:.9,
  denah:[
  '####################',
  '#S.................#',
@@ -443,5 +447,57 @@ const LEVEL=[
   sorot:'Sorot berputar. Tunggu ia lewat, lalu jalan (WASD). Tembok dan tangga memberi bayangan.',
   lampu:'Lentera menara cepat dinyalakan lagi. Tatap, tekan F, lalu langsung lewat.',
   penjaga:'Di sini penjaga terpaku sebentar saat memergokimu. Lari (Shift) ke balik tembok, lalu diam.',
-  ambil:'Kunci di tanganmu. Sekitar 30 detik lagi hilangnya diketahui. Pulang ke lubang, lalu tekan F.'}}
+  ambil:'Kunci di tanganmu. Sekitar 30 detik lagi hilangnya diketahui. Pulang ke lubang, lalu tekan F.'}},
+// ---------- Level 15: Lentera Besar ----------
+// Ruang bundar. Tengah: lentera besar, Tuan Lentera mengitarinya. Gelang tiang dalam dan luar memberi bayangan; di dalam gelang dalam tidak ada bayangan sama sekali.
+{id:'menara3',tempat:'menara',hadiah:'fajar',nama:'Lentera Besar',barang:'Lonceng Fajar',sadar:20,kaget:.9,akhir:true,
+ gaya:{kubah:true},surya:[[8.5,8.5,3.3]],
+ denah:[
+ '#################',
+ '######.....######',
+ '####.........####',
+ '###.....#.....###',
+ '##..#.......#..##',
+ '##.....#.#.....##',
+ '#...............#',
+ '#....#.....#....#',
+ '#..#.........#..#',
+ '#....#.....#....#',
+ '#...............#',
+ '##.....#.#.....##',
+ '##..#.......#..##',
+ '###.....#.....###',
+ '####.........####',
+ '######..S..######',
+ '#################'],
+ sorot:[{x:8.5,y:8.5,sudut:-1.2,laju:-.5,lebar:1,berdiri:true,besar:2}],
+ penjaga:[
+  {rute:[[10.5,8.5],[8.5,10.5],[6.5,8.5],[8.5,6.5]],sasaran:true,rupa:'tuan'},
+  {rute:[[4.5,6.5],[4.5,10.5],[2.5,10.5],[2.5,6.5]],rupa:'menara'},
+  {rute:[[12.5,10.5],[12.5,6.5],[14.5,6.5],[14.5,10.5]],rupa:'menara'},
+  {rute:[[6.5,4.5],[10.5,4.5],[10.5,2.5],[6.5,2.5]],rupa:'menara'},
+  {rute:[[10.5,12.5],[6.5,12.5]],rupa:'menara'}],
+ hadap:-Math.PI/2,intip:[8.5,12,-1.98],
+ tujuan:'Copet Lonceng Fajar dari Tuan Lentera, di tengah ruang',pulang:'Pilih: tahan F di lentera besar, atau pergi ke lubang keluar di selatan',
+ pulangGelap:'Menara padam. Pulang lewat lubang keluar di selatan',
+ diambil:'Lonceng Fajar di tanganmu.',sadarTeks:'Tuan Lentera sadar loncengnya hilang. Seluruh menara siaga!',
+ petunjuk:{
+  awal:'Tuan Lentera berjubah jingga mengitari lentera besar, loncengnya di punggung. Mendekatlah dari bayangan tiang ke bayangan tiang.',
+  sorot:'Satu sorot raksasa. Di dekat lentera tidak ada bayangan: tunggu sorot lewat, copet dari belakang (F), lalu kembali ke balik tiang.'}}
+];
+// Tiga akhir (level dengan akhir:true). k: kunci simpanan. petunjuk tampil di menu selama belum dilihat; {n} dan {semua} = bintang Tangan bersih.
+// petunjukBersih menggantikannya bila bintang itu sudah lengkap.
+const AKHIR=[
+ {k:'nyala',judul:'Pulang Sendirian',petunjuk:'Bawa Lonceng Fajar ke lubang keluar dan biarkan lentera besar menyala.',petunjukBersih:'Semua tanganmu bersih, jadi bekap dulu seorang penjaga di level 15 (bintangmu tidak hilang), lalu keluar dan biarkan lentera menyala.',teks:[
+  'Kamu pergi, dan di belakangmu cahaya itu terus berputar. Kota tidur dengan tenang. Tidak ada yang tahu kamu pernah datang.',
+  'Di bawah sana, anak-anak di gua mendengar langkahmu lewat. Mereka menunggu langkah itu berhenti. Langkah itu tidak berhenti.',
+  'Di rumah kamu menggantung kelima lonceng di jendela. Lagu ibumu hampir utuh. Nada terakhirnya tidak pernah datang.']},
+ {k:'padam',judul:'Kota Tanpa Lampu',petunjuk:'Dengan Lonceng Fajar di tangan, tahan F di lentera besar di tengah ruang, lalu keluar.',teks:[
+  'Lentera besar padam, lalu lampu-lampu di bawahnya, jalan demi jalan. Orang dewasa memanggil nama satu sama lain dan takut melangkah.',
+  'Dari mulut gua terdengar satu decak. Lalu sepuluh. Lalu semuanya. Anak-anak berjalan keluar, dan malam ini tidak ada yang lebih pandai berjalan dari mereka.',
+  'Kamu membunyikan lima lonceng supaya mereka tahu harus ke mana. Kota akan marah besok pagi. Malam ini kalian pulang.']},
+ {k:'tangan',judul:'Tangan Mereka Sendiri',petunjuk:'Bintang Tangan bersih di semua level (kini {n} dari {semua}). Lalu keluar dari level 15 tanpa membekap siapa pun dan biarkan lentera menyala.',teks:[
+  'Para penjaga menemukan jejakmu di semua tempat. Lima belas malam, dan tidak seorang pun dari mereka terluka. Padahal kamu bisa.',
+  'Yang paling tua melepas kacamata hitamnya. Dulu ia juga anak gua. Ia menaruh tangannya di lentera besar, dan satu per satu yang lain ikut.',
+  'Gelap turun pelan, seperti selimut. Kota tidak takut, karena para penjaga berjalan di depan sambil menyanyikan lagu yang kamu kira hanya milik ibumu.']}
 ];

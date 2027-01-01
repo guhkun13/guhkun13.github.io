@@ -44,14 +44,21 @@ h2{font:700 20px "Alegreya Sans",system-ui,sans-serif;margin:0 0 10px}
 #tabs .tab[aria-selected=true]{background:#e2452f;border-color:#e2452f;color:#fff}
 .aksi{display:flex;flex-wrap:wrap;gap:10px}button.sec{background:#17120e;border:1px solid #7a6650}
 .bintang{list-style:none;padding:0;margin:0 0 16px}.bintang li{margin:0 0 3px}.bintang i{font-style:normal;color:#ffcb6b;font-size:22px;margin-right:10px}.bintang span{color:var(--dim)}
+.dua>div:last-child{background:#0505059e;box-shadow:0 0 0 14px #0505059e;border-radius:2px}
+/* pilihan di lentera besar dan layar akhir */
+#pilih{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);width:min(900px,94vw);display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;pointer-events:none}#pilih[hidden]{display:none}
+#pilih h2{grid-column:1/-1;margin:0;text-align:center;font-size:21px;text-shadow:0 1px 5px #000,0 0 14px #000}#pilih div{background:#07101ce8;border:1px solid #ffe2a0;border-radius:6px;padding:10px 16px}#pilih div:first-of-type{border-color:#7fb2ff}#pilih b{display:block;font-size:19px}
+.akhir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 0}.akhir h2{grid-column:1/-1;margin:0}.akhir>*{text-align:left;font-weight:400;font-size:15px;line-height:1.35;padding:8px 14px;border-radius:6px;min-height:0;border:1px dashed #5a4a38;color:var(--dim);background:#0c0a08cc;margin:0}.akhir h2{border:0;background:none;padding:0;font:700 20px "Alegreya Sans",system-ui,sans-serif;color:var(--ink)}
+.akhir button{border:1px solid #ffcb6b;background:#2a2012}.akhir b{display:block;font-size:17px;color:var(--ink)}.akhir button b{color:#ffcb6b}
+.lagu{display:flex;gap:18px;list-style:none;padding:0;margin:4px 0 18px}.lagu li{text-align:center;font-size:14px;color:var(--dim);width:64px}.lagu svg{display:block;width:34px;height:38px;margin:0 auto 2px;fill:#2f6f66;transition:fill .5s}.lagu .bunyi svg{fill:#a8ffe9;transition:none}.lagu .bunyi{color:var(--ink)}
 /* tempat terang: tulisan butuh alas supaya terbaca */
 body.terang #goal,body.terang #stock{background:#07101cb8;padding:1px 10px;width:fit-content}body.terang #stock{color:#dfe6ee}body.terang :is(#goal,#stock,#msg):empty{display:none}body.terang #msg{background:#07101cc8;padding:8px 18px;border-radius:6px}
 </style></head><body>
 <canvas id="c"></canvas><div id="lit"></div><canvas id="o"></canvas>
-<div id="hud"><div id="goal"></div><div id="stock"></div></div><div id="act"></div><div id="msg" role="status"></div>
+<div id="hud"><div id="goal"></div><div id="stock"></div></div><div id="act"></div><div id="pilih" hidden></div><div id="msg" role="status"></div>
 <div id="panel"><div id="box"><h1>Five Bells</h1><p>Memuat ruangan…</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="level.js?v=6f80459b"></script>
+<script src="level.js?v=0cefc509"></script>
 <script>
 if(!window.THREE)document.getElementById('box').innerHTML='<h1>Five Bells</h1><p>Pustaka 3D gagal dimuat. Periksa internet, lalu muat ulang halaman.</p>';
 else{
@@ -67,7 +74,9 @@ const T={sneak:60,run:122,guard:43,chase:110,litSee:310,darkSee:58,chaseSee:120,
   // obor: jangkauan cahaya, lama menyala, jeda sebelum bisa dinyalakan lagi, bunyi menyalakan, bagian jangkauan yang aman dari pemburu buta
   oborR:142,oborNyala:14,oborJeda:7,noiseObor:60,apiTepi:.74,
   // sorot berputar: detik tersorot (dan terlihat penjaga) sampai ketahuan, jangkauan bawaan dalam petak, detik peringatan, detik peringatan mendesak
-  sorotJeda:.5,sorotJauh:16,sorotAwas:6,sorotDekat:1.6};
+  sorotJeda:.5,sorotJauh:16,sorotAwas:6,sorotDekat:1.6,
+  // lentera besar (sorot[].berdiri): lama menahan F, lama penjaga silap sesudah menara padam, jarak pandang mereka dalam gelap itu (biasa, mengejar)
+  menaraTahan:2,silap:4,gelapLihat:42,gelapKejar:80};
 const MAXS=4; // batas berkas sorot per level
 const MAXL=16; // batas sumber cahaya per level: lentera + lilin + lentera bawaan penjaga
 // lantai khusus dari huruf denah; petak lain memakai bunyi biasa
@@ -86,12 +95,13 @@ function setMap(i){li=i;const d=LEVEL[i],b=d.barang.toLowerCase(); // teks bawaa
   L={tujuan:'Ambil '+b,pulang:'Bawa '+b+' ke lubang keluar',diambil:d.barang+' di tanganmu.',...d};R=L.denah.length;C=L.denah[0].length;W=C*S;H=R*S;MAP=L.denah.map(r=>r.replace(/P/g,'#').replace(/[^#]/g,'.'));
   const cari=ch=>L.denah.flatMap((r,y)=>[...r].flatMap((c,x)=>c===ch?[[x+.5,y+.5]]:[])),q=v=>v&&P(...v);
   START=q(L.mulai||cari('S')[0]);EXIT=q(L.keluar)||START;ITEM=q(cari('B')[0])||null;
+  const b0=(L.sorot||[]).find(q=>q.berdiri);BESAR=b0?P(b0.x,b0.y):null;
   const bawa=L.penjaga.filter(n=>n.lentera).length;
   LAMPS=[...(L.lampu||cari('L')).map(v=>({v,jenis:'lentera',r:T.lampR,z:1.75})),...cari('c').map(v=>({v,jenis:'lilin',r:T.lilinR,z:1.3})),...(L.obor||[]).map(([x,y,awal=0])=>({v:[x,y],jenis:'obor',r:T.oborR,z:1.55,awal}))];
   sinar=LAMPS.length>4||bawa>0||!!gaya().gua||!!L.obor||LAMPS.some(l=>l.jenis==='lilin');if(LAMPS.length+bawa>MAXL)console.error('Cahaya level '+L.id+' lebih dari '+MAXL);LAMPS=LAMPS.slice(0,MAXL-bawa);DRIPS=(L.tetes||[]).map(v=>P(...v));
   // jendela: titik di muka dinding, menghadap petak lorong di sebelahnya
   JENDELA=(L.jendela||[]).map(([x,y,lorong])=>{const [nx,ny]=[[1,0],[-1,0],[0,1],[0,-1]].find(([i,j])=>MAP[y+j]?.[x+i]==='.');return{...P(x+.5+nx*.52,y+.5+ny*.52),nx,ny,lorong}})}
-let JENDELA=[];
+let JENDELA=[],BESAR=null; // BESAR: lentera besar yang berdiri di lantai (sorot[].berdiri), sumber berkasnya
 const petak=(x,y)=>L.denah[Math.floor(y/S)]?.[Math.floor(x/S)],lantai=o=>LANTAI[petak(o.x,o.y)];
 const wall=(x,y)=>MAP[Math.floor(y/S)]?.[Math.floor(x/S)]!=='.';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -107,7 +117,7 @@ function ray(x,y,a,max){ // DDA pada petak
 const los=(a,b)=>{const d=dist(a,b);return d<1||ray(a.x,a.y,Math.atan2(b.y-a.y,b.x-a.x),d)>=d-.5};
 function path(from,to,larang){ // larang(x,y): petak yang tidak boleh dilewati (cahaya api untuk pemburu buta)
   const id=(x,y)=>y*C+x,s=[Math.floor(from.x/S),Math.floor(from.y/S)];let g=[Math.floor(to.x/S),Math.floor(to.y/S)];
-  const open=(x,y)=>MAP[y]?.[x]==='.'&&!(larang&&(x!==s[0]||y!==s[1])&&larang(x,y));
+  const open=(x,y)=>MAP[y]?.[x]==='.'&&!(BESAR&&(x!==s[0]||y!==s[1])&&x===Math.floor(BESAR.x/S)&&y===Math.floor(BESAR.y/S))&&!(larang&&(x!==s[0]||y!==s[1])&&larang(x,y));
   if(!open(...g)){let b=1e9,n=g;for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(open(x,y)){const d=Math.hypot((x+.5)*S-to.x,(y+.5)*S-to.y);if(d<b){b=d;n=[x,y]}}g=n}
   const prev=new Map([[id(...g),null]]),q=[g];
   for(let i=0;i<q.length;i++){const [x,y]=q[i];if(x===s[0]&&y===s[1])break;
@@ -116,10 +126,11 @@ function path(from,to,larang){ // larang(x,y): petak yang tidak boleh dilewati (
       prev.set(id(x+a,y+b),[x,y]);q.push([x+a,y+b])}}
   const out=[];let c=prev.get(id(...s));while(c){out.push(P(c[0]+.5,c[1]+.5));c=prev.get(id(...c))}
   return out}
+const BADAN=30; // jari-jari kaki lentera besar, termasuk badan pemain
 function move(o,dx,dy,r=11){
   const hit=(x,y)=>wall(x-r,y-r)||wall(x+r,y-r)||wall(x-r,y+r)||wall(x+r,y+r);
   const x0=o.x,y0=o.y;if(!hit(o.x+dx,o.y))o.x+=dx;if(!hit(o.x,o.y+dy))o.y+=dy;
-  if(ITEM){const d=dist(o,ITEM)||1;if(d<20){const x=ITEM.x+(o.x-ITEM.x)/d*20,y=ITEM.y+(o.y-ITEM.y)/d*20;if(hit(x,y)){o.x=x0;o.y=y0}else{o.x=x;o.y=y}}} // meja barang tidak bisa ditembus, pemain menggeser di tepinya
+  for(const [q,k] of [[ITEM,20],[BESAR,BADAN]]){if(!q)continue;const d=dist(o,q)||1;if(d<k){const x=q.x+(o.x-q.x)/d*k,y=q.y+(o.y-q.y)/d*k;if(hit(x,y)){o.x=x0;o.y=y0}else{o.x=x;o.y=y}}} // meja barang tidak bisa ditembus, pemain menggeser di tepinya
 }
 const TRAIL=520; // sisa riak setelah berhenti merambat
 // ---------- Suara: berarah (HRTF), teredam bila terhalang dinding ----------
@@ -138,6 +149,27 @@ function snd(kind,at,vol=1){
   const env=(q,l)=>{const e=ac.createGain();e.gain.setValueAtTime(Math.max(.0009,q*v),t);e.gain.exponentialRampToValueAtTime(.0008,t+l);e.connect(out);return e};
   const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);o.connect(env(k,len));o.start(t);o.stop(t+len);
   if(nk){const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=nb;f.type='lowpass';f.frequency.value=nf;s.connect(f).connect(env(nk,len*.8));s.start(t,Math.random()*.6,len)}}
+// dengung lentera besar: makin keras di dekatnya, hilang begitu menara padam
+let dgG=null;
+function dengung(){if(!ac)return;if(!dgG){if(!BESAR)return;dgG=ac.createGain();dgG.gain.value=0;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;for(const [h,v] of [[55,.5],[110.6,.3],[165,.12]]){const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=h;e.gain.value=v;o.connect(e).connect(f);o.start()}f.connect(dgG).connect(ac.destination)}
+  const v=mode==='play'&&!mute&&BESAR&&!g.gelap?.035+.14*Math.max(0,1-dist(BESAR,g.p)/300):0;dgG.gain.setTargetAtTime(v,ac.currentTime,.12);
+  if(wind&&BESAR)wind.gain.setTargetAtTime(mute?0:g.gelap?.16:.05,ac.currentTime,.8)}
+// menara padam: dengung turun sampai hilang, kaca berdenting mendingin, lalu satu dentang Lonceng Fajar
+function gelapSnd(){if(!ac||mute)return;const t=ac.currentTime,o=ac.createOscillator(),f=ac.createBiquadFilter(),e=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(210,t);o.frequency.exponentialRampToValueAtTime(30,t+2.2);f.type='lowpass';f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(90,t+2.2);
+  e.gain.setValueAtTime(.3,t);e.gain.exponentialRampToValueAtTime(.001,t+2.4);o.connect(f).connect(e).connect(ac.destination);o.start(t);o.stop(t+2.5);
+  for(let i=0;i<9;i++){const q=ac.createOscillator(),h=ac.createGain(),w=t+.5+i*.23+Math.random()*.15;q.frequency.value=2600+Math.random()*2600;h.gain.setValueAtTime(.05*(1-i*.08),w);h.gain.exponentialRampToValueAtTime(.0005,w+.16);q.connect(h).connect(ac.destination);q.start(w);q.stop(w+.18)}
+  nada(ac,ac.destination,NADA[4]/2,t+1.5,.3)}
+// ---------- Lagu ibu: lima nada, satu per lonceng (Ibu, Ombak, Angin, Sunyi, Fajar), dibunyikan dari jumlahan nada sinus ----------
+const NADA=[293.66,349.23,440,392,523.25],KETUK=.62;
+function nada(c,ke,f,t,v=.25){for(const [k,a,l] of [[.5,.35,3.4],[1,1,2.6],[2.01,.5,1.5],[2.42,.26,1],[3.02,.2,.8],[4.18,.12,.45],[5.43,.07,.3]]){const o=c.createOscillator(),e=c.createGain();o.frequency.value=f*k;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(v*a*.5,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(e).connect(ke);o.start(t);o.stop(t+l+.05)}}
+// [lonceng, ketukan mulai]; tiga ketuk sebirama
+const LAGU=[[0,0],[1,2],[2,3],[3,5],[1,6],[4,7],[2,9],[3,12],[2,14],[1,15],[3,16],[0,17],[4,18],[2,19.5],[1,20],[0,21]];
+// tiap akhir membunyikan lagu yang sama dengan cara lain: nyala = nada pulangnya tidak pernah datang; padam = utuh; tangan = utuh, dijawab lonceng lain dari bawah
+const susun=k=>(k==='nyala'?LAGU.slice(0,-1):LAGU).map(([b,w])=>[b,w*(k==='nyala'?1.12:1),1]).concat(k==='tangan'?[[0,3,.5],[1,7,.5],[0,9,.5],[1,12,.5],[2,18,.5],[1,21,.5],[2,21.5,.5],[4,22.5,.5]]:[]);
+let laguG=null,laguT=[];
+function hentiLagu(){laguT.forEach(clearTimeout);laguT=[];if(laguG){const q=laguG;laguG=null;q.gain.setTargetAtTime(0,ac.currentTime,.08);setTimeout(()=>q.disconnect(),600)}}
+function lagu(k){hentiLagu();audio();const mulai=.9,isi=susun(k);if(ac){laguG=ac.createGain();laguG.gain.value=mute?0:1;laguG.connect(ac.destination);for(const [b,w,v] of isi)nada(ac,laguG,NADA[b]*(v<1?.5:1),ac.currentTime+mulai+w*KETUK,.26*v)}
+  for(const [b,w] of isi)laguT.push(setTimeout(()=>{const e=document.querySelectorAll('.lagu li')[b];if(!e)return;e.classList.add('bunyi');laguT.push(setTimeout(()=>e.classList.remove('bunyi'),420))},(mulai+w*KETUK)*1000))}
 // ---------- Keadaan ----------
 let g,mode='menu';
 const npc=(name,x,y,way,target)=>({name,x:x*S,y:y*S,a:0,way:way.map(w=>P(...w)),i:0,st:'patrol',wait:0,sus:0,path:[],goal:null,step:0,target,flash:0,lost:0,shout:0,base:0});
@@ -192,6 +224,11 @@ const bayangan=o=>!g.sorot.some(s=>kenaSorot(s,o));
 function sorotTiba(o){let b=null;for(const s of g.sorot){if(!s.laju||!kenaSorot(s,o))continue;const q=Math.atan2(o.y-s.y,o.x-s.x),k=Math.sign(s.laju),d=(((q-s.a)*k+s.h)%TAU+TAU)%TAU,t=d<s.h*2?0:(d-s.h*2)/Math.abs(s.laju);
   if(!b||t<b.t)b={t,s,arah:q-k*Math.PI/2}}return b}
 function padamSorot(s){if(!s.on)return;s.on=false;snd('lamp',s,2)} // untuk level yang sorotnya bisa dipadamkan; bayangan lalu menutup seluruh ruang
+// ---------- Pilihan di lentera besar (sorot[].berdiri): dengan barang di tangan, tahan F = menara padam ----------
+function padamMenara(){g.gelap=true;g.pilihT=0;for(const s of g.sorot)s.on=false;gelapSnd();ripple(BESAR.x,BESAR.y,520,'#ffe2a0',1);
+  // penjaga menara terbiasa silau: semuanya terpaku dulu, lalu meraba ke arah lentera
+  g.n.forEach((n,i)=>{if(!up(n))return;n.sus=0;n.kaget=0;n.lost=0;investigate(n,BESAR,1);n.silap=T.silap+i*.4});
+  say('Padam. Mereka terbiasa silau dan kini tidak melihat apa-apa. Kamu bisa: klik kanan untuk berdecak, lalu pulang.',9)}
 // ---------- Cahaya: padam, lentera bawaan, jendela berangin ----------
 function padam(l,vol=1){l.on=false;l.off=0;snd('lamp',l,vol)} // dipakai F dan angin jendela
 function tempel(l){if(l.milik===undefined)return;const n=g.n[l.milik],c=Math.cos(n.a),s=Math.sin(n.a);l.x=n.x+c*12-s*6;l.y=n.y+s*12+c*6;if(wall(l.x,l.y)){l.x=n.x;l.y=n.y}}
@@ -276,7 +313,7 @@ const dropLamp=n=>g.lamps.forEach(l=>{if(l.by===n)l.by=null});
 function sight(n,o,chase){ // 0 = tidak terlihat, selain itu jaraknya
   if(n.buta)return 0;
   const d=dist(n,o);if(g.sorot.length&&tersorot(o)&&los(n,o))return Math.max(1,d); // di dalam sorot: terlihat dari mana pun, ke mana pun penjaga menghadap
-  const lim=lampLit(o)?T.litSee:chase?T.chaseSee:T.darkSee;
+  const lim=lampLit(o)?T.litSee:chase?g.gelap?T.gelapKejar:T.chaseSee:g.gelap?T.gelapLihat:T.darkSee;
   // pengiring dalam barisan rapat saling menjaga: di dalam cahaya lenteranya ia melihat ke segala arah
   const semua=rapat(n)&&d<T.iringLihat&&lenteraNyala(n);
   if(d>lim||(!semua&&Math.abs(adiff(Math.atan2(o.y-n.y,o.x-n.x),n.a))>(chase?1.4:T.cone))||!los(n,o))return 0;return Math.max(1,d)}
@@ -294,13 +331,14 @@ function brain(n,dt){
   n.flash=Math.max(0,n.flash-dt*1.3);n.shout-=dt;
   if(n.st==='down'){n.wait-=dt;if(n.wait<=0){n.sus=0;g.alarm=true;investigate(n,{x:n.x,y:n.y},1);say('Penjaga yang pingsan sudah bangun.')}return}
   if(n.buta)return brainButa(n,dt);
+  if(n.silap>0){n.silap-=dt;n.a+=Math.sin(g.t*3+n.x)*dt*1.6;return}
   const p=g.p,d=sight(n,p,n.st==='chase'),sor=!!d&&!!tersorot(p);
   if(d)n.sus=Math.min(1,n.sus+dt/Math.min(.32+d/310*.75,sor?T.sorotJeda:9));else n.sus=Math.max(0,n.sus-dt*.3);
   // menemukan rekan yang tumbang
   for(const o of g.n)if(o.st==='down'&&!o.found&&sight(n,o)){o.found=true;g.alarm=true;say('Rekannya ditemukan pingsan. Mereka siaga.');shout(n);if(!n.target)investigate(n,o,2)}
   if(d&&n.sus>=1){
     if(n.target){n.a=Math.atan2(p.y-n.y,p.x-n.x);n.wait=1;if(n.shout<=0){n.shout=4;g.seen++;shout(n);say('Target berteriak. Penjaga datang!')}return}
-    if(n.st!=='chase'){n.st='chase';n.kaget=L.kaget||0;dropLamp(n);g.seen++;shout(n);say(L.kaget?'Ketahuan! Ia masih terpaku: lari sekarang ke balik tembok.':g.sorot.length?'Ketahuan! Lari ke balik tiang dan hilang di bayangannya.':'Ketahuan! Lari dan hilang dalam gelap.')}
+    if(n.st!=='chase'){n.st='chase';n.kaget=L.kaget||0;dropLamp(n);g.seen++;shout(n);say(L.kaget?'Ketahuan! Ia masih terpaku: lari sekarang ke balik tiang atau tembok.':g.sorot.length?'Ketahuan! Lari ke balik tiang dan hilang di bayangannya.':'Ketahuan! Lari dan hilang dalam gelap.')}
     n.lost=0;n.goal={x:p.x,y:p.y}}
   if(n.st==='chase'){
     if(n.kaget>0){n.kaget-=dt;n.a=Math.atan2(p.y-n.y,p.x-n.x);return} // level[].kaget: terkejut dulu, belum mengejar dan belum bisa menangkap
@@ -337,6 +375,7 @@ function option(lanjut){const p=g.p; // lanjut: sedang meraih, sisa diamnya bole
     const back=Math.abs(adiff(Math.atan2(p.y-n.y,p.x-n.x),n.a))>1.45;
     if(back&&n.st!=='chase')return n.target?{k:'steal',o:n,s:'Curi loncengnya',t:.8}:{k:'hit',o:n,s:'Bekap',t:.45}}
   if(ITEM&&!g.done&&dist(ITEM,p)<48&&front(ITEM)&&los(p,ITEM))return {k:'take',o:ITEM,s:'Ambil '+L.barang.toLowerCase(),t:.8};
+  if(BESAR&&g.done&&!g.gelap&&dist(BESAR,p)<58&&front(BESAR))return {k:'menara',o:BESAR,s:'Padamkan menara',t:T.menaraTahan,tahan:true}; // harus ditahan: melepas F atau melangkah membatalkannya
   for(const j of g.jendela)if(j.sisa<=0&&dist(j,p)<48&&front(j))return {k:'jendela',o:j,s:'Buka jendela',t:.5};
   for(const l of g.lamps)if(l.jenis==='obor'&&!l.on&&l.off>T.oborJeda&&dist(l,p)<48&&front(l))return {k:'obor',o:l,s:'Nyalakan obor',t:.5};
   for(const l of g.lamps)if(l.on&&l.jenis!=='bawa'&&l.jenis!=='obor'&&dist(l,p)<T.lampF&&front(l))return {k:'lamp',o:l,s:'Padamkan',t:.4};
@@ -348,11 +387,12 @@ function tatapLampu(){const p=g.p;let pilih=null,b=1e9;for(const l of g.lamps){c
 function act(){if(mode!=='play'||g.busy)return;const o=option();if(o)g.busy={...o,left:o.t};}
 function finish(b){
   if(b.k==='jendela')bukaJendela(b.o);
+  else if(b.k==='menara')padamMenara();
   else if(b.k==='obor'){const l=b.o;l.on=true;l.sisa=T.oborNyala;g.hint.obor=1;snd('light',l);ripple(l.x,l.y,T.noiseObor,'#f0b35a',.8);noise(l.x,l.y,T.noiseObor,'api');
     if(!g.tip){g.tip=1;say(`Obor menyala sekitar ${T.oborNyala} detik. Di dalam garis cahayanya pemburu tidak berani mendekat.`,6)}}
   else if(b.k==='lamp'){if(dist(b.o,g.p)>T.lampF)anginSnd(b.o);padam(b.o);if(!g.tip){g.tip=1;say(`Gelap memihakmu, dan lampu ini aman sekitar ${L.nyalaUlang??15} detik. Sesudah itu penjaga yang melihatnya datang menyalakan lagi: sergap dari belakang.`,7)}}
   else if(b.k==='steal'){if(option(true)?.o!==b.o)return say(b.o.buta?'Ia bergerak sebelum loncengnya lepas. Tunggu ia diam lagi.':'Terlepas. Ikuti ia rapat dari belakang.');
-    g.done=true;g.miss=L.sadar??T.notice;snd('drip');say('Lonceng di tanganmu. Pergi sebelum ia sadar!',6)}
+    g.done=true;g.miss=L.sadar??T.notice;snd('drip');if(L.akhir){$('pilih').innerHTML=kartu();g.pilihT=16;g.hint.awal=g.hint.sorot=1;g.msgT=0}else say('Lonceng di tanganmu. Pergi sebelum ia sadar!',6)}
   else if(b.k==='take'){g.done=true;g.miss=L.sadar;snd('drip');g.hint.ambil=0;hint('ambil',7)}
   else if(b.k==='hit'){const o=option();if(o?.o!==b.o)return say('Ia keburu berbalik.');
     const n=b.o;n.st='down';n.wait=T.faint;n.found=false;g.ko++;n.sus=0;dropLamp(n);snd('hit',n);ripple(n.x,n.y,50,'#ece3d2');noise(n.x,n.y,50,'soft',n);
@@ -365,6 +405,7 @@ function toss(x,y){if(mode!=='play')return;if(!g.stones)return say('Kerikil habi
 const inp={x:0,y:0,run:false};
 function step(dt){
   g.t+=dt;g.msgT-=dt;const p=g.p,m=Math.hypot(inp.x,inp.y);
+  if(g.pilihT>0)g.pilihT-=dt;if(g.busy?.tahan&&!inp.tahan)g.busy=null;
   if(g.busy){if(m>.2&&g.busy.k!=='hit'&&g.busy.k!=='steal')g.busy=null;else{g.busy.left-=dt;if(g.busy.left<=0){const b=g.busy;g.busy=null;finish(b);if(mode!=='play')return}}}
   if((!g.busy||g.busy.k==='steal')&&m>.15){const sp=(inp.run?T.run:T.sneak)*Math.min(1,m);const x=p.x,y=p.y;
     move(p,inp.x/m*sp*dt,inp.y/m*sp*dt);p.step+=Math.hypot(p.x-x,p.y-y);p.still=0;
@@ -379,7 +420,7 @@ function step(dt){
   for(const f of g.fly){f.q+=dt/f.d;const q=Math.min(1,f.q);f.x=f.x0+(f.x1-f.x0)*q;f.y=f.y0+(f.y1-f.y0)*q;if(q===1){const air=lantai(f)?.air;snd(air?'splash':'stone',f);ripple(f.x,f.y,T.noiseStone,air?LANTAI['~'].col:'#ece3d2',.9);noise(f.x,f.y,T.noiseStone,'stone')}}
   g.fly=g.fly.filter(f=>f.q<1);
   rapatkan();
-  for(const n of g.n){brain(n,dt);if(mode!=='play')return}
+  for(const n of g.n){brain(n,dt);if(mode!=='play')return;if(BESAR&&up(n)){const d=dist(n,BESAR)||1;if(d<26){n.x=BESAR.x+(n.x-BESAR.x)/d*26;n.y=BESAR.y+(n.y-BESAR.y)/d*26}}}
   g.cipak=g.cipak.filter(c=>g.t-c.t<(c.jawab?3.5:1.8));
   for(const r of g.rip)r.q+=dt*230;g.rip=g.rip.filter(r=>r.q<r.max+TRAIL);
   teach();
@@ -397,7 +438,7 @@ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(74,1,.05,70);
 const U={lm:{value:null},sz:{value:new THREE.Vector2()},lp:{value:Array.from({length:MAXL},()=>new V3(-99,1.75,-99))},lo:{value:new THREE.Vector4()},
   sn:{value:null},ln:{value:new Array(MAXL).fill(0)},lr:{value:new Array(MAXL).fill(1)},
   st:{value:null},sd:{value:Array.from({length:MAXS},()=>new THREE.Vector4())},sx:{value:Array.from({length:MAXS},()=>new THREE.Vector4())},
-  tm:{value:0},rp:{value:Array.from({length:NR},()=>new THREE.Vector4())},rc:{value:Array.from({length:NR},()=>new THREE.Vector4())}};
+  tm:{value:0},gp:{value:0},rp:{value:Array.from({length:NR},()=>new THREE.Vector4())},rc:{value:Array.from({length:NR},()=>new THREE.Vector4())}};
 // Dua cara menghitung bayangan lampu:
 // - level lama (sampai 4 lentera diam): peta cahaya di bawah, tampilannya tidak berubah;
 // - sinar (define SINAR; lilin, lebih dari 4 lampu, atau lentera bawaan): tiap lampu satu baris jarak dinding ke segala arah di tekstur sn.
@@ -433,7 +474,7 @@ uniform sampler2D sn;uniform float ln[NL],lr[NL];
 #else
 #define NL 4
 #endif
-uniform vec3 lp[NL],col;uniform vec2 sz;uniform vec4 lo,rp[${NR}],rc[${NR}];uniform float glow,tm;
+uniform vec3 lp[NL],col;uniform vec2 sz;uniform vec4 lo,rp[${NR}],rc[${NR}];uniform float glow,tm,gp; // gp: menara padam, 0..1
 #ifdef TINT
 varying vec3 vT;
 #endif
@@ -482,7 +523,7 @@ for(int i=0;i<SOROT;i++){if(sx[i].w<.01)continue;vec2 r=vW.xz+N.xz*.12-sx[i].xy;
  float t0=0.,t1=1.;for(int k=0;k<2;k++){float a=k==0?fa.x:fa.y,z=k==0?fb.x:fb.y;if(a<0.&&z<0.)t1=-1.;else if(a<0.)t0=max(t0,a/(a-z));else if(z<0.)t1=min(t1,a/(a-z));}
  if(t1>t0){float n=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584)))),j=0.;for(int k=0;k<5;k++){vec2 p=A+(B-A)*mix(t0,t1,(float(k)+n)*.2);j+=sb(i,p)*sv(i,p,.1)/(.8+.16*length(p));}kab+=j*.2*(t1-t0)*ed*sx[i].w;}
 }
-amb*=mix(vec3(.33,.43,.66),vec3(1.),lihat);amb+=sor*vec3(3.1,2.75,2.05);
+amb*=mix(vec3(.33,.43,.66),vec3(1.),lihat)*(1.-.88*gp);amb+=sor*vec3(3.1,2.75,2.05);
 #endif
 #if defined(PUCAT) || defined(SOROT)
 vec3 c=base*(L*WARNA+amb+vec3(.13,.2,.23)*smoothstep(4.2,.3,ed)+glow);
@@ -685,7 +726,7 @@ function menara3d(){
     if(!buka(x,y)){if(jendela(x,y)||tepi.has(y*C+x)||[[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>!buka(x+i,y+j)))continue;const cx=a+D/2,cz=b+D/2; // tiang berdiri sendiri
       batu.push([box(D*.99,.3,D*.99),cx,.15,cz],[box(D*.9,.14,D*.9),cx,.37,cz],[box(D*.84,HT-.7,D*.84),cx,HT/2+.05,cz],[box(D*.94,.12,D*.94),cx,HT-.3,cz],[box(D*1.04,.24,D*1.04),cx,HT-.12,cz]);
       for(const i of [-1,1])for(const j of [-1,1])batu.push([cyl(.13,.13,HT-.7,12),cx+i*D*.41,HT/2+.05,cz+j*D*.41]);continue}
-    lt.add([[a,0,b],[a,0,d],[c,0,d],[c,0,b]],[0,1,0],[0,0,0,1,1,1,1,0],tn);kc.add([[a,HT,b],[c,HT,b],[c,HT,d],[a,HT,d]],[0,-1,0],[0,0,1,0,1,1,0,1],tn);
+    lt.add([[a,0,b],[a,0,d],[c,0,d],[c,0,b]],[0,1,0],[0,0,0,1,1,1,1,0],tn);if(!gaya().kubah)kc.add([[a,HT,b],[c,HT,b],[c,HT,d],[a,HT,d]],[0,-1,0],[0,0,1,0,1,1,0,1],tn);
     if((x*5+y*3)%11===0)for(let i=0;i<4;i++)gantung.push([new THREE.OctahedronGeometry(.07-i*.012),a+D/2,HT-.12-i*.17,b+D/2,1.7]);
     for(const [dx,dy,p,z] of [[0,-1,[a,b],[c,b]],[0,1,[c,d],[a,d]],[-1,0,[a,d],[a,b]],[1,0,[c,b],[c,d]]]){if(buka(x+dx,y+dy))continue;const luar=jendela(x+dx,y+dy),tiang=!luar&&![[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>!buka(x+dx+i,y+dy+j));if(tiang)continue;
       const o=luar?.1:0,muka=o=>[[p[0]+dx*o,0,p[1]+dy*o],[z[0]+dx*o,0,z[1]+dy*o],[z[0]+dx*o,HT,z[1]+dy*o],[p[0]+dx*o,HT,p[1]+dy*o]],uv=[0,0,1,0,1,1,0,1],N=[-dx,0,-dy],mx=(p[0]+z[0])/2,mz=(p[1]+z[1])/2;
@@ -694,11 +735,25 @@ function menara3d(){
       batu.push([box(dx?.3:D,.07,dx?D:.3),mx-dx*.1,.57,mz-dy*.1],[box(dx?.2:D,.16,dx?D:.2),mx,HT-.1,mz],[cyl(.075,.075,HT,10),p[0],HT/2,p[1]]);
       for(let i=0;i<4;i++){const u=.14+i*.24+acak3(x,i,y)*.1,k=Math.floor(acak3(x*3+i,y,7)*3);tangkai(k,p[0]+(z[0]-p[0])*u-dx*.12,.6,p[1]+(z[1]-p[1])*u-dy*.12,.16+acak3(y,i,x)*.55)}}}
   for(let y=1;y<R;y++)rusuk.push([box((C-2)*D,y%2?.16:.07,y%2?.12:.06),W*K/2,HT-.06,y*D]);for(let x=1;x<C;x++)rusuk.push([box(x%2?.12:.06,x%2?.16:.07,(R-2)*D),x*D,HT-.06,H*K/2]);
-  add(lt.geo(),mat('#ffffff',{TINT:1},ubinPutih));add(jn.geo(),mat('#ffffff',{TINT:1,KACA:1,TWO:1},jendelaT));add(tb.geo(),mat('#ffffff',{TINT:1,TWO:1},marmer));add(gabung(batu),mat('#ffffff',{},marmer));add(gabung(rusuk),mat('#dfe6ec'));
+  add(lt.geo(),mat('#ffffff',{TINT:1},ubinPutih));if(gaya().kubah){rusuk.length=gantung.length=0;kubah3d()}for(const q of L.surya||[])surya3d(...q);add(jn.geo(),mat('#ffffff',{TINT:1,KACA:1,TWO:1},jendelaT));add(tb.geo(),mat('#ffffff',{TINT:1,TWO:1},marmer));add(gabung(batu),mat('#ffffff',{},marmer));if(rusuk.length)add(gabung(rusuk),mat('#dfe6ec'));
   const bening=(col,a,glow=0,urut=1)=>{const m=mat(col,{BENING:a.toFixed(2)},null,glow);m.transparent=true;m.depthWrite=false;m.side=2;return m};
   add(kc.geo(),bening('#9fc4dc',.1));[['#6fe0d0',.5],['#f09ab8',.5],['#a8c8ff',.5]].forEach(([c,a],i)=>{if(tum[i].length)add(gabung(tum[i]),bening(c,a,.35)).renderOrder=1});if(gantung.length)add(gabung(gantung),bening('#d5ecff',.5,.4)).renderOrder=1;
   for(const q of L.tangga||[])tangga3d(...q);
   langitMenara()}
+// kubah kaca berusuk di atas ruang bundar (gaya.kubah): rusuk emas melengkung dari tepi ke puncak, gelang marmer di atas tiang
+const KUBAH=5.4,lengkung=(R,a,u)=>{const q=u*Math.PI/2;return new V3(W*K/2+Math.cos(a)*R*Math.cos(q),HT+KUBAH*Math.sin(q),H*K/2+Math.sin(a)*R*Math.cos(q))};
+function kubah3d(){const R=Math.min(W,H)*K/2+.3,cx=W*K/2,cz=H*K/2,isi=[],gel=[],n=16;
+  for(let k=0;k<n;k++){const a=(k+.5)/n*TAU,t=[];for(let i=0;i<=9;i++)t.push(lengkung(R,a,i/9*.93));isi.push([new THREE.TubeGeometry(new THREE.CatmullRomCurve3(t),18,k%2?.05:.1,5)])}
+  const cincin=(r,y,t,ke)=>{const q=new THREE.TorusGeometry(r,t,8,64);q.rotateX(Math.PI/2);ke.push([q,cx,y,cz])};cincin(R,HT+.05,.2,gel);cincin(D*3.35,HT+.06,.17,gel);
+  for(const u of [.3,.62,.93]){const q=u*Math.PI/2;cincin(R*Math.cos(q),HT+KUBAH*Math.sin(q),.06,isi)}
+  isi.push([cyl(.35,R*.13,.18,24),cx,HT+KUBAH+.02,cz]);
+  add(gabung(isi),mat('#d9b25c',{},null,.1));add(gabung(gel),mat('#ffffff',{},marmer));
+  const m=mat('#9fc4dc',{BENING:'.07'});m.transparent=true;m.depthWrite=false;m.side=2;const q=new THREE.SphereGeometry(R,40,10,0,TAU,0,Math.PI/2);q.scale(1,KUBAH/R,1);add(q,m,cx,HT,cz)}
+// lantai bergambar matahari (L.surya [[x,y,jari]]): lidah cahaya emas dan biru, dua gelang
+function surya3d(x,y,j){const r=j*D,bentuk=[[],[]];for(let k=0;k<32;k++){const a=k/32*TAU,p=k%2?.62:.97,l=.085,q=new THREE.BufferGeometry(),t=(u,v)=>[Math.cos(v)*u,0,Math.sin(v)*u];
+    q.setAttribute('position',new THREE.Float32BufferAttribute([...t(r*.3,a-l),...t(r*p,a),...t(r*.3,a+l)],3));q.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0],3));q.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,0,1,1,1],2));q.setIndex([0,2,1]);bentuk[k%2].push([q])}
+  const gel=(a,b)=>{const q=new THREE.RingGeometry(a,b,72);q.rotateX(-Math.PI/2);return[q]};bentuk[0].push(gel(r*.27,r*.3),gel(r,r+.09));bentuk[1].push(gel(r+.2,r+.26));
+  add(gabung(bentuk[0]),mat('#c8953a',{TWO:1}),x*D,.008,y*D);add(gabung(bentuk[1]),mat('#3f6ea0',{TWO:1}),x*D,.007,y*D)}
 // tangga melingkar menempel pada blok tembok [x0,y0,x1,y1]: anak tangga marmer bertepi emas naik mengelilinginya sampai ke atap (hiasan)
 function tangga3d(x0,y0,x1,y1){const a=x0*D,b=y0*D,c=(x1+1)*D,d=(y1+1)*D,injak=[],emas=[],sisi=[[a,d,1,0,0,1,c-a],[c,d,0,-1,1,0,d-b],[c,b,-1,0,0,-1,c-a],[a,b,0,1,-1,0,d-b]],total=2*(c-a+d-b),n=Math.round(total/.34);
   for(let i=0;i<n;i++){let u=(i+.5)/n*total,k=0;while(u>sisi[k][6])u-=sisi[k++][6];const [px,pz,tx,tz,nx,nz]=sisi[k],y=.12+i/n*(HT-.35),X=px+tx*u+nx*.16,Z=pz+tz*u+nz*.16,w=total/n+.02;
@@ -714,13 +769,22 @@ function langitMenara(){const cx=W*K/2,cz=H*K/2,V='varying vec3 v;void main(){v=
     void main(){vec2 p=v.xz*.13+tm*.02;float a=n(p)*.55+n(p*2.3)*.3+n(p*5.1)*.15;float d=smoothstep(14.,48.,distance(v.xz,vec2(${cx.toFixed(2)},${cz.toFixed(2)})));gl_FragColor=vec4(mix(mix(vec3(.05,.09,.19),vec3(.5,.6,.78),smoothstep(.3,.8,a)),vec3(.2,.3,.5),d),1.);}`}),cx,-7,cz).rotation.x=-Math.PI/2}
 // lensa sorot: tergantung dari atap supaya tidak menghalangi jalan; satu badan untuk semua berkas di titik yang sama (L.sorot[].besar = ukuran)
 let sorotM=[];
+// lentera besar yang berdiri: undakan marmer, batang kuningan, sangkar kaca setinggi orang, atap bermahkota. Di bawah kacanya orang masih bisa melihat lewat
+function besar3d(o){const kng=mat('#c9a55a',{},null,.22),putih=mat('#ffffff',{},marmer),isi=[],r=.52,y0=-.75,y1=.75;
+  add(gabung([[cyl(.66,.72,.14,32),0,-2.18],[cyl(.54,.6,.14,32),0,-2.04],[cyl(.4,.46,.16,32),0,-1.89]]),putih,0,0,0,o);
+  isi.push([cyl(.09,.2,.95,16),0,-1.35],[new THREE.SphereGeometry(.17,14,10),0,-1.3],[cyl(r+.08,.16,.2,24),0,y0-.08],[cyl(r+.06,r+.1,.08,24),0,y1+.03],[cyl(.2,r+.05,.42,24),0,y1+.27],[cyl(.06,.2,.3,16),0,y1+.6],[new THREE.SphereGeometry(.11,12,10),0,y1+.82],[cyl(.005,.04,.5,8),0,y1+1.1]);
+  for(let k=0;k<8;k++){const a=(k+.5)/8*TAU,x=Math.cos(a)*r,z=Math.sin(a)*r;isi.push([cyl(.022,.022,y1-y0,6),x,0,z],[new THREE.ConeGeometry(.05,.26,6),Math.cos(a)*(r+.02),y1+.2,Math.sin(a)*(r+.02)])}
+  for(const h of [-.38,0,.38]){const q=new THREE.TorusGeometry(r,.016,6,40);q.rotateX(Math.PI/2);isi.push([q,0,h])}
+  add(gabung(isi),kng,0,0,0,o);
+  const inti=add(new THREE.SphereGeometry(.2,20,14),new THREE.MeshBasicMaterial({color:0xfff6dc}),0,0,0,o);inti.scale.y=1.7;return{o,inti,putar:o}}
 function sorot3d(){const ada={};sorotM=g.sorot.map((s,i)=>{const k=s.x+','+s.y,b=L.sorot[i].besar||1,y=2.25;let m=ada[k];
+  const bd=!!L.sorot[i].berdiri;if(!m&&bd){const o=new THREE.Group();o.position.set(s.x*K,y,s.y*K);world.add(o);m=ada[k]=besar3d(o)}
   if(!m){m=ada[k]={o:new THREE.Group()};m.o.position.set(s.x*K,y,s.y*K);world.add(m.o);const kng=mat('#c9a55a',{},null,.25),isi=[[cyl(.05,.05,HT-y+.1,8),0,(HT-y)/2,0],[cyl(.3*b,.2*b,.07,20),0,.27*b,0],[cyl(.2*b,.3*b,.07,20),0,-.27*b,0]];add(gabung(isi),kng,0,0,0,m.o);
     m.inti=add(new THREE.SphereGeometry(.13*b,16,12),new THREE.MeshBasicMaterial({color:0xfff6dc}),0,0,0,m.o);
     m.putar=new THREE.Group();m.o.add(m.putar);for(const h of [-.18,-.06,.06,.18])add(new THREE.TorusGeometry(.25*b,.014*b,6,24),kng,0,h*b,0,m.putar).rotation.x=Math.PI/2}
   // moncong lensa: lingkaran kaca bertingkat yang menghadap arah berkas
-  const c=new THREE.Group();c.rotation.y=-s.a;m.o.add(c);const kaca=new THREE.MeshBasicMaterial({color:0xfff1c8,transparent:true,opacity:.9,side:2});for(const q of [.09,.15,.21])add(new THREE.TorusGeometry(q*b,.016*b,6,26),kaca,.27*b,0,0,c).rotation.y=Math.PI/2;
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0xfff0d0,blending:2,depthWrite:false}));sp.position.set(s.x*K,y,s.y*K);world.add(sp);return{c,kaca,sp,inti:m.inti,b,v:s.on?1:0}})}
+  const c=new THREE.Group();c.rotation.y=-s.a;m.o.add(c);const kaca=new THREE.MeshBasicMaterial({color:0xfff1c8,transparent:true,opacity:.9,side:2});for(const q of [.09,.15,.21])add(new THREE.TorusGeometry(q*b,.016*b,6,26),kaca,bd?.56:.27*b,0,0,c).rotation.y=Math.PI/2;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0xfff0d0,blending:2,depthWrite:false}));sp.position.set(s.x*K,y,s.y*K);world.add(sp);return{c,kaca,sp,inti:m.inti,b:bd?1.6:b,v:s.on?1:0}})}
 function hidupSorot(dt){g.sorot.forEach((s,i)=>{const m=sorotM[i],p=g.p;m.v=ease(m.v,s.on?1:0,3,dt);m.c.rotation.y=-s.a;m.kaca.opacity=.25+.65*m.v;m.inti.material.color.setRGB(.2+.8*m.v,.2+.76*m.v,.22+.64*m.v);
   const q=Math.abs(adiff(Math.atan2(p.y-s.y,p.x-s.x),s.a)),silau=Math.max(0,1-q/(s.h*2.4));m.sp.material.opacity=m.v*(.35+.6*silau);m.sp.scale.setScalar(m.b*(1.5+silau*silau*5));
   U.sd.value[i].set(Math.cos(s.a),Math.sin(s.a),Math.tan(Math.min(1.5,s.h)),s.r*K);U.sx.value[i].set(s.x*K,s.y*K,(i+.5)/MAXS,m.v)})}
@@ -728,7 +792,7 @@ function hidupSorot(dt){g.sorot.forEach((s,i)=>{const m=sorotM[i],p=g.p;m.v=ease
 function tandaSorot(){if(!g.sorot.length)return;const p=g.p,X=vw/2,y=100,w=260,kena=tersorot(p),q=kena?null:sorotTiba(p),m=Math.max(0,...g.n.filter(up).map(n=>n.sus));let isi,c,teks;
   if(kena){isi=Math.max(.06,m);c='#ff5a40';teks=g.n.some(n=>up(n)&&!n.buta&&los(n,p))?'TERSOROT! Masuk bayangan sekarang':'Tersorot, tetapi tidak ada yang melihat'}
   else if(!q&&lampLit(p)){isi=0;c='#ffe2a0';teks='Diterangi lentera: penjaga bisa melihatmu'}
-  else if(!q){isi=0;c='#8fc4ff';teks=g.sorot.some(s=>s.on)?'Di dalam bayangan: sorot tidak sampai ke sini':'Sorot padam'}
+  else if(!q){isi=0;c=g.gelap?'#7ff0d8':'#8fc4ff';teks=g.gelap?'Menara gelap: mereka hampir tidak melihat':g.sorot.some(s=>s.on)?'Di dalam bayangan: sorot tidak sampai ke sini':'Sorot padam'}
   else{const b=adiff(q.arah,p.a),d=Math.abs(b);isi=1-Math.min(1,q.t/T.sorotAwas);c=q.t<T.sorotDekat?'#ff8a4a':'#ffe2a0';const s=(q.t<T.sorotDekat?'Sorot hampir tiba! ':'Sorot tiba ')+q.t.toFixed(1).replace('.',',')+' detik';teks=d>2.5?s+', dari belakang':d<.5?s+', dari depan':b<0?'◀ '+s:s+' ▶'}
   x.textAlign='center';x.font='700 19px "Alegreya Sans",sans-serif';const l=x.measureText(teks).width+28;x.fillStyle='#07101cb8';x.fillRect(X-Math.max(l,w+20)/2,y-32,Math.max(l,w+20),46);x.fillStyle=c;x.fillText(teks,X,y-11);if(isi){x.fillStyle='#ffffff2e';x.fillRect(X-w/2,y,w,7);x.fillStyle=c;x.fillRect(X-w/2,y,w*isi,7)}}
 const gaya=()=>({...TEMPAT.find(t=>t.id===L.tempat)?.gaya,...L.gaya});
@@ -982,7 +1046,7 @@ function item3d(){itemM=itemC=null;if(!ITEM)return;const o=new THREE.Group(),w=m
     const t=new THREE.Group();t.position.set(0,.125,-.1);t.rotation.x=-1.1;b.add(t);add(box(.28,.02,.2),d,0,0,.1,t);add(box(.29,.022,.018),m,0,0,.2,t);
     add(cyl(.008,.008,.08),m,.18,.06,0,b).rotation.z=Math.PI/2;add(new THREE.SphereGeometry(.022,8,6),m,.22,.06,0,b);add(new THREE.SphereGeometry(.028,10,8),m,0,.15,.01,b)}}
 // ---------- Orang ----------
-function person(t,rupa,lentera,buta){if(buta)return pemburu3d(t,rupa);const J=rupa==='juragan',KK=rupa==='kepala',PG=rupa==='pengiring',MN=rupa==='menara';const o=new THREE.Group(),b=new THREE.Group(),B={BODY:1},skin=mat('#c99b74',B),robe=mat(J?'#1c46d8':KK?'#e8ddb8':PG?'#b02818':MN?'#27406e':t?'#e0a02c':'#7d2a20',B,null,KK?.2:PG?.08:t?.12:.03),dark=mat(J?'#182a3c':MN?'#131a28':KK?'#8c1a12':t?'#7a4a18':'#26201d',B),sp=(r,m,x,y,z)=>add(new THREE.SphereGeometry(r,16,12),m,x,y,z,b);
+function person(t,rupa,lentera,buta){if(buta)return pemburu3d(t,rupa);const J=rupa==='juragan',KK=rupa==='kepala',PG=rupa==='pengiring',MN=rupa==='menara',TL=rupa==='tuan';const o=new THREE.Group(),b=new THREE.Group(),B={BODY:1},skin=mat('#c99b74',B),robe=mat(J?'#1c46d8':KK?'#e8ddb8':TL?'#d9661c':PG?'#b02818':MN?'#27406e':t?'#e0a02c':'#7d2a20',B,null,KK?.2:PG?.08:t?.12:.03),dark=mat(J?'#182a3c':MN?'#131a28':KK?'#8c1a12':TL?'#4a1420':t?'#7a4a18':'#26201d',B),sp=(r,m,x,y,z)=>add(new THREE.SphereGeometry(r,16,12),m,x,y,z,b);
   o.add(b);const legs=[-.1,.1].map(z=>{const l=new THREE.Group();l.position.set(0,.82,z);add(cyl(.085,.065,.8),dark,0,-.4,0,l);add(box(.27,.09,.12),dark,.06,-.78,0,l);b.add(l);return l});
   const coat=add(cyl(.17,t?.33:.27,t?1.1:.75,14),robe,0,t?.88:1.03,0,b);coat.scale.x=.8;sp(.2,robe,0,1.4,0).scale.set(.8,.6,1.15);add(cyl(.185,.2,.09,14),dark,0,1.06,0,b).scale.x=.85;
   const arms=[-.25,.25].map(z=>{const l=new THREE.Group();l.position.set(0,1.42,z);add(cyl(.065,.055,.55),robe,0,-.27,0,l);const h=add(new THREE.SphereGeometry(.055,10,8),skin,0,-.57,0,l);b.add(l);return l});
@@ -992,6 +1056,11 @@ function person(t,rupa,lentera,buta){if(buta)return pemburu3d(t,rupa);const J=ru
   else if(KK){const em2=mat('#f0c050',B,null,.55);add(cyl(.1,.135,.34,12),dark,0,1.93,0,b);add(cyl(.14,.14,.045,16),em2,0,1.8,0,b);add(cyl(.105,.105,.035,16),em2,0,2.05,0,b);sp(.045,em2,0,2.13,0);
     add(box(.04,.62,.13),dark,.15,1.14,0,b);add(cyl(.215,.2,.06,16),em2,0,1.36,0,b).scale.x=.8;for(const z of [-.2,.2])add(box(.035,1.0,.035),em2,.17,.82,z,b);
     add(cyl(.022,.028,2.25,8),mat('#b98a34',B,null,.3),.3,1.12,.3,b);add(new THREE.TorusGeometry(.13,.022,8,20),em2,.3,2.33,.3,b)}
+  else if(TL){const em2=mat('#f2c65a',B,null,.5),km=mat('#05070c',B),kaca=mat('#fff0c0',B,null,1.1); // Tuan Lentera: jubah jingga panjang, kerah matahari, mahkota berbentuk lentera
+    add(cyl(.27,.36,.5,16),robe,0,.3,0,b).scale.x=.85;for(const y of [.1,1.06])add(cyl(y<1?.35:.2,y<1?.37:.21,.06,18),em2,0,y,0,b).scale.x=.85;for(const z of [-.07,.07])add(box(.03,1.1,.035),em2,.2,.75,z,b).rotation.z=-.1;
+    const sr=new THREE.Group();sr.position.set(-.1,1.62,0);b.add(sr);add(new THREE.TorusGeometry(.27,.018,8,30),em2,0,0,0,sr).rotation.y=Math.PI/2;for(let k=0;k<11;k++){const a=(k-5)*.5,m=add(new THREE.ConeGeometry(.035,k%2?.16:.25,5),em2,0,Math.cos(a)*(k%2?.35:.39),Math.sin(a)*(k%2?.35:.39),sr);m.rotation.x=a}
+    add(cyl(.15,.14,.06,16),em2,0,1.8,0,b);add(cyl(.11,.12,.2,8),kaca,0,1.93,0,b);for(let k=0;k<6;k++)add(cyl(.01,.01,.2,4),em2,Math.cos(k*1.05)*.12,1.93,Math.sin(k*1.05)*.12,b);add(cyl(.02,.15,.14,8),em2,0,2.1,0,b);sp(.035,em2,0,2.19,0);
+    for(const z of [-.05,.05]){add(cyl(.042,.042,.03,14),km,.125,1.685,z,b).rotation.z=Math.PI/2;add(new THREE.TorusGeometry(.042,.008,6,16),em2,.14,1.685,z,b).rotation.y=Math.PI/2}}
   else if(MN){const em2=mat('#d8b468',B,null,.2),km=mat('#05070c',B);add(cyl(.15,.14,.13,16),robe,-.01,1.82,0,b);add(cyl(.155,.155,.03,16),em2,-.01,1.775,0,b);add(box(.12,.015,.2),dark,.15,1.76,0,b); // penjaga menara: kacamata hitam bundar karena silau
     add(cyl(.128,.128,.03,16),dark,0,1.69,0,b);for(const z of [-.05,.05]){const k=add(cyl(.042,.042,.03,14),km,.125,1.685,z,b);k.rotation.z=Math.PI/2;const c=add(new THREE.TorusGeometry(.042,.008,6,16),em2,.14,1.685,z,b);c.rotation.y=Math.PI/2}for(const y of [1.35,1.22])add(box(.03,.03,.03),em2,.16,y,0,b);add(cyl(.02,.02,1.1,6),em2,.12,-.5,0,arms[1]).rotation.z=1.2}
   else if(t){sp(.13,dark,-.025,1.7,0).scale.set(1,1.05,.98);sp(.06,dark,-.03,1.87,0)}
@@ -999,7 +1068,7 @@ function person(t,rupa,lentera,buta){if(buta)return pemburu3d(t,rupa);const J=ru
   const em=new THREE.MeshBasicMaterial({color:t?0xffd070:0xff5a3c,transparent:true}),eyes=[-.045,.045].map(z=>add(new THREE.SphereGeometry(.013,8,6),em,.118,1.68,z,b));
   const gm=new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(t?0xe0a02c:0xe2452f)},amt:{value:0}},vertexShader:VS,fragmentShader:ghostFS,transparent:true,blending:2,depthTest:false,depthWrite:false}),gh=[];
   b.traverse(m=>{if(m.isMesh&&!eyes.includes(m))gh.push(m)});for(const m of gh){const k=new THREE.Mesh(m.geometry,gm);k.renderOrder=5;k.userData.g=1;m.add(k)}
-  let bell=null;if(t){bell=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0x7ff0d8});add(cyl(.02,.075,.12,12),m,0,0,0,bell);add(new THREE.SphereGeometry(.022,8,6),m,0,-.07,0,bell);bell.position.set(-.25,1,0);if(KK){bell.position.set(.3,2.31,.3);bell.scale.setScalar(1.35)}b.add(bell)}
+  let bell=null;if(t){bell=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0x7ff0d8});add(cyl(.02,.075,.12,12),m,0,0,0,bell);add(new THREE.SphereGeometry(.022,8,6),m,0,-.07,0,bell);bell.position.set(-.25,1,0);if(KK){bell.position.set(.3,2.31,.3);bell.scale.setScalar(1.35)}if(TL){bell.position.set(-.4,1,0);bell.scale.setScalar(1.7)}b.add(bell)}
   world.add(o);return{o,b,bell,lentera,tongkat:KK,legs,arms,em,gm,gh:gh.map(m=>m.children[0]),a:0,fall:0,ph:0,x:0,y:0}}
 // pemburu buta: kurus, bungkuk, berbalut kain kelabu, bertelinga lebar, matanya tertutup kain pucat
 function pemburu3d(t,rupa){const PL=rupa==='pelatih';const o=new THREE.Group(),b=new THREE.Group(),B={BODY:1},kulit=mat('#b9c6cc',B,null,.2),kain=mat(t?'#5b4a86':'#4a6470',B,null,.2),gelap=mat('#26333c',B,null,.16),balut=mat('#9fb0b0',B,null,.2),putih=mat('#f2ecda',B,null,.95);
@@ -1072,10 +1141,10 @@ function draw(dt){
   stoneM.forEach((o,i)=>{const f=g.fly[i];o.visible=!!f;if(f)o.position.set(f.x*K,Math.max(.05,1.3*(1-f.q)+Math.sin(f.q*3.14)*.7),f.y*K)});
   const a=aim();aimM.visible=play&&g.stones>0&&pitch<-.03;aimM.position.set(a.x*K,.03,a.y*K);
   ringM.opacity=g.done?.6+.4*Math.sin(g.t*4):.35;ring.scale.setScalar(g.done?1.05+.08*Math.sin(g.t*4):1);
-  hidupSorot(dt);hidupAsap();hidupIring();hidupButa(dt);
+  U.gp.value=ease(U.gp.value,g.gelap?1:0,2.2,dt);dengung();hidupSorot(dt);hidupAsap();hidupIring();hidupButa(dt);
   rd.render(scene,cam);
   // lapisan 2D: titik bidik, penanda ancaman, kompas
-  x.clearRect(0,0,vw,vh);$('lit').style.opacity=play&&(lit||g.sorot.length&&tersorot(p))?1:0;if(!play){put('act','');if(mode!=='pause'){put('goal','');put('stock','');put('msg','')}return}
+  x.clearRect(0,0,vw,vh);$('lit').style.opacity=play&&(lit||g.sorot.length&&tersorot(p))?1:0;$('pilih').hidden=!(play&&g.pilihT>0);if(!play){put('act','');if(mode!=='pause'){put('goal','');put('stock','');put('msg','')}return}
   const X=vw/2,Y=vh/2;x.fillStyle='#ece3d2aa';x.beginPath();x.arc(X,Y,2,0,TAU);x.fill();
   for(const n of g.n){if(!up(n)||(n.sus<.03&&!['chase','inv','search'].includes(n.st)))continue;const b=adiff(Math.atan2(n.y-p.y,n.x-p.x),p.a)-Math.PI/2,ch=n.st==='chase',v=ch?1:n.sus;
     x.lineCap='round';x.lineWidth=7;x.strokeStyle='#ece3d244';x.beginPath();x.arc(X,Y,118,b-.24,b+.24);x.stroke();if(v>.02){x.strokeStyle='#e2452f';x.beginPath();x.arc(X,Y,118,b-.24*v,b+.24*v);x.stroke()}
@@ -1096,20 +1165,22 @@ function draw(dt){
   const mark=(ang,s,c)=>{const q=adiff(ang,p.a);if(Math.abs(q)<1.2){x.globalAlpha=1-Math.abs(q)/1.25;x.fillStyle=c;x.fillText(s,X+q*170,32);x.globalAlpha=1}};
   mark(-Math.PI/2,'Utara','#ece3d2');mark(0,'Timur','#ece3d2');mark(Math.PI/2,'Selatan','#ece3d2');mark(Math.PI,'Barat','#ece3d2');
   x.fillStyle='#ece3d288';x.fillRect(X-1,40,2,7);if(g.done){const q=Math.atan2(EXIT.y-p.y,EXIT.x-p.x),z=adiff(q,p.a);x.fillStyle='#ff7a5c';x.fillText('Lubang keluar',X+Math.max(-1.6,Math.min(1.6,z))*170,64)}
-  const o=g.busy||option();put('act',o?(g.busy?'…':'F: ')+o.s:'');
+  const o=g.busy||option();put('act',o?(o.tahan?(g.busy?'Tahan terus… ':'Tahan F: '):g.busy?'…':'F: ')+o.s:'');
+  $('act').style.background=g.busy?.tahan?`linear-gradient(90deg,#e2452f ${100-g.busy.left/g.busy.t*100}%,#3a1510 0)`:'';
+  if(!o&&BESAR&&!g.done&&dist(BESAR,p)<58&&front(BESAR))put('act','Lentera besar. Ambil loncengnya dulu');
   if(!o&&!g.done){const n=g.n.find(n=>n.buta&&n.target&&up(n)&&dist(n,p)<=42&&front(n));if(n)put('act','Tunggu ia diam')}
   if(!o){const j=g.jendela.find(j=>j.sisa>0&&dist(j,p)<48&&front(j));if(j)put('act','Jendela menutup lagi: '+Math.ceil(j.sisa)+' detik')}
   if(!o){const l=g.lamps.find(l=>l.jenis==='obor'&&dist(l,p)<(l.on?l.r*T.apiTepi:48)&&(l.on?los(p,l):front(l)));if(l)put('act',l.on?'Obor padam dalam '+Math.ceil(l.sisa)+' detik':'Bara terlalu redup, tunggu '+Math.ceil(T.oborJeda-l.off)+' detik')}
-  put('goal',g.done?L.pulang:L.tujuan);
-  put('stock',`Kerikil ${g.stones} · ${inp.run?'Lari':'Mengendap'} · ${semuaButa()?apiAman(p)?'Aman di cahaya api':'Dalam gelap':g.sorot.length&&!lit?tersorot(p)?'Tersorot':bayangan(p)?'Dalam bayangan':'Di luar sorot':lit?'Kamu terlihat':'Tersembunyi'}${g.slow<1?' · Penjaga lambat':''}`);put('msg',g.msgT>0?g.msg:'')}
+  put('goal',g.done?g.gelap?L.pulangGelap||L.pulang:L.pulang:L.tujuan);
+  put('stock',`Kerikil ${g.stones} · ${inp.run?'Lari':'Mengendap'} · ${semuaButa()?apiAman(p)?'Aman di cahaya api':'Dalam gelap':g.sorot.length&&!lit?tersorot(p)?'Tersorot':g.gelap?'Dalam gelap':bayangan(p)?'Dalam bayangan':'Di luar sorot':lit?'Kamu terlihat':'Tersembunyi'}${g.slow<1?' · Penjaga lambat':''}`);put('msg',g.msgT>0&&!(g.pilihT>0)?g.msg:'')}
 // ---------- Layar ----------
 const how=`<dl><dt>WASD, mouse</dt><dd>mengendap dan menoleh</dd><dt>Shift</dt><dd>ganti ke lari dan kembali, cepat tapi berisik</dd><dt>Klik kiri</dt><dd>lempar kerikil ke titik bidik untuk memancing</dd><dt>Klik kanan</dt><dd>decak lidah, menampakkan ruangan (terdengar dari dekat)</dd><dt>F / spasi</dt><dd>padamkan lampu, nyalakan obor, buka jendela, curi atau bekap dari belakang</dd><dt>Q, E</dt><dd>tahan untuk mengintip ke kiri atau kanan</dd><dt>Diam sejenak</dt><dd>mendengar orang di balik dinding</dd><dt>R, Esc, M</dt><dd>ulang, jeda, bisukan</dd></dl>`;
 // ---------- Simpanan (aman bila data rusak atau localStorage diblokir) ----------
-const SK='fivebells_v1',save={v:1,lv:{},tahu:{}};
+const SK='fivebells_v1',save={v:1,lv:{},tahu:{},akhir:{}}; // akhir: kunci AKHIR yang sudah dilihat
 function punya(k){return LEVEL.some(l=>l.hadiah===k&&save.lv[l.id]?.done)}
 const rec=id=>save.lv[id]||(save.lv[id]={done:false,stars:[false,false,false],time:null,caught:0});
 const store=()=>{try{localStorage.setItem(SK,JSON.stringify(save))}catch{}};
-try{const j=JSON.parse(localStorage.getItem(SK));if(j?.v===1&&j.tahu)for(const k in j.tahu)if(j.tahu[k]===true)save.tahu[k]=true;if(j?.v===1&&j.lv)for(const [id,r] of Object.entries(j.lv))if(r&&typeof r==='object')
+try{const j=JSON.parse(localStorage.getItem(SK));if(j?.v===1&&j.tahu)for(const k in j.tahu)if(j.tahu[k]===true)save.tahu[k]=true;if(j?.v===1&&j.akhir)for(const q of AKHIR)if(j.akhir[q.k]===true)save.akhir[q.k]=true;if(j?.v===1&&j.lv)for(const [id,r] of Object.entries(j.lv))if(r&&typeof r==='object')
   save.lv[id]={done:r.done===true,stars:[0,1,2].map(i=>r.stars?.[i]===true),time:Number.isFinite(r.time)&&r.time>=0?r.time:null,caught:Number.isInteger(r.caught)&&r.caught>0?r.caught:0}}catch{}
 try{const t=+localStorage.getItem('anakgelap3d_curi'); // simpanan purwarupa = level 3 tamat
   if(t>0&&!rec('rumah3').done){Object.assign(rec('rumah3'),{done:true,time:t});store()}}catch{}
@@ -1118,20 +1189,20 @@ let slow=false;
 const STARS=[['Hantu','tidak pernah ketahuan'],['Tangan bersih','tidak membekap siapa pun'],['Lekas',null]];
 const bin=s=>s.map(v=>v?'★':'☆').join('');
 const lekas=l=>(l.sadar??T.notice)?'keluar sebelum korban sadar':`tamat dalam ${l.lekas} detik`;
-function show(html,buttons,wide){const box=$('box');box.className=wide?'lebar':'';box.innerHTML=html+(buttons.length?'<div class="aksi"></div>':'');if(mode!=='pause')for(const i of ['goal','stock','msg'])$(i).textContent='';$('panel').hidden=false;$('panel').scrollTop=0;
+function show(html,buttons,wide){const box=$('box');box.className=wide?'lebar':'';box.innerHTML=html+(buttons.length?'<div class="aksi"></div>':'');if(mode!=='pause')for(const i of ['goal','stock','msg'])$(i).textContent='';$('panel').hidden=false;$('panel').scrollTop=0;hentiLagu();
   buttons.forEach(([s,fn],i)=>{const b=document.createElement('button');b.type='button';b.textContent=s;if(i)b.className='sec';else b.id='go';b.onclick=fn;box.lastChild.append(b)});$('go')?.focus()}
-function enter(){audio();mode='play';$('panel').hidden=true;document.activeElement?.blur();lock()}
+function enter(){audio();hentiLagu();mode='play';$('panel').hidden=true;document.activeElement?.blur();lock()}
 function play(i,pelan=false){slow=pelan;if(i!==li)load(i);begin();enter();
   for(const k in KUASA)if(punya(k)&&!save.tahu[TAHU[k]]){say(KUASA[k],9);save.tahu[TAHU[k]]=true;store();break}}
-function begin(){reset();pitch=0;leanK=0;setRun(false);px=g.p.x;py=g.p.y;g.n.forEach((n,i)=>{men[i].a=n.a;men[i].fall=0})}
+function begin(){reset();U.gp.value=0;pitch=0;leanK=0;setRun(false);px=g.p.x;py=g.p.y;g.n.forEach((n,i)=>{men[i].a=n.a;men[i].fall=0})}
 const tempatAda=()=>TEMPAT.filter(t=>LEVEL.some(l=>l.tempat===t.id));
 let tab=null;
 function menu(){mode='menu';slow=false;begin();unlock();
   const n=LEVEL.findIndex(l=>!rec(l.id).done);daftar(LEVEL[n<0?li:n].tempat)}
 function daftar(t){tab=t;const next=LEVEL.findIndex(l=>!rec(l.id).done),isi=LEVEL.map((l,i)=>[l,i]).filter(([l])=>l.tempat===t),fokus=isi.some(([,i])=>i===next)?next:isi[0][1];
-  show(`<h1>Five Bells</h1><div class="dua"><div><p>Kamu dibesarkan di gua tanpa cahaya dan melihat lewat suara. Orang yang dulu mengurungmu mengambil lonceng ibumu. Masuk ke tempatnya, ambil yang kamu cari, lalu keluar lewat lubang tempatmu masuk. Cahaya membuatmu terlihat, gelap menyembunyikanmu. Pakai headphone.</p><div id="tabs" role="tablist" aria-label="Tempat, pindah dengan panah kiri dan kanan">${tempatAda().map(q=>`<button type="button" role="tab" class="tab" data-t="${q.id}" aria-selected="${q.id===t}">${q.nama}</button>`).join('')}</div><div id="levels">${isi.map(([l,i])=>{const r=rec(l.id);return `<button type="button" class="lv" data-i="${i}"${i===fokus?' id="go"':''}><b>${i+1}. ${l.nama}${!i&&!r.done?'<em>Mulai di sini</em>':''}</b><span class="bin" title="Bintang">${bin(r.stars)}</span><span>${l.barang}</span><span class="kn">${r.time!=null?'Terbaik '+r.time+' detik':'Belum tamat'}</span></button>`}).join('')}</div><p class="kecil">Panah kiri dan kanan: ganti tempat. Panah atas dan bawah, atau angka 1 sampai ${Math.min(9,LEVEL.length)}: pilih level.${LEVEL.length>9?' Enter: main.':''}</p></div><div><h2>Kendali</h2>${how}<p>Bintang: Hantu (tidak ketahuan), Tangan bersih (tidak membekap), Lekas (keluar sebelum korban sadar; level 1: dalam ${LEVEL[0].lekas} detik).</p></div></div>`,[],true);
+  show(`<h1>Five Bells</h1><div class="dua"><div><p>Kamu dibesarkan di gua tanpa cahaya dan melihat lewat suara. Orang yang dulu mengurungmu mengambil lonceng ibumu. Masuk ke tempatnya, ambil yang kamu cari, lalu keluar lewat lubang tempatmu masuk. Cahaya membuatmu terlihat, gelap menyembunyikanmu. Pakai headphone.</p><div id="tabs" role="tablist" aria-label="Tempat, pindah dengan panah kiri dan kanan">${tempatAda().map(q=>`<button type="button" role="tab" class="tab" data-t="${q.id}" aria-selected="${q.id===t}">${q.nama}</button>`).join('')}</div><div id="levels">${isi.map(([l,i])=>{const r=rec(l.id);return `<button type="button" class="lv" data-i="${i}"${i===fokus?' id="go"':''}><b>${i+1}. ${l.nama}${!i&&!r.done?'<em>Mulai di sini</em>':''}</b><span class="bin" title="Bintang">${bin(r.stars)}</span><span>${l.barang}</span><span class="kn">${r.time!=null?'Terbaik '+r.time+' detik':'Belum tamat'}</span></button>`}).join('')}</div><p class="kecil">Panah kiri dan kanan: ganti tempat. Panah atas dan bawah, atau angka 1 sampai ${Math.min(9,LEVEL.length)}: pilih level.${LEVEL.length>9?' Enter: main.':''}</p></div><div><h2>Kendali</h2>${how}<p>Bintang: Hantu (tidak ketahuan), Tangan bersih (tidak membekap), Lekas (keluar sebelum korban sadar; level 1: dalam ${LEVEL[0].lekas} detik).</p></div></div>${isi.some(([l])=>l.akhir)?daftarAkhir():''}`,[],true);
   for(const b of document.querySelectorAll('.lv'))b.onclick=()=>play(+b.dataset.i);
-  for(const b of document.querySelectorAll('.tab'))b.onclick=()=>daftar(b.dataset.t);$('go')?.focus()}
+  for(const b of document.querySelectorAll('.tab'))b.onclick=()=>daftar(b.dataset.t);for(const b of document.querySelectorAll('[data-akhir]'))b.onclick=()=>{const i=LEVEL.findIndex(l=>l.akhir);if(li!==i)load(i);begin();audio();akhir(b.dataset.akhir)};$('go')?.focus()}
 // kiri dan kanan ganti tempat, atas dan bawah pilih level, angka langsung main
 addEventListener('keydown',e=>{if(mode!=='menu')return;const b=[...document.querySelectorAll('.lv')],n=+e.key-1,h={ArrowRight:1,ArrowLeft:-1}[e.code],d={ArrowDown:1,ArrowUp:-1}[e.code];
   if(LEVEL[n])return play(n);
@@ -1144,22 +1215,35 @@ function lose(){mode='lose';clear();unlock();snd('hit');const r=rec(L.id);r.caug
   show(`<h1>Tertangkap</h1><p>${g.done?L.diambil.replace(/\.$/,'')+', tapi kamu tidak sempat keluar.':g.n.some(n=>n.buta)?'Pemburu buta mendengarmu dari sangat dekat. Berhentilah sebelum ia sampai: kalau kamu diam total, ia lewat. Ia juga tidak berani masuk cahaya api.':g.sorot.length?'Kalau dikejar, putar di balik tiang dan berhenti di bayangannya. Di luar sorot, penjaga hampir tidak melihatmu.':'Kalau dikejar, belok di sudut dan masuk ke gelap. Penjaga hanya tahu tempat terakhir ia melihatmu.'}</p>${r.caught>=3?`<p>Sudah ${r.caught} kali tertangkap di sini. Kamu boleh memperlambat penjaga, bintang tetap dihitung.</p>`:''}`,b)}
 function win(){mode='win';clear();unlock();snd('win');const t=Math.round(g.t),r=rec(L.id),next=li+1<LEVEL.length?li+1:-1;
   const buta=semuaButa(),got=[!g.seen,!g.ko,(L.sadar??T.notice)?!g.known&&g.miss>0:g.t<=L.lekas];
-  r.done=true;r.caught=0;r.stars=got.map((v,i)=>v||r.stars[i]);r.time=r.time==null?t:Math.min(r.time,t);store();
+  r.done=true;r.caught=0;r.stars=got.map((v,i)=>v||r.stars[i]);r.time=r.time==null?t:Math.min(r.time,t);
+  const ak=!L.akhir?null:g.gelap?'padam':syarat()?'tangan':'nyala';if(ak)save.akhir[ak]=true;store();
   const b=[['Main lagi',()=>play(li,slow)],['Daftar level',menu]];if(next>=0)b.unshift(['Level berikutnya',()=>play(next)]);
   if(L.penutup){b[0]=['Lanjut',penutup];b.splice(1,0,['Main lagi',()=>play(li,slow)])}
-  show(`<h1>Hilang dalam ${g.sorot.length?'bayangan':'gelap'}</h1><p>Level ${li+1}: ${L.nama}. Terkumpul <span class="total">${bin(r.stars)}</span></p><ul class="bintang">${STARS.map(([n,d],i)=>[n,!i&&buta?'tidak pernah dikejar':d]).map(([n,d],i)=>`<li class="${got[i]?'dapat':'belum'}"><i>${got[i]?'★':'☆'}</i><b>${n}</b> <span>${got[i]?'didapat':'belum: '+(d||lekas(L))}</span></li>`).join('')}</ul><dl><dt>Waktu</dt><dd>${t} detik, terbaik ${r.time} detik</dd><dt>${buta?'Dikejar':'Ketahuan'}</dt><dd>${g.seen} kali</dd><dt>Penjaga dibekap</dt><dd>${g.ko} kali</dd><dt>Kerikil terpakai</dt><dd>${g.used}</dd></dl>${L.hadiah?`<p class="kuasa">${KUASA[L.hadiah]}</p>`:''}`,b)}
+  const hasil=()=>show(`<h1>${ak?'Level terakhir selesai':`Hilang dalam ${g.sorot.length?'bayangan':'gelap'}`}</h1><p>Level ${li+1}: ${L.nama}. Terkumpul <span class="total">${bin(r.stars)}</span></p><ul class="bintang">${STARS.map(([n,d],i)=>[n,!i&&buta?'tidak pernah dikejar':d]).map(([n,d],i)=>`<li class="${got[i]?'dapat':'belum'}"><i>${got[i]?'★':'☆'}</i><b>${n}</b> <span>${got[i]?'didapat':'belum: '+(d||lekas(L))}</span></li>`).join('')}</ul><dl><dt>Waktu</dt><dd>${t} detik, terbaik ${r.time} detik</dd><dt>${buta?'Dikejar':'Ketahuan'}</dt><dd>${g.seen} kali</dd><dt>Penjaga dibekap</dt><dd>${g.ko} kali</dd><dt>Kerikil terpakai</dt><dd>${g.used}</dd></dl>${KUASA[L.hadiah]?`<p class="kuasa">${KUASA[L.hadiah]}</p>`:''}`,b);
+  ak?akhir(ak,hasil):hasil()}
+// ---------- Akhir cerita (level dengan akhir:true; teksnya AKHIR di level.js) ----------
+const bersih=()=>LEVEL.filter(l=>rec(l.id).stars[1]).length; // berapa level yang bintang Tangan bersihnya sudah didapat
+const syarat=()=>!g.ko&&LEVEL.every(l=>l.id===L.id||rec(l.id).stars[1]); // malam ini pun bersih, jadi akhir ketiga terbuka
+const petunjukAkhir=q=>(bersih()===LEVEL.length&&q.petunjukBersih||q.petunjuk).replace('{n}',bersih()).replace('{semua}',LEVEL.length);
+const daftarAkhir=()=>`<div class="akhir"><h2>Tiga akhir</h2>${AKHIR.map(q=>save.akhir[q.k]?`<button type="button" data-akhir="${q.k}"><b>★ ${q.judul}</b>Sudah dilihat. Pilih untuk membacanya lagi dan mendengar lagunya.</button>`:`<p><b>☆ Belum dilihat</b>${petunjukAkhir(q)}</p>`).join('')}</div>`;
+// kartu pilihan, muncul tepat saat lonceng terambil
+const kartu=()=>`<h2>Lonceng Fajar di tanganmu. Sekarang pilih.</h2><div><b>Padamkan menara</b>Dekati lentera besar di tengah, lalu tahan F ${T.menaraTahan} detik. Ruang jadi gelap dan jalan pulang lebih mudah, tetapi seluruh kota ikut gelap.</div><div><b>Biarkan menyala</b>Langsung ke lubang keluar di selatan, lalu tekan F. Sorot tetap berputar. ${syarat()?'Kamu belum pernah membekap siapa pun. Kalau tetap begitu, para penjaga yang akan memilih.':'Kota tetap terang, dan kamu pulang sendirian.'}</div>`;
+function akhir(k,lanjut){const q=AKHIR.find(a=>a.k===k),[a,b,c]=L.intip;mode='win';
+  show(`<h1>${q.judul}</h1>${q.teks.map(s=>`<p>${s}</p>`).join('')}<ul class="lagu" aria-label="Lagu ibu">${LEVEL.filter(l=>l.hadiah).map(l=>`<li><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1c2 0 3 1 3 3 6 2 8 7 8 13 0 6 2 9 5 12H1c3-3 5-6 5-12C6 11 8 6 14 4c0-2 1-3 3-3z"/><circle cx="17" cy="33" r="4"/></svg>${l.barang.replace('Lonceng ','')}</li>`).join('')}</ul>${AKHIR.filter(q=>!save.akhir[q.k]).map(q=>`<p class="kecil">Akhir lain: ${petunjukAkhir(q)}</p>`).join('')}`,[lanjut?['Lanjut',lanjut]:['Daftar level',menu],['Putar lagunya lagi',()=>lagu(k)]]);
+  g.p.x=a*S;g.p.y=b*S;g.p.a=c;pitch=.06;g.rip=[]; // pemandangan di belakang tulisan: lentera besar, menyala atau padam
+  const gelap=()=>{g.gelap=true;g.sorot.forEach(s=>s.on=false)};lagu(k);if(k==='padam')gelap();else if(k==='tangan')laguT.push(setTimeout(()=>{gelap();gelapSnd()},3200))}
 // layar penutup (level dengan penutup:[paragraf]); lonceng yang belum didapat ditandai
 function penutup(){mode='win';show(`<h1>${L.penutupJudul||'Tiga lonceng'}</h1>${L.penutup.map(s=>`<p>${s}</p>`).join('')}<ul class="bintang">${LEVEL.slice(0,li+1).filter(l=>l.hadiah).map(l=>`<li><i>${punya(l.hadiah)?'★':'☆'}</i><b>${l.barang}</b> <span>${punya(l.hadiah)?'sudah di tanganmu':'masih menunggu di '+l.nama}</span></li>`).join('')}</ul>${LEVEL[li+1]?'':'<p class="kuasa">Sisa cerita menyusul.</p>'}`,[...(LEVEL[li+1]?[['Level berikutnya',()=>play(li+1)]]:[]),['Daftar level',menu]])}
 // ---------- Masukan ----------
 const keys=new Set();let noLock=false,drag=null,pernah=false; // pernah: mouse sudah pernah terkunci, jadi penolakan berikutnya hanya sementara
 function lock(){if(noLock||!cv.requestPointerLock)return;try{cv.requestPointerLock()?.catch?.(e=>{if(e.name!=='SecurityError'&&e.name!=='NotSupportedError')return;if(pernah)say('Klik sekali untuk menggerakkan mouse.',5);else free()})}catch{free()}}
 const free=()=>{noLock=true;if(mode==='play')say('Mouse tidak bisa dikunci di sini. Tahan tombol kiri dan geser untuk menoleh, klik singkat untuk melempar.',9)};
-function clear(){keys.clear();inp.x=inp.y=0;leanK=0;drag=null}
+function clear(){keys.clear();inp.tahan=false;inp.x=inp.y=0;leanK=0;drag=null}
 function setRun(v){inp.run=v}
 function steer(){if(window.__uji)return;const k=(...a)=>a.some(c=>keys.has(c))?1:0,f=k('KeyW','ArrowUp')-k('KeyS','ArrowDown'),s=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft'),m=Math.hypot(f,s)||1,a=g.p.a;
-  inp.x=(Math.cos(a)*f-Math.sin(a)*s)/m;inp.y=(Math.sin(a)*f+Math.cos(a)*s)/m;leanK=k('KeyE')-k('KeyQ')}
+  inp.x=(Math.cos(a)*f-Math.sin(a)*s)/m;inp.y=(Math.sin(a)*f+Math.cos(a)*s)/m;leanK=k('KeyE')-k('KeyQ');inp.tahan=!!k('KeyF','Space')}
 const look=e=>{g.p.a+=e.movementX*.0023;pitch=Math.max(-1.35,Math.min(1.2,pitch-e.movementY*.0023))};
-addEventListener('keydown',e=>{if(e.code==='KeyM'){mute=!mute;if(wind)wind.gain.value=mute?0:.05;return}
+addEventListener('keydown',e=>{if(e.code==='KeyM'){mute=!mute;if(wind)wind.gain.value=mute?0:.05;if(laguG)laguG.gain.value=mute?0:1;return}
   if(e.code==='KeyP'||e.code==='Escape')return pause();
   if(mode!=='play'||e.ctrlKey||e.metaKey)return;if(/^(Arrow|Space)/.test(e.code))e.preventDefault();if(e.repeat)return;keys.add(e.code);
   if(e.code==='KeyF'||e.code==='Space')act();if(e.code==='KeyR')begin();if(e.key==='Shift')setRun(!inp.run)});
@@ -1179,9 +1263,10 @@ addEventListener('mouseup',()=>{if(drag&&drag.d<5&&mode==='play'){const a=aim();
 let last=0;
 function loop(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;if(mode==='play'&&!window.__uji){steer();step(dt)}
   if(mode==='menu'){putarSorot(dt);const [x,y,a]=L.intip||[...L.penjaga[0].rute[0],0];g.p.x=x*S;g.p.y=y*S;g.p.a=a+Math.sin(t/4000)*.12;g.t+=dt}
+  if(mode==='win'&&L.akhir)putarSorot(dt);
   draw(dt);requestAnimationFrame(loop)}
 // awal: tampilkan level pertama yang belum tamat
 load(Math.max(0,LEVEL.findIndex(l=>!rec(l.id).done)));menu();requestAnimationFrame(loop);
-window.__ag={U,tersorot,bayangan,sorotTiba,padamSorot,los,rapat:()=>g.rapat,apiAman,jangkau,noise,info:()=>rd.info.render,cahaya,padam,lampM:()=>lampM,punya,tatapLampu,aim,draw:()=>draw(1/60),play,menu,save,rec,get li(){return li},get L(){return L},get exit(){return EXIT},get start(){return START},get item(){return ITEM},mem:()=>({...rd.info.memory}),get g(){return g},set g(v){g=v},get mode(){return mode},step,inp,act,toss,tongue,path,option,lampLit,T,look(a,b){g.p.a=a;pitch=b},hear(){listen=1;g.p.still=9}};
+window.__ag={syarat,bersih,nada,susun,NADA,KETUK,lagu,hentiLagu,akhir,get besar(){return BESAR},get laguAktif(){return !!laguG},U,tersorot,bayangan,sorotTiba,padamSorot,los,rapat:()=>g.rapat,apiAman,jangkau,noise,info:()=>rd.info.render,cahaya,padam,lampM:()=>lampM,punya,tatapLampu,aim,draw:()=>draw(1/60),play,menu,save,rec,get li(){return li},get L(){return L},get exit(){return EXIT},get start(){return START},get item(){return ITEM},mem:()=>({...rd.info.memory}),get g(){return g},set g(v){g=v},get mode(){return mode},step,inp,act,toss,tongue,path,option,lampLit,T,look(a,b){g.p.a=a;pitch=b},hear(){listen=1;g.p.still=9}};
 }
 </script></body></html>

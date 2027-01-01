@@ -44,7 +44,7 @@
   const KELOMPOK = [
     ['baru', 'Baru', ''],
     ['anak', 'Anak-anak', 'oyen-dimana susun-gambar ups-pecah labirin-si-kecil katak-melompat cari-beda hop-across warung-ingat main-pintar'],
-    ['aksi', 'Aksi & strategi', 'shoo-hero wave-breaker-marshal wave-breaker-archmage ronda-malam sarang-merah lembah-rusa labirin-samurai elang-baja satu-sandal layangan-putus'],
+    ['aksi', 'Aksi & strategi', 'shoo-hero wave-breaker-marshal wave-breaker-archmage ronda-malam sarang-merah tiga-senti lembah-rusa labirin-samurai elang-baja satu-sandal layangan-putus'],
     ['santai', 'Santai & jelajah', 'ngarit how-deep explore-lombok muat-terus bangun-piramida dalang-terakhir'],
     ['horor', 'Horor', 'jangan-padam jangan-padam-2 jangan-padam-3 jangan-padam-4 mati-lampu mati-lampu-2 mati-lampu-3 mati-lampu-4 mati-lampu-5 berangkat-berdua bukan-pisang'],
   ];

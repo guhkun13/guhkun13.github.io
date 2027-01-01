@@ -27,6 +27,9 @@
 // laju radian per detik (+ searah jarum jam di peta), jauh dalam petak (bawaan 16), besar = ukuran lensa, mati:true = mulai padam. Paling banyak 4.
 // Dinding dan tiang membuat bayangan tetap, satu-satunya tempat aman. Beberapa berkas boleh dari satu titik. petunjuk.sorot muncul saat sorot pertama mendekat.
 // gaya.kaca:true = menara (menara3d): dinding tepi peta jadi jendela, # yang berdiri sendiri jadi tiang, # lain tembok marmer. rupa 'menara'. bentuk 'lensa'.
+// gaya.sekat:true (menara) = hanya petak tepi peta yang jadi jendela, sekat dalam tetap tembok marmer. tangga [[x0,y0,x1,y1]] tangga hiasan mengelilingi blok tembok itu.
+// kaget: detik penjaga terpaku sesudah memergoki, sebelum mengejar; selama itu ia belum bisa menangkap (bawaan 0).
+// nyalaUlang: detik lampu boleh padam sebelum penjaga yang melihatnya menyalakan lagi (bawaan 16).
 // petunjuk.buta, petunjuk.obor. jawabTeks: kalimat saat decak pertama dijawab. bentuk 'boneka'.
 // Semua posisi dalam satuan petak. penjaga: rute patroli; sasaran:true = pembawa barang (barang dicopet darinya).
 // sadar: detik sampai korban sadar (0 = tidak ada; selalu diisi). lekas: batas detik bintang Lekas bila sadar 0.
@@ -413,5 +416,32 @@ const LEVEL=[
  petunjuk:{
   awal:'Di menara tidak ada gelap, hanya bayangan tiang. Sorot tidak pernah sampai ke sana. Klik kanan berdecak: bayangan menyala biru.',
   sorot:'Sorot berputar. Tersorot berarti terlihat dari mana pun. Tunggu ia lewat, lalu jalan (WASD) ke bayangan tiang berikutnya.',
-  ambil:'Lensa di tanganmu. Sekitar 30 detik lagi hilangnya diketahui. Kembali lewat bayangan, lalu tekan F di lubang.'}}
+  ambil:'Lensa di tanganmu. Sekitar 30 detik lagi hilangnya diketahui. Kembali lewat bayangan, lalu tekan F di lubang.'}},
+// ---------- Level 14: Tangga Cahaya ----------
+// Barat: lubang masuk. Tengah: balairung tangga; utara disapu sorot, selatan terlindung tangga tetapi berlentera. Timur: ruang kunci.
+{id:'menara2',tempat:'menara',nama:'Tangga Cahaya',barang:'Kunci ruang lentera',bentuk:'kunci',sadar:30,nyalaUlang:5,kaget:.9,
+ gaya:{sekat:true},tangga:[[8,4,10,6]],
+ denah:[
+ '####################',
+ '#S...#.......#.....#',
+ '#.##.#.##.#..#..B..#',
+ '#....#.......#.##..#',
+ '#....#..###..#.....#',
+ '#.......###........#',
+ '#....#..###..#..##.#',
+ '#.##.#.......#.....#',
+ '#.L..#.#.L.#.#...L.#',
+ '#..................#',
+ '####################'],
+ sorot:[{x:9.5,y:2.5,sudut:1.6,laju:.55,lebar:.4}],
+ penjaga:[{rute:[[3.5,7.5],[3.5,3.5]],rupa:'menara'},{rute:[[6.5,7.5],[12.5,7.5],[12.5,9.5]],rupa:'menara'},{rute:[[12.5,1.5],[6.5,3.5]],rupa:'menara'},{rute:[[14.5,3.5],[18.5,6.5],[15.5,7.5]],rupa:'menara'}],
+ hadap:.25,intip:[6.4,7.4,-.6],
+ tujuan:'Ambil kunci ruang lentera di timur laut',pulang:'Bawa kuncinya ke lubang keluar di barat laut',
+ diambil:'Kunci ruang lentera di tanganmu.',sadarTeks:'Kuncinya diketahui hilang. Seluruh menara siaga!',
+ petunjuk:{
+  awal:'Dua jalan ke kunci: balairung utara yang disapu sorot, atau memutar ke selatan yang berlentera. Klik kanan berdecak.',
+  sorot:'Sorot berputar. Tunggu ia lewat, lalu jalan (WASD). Tembok dan tangga memberi bayangan.',
+  lampu:'Lentera menara cepat dinyalakan lagi. Tatap, tekan F, lalu langsung lewat.',
+  penjaga:'Di sini penjaga terpaku sebentar saat memergokimu. Lari (Shift) ke balik tembok, lalu diam.',
+  ambil:'Kunci di tanganmu. Sekitar 30 detik lagi hilangnya diketahui. Pulang ke lubang, lalu tekan F.'}}
 ];

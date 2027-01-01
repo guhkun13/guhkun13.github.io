@@ -51,7 +51,7 @@ body.terang #goal,body.terang #stock{background:#07101cb8;padding:1px 10px;width
 <div id="hud"><div id="goal"></div><div id="stock"></div></div><div id="act"></div><div id="msg" role="status"></div>
 <div id="panel"><div id="box"><h1>Five Bells</h1><p>Memuat ruangan…</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="level.js?v=998a91ae"></script>
+<script src="level.js?v=6f80459b"></script>
 <script>
 if(!window.THREE)document.getElementById('box').innerHTML='<h1>Five Bells</h1><p>Pustaka 3D gagal dimuat. Periksa internet, lalu muat ulang halaman.</p>';
 else{
@@ -300,9 +300,10 @@ function brain(n,dt){
   for(const o of g.n)if(o.st==='down'&&!o.found&&sight(n,o)){o.found=true;g.alarm=true;say('Rekannya ditemukan pingsan. Mereka siaga.');shout(n);if(!n.target)investigate(n,o,2)}
   if(d&&n.sus>=1){
     if(n.target){n.a=Math.atan2(p.y-n.y,p.x-n.x);n.wait=1;if(n.shout<=0){n.shout=4;g.seen++;shout(n);say('Target berteriak. Penjaga datang!')}return}
-    if(n.st!=='chase'){n.st='chase';dropLamp(n);g.seen++;shout(n);say(g.sorot.length?'Ketahuan! Lari ke balik tiang dan hilang di bayangannya.':'Ketahuan! Lari dan hilang dalam gelap.')}
+    if(n.st!=='chase'){n.st='chase';n.kaget=L.kaget||0;dropLamp(n);g.seen++;shout(n);say(L.kaget?'Ketahuan! Ia masih terpaku: lari sekarang ke balik tembok.':g.sorot.length?'Ketahuan! Lari ke balik tiang dan hilang di bayangannya.':'Ketahuan! Lari dan hilang dalam gelap.')}
     n.lost=0;n.goal={x:p.x,y:p.y}}
   if(n.st==='chase'){
+    if(n.kaget>0){n.kaget-=dt;n.a=Math.atan2(p.y-n.y,p.x-n.x);return} // level[].kaget: terkejut dulu, belum mengejar dan belum bisa menangkap
     if(!d){n.lost+=dt;if(n.lost<.5)n.goal={x:p.x,y:p.y}}
     n.re=(n.re||0)-dt;
     if(n.re<=0){n.re=.2;n.path=los(n,n.goal)&&dist(n,n.goal)<90?[{...n.goal}]:path(n,n.goal);if(n.path.length>1&&dist(n.path[0],n)<30)n.path.shift()}
@@ -319,7 +320,7 @@ function brain(n,dt){
     if(go(n,60,dt)){n.a=Math.atan2(l.y-n.y,l.x-n.x);n.wait-=dt;if(n.wait<=0){l.on=true;dropLamp(n);snd('light',l);ripple(l.x,l.y,80,'#f0b35a');n.st='patrol';n.path=path(n,n.way[n.i])}}return}
   if(n.iring)return iring(n,dt); // pengiring tidak berpatroli sendiri dan tidak menyalakan lampu
   // patroli: lampu mati mengundang penjaga
-  const mati=g.lamps.filter(l=>!l.on&&!l.by&&l.jenis!=='bawa'&&l.jenis!=='obor'&&l.off>T.lampWait&&dist(n,l)<260&&los(n,l));if(sinar)mati.sort((a,b)=>dist(n,a)-dist(n,b));
+  const mati=g.lamps.filter(l=>!l.on&&!l.by&&l.jenis!=='bawa'&&l.jenis!=='obor'&&l.off>(L.nyalaUlang??T.lampWait)&&dist(n,l)<260&&los(n,l));if(sinar)mati.sort((a,b)=>dist(n,a)-dist(n,b));
   for(const l of mati){l.by=n;n.st='relight';n.lamp=l;n.wait=l.jenis==='lilin'?T.lilinFix:T.lampFix;n.path=path(n,l);if(n.path.length)n.path.pop();snd('huh',n,.7);return}
   if(n.wait>0){n.wait-=dt;if(n.pos!==undefined)n.a+=adiff(n.pos+Math.sin(g.t*.8)*.3,n.a)*Math.min(1,dt*4);else n.a+=Math.sin(g.t*1.7)*dt*.7;return}
   if(!n.path.length&&dist(n,n.way[n.i])>30){n.path=path(n,n.way[n.i]);if(n.path.length)return}
@@ -349,7 +350,7 @@ function finish(b){
   if(b.k==='jendela')bukaJendela(b.o);
   else if(b.k==='obor'){const l=b.o;l.on=true;l.sisa=T.oborNyala;g.hint.obor=1;snd('light',l);ripple(l.x,l.y,T.noiseObor,'#f0b35a',.8);noise(l.x,l.y,T.noiseObor,'api');
     if(!g.tip){g.tip=1;say(`Obor menyala sekitar ${T.oborNyala} detik. Di dalam garis cahayanya pemburu tidak berani mendekat.`,6)}}
-  else if(b.k==='lamp'){if(dist(b.o,g.p)>T.lampF)anginSnd(b.o);padam(b.o);if(!g.tip){g.tip=1;say('Gelap memihakmu, dan lampu ini aman sekitar 15 detik. Sesudah itu penjaga yang melihatnya datang menyalakan lagi: sergap dari belakang.',7)}}
+  else if(b.k==='lamp'){if(dist(b.o,g.p)>T.lampF)anginSnd(b.o);padam(b.o);if(!g.tip){g.tip=1;say(`Gelap memihakmu, dan lampu ini aman sekitar ${L.nyalaUlang??15} detik. Sesudah itu penjaga yang melihatnya datang menyalakan lagi: sergap dari belakang.`,7)}}
   else if(b.k==='steal'){if(option(true)?.o!==b.o)return say(b.o.buta?'Ia bergerak sebelum loncengnya lepas. Tunggu ia diam lagi.':'Terlepas. Ikuti ia rapat dari belakang.');
     g.done=true;g.miss=L.sadar??T.notice;snd('drip');say('Lonceng di tanganmu. Pergi sebelum ia sadar!',6)}
   else if(b.k==='take'){g.done=true;g.miss=L.sadar;snd('drip');g.hint.ambil=0;hint('ambil',7)}
@@ -675,16 +676,18 @@ const jendelaT=tex(256,512,(s,r)=>{s.fillStyle='#e6eaee';s.fillRect(0,0,256,512)
 function menara3d(){
   const buka=(x,y)=>MAP[y]?.[x]==='.',tepi=new Set(),q=[],masuk=(x,y)=>{if(x<0||y<0||x>=C||y>=R||tepi.has(y*C+x)||buka(x,y))return;tepi.add(y*C+x);q.push([x,y])};
   for(let x=0;x<C;x++){masuk(x,0);masuk(x,R-1)}for(let y=0;y<R;y++){masuk(0,y);masuk(C-1,y)}for(let i=0;i<q.length;i++)for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])masuk(q[i][0]+a,q[i][1]+b);
+  // gaya.sekat: hanya petak di tepi peta yang jadi jendela, sekat dalam yang menempel ke tepi tetap tembok marmer
+  const jendela=(x,y)=>gaya().sekat?!buka(x,y)&&(x<1||y<1||x>=C-1||y>=R-1):tepi.has(y*C+x);
   const lt=quads(),jn=quads(),kc=quads(),tb=quads(),batu=[],tn=[1,1,1],tum=[[],[],[]],rusuk=[],gantung=[];
   const tangkai=(k,x,y,z,t)=>{tum[k].push([cyl(.008,.014,t,5),x,y+t/2,z]);const a=acak3(x,k,z);if(a<.4)for(let i=0;i<4;i++){const f=new THREE.SphereGeometry(.05,7,5);f.scale(.45,1.9,1);f.rotateX(.5);f.translate(0,.07,.05);f.rotateY(i*1.57+a*9);tum[k].push([f,x,y+t,z])}
     else if(a<.75){for(let i=0;i<5;i++)tum[k].push([new THREE.OctahedronGeometry(.035+.01*(i%2)),x+Math.sin(i*2.1)*.035,y+t*(.4+i*.15),z+Math.cos(i*2.1)*.035,1.9])}else tum[k].push([new THREE.SphereGeometry(.07+a*.02,10,8),x,y+t,z])};
   for(let y=0;y<R;y++)for(let x=0;x<C;x++){const a=x*D,b=y*D,c=a+D,d=b+D;
-    if(!buka(x,y)){if(tepi.has(y*C+x)||[[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>!buka(x+i,y+j)))continue;const cx=a+D/2,cz=b+D/2; // tiang berdiri sendiri
+    if(!buka(x,y)){if(jendela(x,y)||tepi.has(y*C+x)||[[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>!buka(x+i,y+j)))continue;const cx=a+D/2,cz=b+D/2; // tiang berdiri sendiri
       batu.push([box(D*.99,.3,D*.99),cx,.15,cz],[box(D*.9,.14,D*.9),cx,.37,cz],[box(D*.84,HT-.7,D*.84),cx,HT/2+.05,cz],[box(D*.94,.12,D*.94),cx,HT-.3,cz],[box(D*1.04,.24,D*1.04),cx,HT-.12,cz]);
       for(const i of [-1,1])for(const j of [-1,1])batu.push([cyl(.13,.13,HT-.7,12),cx+i*D*.41,HT/2+.05,cz+j*D*.41]);continue}
     lt.add([[a,0,b],[a,0,d],[c,0,d],[c,0,b]],[0,1,0],[0,0,0,1,1,1,1,0],tn);kc.add([[a,HT,b],[c,HT,b],[c,HT,d],[a,HT,d]],[0,-1,0],[0,0,1,0,1,1,0,1],tn);
     if((x*5+y*3)%11===0)for(let i=0;i<4;i++)gantung.push([new THREE.OctahedronGeometry(.07-i*.012),a+D/2,HT-.12-i*.17,b+D/2,1.7]);
-    for(const [dx,dy,p,z] of [[0,-1,[a,b],[c,b]],[0,1,[c,d],[a,d]],[-1,0,[a,d],[a,b]],[1,0,[c,b],[c,d]]]){if(buka(x+dx,y+dy))continue;const luar=tepi.has((y+dy)*C+x+dx),tiang=!luar&&![[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>!buka(x+dx+i,y+dy+j));if(tiang)continue;
+    for(const [dx,dy,p,z] of [[0,-1,[a,b],[c,b]],[0,1,[c,d],[a,d]],[-1,0,[a,d],[a,b]],[1,0,[c,b],[c,d]]]){if(buka(x+dx,y+dy))continue;const luar=jendela(x+dx,y+dy),tiang=!luar&&![[1,0],[-1,0],[0,1],[0,-1]].some(([i,j])=>!buka(x+dx+i,y+dy+j));if(tiang)continue;
       const o=luar?.1:0,muka=o=>[[p[0]+dx*o,0,p[1]+dy*o],[z[0]+dx*o,0,z[1]+dy*o],[z[0]+dx*o,HT,z[1]+dy*o],[p[0]+dx*o,HT,p[1]+dy*o]],uv=[0,0,1,0,1,1,0,1],N=[-dx,0,-dy],mx=(p[0]+z[0])/2,mz=(p[1]+z[1])/2;
       if(!luar){tb.add(muka(0),N,uv,tn);batu.push([box(dx?.08:D,.3,dx?D:.08),mx,.15,mz],[box(dx?.1:D,.2,dx?D:.1),mx,HT-.1,mz]);continue}
       jn.add(muka(0),N,uv,tn);kc.add(muka(o),N,uv,tn);
@@ -694,7 +697,13 @@ function menara3d(){
   add(lt.geo(),mat('#ffffff',{TINT:1},ubinPutih));add(jn.geo(),mat('#ffffff',{TINT:1,KACA:1,TWO:1},jendelaT));add(tb.geo(),mat('#ffffff',{TINT:1,TWO:1},marmer));add(gabung(batu),mat('#ffffff',{},marmer));add(gabung(rusuk),mat('#dfe6ec'));
   const bening=(col,a,glow=0,urut=1)=>{const m=mat(col,{BENING:a.toFixed(2)},null,glow);m.transparent=true;m.depthWrite=false;m.side=2;return m};
   add(kc.geo(),bening('#9fc4dc',.1));[['#6fe0d0',.5],['#f09ab8',.5],['#a8c8ff',.5]].forEach(([c,a],i)=>{if(tum[i].length)add(gabung(tum[i]),bening(c,a,.35)).renderOrder=1});if(gantung.length)add(gabung(gantung),bening('#d5ecff',.5,.4)).renderOrder=1;
+  for(const q of L.tangga||[])tangga3d(...q);
   langitMenara()}
+// tangga melingkar menempel pada blok tembok [x0,y0,x1,y1]: anak tangga marmer bertepi emas naik mengelilinginya sampai ke atap (hiasan)
+function tangga3d(x0,y0,x1,y1){const a=x0*D,b=y0*D,c=(x1+1)*D,d=(y1+1)*D,injak=[],emas=[],sisi=[[a,d,1,0,0,1,c-a],[c,d,0,-1,1,0,d-b],[c,b,-1,0,0,-1,c-a],[a,b,0,1,-1,0,d-b]],total=2*(c-a+d-b),n=Math.round(total/.34);
+  for(let i=0;i<n;i++){let u=(i+.5)/n*total,k=0;while(u>sisi[k][6])u-=sisi[k++][6];const [px,pz,tx,tz,nx,nz]=sisi[k],y=.12+i/n*(HT-.35),X=px+tx*u+nx*.16,Z=pz+tz*u+nz*.16,w=total/n+.02;
+    injak.push([box(tx?w:.34,.08,tz?w:.34),X,y,Z]);emas.push([box(tx?w:.04,.03,tz?w:.04),X+nx*.17,y+.05,Z+nz*.17],[cyl(.014,.014,.62,6),X+nx*.16,y+.35,Z+nz*.16],[box(tx?w:.05,.05,tz?w:.05),X+nx*.16,y+.66,Z+nz*.16])}
+  add(gabung(injak),mat('#ffffff',{},marmer));add(gabung(emas),mat('#d8ae52',{},null,.32))}
 // langit malam dan lautan awan jauh di bawah: kita di puncak menara
 function langitMenara(){const cx=W*K/2,cz=H*K/2,V='varying vec3 v;void main(){v=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(v,1.);}';
   const langit=add(new THREE.SphereGeometry(52,24,16),new THREE.ShaderMaterial({side:1,depthWrite:false,vertexShader:V,fragmentShader:`varying vec3 v;void main(){float h=normalize(v-vec3(${cx.toFixed(2)},0.,${cz.toFixed(2)})).y;gl_FragColor=vec4(mix(vec3(.2,.3,.5),vec3(.018,.035,.1),pow(clamp(h*1.5+.08,0.,1.),.55)),1.);}`}),cx,0,cz);langit.renderOrder=-3;
@@ -718,6 +727,7 @@ function hidupSorot(dt){g.sorot.forEach((s,i)=>{const m=sorotM[i],p=g.p;m.v=ease
 // keterangan di atas layar: bayangan, sorot akan datang (dari sisi mana, berapa detik lagi), atau tersorot
 function tandaSorot(){if(!g.sorot.length)return;const p=g.p,X=vw/2,y=100,w=260,kena=tersorot(p),q=kena?null:sorotTiba(p),m=Math.max(0,...g.n.filter(up).map(n=>n.sus));let isi,c,teks;
   if(kena){isi=Math.max(.06,m);c='#ff5a40';teks=g.n.some(n=>up(n)&&!n.buta&&los(n,p))?'TERSOROT! Masuk bayangan sekarang':'Tersorot, tetapi tidak ada yang melihat'}
+  else if(!q&&lampLit(p)){isi=0;c='#ffe2a0';teks='Diterangi lentera: penjaga bisa melihatmu'}
   else if(!q){isi=0;c='#8fc4ff';teks=g.sorot.some(s=>s.on)?'Di dalam bayangan: sorot tidak sampai ke sini':'Sorot padam'}
   else{const b=adiff(q.arah,p.a),d=Math.abs(b);isi=1-Math.min(1,q.t/T.sorotAwas);c=q.t<T.sorotDekat?'#ff8a4a':'#ffe2a0';const s=(q.t<T.sorotDekat?'Sorot hampir tiba! ':'Sorot tiba ')+q.t.toFixed(1).replace('.',',')+' detik';teks=d>2.5?s+', dari belakang':d<.5?s+', dari depan':b<0?'◀ '+s:s+' ▶'}
   x.textAlign='center';x.font='700 19px "Alegreya Sans",sans-serif';const l=x.measureText(teks).width+28;x.fillStyle='#07101cb8';x.fillRect(X-Math.max(l,w+20)/2,y-32,Math.max(l,w+20),46);x.fillStyle=c;x.fillText(teks,X,y-11);if(isi){x.fillStyle='#ffffff2e';x.fillRect(X-w/2,y,w,7);x.fillStyle=c;x.fillRect(X-w/2,y,w*isi,7)}}

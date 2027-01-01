@@ -35,6 +35,7 @@
 // akhir:true = level terakhir: kartu pilihan muncul saat lonceng terambil, lalu salah satu AKHIR (bawah berkas) tampil sesudah menang.
 // gaya.kubah:true (menara) = kubah kaca berusuk pengganti atap datar. surya [[x,y,jari]] = lantai bergambar matahari. rupa 'tuan' = Tuan Lentera.
 // petunjuk.buta, petunjuk.obor. jawabTeks: kalimat saat decak pertama dijawab. bentuk 'boneka'.
+// penjaga wilayah:[x,y,jari] (hanya buta) = ia tidak pernah keluar dari lingkaran itu; bunyi di luar hanya menariknya sampai ke tepinya. Garis kapur (lingkar) dibuat 1,05 petak lebih lebar: dari luar garis ia tidak pernah teraih. jawabLuar: kalimat saat decak dari luar dijawab.
 // Semua posisi dalam satuan petak. penjaga: rute patroli; sasaran:true = pembawa barang (barang dicopet darinya).
 // sadar: detik sampai korban sadar (0 = tidak ada; selalu diisi). lekas: batas detik bintang Lekas bila sadar 0.
 // Opsional: lampu, mulai, keluar (kalau denah tidak cukup), hadap, intip [x,y,arah] (latar menu),
@@ -265,7 +266,7 @@ const LEVEL=[
   {rute:[[4.5,1.5],[4.5,9.5]]},
   {rute:[[15.5,9.5],[15.5,1.5]]},
   {rute:[[7.5,3.5],[12.5,3.5],[12.5,7.5],[7.5,7.5]]}],
- hadap:-.55,intip:[6.6,7.1,-.45],
+ hadap:-.55,intip:[7.45,7.3,-.6],
  tetes:[[1.5,5.5],[18.5,1.5],[18.5,9.5]],
  ruang:[[7,0,12,99,[.9,.72,.72]],[0,0,6,99,[.65,.68,1.05]],[13,0,99,99,[.82,.62,.95]]],
  karpet:[[6,5.5,6,.8,'doa'],[15,5.5,6,.8,'doa']],
@@ -380,20 +381,21 @@ const LEVEL=[
  '##................##',
  '####............####',
  '####################'],
- penjaga:[{rute:[[13.5,5.5],[10,2.5],[6.5,5.5],[10,8.5]],buta:true,sasaran:true,rupa:'pelatih',telinga:1.3,dengarDecak:700,jawab:1,dengar:3.2},
+ penjaga:[{rute:[[12.5,5.5],[10.5,2.5],[7.5,5.5],[10.5,8.5]],wilayah:[10,5.5,3.05],buta:true,sasaran:true,rupa:'pelatih',telinga:1.3,dengarDecak:700,jawab:1,dengar:3.2},
   {rute:[[16.5,7.5],[16.5,3.5]],buta:true},
   {rute:[[13.5,1.5],[5.5,1.5],[3.5,4.5],[3.5,8.5],[8.5,9.5],[3.5,8.5],[3.5,4.5],[5.5,1.5]],buta:true}],
  obor:[[6.5,2.5],[13.5,8.5],[17.5,5.5]],
  hadap:0,intip:[5.5,5.5,0],
  tetes:[[1.5,5.5],[18.5,5.5],[5.5,9.4],[15.5,1.6]],
- lingkar:[[10,5.5,3],[10,5.5,1.6]],
+ lingkar:[[10,5.5,4.12,.16],[10,5.5,1.6]],
  gantung:[[7.5,3.5],[12.5,3.5],[7.5,7.5],[12.5,7.5],[10,1.6],[10,9.4]],
  ruang:[[5,2,14,8,[1,.86,.62]],[0,0,99,99,[.78,.72,.9]]],
  tujuan:'Ambil Lonceng Sunyi dari ikat pinggang pelatihmu',pulang:'Bawa loncengnya ke lubang keluar di barat',
  diambil:'Lonceng Sunyi di tanganmu.',sadarTeks:'Pelatih sadar loncengnya hilang. Para pemburu gelisah!',
  jawabTeks:'Ia menjawab decakmu: cincin ungu itu tempatnya. Kini ia berjalan ke tempatmu berdecak. Geser selangkah, lalu diam.',
+ jawabLuar:'Ia menjawab: cincin ungu itu tempatnya. Ia tidak keluar dari lingkaran kapur. Berdecaklah di dalamnya, geser selangkah, lalu diam.',
  petunjuk:{
-  awal:'Pelatihmu membawa loncengmu. Ia mendengar paling tajam. Klik kanan berdecak: ia menjawab, lalu mendatangi decakmu.',
+  awal:'Pelatihmu membawa loncengmu dan tidak pernah keluar dari lingkaran kapurnya. Masuk ke sana, lalu klik kanan: ia mendatangi decakmu.',
   raih:'Kamu tidak perlu di belakangnya. Saat ia diam mendengarkan di dekatmu (cincin hijau), tatap dia lalu tekan F.',
   obor:'Tatap obor, lalu tekan F. Pemburu dan pelatih tidak berani masuk cahaya api.'},
  penutupJudul:'Empat lonceng',
@@ -438,7 +440,7 @@ const LEVEL=[
  '#..................#',
  '####################'],
  sorot:[{x:9.5,y:2.5,sudut:1.6,laju:.55,lebar:.4}],
- penjaga:[{rute:[[3.5,7.5],[3.5,3.5]],rupa:'menara'},{rute:[[6.5,7.5],[12.5,7.5],[12.5,9.5]],rupa:'menara'},{rute:[[12.5,1.5],[6.5,3.5]],rupa:'menara'},{rute:[[14.5,3.5],[18.5,6.5],[15.5,7.5]],rupa:'menara'}],
+ penjaga:[{rute:[[3.5,6.5],[3.5,3.5]],rupa:'menara'},{rute:[[6.5,7.5],[12.5,7.5],[12.5,9.5]],rupa:'menara'},{rute:[[12.5,1.5],[6.5,3.5]],rupa:'menara'},{rute:[[14.5,3.5],[18.5,6.5],[15.5,7.5]],rupa:'menara'}],
  hadap:.25,intip:[6.4,7.4,-.6],
  tujuan:'Ambil kunci ruang lentera di timur laut',pulang:'Bawa kuncinya ke lubang keluar di barat laut',
  diambil:'Kunci ruang lentera di tanganmu.',sadarTeks:'Kuncinya diketahui hilang. Seluruh menara siaga!',

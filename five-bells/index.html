@@ -49,7 +49,7 @@ h2{font:700 20px "Alegreya Sans",system-ui,sans-serif;margin:0 0 10px}
 <div id="hud"><div id="goal"></div><div id="stock"></div></div><div id="act"></div><div id="msg" role="status"></div>
 <div id="panel"><div id="box"><h1>Five Bells</h1><p>Memuat ruangan…</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="level.js?v=b5a31239"></script>
+<script src="level.js?v=1251ae26"></script>
 <script>
 if(!window.THREE)document.getElementById('box').innerHTML='<h1>Five Bells</h1><p>Pustaka 3D gagal dimuat. Periksa internet, lalu muat ulang halaman.</p>';
 else{
@@ -61,7 +61,7 @@ const T={sneak:60,run:122,guard:43,chase:110,litSee:310,darkSee:58,chaseSee:120,
   iringSisi:30,iringBelakang:14,iringRapat:80,iringLaju:78,iringLihat:92,iringCari:7,
   lilinR:90,lilinFix:2,bawaR:130,bawaNyala:6,jendela:20,angin:420,
   // pemburu buta: jarak dengar langkah mengendap (lingkaran di lantai), lari, dan decak; jarak tertangkap bila bersuara; laju; berapa lama harus sudah diam saat dikejar
-  butaDekat:80,butaLari:262,butaDecak:260,butaTangkap:34,butaLaju:46,butaCari:62,butaKejar:106,butaBeku:1.1,butaTurun:.3,butaJawab:190,
+  butaDekat:80,sunyi:.7,butaLari:262,butaDecak:260,butaTangkap:34,butaLaju:46,butaCari:62,butaKejar:106,butaBeku:1.1,butaTurun:.3,butaJawab:190,
   // obor: jangkauan cahaya, lama menyala, jeda sebelum bisa dinyalakan lagi, bunyi menyalakan, bagian jangkauan yang aman dari pemburu buta
   oborR:142,oborNyala:14,oborJeda:7,noiseObor:60,apiTepi:.74};
 const MAXL=16; // batas sumber cahaya per level: lentera + lilin + lentera bawaan penjaga
@@ -71,8 +71,9 @@ const LANTAI={'~':{air:true,sneak:T.waterSneak,run:T.waterRun,col:'#4fa8ff',buny
 // kekuatan lonceng: dimiliki bila level dengan hadiah yang sama sudah tamat
 const KUASA={ibu:'Lonceng Ibu di tanganmu: decak lidah (klik kanan) kini menjangkau jauh lebih luas.',
   ombak:'Lonceng Ombak di tanganmu: kerikil (klik kiri) kini terlempar hampir satu setengah kali lebih jauh.',
-  angin:'Lonceng Angin di tanganmu: tatap lampu atau lilin, lalu tekan F. Kini padam dari jauh, sebelum kamu masuk cahayanya.'};
-const TAHU={ibu:'ibu',ombak:'ombak2',angin:'angin2'}; // kunci simpanan "sudah diberi tahu"; berganti nama bila kekuatannya berubah
+  angin:'Lonceng Angin di tanganmu: tatap lampu atau lilin, lalu tekan F. Kini padam dari jauh, sebelum kamu masuk cahayanya.',
+  sunyi:'Lonceng Sunyi di tanganmu: langkah mengendapmu kini jauh lebih senyap. Lari tetap berisik.'};
+const TAHU={ibu:'ibu',ombak:'ombak2',angin:'angin2',sunyi:'sunyi'}; // kunci simpanan "sudah diberi tahu"; berganti nama bila kekuatannya berubah
 const S=40,$=i=>document.getElementById(i),TAU=Math.PI*2;
 // ---------- Denah level yang sedang dimuat ----------
 let L,li=0,C,R,W,H,MAP,EXIT,START,DRIPS,LAMPS,ITEM,sinar=false; // sinar: level bercahaya banyak atau bergerak (lihat FS)
@@ -137,10 +138,10 @@ let g,mode='menu';
 const npc=(name,x,y,way,target)=>({name,x:x*S,y:y*S,a:0,way:way.map(w=>P(...w)),i:0,st:'patrol',wait:0,sus:0,path:[],goal:null,step:0,target,flash:0,lost:0,shout:0,base:0});
 function reset(){
   g={t:0,rapat:{},p:{...START,a:L.hadap||0,step:0,still:0},stones:T.stones,used:0,seen:0,ko:0,rip:[],fly:[],cipak:[],done:false,alarm:false,busy:null,msg:'',msgT:0,drip:DRIPS.map((_,i)=>1+i*1.1),heart:0,
-    slow:slow?.8:1,hint:{},cur:null,decak:punya('ibu')?T.tongueFar:T.tongue,lempar:punya('ombak')?T.throwFar:T.throwMax,lampF:punya('angin')?T.lampFar:T.lampF,
+    slow:slow?.8:1,hint:{},cur:null,decak:punya('ibu')?T.tongueFar:T.tongue,lempar:punya('ombak')?T.throwFar:T.throwMax,lampF:punya('angin')?T.lampFar:T.lampF,senyap:punya('sunyi')?T.sunyi:1,
     lamps:[...LAMPS.map(({v,jenis,r,z})=>({...P(...v),jenis,r,z,on:true,off:0,by:null})).map((l,i)=>l.jenis==='obor'?{...l,on:LAMPS[i].awal>0,sisa:LAMPS[i].awal,off:99}:l),...L.penjaga.flatMap((q,i)=>q.lentera?[{...P(...q.rute[0]),jenis:'bawa',milik:i,r:T.bawaR,z:1,on:true,off:0,by:null}]:[])],
     jendela:JENDELA.map(j=>({...j,sisa:0,umur:9})),
-    n:L.penjaga.map((q,i)=>Object.assign(npc('n'+i,...q.rute[0],q.rute,!!q.sasaran),q.hadap===undefined?{}:{a:q.hadap,pos:q.hadap},q.abai?{abai:true}:{},q.buta?{buta:true,diam:9,telinga:q.telinga||1,jawab:q.jawab||0,dengarDecak:q.dengarDecak||0}:{},q.iring?{iring:q.iring,lampu:null}:{}))};
+    n:L.penjaga.map((q,i)=>Object.assign(npc('n'+i,...q.rute[0],q.rute,!!q.sasaran),q.hadap===undefined?{}:{a:q.hadap,pos:q.hadap},q.abai?{abai:true}:{},q.buta?{buta:true,diam:9,telinga:q.telinga||1,jawab:q.jawab||0,dengarDecak:q.dengarDecak||0,dengar:q.dengar||0,rupa:q.rupa}:{},q.iring?{iring:q.iring,lampu:null}:{}))};
   g.lamps.forEach(tempel);
   // pengiring mulai di tempatnya, di kiri dan kanan pemimpin yang menghadap titik rute berikutnya
   for(const n of g.n){if(!n.iring)continue;const b=g.n[n.iring.ke],w=b.way[1]||b.way[0];b.a=Math.atan2(w.y-b.y,w.x-b.x);Object.assign(n,tempatIring(n));n.a=b.a+n.iring.sisi*.35}
@@ -166,6 +167,7 @@ const hint=(k,t=7)=>{const m=L.petunjuk?.[k];if(!m||g.hint[k])return;g.hint[k]=1
 function teach(){const p=g.p,free=g.msgT<=0;if(!L.petunjuk||g.done)return;
   const air=d=>L.denah.some((r,y)=>[...r].some((c,i)=>c==='~'&&Math.hypot((i+.5)*S-p.x,(y+.5)*S-p.y)<d));
   if(!g.hint.buta&&L.petunjuk.buta&&g.n.some(n=>n.buta&&up(n)&&(dist(n,p)<250&&los(p,n)||dist(n,p)<130)))hint('buta',10);
+  else if(!g.hint.raih&&L.petunjuk.raih&&free&&g.n.some(n=>n.buta&&n.target&&dist(n,p)<130))hint('raih',11);
   else if(!g.hint.obor&&L.petunjuk.obor&&(free||g.cur==='awal')&&g.lamps.some(l=>l.jenis==='obor'&&!l.on&&dist(l,p)<125&&los(p,l)))hint('obor',10);
   else if(!g.hint.barisan&&L.petunjuk.barisan&&g.n.some(n=>n.iring&&dist(n,p)<330&&los(p,n)))hint('barisan',13);
   else if(!g.hint.air&&L.petunjuk.air&&(free&&air(100)||air(48)))hint('air',9);
@@ -203,13 +205,13 @@ const semuaButa=()=>g.n.length>0&&g.n.every(n=>n.buta);
 const petakApi=(x,y)=>!!terang({x:(x+.5)*S,y:(y+.5)*S},T.apiTepi+.05);
 // sejauh apa satu bunyi terdengar olehnya; langkah mengendap = lingkaran di lantai
 function jangkau(n,kind,r){const k=n.telinga;
-  if(kind==='step')return k*(r===T.noiseSneak?T.butaDekat:r===T.noiseRun?T.butaLari:r*1.4);
+  if(kind==='step')return k*(r===T.noiseSneak*g.senyap?T.butaDekat*g.senyap:r===T.noiseRun?T.butaLari:r*1.4);
   return kind==='click'?n.dengarDecak||T.butaDecak*k:r}
 function dengarButa(n,at,r,kind){const d=dist(n,at);if(d>jangkau(n,kind,r)*(los(n,at)?1:.7))return;
   if(kind==='shout')return n.st==='chase'?undefined:investigate(n,at,2);
   const badan=kind==='step'||kind==='click'||kind==='api'||kind==='soft',dulu=n.st;
   if(n.st==='mundur')return;
-  if(badan){n.diam=0;n.sus=Math.min(1,n.sus+({api:.15,click:.35,soft:.3}[kind]??(r>=100?.5:r<=12?.1:.27)));
+  if(badan){n.diam=0;n.sus=Math.min(1,n.sus+({api:.15,click:.35,soft:.3}[kind]??(r>=100?.5:r<10?.1:.27)));
     if(d<T.butaTangkap&&!apiAman(at)){n.tangkap=true;return}
     if(n.st==='chase'){n.goal=at;n.re=0;n.kejar=0;return}
     if(n.sus>=1){n.st='chase';n.goal=at;n.re=0;n.kejar=0;n.tepi=false;g.seen++;snd('geram',n);ripple(n.x,n.y,170,'#e2452f',1);say('Ia mengejar bunyimu! Lari ke cahaya api, atau menjauh lalu diam.',5);return}}
@@ -239,17 +241,17 @@ function brainButa(n,dt){const p=g.p,d=dist(n,p);n.diam+=dt;n.endus=(n.endus??2)
   if(n.st==='chase'){n.kejar+=dt;n.re-=dt;if(n.re<=0){n.re=.25;n.path=jalur(n,n.goal)}
     if(d<27&&los(n,p)&&p.still<T.butaBeku&&!apiAman(p))return lose();
     if(goButa(n,T.butaKejar*g.slow,dt)&&dist(n,n.goal)<40||n.tepi||n.kejar>6){n.st='search';n.wait=n.tepi?4:4.5;n.base=n.a;mendengus()}return}
-  if(n.st==='inv'){n.wait-=dt;if(n.wait>0)return;if(goButa(n,(n.fast?92:T.butaCari)*g.slow,dt)){n.st='search';n.wait=n.tepi?3.5:2.8;n.base=n.a;mendengus()}return}
+  if(n.st==='inv'){n.wait-=dt;if(n.wait>0)return;if(goButa(n,(n.fast?92:T.butaCari)*g.slow,dt)){n.st='search';n.wait=n.tepi?3.5:n.dengar||2.8;n.base=n.a;mendengus()}return}
   if(n.st==='search'){n.wait-=dt;n.a=n.base+Math.sin(n.wait*2.1)*(n.tepi?.35:1.1);if(n.endus<=0){n.endus=1.3;mendengus()}
     if(n.wait<=0){n.st='patrol';n.fast=false;n.tepi=false;n.path=jalur(n,n.way[n.i])}return}
   if(n.wait>0){n.wait-=dt;n.a+=Math.sin(g.t*1.7)*dt*.8;if(n.endus<=0&&d<200){n.endus=2.2;mendengus()}return}
   // lewat di dekat pemain yang diam: berhenti sebentar dan mengendus, lalu jalan lagi
-  if(d<62&&los(n,p)&&n.endus<=0){n.endus=7;n.wait=1.3;mendengus();return}
+  if(d<62&&los(n,p)&&n.endus<=0){n.endus=7;n.wait=n.dengar||1.3;mendengus();return}
   if(!n.path.length&&dist(n,n.way[n.i])>30){n.path=jalur(n,n.way[n.i])}
-  if(goButa(n,T.butaLaju*(g.alarm?1.2:1)*g.slow,dt)){const t=n.tepi;n.tepi=false;n.i=(n.i+1)%n.way.length;n.path=jalur(n,n.way[n.i]);n.wait=t?2.6:1.1;if(t)mendengus()}}
+  if(goButa(n,T.butaLaju*(g.alarm?1.2:1)*g.slow,dt)){const t=n.tepi;n.tepi=false;n.i=(n.i+1)%n.way.length;n.path=jalur(n,n.way[n.i]);n.wait=t?2.6:n.dengar||1.1;if(t)mendengus()}}
 // decakmu dijawab: setiap ke-n decak (penjaga[].jawab=n), decaknya menampakkan tempatnya
 function jawab(dt){for(const n of g.n){if(!(n.balas>0))continue;n.balas-=dt;if(n.balas>0||!up(n))continue;
-  snd('click',n,2);ripple(n.x,n.y,T.butaJawab,'#b9b4ff',1);n.flash=1;if(!g.hint.jawab){g.hint.jawab=1;say(L.jawabTeks||'Sesuatu di dalam gua menjawab decakmu.',4)}}}
+  snd('click',n,2);ripple(n.x,n.y,T.butaJawab,'#b9b4ff',1);n.flash=1;if(n.target)g.cipak.push({x:n.x,y:n.y,t:g.t,jawab:1});if(!g.hint.jawab){g.hint.jawab=1;say(L.jawabTeks||'Sesuatu di dalam gua menjawab decakmu.',4)}}}
 function investigate(n,at,lv){
   if(n.st==='search'&&lv<1&&n.fast)return;
   if(n.st!=='inv'&&n.st!=='search')snd('huh',n,.8);
@@ -308,8 +310,12 @@ function brain(n,dt){
 }
 // ---------- Tindakan pemain ----------
 const front=o=>dist(o,g.p)<16||Math.abs(adiff(Math.atan2(o.y-g.p.y,o.x-g.p.x),g.p.a))<.9;
-function option(){const p=g.p;
+// pembawa barang yang buta: arah hadapnya tidak berarti, yang penting ia sedang diam mendengarkan (bukan sedang menjawab, mengejar, atau berjalan)
+const tenang=n=>up(n)&&n.st!=='chase'&&n.st!=='mundur'&&n.wait>0&&!(n.balas>0);
+const AMBIL=.8; // lama meraih lonceng
+function option(lanjut){const p=g.p; // lanjut: sedang meraih, sisa diamnya boleh sudah pendek
   for(const n of g.n){if(n.st==='down'||(n.target&&g.done)||dist(n,p)>42||!los(n,p)||!front(n))continue;
+    if(n.buta&&n.target){if(tenang(n)&&(lanjut||n.wait>AMBIL))return{k:'steal',o:n,s:'Raih loncengnya',t:AMBIL};continue}
     const back=Math.abs(adiff(Math.atan2(p.y-n.y,p.x-n.x),n.a))>1.45;
     if(back&&n.st!=='chase')return n.target?{k:'steal',o:n,s:'Curi loncengnya',t:.8}:{k:'hit',o:n,s:'Bekap',t:.45}}
   if(ITEM&&!g.done&&dist(ITEM,p)<48&&front(ITEM)&&los(p,ITEM))return {k:'take',o:ITEM,s:'Ambil '+L.barang.toLowerCase(),t:.8};
@@ -327,7 +333,7 @@ function finish(b){
   else if(b.k==='obor'){const l=b.o;l.on=true;l.sisa=T.oborNyala;g.hint.obor=1;snd('light',l);ripple(l.x,l.y,T.noiseObor,'#f0b35a',.8);noise(l.x,l.y,T.noiseObor,'api');
     if(!g.tip){g.tip=1;say(`Obor menyala sekitar ${T.oborNyala} detik. Di dalam garis cahayanya pemburu tidak berani mendekat.`,6)}}
   else if(b.k==='lamp'){if(dist(b.o,g.p)>T.lampF)anginSnd(b.o);padam(b.o);if(!g.tip){g.tip=1;say('Gelap memihakmu, dan lampu ini aman sekitar 15 detik. Sesudah itu penjaga yang melihatnya datang menyalakan lagi: sergap dari belakang.',7)}}
-  else if(b.k==='steal'){if(option()?.o!==b.o)return say('Terlepas. Ikuti ia rapat dari belakang.');
+  else if(b.k==='steal'){if(option(true)?.o!==b.o)return say(b.o.buta?'Ia bergerak sebelum loncengnya lepas. Tunggu ia diam lagi.':'Terlepas. Ikuti ia rapat dari belakang.');
     g.done=true;g.miss=L.sadar??T.notice;snd('drip');say('Lonceng di tanganmu. Pergi sebelum ia sadar!',6)}
   else if(b.k==='take'){g.done=true;g.miss=L.sadar;snd('drip');g.hint.ambil=0;hint('ambil',7)}
   else if(b.k==='hit'){const o=option();if(o?.o!==b.o)return say('Ia keburu berbalik.');
@@ -345,7 +351,7 @@ function step(dt){
   if((!g.busy||g.busy.k==='steal')&&m>.15){const sp=(inp.run?T.run:T.sneak)*Math.min(1,m);const x=p.x,y=p.y;
     move(p,inp.x/m*sp*dt,inp.y/m*sp*dt);p.step+=Math.hypot(p.x-x,p.y-y);p.still=0;
     if(p.step>(inp.run?36:24)){p.step=0;const f=lantai(p);snd(f?f.bunyi:inp.run?'step':'soft',p,inp.run?.7:1);
-      const r=f?(inp.run?f.run:f.sneak):inp.run?T.noiseRun:T.noiseSneak;ripple(p.x,p.y,r,f?.col||'#cfe0dc',f?.air?.8:inp.run?.8:.45);noise(p.x,p.y,r,'step')}}
+      const r=f?(inp.run?f.run:f.sneak*g.senyap):inp.run?T.noiseRun:T.noiseSneak*g.senyap;ripple(p.x,p.y,r,f?.col||'#cfe0dc',f?.air?.8:inp.run?.8:.45);noise(p.x,p.y,r,'step')}}
   if(m<=.15)p.still+=dt;
   for(const l of g.lamps)if(!l.on)l.off+=dt;cahaya(dt);jawab(dt);
   // korban (atau penjaga terdekat ke meja) menyadari barangnya hilang
@@ -356,13 +362,13 @@ function step(dt){
   g.fly=g.fly.filter(f=>f.q<1);
   rapatkan();
   for(const n of g.n){brain(n,dt);if(mode!=='play')return}
-  g.cipak=g.cipak.filter(c=>g.t-c.t<1.8);
+  g.cipak=g.cipak.filter(c=>g.t-c.t<(c.jawab?3.5:1.8));
   for(const r of g.rip)r.q+=dt*230;g.rip=g.rip.filter(r=>r.q<r.max+TRAIL);
   teach();
   const s=Math.max(0,...g.n.map(n=>n.sus));g.heart-=dt;if(s>.1&&g.heart<=0){g.heart=.95-s*.55;snd('heart',null,.4+s*.6)}
 }
 function tongue(){if(mode!=='play'||g.t<(g.tk||0))return;g.tk=g.t+.8;if(g.cur==='awal')g.msgT=Math.min(g.msgT,2.5);const p=g.p;snd('click');ripple(p.x,p.y,g.decak,'#cfe0dc',1);noise(p.x,p.y,T.noiseClick,'click');
-  for(const n of g.n)if(n.jawab&&up(n)){n.hit=(n.hit||0)+1;if((n.hit-1)%n.jawab===0)n.balas=.9}}
+  for(const n of g.n)if(n.jawab&&up(n)){n.hit=(n.hit||0)+1;if((n.hit-1)%n.jawab===0){n.balas=.9;if(n.target&&n.st==='inv')n.wait=1.1}}} // pembawa barang menjawab dulu, baru berjalan
 // ---------- Dunia 3D (1 petak = 40 satuan aturan = 1,65 m) ----------
 const K=1.65/S,HT=2.9,NR=24,V3=THREE.Vector3,cv=$('c');
 let rd;try{rd=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('box').innerHTML='<h1>Five Bells</h1><p>Browser ini tidak bisa menampilkan 3D (WebGL mati). Coba Chrome atau Edge di PC.</p>';throw e}
@@ -578,6 +584,11 @@ function gua3d(G){
       if(acak3(x,k+20,y)>.62)kc.push(u*D+.1,h-.05,v*D)}}
   add(gabung(gigi),mat('#7f8d98',{},guaT));
   const kq=new THREE.BufferGeometry();kq.setAttribute('position',new THREE.Float32BufferAttribute(kc,3));world.add(new THREE.Points(kq,new THREE.PointsMaterial({color:0x5fd6e0,size:.035,transparent:true,opacity:.75,blending:2,depthWrite:false})));
+  // arena latihan: lingkaran kapur di lantai (L.lingkar [[x,y,jari]]) dan tali berbilah kayu dari langit-langit (L.gantung [[x,y]])
+  if(L.lingkar){const m=new THREE.MeshBasicMaterial({color:0xd8cfae,transparent:true,opacity:.22,depthWrite:false,side:2});
+    for(const [x,y,j] of L.lingkar){const q=new THREE.RingGeometry(j*D-.07,j*D,72);q.rotateX(-Math.PI/2);add(q,m,x*D,.015,y*D)}}
+  if(L.gantung){const isi=[],tali=[];L.gantung.forEach(([x,y],i)=>{const h=atap(x,y),bawah=2.05+acak3(x,y,i)*.25;tali.push([cyl(.012,.012,h-bawah,5),x*D,(h+bawah)/2,y*D]);isi.push([box(.07,.34,.07),x*D,bawah-.15,y*D]);isi.push([box(.3,.04,.04),x*D,bawah,y*D])});
+    add(gabung(tali),mat('#b59a6c',{},null,.22));add(gabung(isi),mat('#c99a5a',{},null,.3))}
   // genangan kecil di bawah titik tetes, goresan hitungan hari di dinding (L.gores [[x,y,arah]])
   const air=mat('#0d2a36',{WATER:1});for(const d of DRIPS){const q=new THREE.CircleGeometry(.42,22);q.rotateX(-Math.PI/2);add(q,air,d.x*K,.012,d.y*K).scale.set(1.2,1,.8)}
   if(L.gores){texs.push(tex(256,128,(s,r)=>{s.strokeStyle='#e9f1f2';s.lineCap='round';for(let b=0;b<2;b++)for(let k=0;k<5;k++){const X=16+k*48,Y=14+b*58;s.lineWidth=3.5;for(let j=0;j<4;j++){s.beginPath();s.moveTo(X+j*8+r()*3,Y+r()*5);s.lineTo(X+j*8+r()*3,Y+38+r()*5);s.stroke()}s.beginPath();s.moveTo(X-5,Y+32);s.lineTo(X+32,Y+8);s.stroke()}}));
@@ -771,17 +782,23 @@ function hidupIring(){g.n.forEach((n,i)=>{const o=ringI[i];if(!o||n.buta)return;
 function buta3d(n){const m=new THREE.MeshBasicMaterial({color:0xb9b4ff,transparent:true,opacity:0,depthWrite:false,side:2}),A=T.butaDekat*n.telinga*K,isi=[];
   for(let k=0;k<40;k++)isi.push([new THREE.RingGeometry(A-.08,A,3,1,k*TAU/40,TAU/70)]);const o=add(gabung(isi),m,0,.05,0);o.rotation.x=-Math.PI/2;return o}
 function hidupButa(dt){g.n.forEach((n,i)=>{if(!n.buta)return;const o=ringI[i],m=men[i],d=dist(n,g.p),w=n.st==='chase'?1:n.sus,on=up(n);
-  o.visible=on&&d<360;o.position.set(n.x*K,.05,n.y*K);o.material.color.setStyle(w>.75?'#ff5a40':w>.25?'#ffcb6b':'#b9b4ff','');o.material.opacity=Math.max(0,Math.min(.8,(360-d)/200));
+  const raih=n.target&&!g.done&&tenang(n)&&d<170;o.visible=on&&d<360;o.position.set(n.x*K,.05,n.y*K);o.scale.setScalar(g.senyap);o.material.color.setStyle(w>.75?'#ff5a40':raih?'#5dffb0':w>.25?'#ffcb6b':'#b9b4ff','');
+  if(m.bell&&n.target)m.bell.scale.setScalar(raih?1.7+.35*Math.sin(g.t*8):1.2);o.material.opacity=Math.max(0,Math.min(.8,(360-d)/200));
   // kepala menoleh ke bunyi, mengendus, menyapu pelan saat berjalan; tangan meraba ke depan
   const dengar=n.st==='inv'||n.st==='chase'||n.tepi,arah=n.goal&&dengar?Math.max(-1,Math.min(1,adiff(Math.atan2(n.goal.y-n.y,n.goal.x-n.x),m.a))):Math.sin(g.t*1.3+i)*.75;
   m.tl=ease(m.tl||0,on?arah:0,dengar?9:4,dt);m.kpl.rotation.y=-m.tl;m.kpl.rotation.x=(m.tl>0?1:-1)*.2*Math.min(1,Math.abs(m.tl)*2);m.kpl.rotation.z=-.12+(n.hidung||0)*(.28+Math.sin(g.t*26)*.09);
   if(!on)return;const lari=n.st==='chase',rb=n.st==='mundur'?1.9:lari?1.45:n.tepi?1.7:.95;m.b.rotation.z-=n.st==='mundur'?-.18:lari?.42:.2;
   m.arms[0].rotation.z=rb+Math.sin(g.t*2.1+i)*.22;m.arms[1].rotation.z=rb*(lari?1:.8)+Math.sin(g.t*1.7+2+i)*.25;m.arms[0].rotation.x=-.1;m.arms[1].rotation.x=.1})}
-function tandaButa(){const p=g.p;let b=null;for(const n of g.n){if(!n.buta||!up(n))continue;const d=dist(n,p),w=n.st==='chase'?9:n.sus+(d<T.butaDekat*n.telinga?.5:0);if((d<T.butaDekat*n.telinga+70||n.st==='chase'||n.sus>.05||(n.tepi&&d<320))&&(!b||w>b.w))b={n,w,d}}
-  if(!b)return;const n=b.n,X=vw/2,y=100,w=260,k=n.st==='chase'?1:n.sus,c=k>.75?'#ff5a40':k>.25?'#ffcb6b':'#cfc9ff',aman=apiAman(p);
+function tandaButa(){const p=g.p;let b=null;for(const n of g.n){if(!n.buta||!up(n))continue;const d=dist(n,p),A=T.butaDekat*g.senyap*n.telinga,w=n.st==='chase'?9:n.sus+(d<A?.5:0)+(n.target&&d<130?1:0);if((d<A+70||n.st==='chase'||n.sus>.05||(n.tepi&&d<320))&&(!b||w>b.w))b={n,w,d}}
+  if(!b)return;const n=b.n,X=vw/2,y=100,w=260;
+  if(n.target&&!g.done&&b.d<130&&n.st!=='chase'&&los(p,n))return tandaRaih(n,b.d,X,y,w);const k=n.st==='chase'?1:n.sus,c=k>.75?'#ff5a40':k>.25?'#ffcb6b':'#cfc9ff',aman=apiAman(p);
   x.fillStyle='#000a';x.fillRect(X-w/2-3,y-3,w+6,14);x.fillStyle=c;x.fillRect(X-w/2,y,w*k,8);
   x.textAlign='center';x.font='700 19px "Alegreya Sans",sans-serif';x.shadowColor='#000';x.shadowBlur=6;x.fillStyle=aman?'#ffb765':c;
-  x.fillText(aman&&(n.tepi||b.d<200)?'Ia tidak berani masuk cahaya api':n.st==='chase'?'Ia mengejar bunyimu! Lari ke api atau menjauh':n.tepi?'Ia tertahan di tepi cahaya api':k>.25?'Ia mendengarmu. Diam total, jangan bergerak':b.d<T.butaDekat*n.telinga?'Di dalam lingkarannya langkahmu terdengar. Diam':'Pemburu buta dekat. Ia hanya mendengar',X,y-11);x.shadowBlur=0}
+  x.fillText(aman&&(n.tepi||b.d<200)?'Ia tidak berani masuk cahaya api':n.st==='chase'?'Ia mengejar bunyimu! Lari ke api atau menjauh':n.tepi?'Ia tertahan di tepi cahaya api':k>.25?'Ia mendengarmu. Diam total, jangan bergerak':b.d<T.butaDekat*g.senyap*n.telinga?'Di dalam lingkarannya langkahmu terdengar. Diam':'Pemburu buta dekat. Ia hanya mendengar',X,y-11);x.shadowBlur=0}
+// pembawa buta di dekatmu: kapan aman meraih (hijau + sisa waktunya)
+function tandaRaih(n,d,X,y,w){const diam=tenang(n),cukup=diam&&n.wait>AMBIL,c=cukup?'#5dffb0':'#ffcb6b',isi=diam?Math.min(1,n.wait/(n.dengar||2.8)):0;
+  x.fillStyle='#000a';x.fillRect(X-w/2-3,y-3,w+6,14);x.fillStyle=c;x.fillRect(X-w/2,y,w*isi,8);x.textAlign='center';x.font='700 19px "Alegreya Sans",sans-serif';x.shadowColor='#000';x.shadowBlur=6;
+  x.fillText(!diam?'Ia bergerak. Diam total, jangan sentuh dulu':!cukup?'Ia akan bergerak lagi. Tahan':d>42?'Ia diam mendengarkan, tapi belum terjangkau':'Aman: tatap dia, tekan F untuk meraih loncengnya',X,y-11);x.shadowBlur=0}
 function tandaBarisan(){const k=Object.keys(g.rapat)[0];if(k===undefined||g.done)return;const b=g.n[k],p=g.p;if(dist(b,p)>420||!(los(p,b)||dist(b,p)<200))return;
   const r=g.rapat[k],X=vw/2;x.textAlign='center';x.font='700 18px "Alegreya Sans",sans-serif';x.shadowColor='#000';x.shadowBlur=6;x.fillStyle=r?'#ffa066':'#7ff0d8';
   x.fillText(r?'Rombongan rapat: di dalam lingkaran, kamu terlihat dari segala arah':'Barisan pecah! Sergap kepala kuil dari belakang sebelum mereka berkumpul',X,96);x.shadowBlur=0}
@@ -825,7 +842,7 @@ function item3d(){itemM=itemC=null;if(!ITEM)return;const o=new THREE.Group(),w=m
     const t=new THREE.Group();t.position.set(0,.125,-.1);t.rotation.x=-1.1;b.add(t);add(box(.28,.02,.2),d,0,0,.1,t);add(box(.29,.022,.018),m,0,0,.2,t);
     add(cyl(.008,.008,.08),m,.18,.06,0,b).rotation.z=Math.PI/2;add(new THREE.SphereGeometry(.022,8,6),m,.22,.06,0,b);add(new THREE.SphereGeometry(.028,10,8),m,0,.15,.01,b)}}
 // ---------- Orang ----------
-function person(t,rupa,lentera,buta){if(buta)return pemburu3d(t);const J=rupa==='juragan',KK=rupa==='kepala',PG=rupa==='pengiring';const o=new THREE.Group(),b=new THREE.Group(),B={BODY:1},skin=mat('#c99b74',B),robe=mat(J?'#1c46d8':KK?'#e8ddb8':PG?'#b02818':t?'#e0a02c':'#7d2a20',B,null,KK?.2:PG?.08:t?.12:.03),dark=mat(J?'#182a3c':KK?'#8c1a12':t?'#7a4a18':'#26201d',B),sp=(r,m,x,y,z)=>add(new THREE.SphereGeometry(r,16,12),m,x,y,z,b);
+function person(t,rupa,lentera,buta){if(buta)return pemburu3d(t,rupa);const J=rupa==='juragan',KK=rupa==='kepala',PG=rupa==='pengiring';const o=new THREE.Group(),b=new THREE.Group(),B={BODY:1},skin=mat('#c99b74',B),robe=mat(J?'#1c46d8':KK?'#e8ddb8':PG?'#b02818':t?'#e0a02c':'#7d2a20',B,null,KK?.2:PG?.08:t?.12:.03),dark=mat(J?'#182a3c':KK?'#8c1a12':t?'#7a4a18':'#26201d',B),sp=(r,m,x,y,z)=>add(new THREE.SphereGeometry(r,16,12),m,x,y,z,b);
   o.add(b);const legs=[-.1,.1].map(z=>{const l=new THREE.Group();l.position.set(0,.82,z);add(cyl(.085,.065,.8),dark,0,-.4,0,l);add(box(.27,.09,.12),dark,.06,-.78,0,l);b.add(l);return l});
   const coat=add(cyl(.17,t?.33:.27,t?1.1:.75,14),robe,0,t?.88:1.03,0,b);coat.scale.x=.8;sp(.2,robe,0,1.4,0).scale.set(.8,.6,1.15);add(cyl(.185,.2,.09,14),dark,0,1.06,0,b).scale.x=.85;
   const arms=[-.25,.25].map(z=>{const l=new THREE.Group();l.position.set(0,1.42,z);add(cyl(.065,.055,.55),robe,0,-.27,0,l);const h=add(new THREE.SphereGeometry(.055,10,8),skin,0,-.57,0,l);b.add(l);return l});
@@ -843,7 +860,7 @@ function person(t,rupa,lentera,buta){if(buta)return pemburu3d(t);const J=rupa===
   let bell=null;if(t){bell=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0x7ff0d8});add(cyl(.02,.075,.12,12),m,0,0,0,bell);add(new THREE.SphereGeometry(.022,8,6),m,0,-.07,0,bell);bell.position.set(-.25,1,0);if(KK){bell.position.set(.3,2.31,.3);bell.scale.setScalar(1.35)}b.add(bell)}
   world.add(o);return{o,b,bell,lentera,tongkat:KK,legs,arms,em,gm,gh:gh.map(m=>m.children[0]),a:0,fall:0,ph:0,x:0,y:0}}
 // pemburu buta: kurus, bungkuk, berbalut kain kelabu, bertelinga lebar, matanya tertutup kain pucat
-function pemburu3d(t){const o=new THREE.Group(),b=new THREE.Group(),B={BODY:1},kulit=mat('#b9c6cc',B,null,.2),kain=mat(t?'#5b4a86':'#4a6470',B,null,.2),gelap=mat('#26333c',B,null,.16),balut=mat('#9fb0b0',B,null,.2),putih=mat('#f2ecda',B,null,.95);
+function pemburu3d(t,rupa){const PL=rupa==='pelatih';const o=new THREE.Group(),b=new THREE.Group(),B={BODY:1},kulit=mat('#b9c6cc',B,null,.2),kain=mat(t?'#5b4a86':'#4a6470',B,null,.2),gelap=mat('#26333c',B,null,.16),balut=mat('#9fb0b0',B,null,.2),putih=mat('#f2ecda',B,null,.95);
   o.add(b);const bola=(r,m,x,y,z,to=b)=>add(new THREE.SphereGeometry(r,14,10),m,x,y,z,to);
   const legs=[-.1,.1].map(z=>{const l=new THREE.Group();l.position.set(-.04,.84,z);add(cyl(.062,.045,.82,8),gelap,0,-.4,0,l);for(const h of [-.5,-.6,-.7])add(cyl(.056,.056,.03,8),balut,0,h,0,l);add(box(.25,.05,.1),kulit,.07,-.8,0,l);b.add(l);return l});
   add(cyl(.115,.15,.5,12),kain,-.02,1.08,0,b);bola(.17,kain,.02,1.38,0).scale.set(.95,.62,1.2);
@@ -855,9 +872,15 @@ function pemburu3d(t){const o=new THREE.Group(),b=new THREE.Group(),B={BODY:1},k
   const kpl=new THREE.Group();kpl.position.set(.1,1.52,0);b.add(kpl);add(cyl(.045,.05,.12,8),kulit,-.03,.0,0,kpl).rotation.z=-.4;bola(.118,kulit,.02,.14,0,kpl).scale.set(1,1.2,.86);bola(.06,kulit,.09,.06,0,kpl).scale.set(1,.7,.9);add(new THREE.ConeGeometry(.024,.07,5),kulit,.145,.13,0,kpl).rotation.z=-.9;
   for(const z of [-1,1]){const e=bola(.07,kulit,-.01,.16,z*.125,kpl);e.scale.set(.75,1.25,.32);e.rotation.y=z*.5}
   const p=add(cyl(.124,.12,.075,18),putih,.018,.185,0,kpl);p.scale.z=.9;p.rotation.z=.06;for(const k of [-1,1]){const q=add(box(.2,.05,.012),putih,-.17,.13,k*.035,kpl);q.rotation.set(0,k*.25,.75+k*.12)}
+  if(PL){ // pelatih: lebih tinggi, jubah panjang, janggut dan rambut putih, tongkat, kalung keping kayu
+    const jubah=mat('#6a4a2c',B,null,.18),uban=mat('#e8e4d8',B,null,.45),kayu=mat('#a8845a',B,null,.25);
+    add(cyl(.15,.33,.95,14),jubah,-.03,.62,0,b);add(cyl(.2,.17,.3,14),jubah,0,1.3,0,b);
+    add(new THREE.ConeGeometry(.08,.34,8),uban,.12,-.07,0,kpl).rotation.z=Math.PI;bola(.125,uban,-.03,.2,0,kpl).scale.set(1,1,.9);bola(.06,uban,-.13,.3,0,kpl);
+    for(let k=-3;k<4;k++)add(box(.025,.08,.035),kayu,.19-Math.abs(k)*.018,1.27+Math.abs(k)*.035,k*.052,b);
+    add(cyl(.022,.028,1.9,8),kayu,.3,.95,.3,b);add(new THREE.TorusGeometry(.11,.02,8,18),kayu,.3,1.98,.3,b);o.scale.setScalar(1.16)}
   const em=new THREE.MeshBasicMaterial({visible:false}),gm=new THREE.ShaderMaterial({uniforms:{col:{value:new THREE.Color(t?0xe0a02c:0xe2452f)},amt:{value:0}},vertexShader:VS,fragmentShader:ghostFS,transparent:true,blending:2,depthTest:false,depthWrite:false}),gh=[];
   b.traverse(m=>{if(m.isMesh)gh.push(m)});for(const m of gh){const k=new THREE.Mesh(m.geometry,gm);k.renderOrder=5;m.add(k)}
-  let bell=null;if(t){bell=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0x7ff0d8});add(cyl(.02,.075,.12,12),m,0,0,0,bell);bola(.022,m,0,-.07,0,bell);bell.position.set(-.05,.86,-.2);b.add(bell)}
+  let bell=null;if(t){bell=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0x7ff0d8});add(cyl(.02,.075,.12,12),m,0,0,0,bell);bola(.022,m,0,-.07,0,bell);bell.position.set(-.05,.86,-.2);if(PL){bell.position.set(.13,.9,-.31);bell.scale.setScalar(1.3)}b.add(bell)}
   world.add(o);return{o,b,kpl,bell,legs,arms,em,gm,gh:gh.map(m=>m.children[0]),a:0,fall:0,ph:0,x:0,y:0}}
 let men=[];
 // ---------- Muat dan buang level ----------
@@ -917,7 +940,13 @@ function draw(dt){
     x.fillStyle=ch?'#ff5a40':'#ece3d2';x.font='700 24px "Alegreya Sans",sans-serif';x.textAlign='center';x.fillText(ch?'!':'?',X+Math.cos(b)*144,Y+Math.sin(b)*144+8)}
   tandaBarisan();tandaButa();x.lineCap='round';
   // langkah penjaga di air: cincin biru yang terbaca dari jauh, tembus peti (data riakJauh)
-  for(const c of g.cipak){const d=dist(c,p),u=(g.t-c.t)/1.8;if(d<90)continue;const v=new V3(c.x*K,.1,c.y*K).project(cam);if(v.z>1||Math.abs(v.x)>1.1||Math.abs(v.y)>1.1)continue;
+  for(const c of g.cipak){const d=dist(c,p),u=(g.t-c.t)/(c.jawab?3.5:1.8);
+    if(c.jawab){const v=new V3(c.x*K,1.5,c.y*K).project(cam),q=adiff(Math.atan2(c.y-p.y,c.x-p.x),p.a),luar=v.z>1||Math.abs(v.x)>.92||Math.abs(q)>1.3;
+      const sx=luar?(q<0?90:vw-90):(v.x+1)*vw/2,sy=luar?vh/2:Math.max(140,Math.min(vh-170,(1-v.y)*vh/2));x.globalAlpha=Math.min(1,(1-u)*2);x.strokeStyle=x.fillStyle='#b9b4ff';x.lineWidth=3;
+      for(const k of [0,.35,.7]){const s=((g.t-c.t)*1.1+k)%1;x.globalAlpha=(1-u)*(1-s);x.beginPath();x.arc(sx,sy,10+s*46,0,TAU);x.stroke()}
+      x.globalAlpha=Math.min(1,(1-u)*2);x.beginPath();x.arc(sx,sy,5,0,TAU);x.fill();x.textAlign='center';x.font='700 17px "Alegreya Sans",sans-serif';x.shadowColor='#000';x.shadowBlur=6;
+      x.fillText((luar?(q<0?'◀ ':''):'')+'Decaknya'+(luar&&q>=0?' ▶':''),sx,sy+34);x.shadowBlur=0;x.globalAlpha=1;continue}
+    if(d<90)continue;const v=new V3(c.x*K,.1,c.y*K).project(cam);if(v.z>1||Math.abs(v.x)>1.1||Math.abs(v.y)>1.1)continue;
     const sx=(v.x+1)*vw/2,sy=(1-v.y)*vh/2,r=Math.max(38,Math.min(110,13000/d));x.lineWidth=3.5;
     for(const k of [0,.28]){const q=u-k;if(q<0)continue;x.strokeStyle=`rgba(111,196,255,${(1-u)*.95})`;x.beginPath();x.ellipse(sx,sy,r*(.25+q),r*(.25+q)*.42,0,0,TAU);x.stroke()}
     x.fillStyle=`rgba(255,110,84,${1-u})`;x.beginPath();x.arc(sx,sy,4.5,0,TAU);x.fill()}
@@ -926,6 +955,7 @@ function draw(dt){
   mark(-Math.PI/2,'Utara','#ece3d2');mark(0,'Timur','#ece3d2');mark(Math.PI/2,'Selatan','#ece3d2');mark(Math.PI,'Barat','#ece3d2');
   x.fillStyle='#ece3d288';x.fillRect(X-1,40,2,7);if(g.done){const q=Math.atan2(EXIT.y-p.y,EXIT.x-p.x),z=adiff(q,p.a);x.fillStyle='#ff7a5c';x.fillText('Lubang keluar',X+Math.max(-1.6,Math.min(1.6,z))*170,64)}
   const o=g.busy||option();put('act',o?(g.busy?'…':'F: ')+o.s:'');
+  if(!o&&!g.done){const n=g.n.find(n=>n.buta&&n.target&&up(n)&&dist(n,p)<=42&&front(n));if(n)put('act','Tunggu ia diam')}
   if(!o){const j=g.jendela.find(j=>j.sisa>0&&dist(j,p)<48&&front(j));if(j)put('act','Jendela menutup lagi: '+Math.ceil(j.sisa)+' detik')}
   if(!o){const l=g.lamps.find(l=>l.jenis==='obor'&&dist(l,p)<(l.on?l.r*T.apiTepi:48)&&(l.on?los(p,l):front(l)));if(l)put('act',l.on?'Obor padam dalam '+Math.ceil(l.sisa)+' detik':'Bara terlalu redup, tunggu '+Math.ceil(T.oborJeda-l.off)+' detik')}
   put('goal',g.done?L.pulang:L.tujuan);
@@ -977,7 +1007,7 @@ function win(){mode='win';clear();unlock();snd('win');const t=Math.round(g.t),r=
   if(L.penutup){b[0]=['Lanjut',penutup];b.splice(1,0,['Main lagi',()=>play(li,slow)])}
   show(`<h1>Hilang dalam gelap</h1><p>Level ${li+1}: ${L.nama}. Terkumpul <span class="total">${bin(r.stars)}</span></p><ul class="bintang">${STARS.map(([n,d],i)=>[n,!i&&buta?'tidak pernah dikejar':d]).map(([n,d],i)=>`<li class="${got[i]?'dapat':'belum'}"><i>${got[i]?'★':'☆'}</i><b>${n}</b> <span>${got[i]?'didapat':'belum: '+(d||lekas(L))}</span></li>`).join('')}</ul><dl><dt>Waktu</dt><dd>${t} detik, terbaik ${r.time} detik</dd><dt>${buta?'Dikejar':'Ketahuan'}</dt><dd>${g.seen} kali</dd><dt>Penjaga dibekap</dt><dd>${g.ko} kali</dd><dt>Kerikil terpakai</dt><dd>${g.used}</dd></dl>${L.hadiah?`<p class="kuasa">${KUASA[L.hadiah]}</p>`:''}`,b)}
 // layar penutup (level dengan penutup:[paragraf]); lonceng yang belum didapat ditandai
-function penutup(){mode='win';show(`<h1>Tiga lonceng</h1>${L.penutup.map(s=>`<p>${s}</p>`).join('')}<ul class="bintang">${LEVEL.filter(l=>l.hadiah).map(l=>`<li><i>${punya(l.hadiah)?'★':'☆'}</i><b>${l.barang}</b> <span>${punya(l.hadiah)?'sudah di tanganmu':'masih menunggu di '+l.nama}</span></li>`).join('')}</ul>${LEVEL[li+1]?'':'<p class="kuasa">Sisa cerita menyusul.</p>'}`,[...(LEVEL[li+1]?[['Level berikutnya',()=>play(li+1)]]:[]),['Daftar level',menu]])}
+function penutup(){mode='win';show(`<h1>${L.penutupJudul||'Tiga lonceng'}</h1>${L.penutup.map(s=>`<p>${s}</p>`).join('')}<ul class="bintang">${LEVEL.slice(0,li+1).filter(l=>l.hadiah).map(l=>`<li><i>${punya(l.hadiah)?'★':'☆'}</i><b>${l.barang}</b> <span>${punya(l.hadiah)?'sudah di tanganmu':'masih menunggu di '+l.nama}</span></li>`).join('')}</ul>${LEVEL[li+1]?'':'<p class="kuasa">Sisa cerita menyusul.</p>'}`,[...(LEVEL[li+1]?[['Level berikutnya',()=>play(li+1)]]:[]),['Daftar level',menu]])}
 // ---------- Masukan ----------
 const keys=new Set();let noLock=false,drag=null,pernah=false; // pernah: mouse sudah pernah terkunci, jadi penolakan berikutnya hanya sementara
 function lock(){if(noLock||!cv.requestPointerLock)return;try{cv.requestPointerLock()?.catch?.(e=>{if(e.name!=='SecurityError'&&e.name!=='NotSupportedError')return;if(pernah)say('Klik sekali untuk menggerakkan mouse.',5);else free()})}catch{free()}}

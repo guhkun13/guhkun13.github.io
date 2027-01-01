@@ -353,5 +353,37 @@ const LEVEL=[
   awal:'Sekarang ada tiga pemburu. Lepas WASD dan diam, yang berjalan akan lewat. Di sini diam saja tidak cukup.',
   buta:'Pemburu buta. Diam total sampai ia lewat.',
   obor:'Yang berjaga di samping celah tidak akan pergi sendiri. Tatap obor, tekan F: ia mundur dari cahayanya.',
-  ambil:'Daftar nama di tanganmu. Sekitar 35 detik lagi hilangnya diketahui. Kembali ke barat laut, lalu tekan F.'}}
+  ambil:'Daftar nama di tanganmu. Sekitar 35 detik lagi hilangnya diketahui. Kembali ke barat laut, lalu tekan F.'}},
+// ---------- Level 12: Sang Pelatih ----------
+{id:'gua3',tempat:'gua',nama:'Sang Pelatih',barang:'Lonceng Sunyi',hadiah:'sunyi',sadar:30,
+ denah:[
+ '####################',
+ '####............####',
+ '##..............####',
+ '#.S.##........##...#',
+ '##..###......###..##',
+ '#..................#',
+ '##..###......###..##',
+ '#...##........##...#',
+ '##................##',
+ '####............####',
+ '####################'],
+ penjaga:[{rute:[[13.5,5.5],[10,2.5],[6.5,5.5],[10,8.5]],buta:true,sasaran:true,rupa:'pelatih',telinga:1.3,dengarDecak:700,jawab:1,dengar:3.2},
+  {rute:[[16.5,7.5],[16.5,3.5]],buta:true},
+  {rute:[[13.5,1.5],[5.5,1.5],[3.5,4.5],[3.5,8.5],[8.5,9.5],[3.5,8.5],[3.5,4.5],[5.5,1.5]],buta:true}],
+ obor:[[6.5,2.5],[13.5,8.5],[17.5,5.5]],
+ hadap:0,intip:[5.5,5.5,0],
+ tetes:[[1.5,5.5],[18.5,5.5],[5.5,9.4],[15.5,1.6]],
+ lingkar:[[10,5.5,3],[10,5.5,1.6]],
+ gantung:[[7.5,3.5],[12.5,3.5],[7.5,7.5],[12.5,7.5],[10,1.6],[10,9.4]],
+ ruang:[[5,2,14,8,[1,.86,.62]],[0,0,99,99,[.78,.72,.9]]],
+ tujuan:'Ambil Lonceng Sunyi dari ikat pinggang pelatihmu',pulang:'Bawa loncengnya ke lubang keluar di barat',
+ diambil:'Lonceng Sunyi di tanganmu.',sadarTeks:'Pelatih sadar loncengnya hilang. Para pemburu gelisah!',
+ jawabTeks:'Ia menjawab decakmu: cincin ungu itu tempatnya. Kini ia berjalan ke tempatmu berdecak. Geser selangkah, lalu diam.',
+ petunjuk:{
+  awal:'Pelatihmu membawa loncengmu. Ia mendengar paling tajam. Klik kanan berdecak: ia menjawab, lalu mendatangi decakmu.',
+  raih:'Kamu tidak perlu di belakangnya. Saat ia diam mendengarkan di dekatmu (cincin hijau), tatap dia lalu tekan F.',
+  obor:'Tatap obor, lalu tekan F. Pemburu dan pelatih tidak berani masuk cahaya api.'},
+ penutupJudul:'Empat lonceng',
+ penutup:['Pelatihmu berhenti mencari. Ia berdecak sekali ke arah punggungmu, dan kali ini kamu tidak menjawab.','Lonceng kelima ada di menara, di tempat yang tidak pernah gelap.']}
 ];

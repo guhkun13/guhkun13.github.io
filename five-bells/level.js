@@ -324,5 +324,34 @@ const LEVEL=[
   awal:'Kamu dibesarkan di sini. Klik kanan untuk berdecak dan melihat gua. Pemburunya buta seperti kamu.',
   buta:'Pemburu ini buta dan hanya mendengar. Lepas WASD dan diam total: ia lewat tanpa tahu kamu ada.',
   obor:'Tatap obor, lalu tekan F untuk menyalakannya. Pemburu tidak berani masuk cahaya api, tetapi obor cepat padam.',
-  ambil:'Boneka kainmu dulu. Kembali ke lubang tempatmu masuk, di barat, lalu tekan F.'}}
+  ambil:'Boneka kainmu dulu. Kembali ke lubang tempatmu masuk, di barat, lalu tekan F.'}},
+// ---------- Level 11: Pemburu Buta ----------
+{id:'gua2',tempat:'gua',nama:'Pemburu Buta',barang:'Daftar nama anak-anak gua',bentuk:'gulungan',sadar:35,
+ denah:[
+ '####################',
+ '#....####....####..#',
+ '#.S....#......#....#',
+ '#....#....##....#..#',
+ '###.####.####.###..#',
+ '#....##...##.#.#...#',
+ '#............#.#####',
+ '##..###...#..#.#...#',
+ '#....##..##........#',
+ '##......###..##..B.#',
+ '####################'],
+ penjaga:[{rute:[[14.5,7.5]],hadap:Math.PI/2,buta:true},
+  {rute:[[8.5,2.5],[17.5,5.5]],buta:true,jawab:3},
+  {rute:[[8.5,6.5],[3.5,8.5],[3.5,5.5]],buta:true,jawab:3}],
+ obor:[[14.5,8.78],[10.5,1.5],[5.5,6.5]],
+ hadap:.2,intip:[11.4,8.5,0],
+ tetes:[[1.5,1.6],[18.5,1.6],[2.5,9.4],[18.5,9.4]],
+ gores:[[3.5,1.12,0],[9.4,1.12,0],[10.9,1.12,0],[17.4,10-.12,Math.PI],[15.9,10-.12,Math.PI]],
+ ruang:[[15,7,99,99,[.95,.72,.8]],[0,0,6,4,[.66,.86,.96]],[0,5,8,99,[.86,.72,1.04]],[0,0,99,99,[.68,.82,.94]]],
+ tujuan:'Ambil daftar nama di ruang tenggara, di balik celah sempit',pulang:'Bawa daftar namanya ke lubang keluar di barat laut',
+ diambil:'Daftar nama anak-anak gua di tanganmu.',sadarTeks:'Daftarnya diketahui hilang. Para pemburu gelisah!',jawabTeks:'Seorang pemburu menjawab decakmu dari jauh.',
+ petunjuk:{
+  awal:'Sekarang ada tiga pemburu. Lepas WASD dan diam, yang berjalan akan lewat. Di sini diam saja tidak cukup.',
+  buta:'Pemburu buta. Diam total sampai ia lewat.',
+  obor:'Yang berjaga di samping celah tidak akan pergi sendiri. Tatap obor, tekan F: ia mundur dari cahayanya.',
+  ambil:'Daftar nama di tanganmu. Sekitar 35 detik lagi hilangnya diketahui. Kembali ke barat laut, lalu tekan F.'}}
 ];

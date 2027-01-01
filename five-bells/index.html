@@ -49,7 +49,7 @@ h2{font:700 20px "Alegreya Sans",system-ui,sans-serif;margin:0 0 10px}
 <div id="hud"><div id="goal"></div><div id="stock"></div></div><div id="act"></div><div id="msg" role="status"></div>
 <div id="panel"><div id="box"><h1>Five Bells</h1><p>Memuat ruangan…</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="level.js?v=d93c97a1"></script>
+<script src="level.js?v=b5a31239"></script>
 <script>
 if(!window.THREE)document.getElementById('box').innerHTML='<h1>Five Bells</h1><p>Pustaka 3D gagal dimuat. Periksa internet, lalu muat ulang halaman.</p>';
 else{
@@ -814,6 +814,9 @@ function item3d(){itemM=itemC=null;if(!ITEM)return;const o=new THREE.Group(),w=m
   else if(L.bentuk==='boneka'){b.rotation.y=.7;const kp=(q,m,x,y,z,sx=1,sy=1,sz=1)=>add(q,m,x,y,z,b).scale.set(sx,sy,sz),bl=q=>new THREE.SphereGeometry(q,12,10);
     kp(bl(.085),m,0,.12,0,.8,1.25,1);kp(bl(.075),m,0,.28,0);for(const k of [-1,1]){const l=add(cyl(.026,.032,.17,8),d,.02,.13,k*.1,b);l.rotation.x=-k*.75;const f=add(cyl(.032,.036,.17,8),d,.1,.035,k*.05,b);f.rotation.z=Math.PI/2;kp(bl(.034),m,.19,.045,k*.05)}
     for(let k=0;k<7;k++)kp(bl(.024),d,-.03+Math.cos(k*1.05)*.03,.335,Math.sin(k*1.05)*.055);const mt=new THREE.MeshBasicMaterial({color:0x0c2a28});for(const k of [-1,1])kp(bl(.011),mt,.07,.29,k*.028)}
+  else if(L.bentuk==='gulungan'){b.rotation.y=.5; // lembar kulit terbuka dengan baris nama, digulung di kedua ujung
+    add(box(.34,.008,.4),m,0,.012,0,b);for(const x of [-.2,.2]){add(cyl(.045,.045,.44,14),m,x,.045,0,b).rotation.x=Math.PI/2;for(const z of [-.24,.24])add(cyl(.02,.02,.05,8),d,x,.045,z,b).rotation.x=Math.PI/2}
+    const tinta=new THREE.MeshBasicMaterial({color:0x0c2a28});for(let k=0;k<6;k++)add(box(.018,.003,.22+(k*5%3)*.045),tinta,-.125+k*.05,.018,-.02+(k%2)*.02,b)}
   else if(L.bentuk==='kompas'){add(cyl(.17,.17,.05,24),d,0,.025,0,b);add(new THREE.TorusGeometry(.17,.018,8,28),m,0,.055,0,b).rotation.x=Math.PI/2;
     add(box(.03,.012,.25),m,0,.065,0,b).rotation.y=.6;add(box(.17,.01,.018),m,0,.063,0,b).rotation.y=.6;add(new THREE.SphereGeometry(.022,8,6),m,0,.08,0,b)}
   else if(L.bentuk==='mangkuk'){const em=itemC=new THREE.MeshBasicMaterial({color:0xffd45e,transparent:true,side:2});em.dim=d;itemC.dim=new THREE.MeshBasicMaterial({color:0xa8741c,transparent:true,side:2});b.scale.setScalar(1.35);

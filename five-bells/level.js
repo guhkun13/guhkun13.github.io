@@ -6,15 +6,13 @@
 // (bulat, segitiga, silang, garis). besi [x0,y0,x1,y1]: ruang berdinding besi. pintu [[x,y]]: kusen pintu besi di petak lorong.
 // petunjuk.riak muncul saat penjaga berkecipak di kejauhan. bentuk barang: kotak (bawaan), kunci, buku, kompas.
 // denah: P tumpukan peti (penghalang penuh), # dinding, . lantai, L lampu, B barang di meja, S lubang masuk dan keluar.
-// goyang {tiap,lama,redam,miring}: tiap `tiap` detik kayu berderit `lama` detik, bunyi buatan pemain hanya terdengar `redam` kali jaraknya,
-// kamera miring paling banyak `miring` derajat. gaya (menimpa gaya tempat; terbuka:true = geladak beratap langit, tepi peta jadi pagar rendah).
+// gaya (menimpa gaya tempat; terbuka:true = geladak beratap langit, tepi peta jadi pagar rendah).
 // atap [x0,y0,x1,y1]: kabin beratap berdinding penuh. tiangKapal [[x,y]]: tiang layar (taruh di petak dinding). penjaga rupa:'juragan'.
 // c lilin (jangkauan 90, lentera 170). Paling banyak 16 cahaya per level: lentera + lilin + penjaga berlentera (cahaya bergerak).
 // jendela [[x,y,[x0,y0,x1,y1]]]: x,y petak dinding yang menempel lorong; F membuka, angin memadamkan semua lilin di petak x0..x1, y0..y1,
 // menutup sendiri dan bisa dipakai lagi sesudah T.jendela detik. petunjuk.jendela muncul di dekat jendela.
 // penjaga lentera:true = membawa lentera (cahaya bergerak, tidak padam oleh angin). penjaga hadap = arah jaga untuk rute satu titik (radian, 0 timur, Math.PI barat).
-// pendoa [[x,y,arah]]: orang duduk yang tidak melihat, hanya mendengar bunyi di dalam lingkarannya (dengar, bawaan T.dengar 140), lalu memanggil
-// penjaga. Tidak bisa dibekap. petunjuk.pendoa muncul saat dekat. altar:true = panggung dan dupa di bawah barang. bentuk mangkuk. gaya.lantai 'tikar'.
+// altar:true = panggung dan dupa di bawah barang. bentuk mangkuk. gaya.lantai 'tikar'.
 // penjaga iring:{ke,sisi} = pengiring penjaga nomor ke (mulai 0), berjalan di sisi -1 kiri atau 1 kanan. Selama semua pengiring rapat, tiap pengiring
 // yang lenteranya menyala melihat ke segala arah di dalam cahayanya. Terpancing atau pingsan memecah barisan; sesudahnya ia menyusul lagi.
 // penjaga abai:true = tidak pergi memeriksa bunyi. rupa 'kepala' (tongkat berlonceng) dan 'pengiring'. petunjuk.barisan muncul saat rombongan terlihat.
@@ -180,34 +178,33 @@ const LEVEL=[
 // ---------- Level 6: Kapal Juragan ----------
 {id:'dermaga3',tempat:'dermaga',hadiah:'ombak',nama:'Kapal Juragan',barang:'Lonceng Ombak',sadar:25,
  gaya:{dinding:'lambung',lantai:'kapal',kayu:'#5c2e1c',terbuka:true,tiang:false,tali:false},
- goyang:{tiap:8,lama:2.5,redam:.2,miring:1.2},atap:[14,3,18,7],tiangKapal:[[5,4],[13,7]],
+ atap:[14,3,18,7],tiangKapal:[[5,4],[13,7]],
  denah:[
  '####################',
  '####~~~~~~~~~~~~####',
- '##................##',
- '#...##......####~###',
- '#.L.##..==..###....#',
- '#.......==..~~~.L..#',
- '#...##..==..###....#',
+ '##..........=====~##',
+ '#...##......####=###',
+ '#.L.##..==..###~...#',
+ '#.......==..~~~~L..#',
+ '#...##..==..###~~..#',
  '#...##......####~###',
  '##................##',
  '#S~~~~~~~~~~~~~~~###',
  '####################'],
- lampu:[[2.5,4.5],[16.8,5.5],[10.5,2.3]],
+ lampu:[[2.5,4.5],[16.8,5.5],[14.5,1.5]],
  penjaga:[
   {rute:[[7.5,3.5],[10.5,3.5],[10.5,7.5],[7.5,7.5]]},
-  {rute:[[3.5,2.5],[16.5,2.5]]},
+  {rute:[[3.5,2.5],[14.5,2.5]]},
   {rute:[[3.5,8.5],[16.5,8.5]]},
-  {rute:[[15.5,4.5],[18.3,4.5],[18.3,6.5],[15.5,6.5]],sasaran:true,rupa:'juragan'}],
+  {rute:[[16.5,4.6],[17.6,5.6],[18.3,6.4],[18.3,4.5]],sasaran:true,rupa:'juragan'}],
  mulai:[1.6,9.4],hadap:-.3,intip:[2.6,7.8,-.55],
  tetes:[[3,9],[9,1.4],[16,9],[18,5]],
  ruang:[[14,3,18,7,[1.08,.76,.6]],[0,0,99,2,[.75,.95,1.15]],[0,8,99,99,[.75,.95,1.15]],[0,3,99,7,[1,.95,.85]]],
- karpet:[[17,5.5,3,2,'merah']],
+ karpet:[[17.5,5,2.8,1.8,'merah']],
  tujuan:'Copet Lonceng Ombak dari leher juragan di kabin timur',pulang:'Bawa loncengnya ke lubang keluar di barat daya',
  diambil:'Lonceng Ombak di tanganmu.',sadarTeks:'Juragan sadar loncengnya hilang. Seluruh kapal siaga!',
  petunjuk:{
-  awal:'Juragan berjas biru ada di kabin timur. Dekati dari belakang, lalu tekan F untuk mencopet.',
-  derit:'Kayu berderit: bunyimu hampir tak terdengar! Seberangi genangan di pintu kabin sekarang, Shift untuk lari.'}},
+  awal:'Juragan berjas biru ada di kabin timur. Pintu baratnya tergenang dan berisik; pintu utara bertitian kering, tetapi terang. Copet dari belakang: F.'}},
 // ---------- Level 7: Lorong Lilin ----------
 {id:'kuil1',tempat:'kuil',nama:'Lorong Lilin',barang:'Kitab nyanyian',bentuk:'buku',sadar:45,
  denah:[
@@ -224,8 +221,8 @@ const LEVEL=[
  '####################'],
  penjaga:[
   {rute:[[14.5,8.5]],hadap:Math.PI},
-  {rute:[[18.5,8.5],[18.5,1.5],[2.5,2.2],[18.5,1.5]],lentera:true},
-  {rute:[[15,5.5],[8.5,5.5]],lentera:true}],
+  {rute:[[18.5,8.5],[18.5,1.5],[2.5,2.2],[18.5,1.5]]},
+  {rute:[[15,5.5],[8.5,5.5]]}],
  jendela:[[0,8,[1,8,18,9]],[8,10,[1,8,18,9]],[8,0,[1,1,18,2]]],
  hadap:-.5,intip:[2.2,8.6,-.05],
  tetes:[[1.5,3.8],[13.5,4.5],[18.5,5.5]],
@@ -238,7 +235,7 @@ const LEVEL=[
   jendela:'Lorong ini terang dan dijaga dari ujung timur. Dekati jendela di dinding, lalu tekan F: angin memadamkan semua lilinnya.',
   ambil:'Kitab di tanganmu. Sekitar 45 detik lagi hilangnya diketahui. Kembali ke lubang, lalu tekan F.'}},
 // ---------- Level 8: Ruang Doa ----------
-{id:'kuil2',tempat:'kuil',nama:'Ruang Doa',barang:'Mangkuk emas',bentuk:'mangkuk',sadar:45,altar:true,
+{id:'kuil2',tempat:'kuil',nama:'Ruang Doa',barang:'Mangkuk emas',bentuk:'mangkuk',sadar:30,altar:true,
  gaya:{dinding:'doa',lantai:'tikar',kilap:false,plafon:'#6a4a58'},
  denah:[
  '####################',
@@ -246,17 +243,16 @@ const LEVEL=[
  '#..c.....##.....c..#',
  '#....##......##....#',
  '#....##..cc..##....#',
- '#........cB........#',
+ '#........LB........#',
  '#....##..cc..##....#',
  '#....##......##....#',
  '#..c.....##.....c..#',
  '#S.......##........#',
  '####################'],
- pendoa:[[10.5,3.5,Math.PI/2],[10.5,7.5,-Math.PI/2]],
  penjaga:[
   {rute:[[4.5,1.5],[4.5,9.5]]},
   {rute:[[15.5,9.5],[15.5,1.5]]},
-  {rute:[[7.5,5.5],[7.5,3.5]]}],
+  {rute:[[7.5,3.5],[12.5,3.5],[12.5,7.5],[7.5,7.5]]}],
  hadap:-.55,intip:[6.6,7.1,-.45],
  tetes:[[1.5,5.5],[18.5,1.5],[18.5,9.5]],
  ruang:[[7,0,12,99,[.9,.72,.72]],[0,0,6,99,[.65,.68,1.05]],[13,0,99,99,[.82,.62,.95]]],
@@ -265,9 +261,8 @@ const LEVEL=[
  tujuan:'Ambil mangkuk emas di altar tengah',pulang:'Bawa mangkuknya ke lubang keluar di barat daya',
  diambil:'Mangkuk emas di tanganmu.',sadarTeks:'Mangkuknya diketahui hilang. Seluruh kuil siaga!',
  petunjuk:{
-  awal:'Mangkuk emas ada di altar terang di tengah, diapit dua pendoa. Klik kanan untuk berdecak dan melihat ruangan.',
-  pendoa:'Pendoa tidak melihat, tapi mendengar. Di dalam lingkarannya: tiga langkah, lalu diam sampai tandanya turun. Jangan lari (Shift).',
-  ambil:'Mangkuk di tanganmu. Pendoa masih mendengar: keluar pelan-pelan, sekitar 45 detik sebelum hilangnya diketahui. Di lubang, tekan F.'}},
+  awal:'Mangkuk emas ada di altar terang di tengah. Di luar cahaya kamu tidak terlihat: amati putaran penjaga dulu. Klik kanan untuk berdecak.',
+  ambil:'Mangkuk di tanganmu. Sekitar 30 detik lagi hilangnya diketahui. Kembali ke lubang, lalu tekan F.'}},
 // ---------- Level 9: Arak-arakan ----------
 {id:'kuil3',tempat:'kuil',hadiah:'angin',nama:'Arak-arakan',barang:'Lonceng Angin',sadar:35,
  gaya:{dinding:'halaman',lantai:'batu',kilap:false,langit:true,soko:false,kayu:'#5a1a10'},

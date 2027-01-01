@@ -23,6 +23,10 @@
 // penjaga buta:true = pemburu buta: cahaya tidak menampakkanmu, ia hanya mendengar, tidak masuk cahaya api, tidak menyalakan lampu. Pilihannya:
 // telinga (pengali pendengaran, bawaan 1), dengarDecak (jarak dengar decak, bawaan 260), jawab:n (menjawab decak ke-1, n+1, ...; 1 = selalu).
 // obor [[x,y,detik]]: obor yang dinyalakan pemain dengan F; detik = sisa nyala saat mulai (0 atau kosong = padam). Dihitung dalam batas 16 cahaya.
+// sorot [{x,y,sudut,laju,lebar,jauh,besar,mati}]: berkas berputar dari titik x,y (petak; harus di petak terbuka). sudut awal dan lebar penuh dalam radian (lebar < 3),
+// laju radian per detik (+ searah jarum jam di peta), jauh dalam petak (bawaan 16), besar = ukuran lensa, mati:true = mulai padam. Paling banyak 4.
+// Dinding dan tiang membuat bayangan tetap, satu-satunya tempat aman. Beberapa berkas boleh dari satu titik. petunjuk.sorot muncul saat sorot pertama mendekat.
+// gaya.kaca:true = menara (menara3d): dinding tepi peta jadi jendela, # yang berdiri sendiri jadi tiang, # lain tembok marmer. rupa 'menara'. bentuk 'lensa'.
 // petunjuk.buta, petunjuk.obor. jawabTeks: kalimat saat decak pertama dijawab. bentuk 'boneka'.
 // Semua posisi dalam satuan petak. penjaga: rute patroli; sasaran:true = pembawa barang (barang dicopet darinya).
 // sadar: detik sampai korban sadar (0 = tidak ada; selalu diisi). lekas: batas detik bintang Lekas bila sadar 0.
@@ -33,7 +37,8 @@ const TEMPAT=[
  {id:'rumah',nama:'Rumah Saudagar'},
  {id:'dermaga',nama:'Dermaga Banjir',gaya:{dinding:'papan',lantai:'basah',kayu:'#4a3a2c',plafon:'#6f8a88',tiang:true,tali:true}},
  {id:'kuil',nama:'Kuil Seribu Lilin',gaya:{dinding:'kuil',lantai:'ubin',kilap:true,kayu:'#451510',plafon:'#8a5a44',soko:true}},
- {id:'gua',nama:'Gua Asal',gaya:{gua:true}}
+ {id:'gua',nama:'Gua Asal',gaya:{gua:true}},
+ {id:'menara',nama:'Menara Lentera',gaya:{kaca:true}}
 ];
 const LEVEL=[
 // ---------- Level 1: Lubang Pertama ----------
@@ -385,5 +390,28 @@ const LEVEL=[
   raih:'Kamu tidak perlu di belakangnya. Saat ia diam mendengarkan di dekatmu (cincin hijau), tatap dia lalu tekan F.',
   obor:'Tatap obor, lalu tekan F. Pemburu dan pelatih tidak berani masuk cahaya api.'},
  penutupJudul:'Empat lonceng',
- penutup:['Pelatihmu berhenti mencari. Ia berdecak sekali ke arah punggungmu, dan kali ini kamu tidak menjawab.','Lonceng kelima ada di menara, di tempat yang tidak pernah gelap.']}
+ penutup:['Pelatihmu berhenti mencari. Ia berdecak sekali ke arah punggungmu, dan kali ini kamu tidak menjawab.','Lonceng kelima ada di menara, di tempat yang tidak pernah gelap.']},
+// ---------- Level 13: Taman Kaca ----------
+{id:'menara1',tempat:'menara',nama:'Taman Kaca',barang:'Lensa cadangan',bentuk:'lensa',sadar:30,
+ denah:[
+ '####################',
+ '#S.................#',
+ '#..#....#..#....#..#',
+ '#..................#',
+ '#.....#......#.....#',
+ '#..#............#..#',
+ '#.....#......#.....#',
+ '#..................#',
+ '#..#....#..#....#..#',
+ '#...............B..#',
+ '####################'],
+ sorot:[{x:10,y:5.5,sudut:.45,laju:.4,lebar:.4},{x:10,y:5.5,sudut:.45+Math.PI,laju:.4,lebar:.4}],
+ penjaga:[{rute:[[5.5,3.5],[14.5,3.5]],rupa:'menara'},{rute:[[14.5,7.5],[5.5,7.5]],rupa:'menara'},{rute:[[10.5,1.5],[9.5,9.5]],rupa:'menara'}],
+ hadap:.35,intip:[3.2,7.6,-.3],
+ tujuan:'Ambil lensa cadangan menara di tenggara',pulang:'Bawa lensanya ke lubang keluar di barat laut',
+ diambil:'Lensa cadangan di tanganmu.',sadarTeks:'Lensanya diketahui hilang. Seluruh menara siaga!',
+ petunjuk:{
+  awal:'Di menara tidak ada gelap, hanya bayangan tiang. Sorot tidak pernah sampai ke sana. Klik kanan berdecak: bayangan menyala biru.',
+  sorot:'Sorot berputar. Tersorot berarti terlihat dari mana pun. Tunggu ia lewat, lalu jalan (WASD) ke bayangan tiang berikutnya.',
+  ambil:'Lensa di tanganmu. Sekitar 30 detik lagi hilangnya diketahui. Kembali lewat bayangan, lalu tekan F di lubang.'}}
 ];
